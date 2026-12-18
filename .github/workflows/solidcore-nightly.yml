@@ -29,7 +29,7 @@ jobs:
   # Moves those PRs declared (`Results change: yes`) are expected and listed as such.
   results:
     name: SolidCore results against the last night
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     permissions:
       contents: read
@@ -158,7 +158,7 @@ jobs:
   # request and merge queue test runs exclude.
   goldens-tests:
     name: SolidCore goldens crate tests
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     defaults:
       run:
@@ -195,7 +195,7 @@ jobs:
 
   slow:
     name: SolidCore slow checks
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 240
     defaults:
       run:
@@ -264,11 +264,11 @@ jobs:
       matrix:
         include:
           - platform: macOS
-            runner: blacksmith-6vcpu-macos-15
+            runner: macos-latest
           - platform: Windows
-            runner: blacksmith-8vcpu-windows-2025
+            runner: windows-latest
           - platform: wasm32
-            runner: blacksmith-4vcpu-ubuntu-2404
+            runner: ubuntu-24.04
     defaults:
       run:
         working-directory: solidcore
@@ -305,7 +305,7 @@ jobs:
     name: SolidCore nightly alert
     needs: [results, goldens-tests, slow, det-bits]
     if: always() && github.event_name == 'schedule'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write

@@ -65,9 +65,9 @@ jobs:
   plan:
     name: Plan
     if: >-
-      github.repository_owner == 'tangency-labs' &&
+      github.repository_owner == 'Tera-Tech-Group' &&
       (github.event_name == 'workflow_dispatch' || startsWith(github.event.label.name, 'build:'))
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       repo: ${{ steps.p.outputs.repo }}
       sha: ${{ steps.p.outputs.sha }}
@@ -152,7 +152,7 @@ jobs:
     name: Windows portable
     needs: plan
     if: needs.plan.outputs.windows == 'true'
-    runs-on: blacksmith-16vcpu-windows-2025
+    runs-on: windows-latest
     permissions:
       contents: read
     concurrency:
@@ -193,7 +193,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.linux == 'true'
     # The release's runner: the oldest image, so the binaries only need glibc >= 2.35.
-    runs-on: blacksmith-16vcpu-ubuntu-2204
+    runs-on: ubuntu-22.04
     permissions:
       contents: read
     concurrency:
@@ -233,7 +233,7 @@ jobs:
     name: macOS dmg (Apple Silicon)
     needs: plan
     if: needs.plan.outputs.macos == 'true'
-    runs-on: blacksmith-12vcpu-macos-15
+    runs-on: macos-latest
     permissions:
       contents: read
     concurrency:

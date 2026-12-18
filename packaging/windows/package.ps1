@@ -19,8 +19,8 @@
   The icon comes from $env:CRYOLITE3D_ICONS (cryolite3d.ico, made by `solidcraft-cli icon`), or
   is drawn by the CLI just built when this machine can run it.
 
-  Signing happens outside this script (the release workflow sends files to SignPath), so the work
-  can be split in two phases with signing in between:
+  Signing happens outside this script (packaging/windows/sign.ps1, from the release workflow),
+  so the work can be split in two phases with signing in between:
     -Phase stage     build, check, and copy the .exe files to the staging folder, then stop
     -Phase package   make the MSI and portable zip from the staging folder as it is
                      now (holding the signed .exe files), without building again
@@ -140,7 +140,10 @@ function Get-DllImports([string] $Path) {
   }
   $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
   $vs = if (Test-Path $vswhere) { & $vswhere -latest -products * -property installationPath }
-  $dumpbin = if ($vs) { Get-ChildItem (Join-Path $vs 'VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe') -ErrorAction SilentlyContinue | Select-Object -Last 1 }
+  $candidates = if ($vs) { @(Get-ChildItem (Join-Path $vs 'VC\Tools\MSVC\*\bin\Host*\*\dumpbin.exe') -ErrorAction SilentlyContinue) } else { @() }
+  $hostToken = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { '\\Hostarm64\\' } else { '\\Hostx64\\x64\\' }
+  $dumpbin = $candidates | Where-Object { $_.FullName -match $hostToken } | Select-Object -Last 1
+  if (-not $dumpbin) { $dumpbin = $candidates | Select-Object -Last 1 }
   if (-not $dumpbin) { throw 'cannot check the CLI imports: neither llvm-objdump nor dumpbin was found' }
   $lines = & $dumpbin.FullName /nologo /dependents $Path
   $cut = @($lines | Select-String -SimpleMatch 'delay load dependencies' | Select-Object -First 1)

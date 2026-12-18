@@ -1,6 +1,6 @@
 name: Windows package
 
-# Unsigned Windows x64 MSI and portable zip, uploaded as Actions artifacts.
+# Unsigned Windows x64 and ARM64 MSI and portable zip, uploaded as Actions artifacts.
 # Does not sign, tag, or publish a GitHub Release.
 on:
   workflow_dispatch:
@@ -20,10 +20,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  x64:
-    name: Windows x64 package
-    runs-on: windows-latest
+  package:
+    name: Windows ${{ matrix.arch }} package
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+          # Native ARM64. packaging/windows/package.ps1 also cross-compiles arm64; this job
+          # builds and smoke-tests it on the architecture it runs on.
+          - arch: arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
@@ -37,10 +49,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: 1.99.1
+          targets: ${{ matrix.target }}
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          key: windows-package-x64
+          key: windows-package-${{ matrix.arch }}
 
       - name: Install WiX 5.0.2
         shell: pwsh
@@ -50,31 +63,32 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'WiX installation failed.' }
           $tools >> $env:GITHUB_PATH
 
-      - name: Build the unsigned x64 package
+      - name: Build the unsigned ${{ matrix.arch }} package
         shell: pwsh
-        run: ./packaging/windows/package.ps1 -Arch x64
+        run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
 
       - name: Require the MSI and portable zip
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^\s*version = "([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
           if (-not $version) { throw 'Could not read the workspace version from Cargo.toml.' }
-          $msi = "dist/release/cryolite3d-$version-windows-x64.msi"
-          $zip = "dist/release/cryolite3d-$version-windows-x64-portable.zip"
+          $arch = '${{ matrix.arch }}'
+          $msi = "dist/release/cryolite3d-$version-windows-$arch.msi"
+          $zip = "dist/release/cryolite3d-$version-windows-$arch-portable.zip"
           foreach ($path in @($msi, $zip)) {
             if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing package: $path" }
           }
-          $msiCount = @(Get-ChildItem -LiteralPath dist/release -Filter 'cryolite3d-*-windows-x64.msi').Count
-          $zipCount = @(Get-ChildItem -LiteralPath dist/release -Filter 'cryolite3d-*-windows-x64-portable.zip').Count
-          if ($msiCount -ne 1) { throw "Expected exactly one cryolite3d x64 MSI, found $msiCount." }
-          if ($zipCount -ne 1) { throw "Expected exactly one cryolite3d x64 portable zip, found $zipCount." }
+          $msiCount = @(Get-ChildItem -LiteralPath dist/release -Filter "cryolite3d-*-windows-$arch.msi").Count
+          $zipCount = @(Get-ChildItem -LiteralPath dist/release -Filter "cryolite3d-*-windows-$arch-portable.zip").Count
+          if ($msiCount -ne 1) { throw "Expected exactly one cryolite3d $arch MSI, found $msiCount." }
+          if ($zipCount -ne 1) { throw "Expected exactly one cryolite3d $arch portable zip, found $zipCount." }
           "msi=$msi" | Out-File -FilePath $env:GITHUB_ENV -Append
           "zip=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Upload the MSI and portable zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cryolite3d-windows-x64
+          name: cryolite3d-windows-${{ matrix.arch }}
           path: |
             ${{ env.msi }}
             ${{ env.zip }}

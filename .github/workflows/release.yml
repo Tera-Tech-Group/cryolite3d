@@ -6,8 +6,9 @@
 # At midnight Eastern, changed main commits build and publish a nightly pre-release.
 # A version with a suffix (0.2.0-rc.1) is a pre-release.
 # The macOS app is signed and notarized when the APPLE_* secrets exist. The Windows binaries and
-# MSI are Authenticode-signed through SignPath Foundation when the SIGNPATH_API_TOKEN secret exists
-# (see the windows job). Nothing else is signed yet.
+# MSI are Authenticode-signed with Azure Artifact Signing when the AZURE_* secrets exist, or with
+# a .pfx (WINDOWS_CERTIFICATE) when Azure signing is not configured (see the windows job).
+# A dry run and workflow_dispatch build Windows unsigned. Nothing else is signed yet.
 #
 #   Linux x86_64, aarch64   AppImage (+ .zsync), .deb, .rpm, .flatpak, .snap, .tar.gz packaging/linux
 #   Arch Linux x86_64, aarch64  .pkg.tar.zst, repackaged from the .tar.gz         the arch job
@@ -24,9 +25,9 @@
 #
 # A dry run: dispatch with draft=false (the default). Only the release branch may create drafts.
 # The release gate (release-gate.yml) calls it as such a dry run, without secrets (unsigned) and
-# without the release job (packages_only).
-# A dry run from any branch also test-signs the Windows files when SIGNPATH_API_TOKEN exists:
-#   gh workflow run release.yml --ref <branch> -f draft=false [-f signpath_signing_policy=test-signing]
+# without the release job (packages_only). A dry run and any workflow_dispatch with draft false
+# build the Windows packages unsigned, even when signing secrets exist:
+#   gh workflow run release.yml --ref <branch> -f draft=false
 #
 # Caches. The release-* Actions caches (rust-cache) and the Linux sticky disk are restored from this
 # run's own branch scope (release, or main for the nightly), which only trusted code writes: pushes,
@@ -46,10 +47,6 @@ on:
         description: "Create/update a draft (release branch only; off: build artifacts only)"
         type: boolean
         default: false
-      signpath_signing_policy:
-        description: "SignPath signing policy for the Windows files (empty: the repository variable, else test-signing)"
-        type: string
-        default: ""
   # The release gate (release-gate.yml): a dry run (draft false) of every package and its checks.
   # The event stays the caller's (workflow_dispatch), so a call runs as a dispatched dry run does.
   # The gate passes no secrets, so nothing is signed (the signing steps skip without their
@@ -65,10 +62,6 @@ on:
         description: "Create/update a draft (release branch only; off: build artifacts only)"
         type: boolean
         default: false
-      signpath_signing_policy:
-        description: "SignPath signing policy for the Windows files (empty: the repository variable, else test-signing)"
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -80,19 +73,13 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
-  # Off until the owner confirms Blacksmith's settings: sticky-disk Branch Protection on, and the
-  # Actions cache's branch scoping enforced by the host. Without the first, any job, a fork PR's
-  # `pull_request` job included, can commit a sticky disk under any key (the action's
-  # `commit: false` is only a request made from inside the job, and the job's own code can make the
-  # other one). For the second, Blacksmith documents branch scoping but not who enforces it. A release
-  # build that restored a poisoned disk or cache would link it into published packages. So release
-  # builds mount no sticky disk and restore no shared cache: fully cold, slower, never poisoned.
-  # Flip to 'true' only once both are confirmed.
+  # Release builds do not restore a shared cache. A cache another workflow could write would be
+  # linked into published packages. Fully cold, slower, never poisoned.
   USE_SHARED_CACHE_RELEASE: 'false'
 
 jobs:
   version:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       build: ${{ steps.changed.outputs.build }}
       version: ${{ steps.v.outputs.version }}
@@ -140,8 +127,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-16vcpu-ubuntu-2204, deb: amd64 }
-          - { arch: aarch64, runner: blacksmith-16vcpu-ubuntu-2204-arm, deb: arm64 }
+          - { arch: x86_64, runner: ubuntu-22.04, deb: amd64 }
+          - { arch: aarch64, runner: ubuntu-22.04-arm, deb: arm64 }
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -159,20 +146,7 @@ jobs:
             "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_${{ matrix.deb }}.deb"
           sudo dpkg -i "$RUNNER_TEMP/nfpm.deb"
       - uses: dtolnay/rust-toolchain@1.99.1
-      # The compiler cache on a Blacksmith sticky disk, as CI's Linux jobs keep theirs. The Actions
-      # cache (rust-cache, which this job used) never restored here: a push to `release` cannot read
-      # main's entries on Blacksmith, and the store dropped this job's own entries within hours,
-      # before the next release. Only pushes to `release` and the nightly on main commit the disk;
-      # dry runs from other branches mount a clone and never write back.
-      # Not mounted while USE_SHARED_CACHE_RELEASE is 'false' (see env above); sccache then starts empty.
-      - name: Mount the compiler cache
-        if: env.USE_SHARED_CACHE_RELEASE == 'true'
-        uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        continue-on-error: true
-        with:
-          key: ${{ github.repository }}-sccache-release-linux-${{ matrix.arch }}
-          path: /home/runner/.cache/sccache
-          commit: ${{ (github.ref == 'refs/heads/release' || (github.ref == 'refs/heads/main' && github.event_name == 'schedule')) && 'on-change' || 'false' }}
+      # sccache starts empty. Release builds do not restore a shared cache (USE_SHARED_CACHE_RELEASE).
       - name: Set up compiler cache
         id: sccache
         uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
@@ -219,8 +193,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
-          - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -252,7 +226,7 @@ jobs:
     needs: [version, linux]
     if: needs.version.outputs.build == 'true'
     # makepkg only repackages the tarball's prebuilt binaries, so both architectures build here.
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # A pre-release or nightly without an Arch package is still worth having; a stable release isn't.
     continue-on-error: ${{ contains(needs.version.outputs.version, '-') }}
     strategy:
@@ -322,8 +296,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
-          - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -374,7 +348,7 @@ jobs:
     needs: version
     if: needs.version.outputs.build == 'true'
     # There are no FreeBSD runners: build in a FreeBSD 14.3 VM (Blacksmith's x64 runners have KVM).
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
@@ -450,7 +424,7 @@ jobs:
     name: macOS build ${{ matrix.arch }}
     needs: version
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-12vcpu-macos-15
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -488,7 +462,7 @@ jobs:
     name: macOS ${{ matrix.arch }}
     needs: [version, macos-build]
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-6vcpu-macos-15
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -544,15 +518,12 @@ jobs:
     name: Windows ${{ matrix.arch }}
     needs: version
     if: needs.version.outputs.build == 'true'
-    # Blacksmith, like every other job. SignPath only signs builds from GitHub-hosted runners, so
-    # its steps stay off (WINDOWS_SIGNING=off) until Azure Artifact Signing replaces it.
-    runs-on: blacksmith-16vcpu-windows-2025
-    # The installer icon is the committed assets/icons/app/windows/exports/solidcraft.ico.
-    # actions: read lets the SignPath action read this job's details and fetch the uploaded
-    # artifact with GITHUB_TOKEN (the workflow default above grants contents: read only).
+    # GitHub-hosted. x64 and x86 build on this runner; arm64 is cross-compiled here.
+    # windows-package.yml also builds unsigned arm64 natively on windows-11-arm.
+    runs-on: windows-latest
+    # The installer icon is the committed assets/icons/app/windows/exports/cryolite3d.ico.
     permissions:
       contents: read
-      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -563,19 +534,12 @@ jobs:
           - { arch: arm64, target: aarch64-pc-windows-msvc }
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
-      # Authenticode signing through SignPath Foundation (docs/releasing.md, "Windows signing").
-      # Only when the API token secret exists: forks and repositories without it build unsigned,
-      # exactly as before. `if:` can't read secrets, so the check goes through this variable.
-      # The WINDOWS_SIGNING repository variable set to `off` builds unsigned even with the token:
-      # releases ship unsigned rather than with the self-signed test certificate until the real
-      # signing (Azure Artifact Signing) is wired in.
-      SIGN_WINDOWS: ${{ secrets.SIGNPATH_API_TOKEN != '' && vars.WINDOWS_SIGNING != 'off' }}
-      # The one switch between the self-signed test certificate (test-signing) and the real one
-      # (release-signing): a dispatch input, else the SIGNPATH_SIGNING_POLICY repository variable,
-      # else test-signing.
-      SIGNPATH_SIGNING_POLICY: ${{ inputs.signpath_signing_policy || vars.SIGNPATH_SIGNING_POLICY || 'test-signing' }}
-      SIGNPATH_ORGANIZATION_ID: fa603ff4-c702-404b-8588-a524371c7a4e
-      SIGNPATH_PROJECT_SLUG: solidcraft
+      # Azure Artifact Signing, with a .pfx fallback (packaging/windows/sign.ps1).
+      # A push to release, or a dispatch that creates a draft, signs when Azure or
+      # WINDOWS_CERTIFICATE is configured. workflow_dispatch with draft false (a dry run)
+      # and the release gate (packages_only) build unsigned even if the secrets exist.
+      # WINDOWS_SIGNING=off forces unsigned. `if:` cannot read secrets, so this variable does.
+      SIGN_WINDOWS: ${{ vars.WINDOWS_SIGNING != 'off' && inputs.packages_only != true && (github.event_name == 'push' || inputs.draft == true) && (secrets.AZURE_TENANT_ID != '' || secrets.WINDOWS_CERTIFICATE != '') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.99.1
@@ -595,98 +559,54 @@ jobs:
         shell: pwsh
         run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
 
-      # ---- signed path ---------------------------------------------------------------------------
-      # SignPath's GitHub integration (docs.signpath.io/trusted-build-systems/github): the files go
-      # up as a workflow artifact, SignPath fetches that artifact itself (so it can verify it came
-      # from this workflow run), signs it, and the action downloads the signed copy. GitHub stores
-      # artifacts as zips, so packaging/windows/signpath-artifact-configuration.xml (pasted into the
-      # SignPath project) describes a zip holding the files at its top level.
-      # Two rounds: the .exe files first, so the MSI, the portable zip and the CLI
-      # zip all carry signed binaries; then the MSI built from them.
+      # Signed path: sign the executables, package them, then sign the MSI. Signing
+      # secrets are on these steps only, so compilation never sees them.
       - name: Build and stage the binaries for signing
         if: env.SIGN_WINDOWS == 'true'
         shell: pwsh
         run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }} -Phase stage
-      - name: Upload the unsigned binaries
-        id: unsigned-exes
-        if: env.SIGN_WINDOWS == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: signpath-unsigned-exes-windows-${{ matrix.arch }}
-          path: target/windows-package/${{ matrix.arch }}/*.exe
-          if-no-files-found: error
-          retention-days: 3
-      - name: Sign the binaries (SignPath, ${{ env.SIGNPATH_SIGNING_POLICY }})
-        if: env.SIGN_WINDOWS == 'true'
-        uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ env.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ env.SIGNPATH_SIGNING_POLICY }}
-          github-artifact-id: ${{ steps.unsigned-exes.outputs.artifact-id }}
-          wait-for-completion: true
-          # release-signing requests wait for a person to approve them in SignPath; give that an
-          # hour instead of the default 10 minutes. test-signing requests finish in seconds.
-          wait-for-completion-timeout-in-seconds: 3600
-          output-artifact-directory: target/windows-package/signed-exes-${{ matrix.arch }}
-      - name: Put the signed binaries in place
+      - name: Sign the binaries (Azure Artifact Signing, .pfx fallback)
         if: env.SIGN_WINDOWS == 'true'
         shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
-          $ErrorActionPreference = 'Stop'
-          $stage = "target/windows-package/${{ matrix.arch }}"
-          foreach ($exe in 'cryolite3d.exe', 'solidcraft-cli.exe', 'solidcraft-cli-full.exe') {
-            $signed = "target/windows-package/signed-exes-${{ matrix.arch }}/$exe"
-            # The artifact configuration matches each file optionally, so check that every file
-            # actually came back signed rather than trusting the request's success.
-            $sig = Get-AuthenticodeSignature $signed
-            if (-not $sig.SignerCertificate) { throw "$exe came back from SignPath without a signature ($($sig.Status))" }
-            # The test certificate is self-signed, so Status is not Valid until release-signing.
-            Write-Output "$exe signed by $($sig.SignerCertificate.Subject) (status: $($sig.Status))"
-            Copy-Item -Force $signed "$stage/$exe"
-          }
+          $exes = @(Get-ChildItem "target/windows-package/${{ matrix.arch }}/*.exe" | ForEach-Object { $_.FullName })
+          if ($exes.Count -lt 1) { throw 'no binaries staged for signing' }
+          ./packaging/windows/sign.ps1 -Required @exes
       - name: Package the signed binaries (msi, portable zip)
         if: env.SIGN_WINDOWS == 'true'
         shell: pwsh
         run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }} -Phase package
-      - name: Upload the unsigned MSI
-        id: unsigned-msi
-        if: env.SIGN_WINDOWS == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: signpath-unsigned-msi-windows-${{ matrix.arch }}
-          path: dist/release/*.msi
-          if-no-files-found: error
-          retention-days: 3
-      - name: Sign the MSI (SignPath, ${{ env.SIGNPATH_SIGNING_POLICY }})
-        if: env.SIGN_WINDOWS == 'true'
-        uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ env.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ env.SIGNPATH_SIGNING_POLICY }}
-          github-artifact-id: ${{ steps.unsigned-msi.outputs.artifact-id }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 3600
-          output-artifact-directory: target/windows-package/signed-msi-${{ matrix.arch }}
-      - name: Put the signed MSI in place
+      - name: Sign the MSI (Azure Artifact Signing, .pfx fallback)
         if: env.SIGN_WINDOWS == 'true'
         shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
-          $ErrorActionPreference = 'Stop'
-          $msi = Get-Item "dist/release/*.msi"
-          $signed = "target/windows-package/signed-msi-${{ matrix.arch }}/$($msi.Name)"
-          $sig = Get-AuthenticodeSignature $signed
-          if (-not $sig.SignerCertificate) { throw "$($msi.Name) came back from SignPath without a signature ($($sig.Status))" }
-          Write-Output "$($msi.Name) signed by $($sig.SignerCertificate.Subject) (status: $($sig.Status))"
-          Copy-Item -Force $signed $msi.FullName
-          "Windows ${{ matrix.arch }}: Authenticode-signed through SignPath (policy $env:SIGNPATH_SIGNING_POLICY, $($sig.SignerCertificate.Subject))." >> $env:GITHUB_STEP_SUMMARY
+          $msi = @(Get-ChildItem dist/release/*.msi)
+          if ($msi.Count -ne 1) { throw "expected one MSI, found $($msi.Count)" }
+          ./packaging/windows/sign.ps1 -Required $msi[0].FullName
+          $sig = Get-AuthenticodeSignature -LiteralPath $msi[0].FullName
+          "Windows ${{ matrix.arch }}: Authenticode-signed ($($sig.SignerCertificate.Subject))." >> $env:GITHUB_STEP_SUMMARY
       - name: Note the unsigned build
         if: env.SIGN_WINDOWS != 'true'
         shell: pwsh
-        run: '"Windows ${{ matrix.arch }}: unsigned (no SIGNPATH_API_TOKEN secret, or WINDOWS_SIGNING is off)." >> $env:GITHUB_STEP_SUMMARY'
+        run: '"Windows ${{ matrix.arch }}: unsigned (dry run, WINDOWS_SIGNING=off, or no Azure Artifact Signing / .pfx secrets)." >> $env:GITHUB_STEP_SUMMARY'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -704,7 +624,7 @@ jobs:
     name: Web (wasm)
     needs: version
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     env:
       CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       TRUNK_VERSION: 0.21.14
@@ -738,7 +658,7 @@ jobs:
     # pypi.yml uploads the wheel when the release is published.
     needs: [version, linux, freebsd, macos, windows]
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -816,7 +736,7 @@ jobs:
       needs.freebsd.result == 'success' && needs.macos.result == 'success' &&
       needs.windows.result == 'success' && needs.web.result == 'success' &&
       needs.python.result == 'success'
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       # The Snap Store step reads this run's earlier attempts.
