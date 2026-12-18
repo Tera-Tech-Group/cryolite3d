@@ -114,7 +114,7 @@ on:
       unit: { description: goldens unit, required: true, type: string }
 jobs:
   mutants:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: rustup show active-toolchain || rustup toolchain install

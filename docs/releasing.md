@@ -217,8 +217,8 @@ change release infrastructure does not itself request publication of the applica
 3. Review the generated notes. Add a concise description of features, fixes, breaking changes,
    and known limitations. Keep the installation instructions. The macOS app is Developer ID
    signed and notarized only when the build summary says so, and the Windows files are signed only
-   when it says which SignPath policy signed them (`test-signing` is a self-signed test certificate
-   that Windows does not trust); other packages are unsigned. Do not claim otherwise. Resolve failed checks or missing artifacts (a Flatpak excepted) before publication.
+   when it says which certificate signed them. A dry run is unsigned. Other packages are unsigned
+   unless the summary says macOS was notarized. Do not claim otherwise. Resolve failed checks or missing artifacts (a Flatpak excepted) before publication.
 4. Publish the verified draft using `gh` or the equivalent GitHub release API. For example:
 
    ```sh
@@ -524,30 +524,40 @@ App Store provisioning profiles of `studio.norite.cryolite3d` and its two Quick 
 through the API, so they never go into a secret. Every upload gets the run number as
 `CFBundleVersion`, which App Store Connect requires to grow.
 
-## Windows signing (SignPath Foundation)
+## Windows signing (Azure Artifact Signing)
 
-When the `SIGNPATH_API_TOKEN` secret (the API token of the SignPath CI user) exists, the release
-workflow's Windows jobs Authenticode-sign through [SignPath Foundation](https://signpath.org)
-(organization `fa603ff4-c702-404b-8588-a524371c7a4e`, project `solidcraft`). Each architecture
-sends two signing requests: `cryolite3d.exe`, `solidcraft-cli.exe` (the launcher) and
-`solidcraft-cli-full.exe` (the real CLI) first, so the MSI, the portable zip, the plain `.exe` and
-the CLI zip are made from signed binaries, then the MSI. Each
-request uploads the files as a workflow artifact, SignPath fetches and signs it, and the job checks
-that every file came back signed. Without the secret (forks) the jobs build unsigned as before.
+The release workflow's Windows jobs Authenticode-sign with `packaging/windows/sign.ps1`.
+Azure Artifact Signing is used when every Azure secret below is set. Otherwise a `.pfx` in
+`WINDOWS_CERTIFICATE` is used. With neither, the job leaves the files unsigned and still succeeds.
+Set the repository variable `WINDOWS_SIGNING` to `off` to force an unsigned build even when the
+secrets exist.
 
-- **Policy:** `test-signing` (a self-signed test certificate) unless the dispatch input
-  `signpath_signing_policy` or the repository variable `SIGNPATH_SIGNING_POLICY` says otherwise.
-  Switch to the real certificate with `gh variable set SIGNPATH_SIGNING_POLICY -b release-signing
-  -R tangency-labs/solidcraft` once SignPath has issued it. Requests under `release-signing` wait
-  for approval in SignPath; the workflow waits up to an hour for each.
-- **Artifact configuration:** `packaging/windows/signpath-artifact-configuration.xml`. When it
-  changes, paste the new version into the SignPath project's artifact configuration when it lands.
-- **Test-sign without publishing:** `gh workflow run release.yml -R tangency-labs/solidcraft --ref
-  <branch> -f draft=false`, then check the Windows jobs' summaries and the `release-assets`
-  artifact.
-- SignPath only signs runs whose jobs all ran on GitHub-hosted runners. Every release job now
-  runs on Blacksmith, so SignPath stays off (`WINDOWS_SIGNING=off`) until Azure Artifact Signing
-  replaces it.
+Signing runs on a push to `release`, and on a `workflow_dispatch` that sets `draft` true.
+A dry run (`workflow_dispatch` with `draft` false, the default) and the release gate build
+Windows unsigned even when the secrets exist:
+
+```sh
+gh workflow run release.yml --ref <branch> -f draft=false
+```
+
+Each architecture signs `cryolite3d.exe`, `cryolite3d-cli.exe` (the launcher) and
+`cryolite3d-cli-full.exe` (the real CLI) first, so the MSI, the portable zip and the CLI zip are
+made from signed binaries, then signs the MSI. `sign.ps1 -Required` checks that every file has a
+valid Authenticode signature.
+
+| Secret | Content |
+| --- | --- |
+| `AZURE_TENANT_ID` | Entra tenant id of the signing app registration |
+| `AZURE_CLIENT_ID` | Application (client) id |
+| `AZURE_CLIENT_SECRET` | Client secret for that app registration |
+| `AZURE_SIGNING_ENDPOINT` | Artifact Signing endpoint, for example `https://eus.codesigning.azure.net` |
+| `AZURE_SIGNING_ACCOUNT` | Code signing account name |
+| `AZURE_CERT_PROFILE` | Certificate profile name |
+| `WINDOWS_CERTIFICATE` | Fallback: base64-encoded `.pfx` |
+| `WINDOWS_CERTIFICATE_PASSWORD` | Password for that `.pfx`, when it has one |
+
+macOS signing is unchanged (`APPLE_CERTIFICATE_P12`, `APPLE_CERTIFICATE_PASSWORD`,
+`APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`). Linux packages are unsigned, as upstream.
 
 ## Homebrew tap
 

@@ -40,7 +40,7 @@ jobs:
     outputs:
       web-size: ${{ steps.web-size.outcome }}
     # Blacksmith, as CI: the web app's release build outgrew 60 minutes on GitHub's 4-core runner.
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -114,7 +114,7 @@ jobs:
   web-size:
     needs: build
     if: ${{ needs.build.outputs.web-size == 'failure' }}
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - name: A shipped wasm is over its size budget
         run: |
@@ -123,7 +123,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -136,7 +136,7 @@ jobs:
   # together: its own hourly check runs hours late. It deploys on every push to its main.
   app-site:
     needs: deploy
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       APP_DEPLOY_KEY: ${{ secrets.CRYOLITE3D_APP_DEPLOY_KEY }}

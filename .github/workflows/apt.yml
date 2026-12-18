@@ -47,7 +47,7 @@ concurrency:
 jobs:
   publish:
     if: github.repository == 'tangency-labs/solidcraft'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write  # commits the indexes to the apt-repository branch

@@ -25,11 +25,10 @@ Every platform and package. The links point at the latest release.
 
 ## Code signing
 
-Windows releases will be code signed through the SignPath Foundation: free code signing provided by
-[SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/). This is being set up; until it's live, the note
-below applies. macOS releases are signed with an Apple Developer ID and notarized by Apple (the app
-and the disk image carry the notarization ticket), so they open normally.
+Windows releases are Authenticode-signed with Azure Artifact Signing when that is configured, or
+with a `.pfx` otherwise (docs/releasing.md). Until those secrets are set, the note below applies.
+macOS releases are signed with an Apple Developer ID and notarized by Apple when the `APPLE_*`
+secrets exist (the app and the disk image carry the notarization ticket), so they open normally.
 
 The Windows downloads aren't signed yet. If SmartScreen warns you, choose **More info**, then
 **Run anyway**.

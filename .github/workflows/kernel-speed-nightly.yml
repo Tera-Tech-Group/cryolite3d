@@ -33,18 +33,17 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # The rig's build directory on a Blacksmith sticky disk, which main's rig pushes write
-  # (kernel-rig.yml); mounted read-only here.
+  # The rig's build directory key. GitHub-hosted runners do not mount a sticky disk.
   WARM_TARGET: target-v2
   SCCACHE_IDLE_TIMEOUT: "0"
   # The runner the cases run on, the same type as the rig's shards. Both builds run on it, side by
   # side; last night's CLI is compared only when it was recorded for the same type.
-  RUNNER_TYPE: blacksmith-4vcpu-ubuntu-2404
+  RUNNER_TYPE: ubuntu-24.04
 
 jobs:
   build:
     name: Build tonight's CLI, fetch last night's
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     permissions:
       contents: read
@@ -139,22 +138,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.99.1
         if: steps.base.outputs.run == 'true'
       # The rig's caches, read-only: only main's rig pushes write them.
-      - name: Mount the compiler cache
-        if: steps.base.outputs.run == 'true'
-        uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        continue-on-error: true
-        with:
-          key: ${{ github.repository }}-sccache-kernel-rig
-          path: /home/runner/.cache/sccache
-          commit: "false"
-      - name: Mount the build directory
-        if: steps.base.outputs.run == 'true'
-        uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        continue-on-error: true
-        with:
-          key: ${{ github.repository }}-${{ env.WARM_TARGET }}-kernel-rig
-          path: ${{ github.workspace }}/target
-          commit: "false"
       - name: Mark what changed since the build directory's tree
         if: steps.base.outputs.run == 'true'
         run: python3 -I scripts/ci/warm_target.py prepare --target target
@@ -209,7 +192,7 @@ jobs:
     name: Speed (${{ matrix.group.name }})
     needs: build
     if: needs.build.outputs.run == 'true'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -270,7 +253,7 @@ jobs:
     name: Open or update the speed issue
     needs: [build, shard]
     if: always() && needs.build.outputs.run == 'true' && needs.build.outputs.base_sha != ''
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
