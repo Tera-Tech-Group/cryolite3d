@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Sheet metal</title>
+  <circle cx="34" cy="43" r="10" fill="#ffffff"/>
+  <path d="M34 30L68 30L68 61L34 61Z" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Flange</title>
+  <circle cx="23" cy="39" r="9" fill="#236ead"/>
+  <path d="M10 23L35 23L35 54L10 54Z" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="41" cy="25" r="4" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

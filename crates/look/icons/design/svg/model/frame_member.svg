@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Frame Member</title>
+  <circle cx="23" cy="29" r="9" fill="#8e9faf"/>
+  <path d="M15 9L43 9L43 29L15 29Z" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

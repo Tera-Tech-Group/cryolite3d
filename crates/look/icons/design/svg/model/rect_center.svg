@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Centre rectangle</title>
+  <circle cx="21" cy="39" r="11" fill="#34465b"/>
+  <path d="M23 21L57 21L57 46L23 46Z" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 23L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Plane through axis and point</title>
+  <circle cx="27" cy="19" r="15" fill="#826700"/>
+  <path d="M27 31L56 31L56 57L27 57Z" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="37" cy="45" r="7" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Spot light — cone source and dotted direction stem</title>
+  <circle cx="28" cy="30" r="10" fill="#826700"/>
+  <path d="M30 22L51 22L51 49L30 49Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36" cy="34" r="5" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

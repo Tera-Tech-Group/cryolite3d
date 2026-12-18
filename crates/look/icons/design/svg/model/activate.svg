@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Activate</title>
+  <circle cx="22" cy="28" r="8" fill="#b8c3cf"/>
+  <path d="M16 32L49 32L49 71L16 71Z" fill="none" stroke="#236ead" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="36" r="4" fill="none" stroke="#236ead" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

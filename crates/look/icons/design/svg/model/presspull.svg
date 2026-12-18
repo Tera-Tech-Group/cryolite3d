@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Press pull</title>
+  <circle cx="16" cy="26" r="14" fill="#236ead"/>
+  <path d="M10 34L30 34L30 59L10 59Z" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="48" cy="38" r="7" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

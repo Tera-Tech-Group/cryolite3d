@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Weld type: magnetic pulse (look to be decided)</title>
+  <circle cx="47" cy="47" r="7" fill="#a45000"/>
+  <path d="M24 8L47 8L47 44L24 44Z" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="17" r="4" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

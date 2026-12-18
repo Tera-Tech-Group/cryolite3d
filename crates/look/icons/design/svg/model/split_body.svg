@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Split body</title>
+  <circle cx="22" cy="28" r="10" fill="#826700"/>
+  <path d="M15 33L48 33L48 53L15 53Z" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="36" r="5" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

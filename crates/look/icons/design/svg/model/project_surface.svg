@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Project to surface</title>
+  <circle cx="43" cy="25" r="7" fill="#b9ddf8"/>
+  <path d="M26 30L49 30L49 66L26 66Z" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

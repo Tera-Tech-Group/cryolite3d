@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Groove weld: bevel</title>
+  <circle cx="30" cy="20" r="6" fill="#6f879c"/>
+  <path d="M12 10L33 10L33 36L12 36Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="34" cy="44" r="4" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

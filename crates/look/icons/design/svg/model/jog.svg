@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Jog</title>
+  <circle cx="22" cy="18" r="14" fill="#8e9faf"/>
+  <path d="M18 35L54 35L54 63L18 63Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 20L52 50Z" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

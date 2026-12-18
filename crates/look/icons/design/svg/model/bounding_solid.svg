@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Bounding solid</title>
+  <circle cx="32" cy="42" r="14" fill="#236ead"/>
+  <path d="M34 8L54 8L54 30L34 30Z" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="22" r="7" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

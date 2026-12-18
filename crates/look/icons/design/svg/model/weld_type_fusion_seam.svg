@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Weld type: fusion seam</title>
+  <circle cx="28" cy="30" r="6" fill="#6f879c"/>
+  <path d="M33 12L60 12L60 51L33 51Z" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36" cy="34" r="4" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

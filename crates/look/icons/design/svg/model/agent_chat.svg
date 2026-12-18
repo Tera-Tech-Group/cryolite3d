@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Agent chat</title>
+  <circle cx="40" cy="24" r="6" fill="#34465b"/>
+  <path d="M26 13L53 13L53 30L26 30Z" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 14L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

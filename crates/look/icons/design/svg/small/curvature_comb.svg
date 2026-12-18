@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Curvature comb</title>
+  <circle cx="38" cy="44" r="14" fill="#236ead"/>
+  <path d="M22 11L60 11L60 29L22 29Z" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="26" cy="20" r="7" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

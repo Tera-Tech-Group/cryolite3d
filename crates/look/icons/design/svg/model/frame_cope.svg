@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Frame Cope</title>
+  <circle cx="27" cy="41" r="7" fill="#b9ddf8"/>
+  <path d="M23 14L61 14L61 35L23 35Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Check drawing</title>
+  <circle cx="22" cy="39" r="8" fill="#328bd3"/>
+  <path d="M22 11L42 11L42 44L22 44Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Origin</title>
+  <circle cx="39" cy="34" r="9" fill="#a28200"/>
+  <path d="M23 21L46 21L46 43L23 43Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

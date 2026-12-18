@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>From Material — custom look crossed off, material shows</title>
+  <circle cx="16" cy="37" r="6" fill="#c06f00"/>
+  <path d="M21 8L46 8L46 45L21 45Z" fill="none" stroke="#6f879c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Appearance</title>
+  <circle cx="42" cy="46" r="6" fill="#34465b"/>
+  <path d="M19 15L47 15L47 43L19 43Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 20L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

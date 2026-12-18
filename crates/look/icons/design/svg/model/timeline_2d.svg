@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Timeline 2D</title>
+  <circle cx="40" cy="45" r="12" fill="#e2e8ef"/>
+  <path d="M25 26L61 26L61 44L25 44Z" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

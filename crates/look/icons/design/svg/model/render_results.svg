@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Render results — open the finished renders</title>
+  <circle cx="27" cy="19" r="13" fill="#b8c3cf"/>
+  <path d="M9 13L42 13L42 39L9 39Z" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="37" cy="45" r="6" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Exposure — brighten or darken the picture</title>
+  <circle cx="39" cy="45" r="15" fill="#f1d2af"/>
+  <path d="M16 32L37 32L37 48L16 48Z" fill="none" stroke="#6f879c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

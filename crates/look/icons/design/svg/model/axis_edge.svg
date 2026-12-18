@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Axis through edge</title>
+  <circle cx="47" cy="47" r="9" fill="#236ead"/>
+  <path d="M15 20L38 20L38 42L15 42Z" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="17" r="4" fill="none" stroke="#a45000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

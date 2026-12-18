@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Weld type: spot</title>
+  <circle cx="35" cy="43" r="9" fill="#236ead"/>
+  <path d="M31 21L50 21L50 43L31 43Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="29" cy="21" r="4" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

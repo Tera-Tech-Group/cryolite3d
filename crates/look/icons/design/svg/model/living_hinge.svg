@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Living Hinge</title>
+  <circle cx="30" cy="42" r="8" fill="#e5d99b"/>
+  <path d="M15 35L41 35L41 65L15 65Z" fill="none" stroke="#236ead" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 20L52 50Z" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

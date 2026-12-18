@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Pictorial view</title>
+  <circle cx="34" cy="22" r="10" fill="#f1d2af"/>
+  <path d="M23 10L45 10L45 39L23 39Z" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 20L52 50Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

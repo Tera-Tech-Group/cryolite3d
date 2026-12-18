@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>End Cap Outward</title>
+  <circle cx="47" cy="37" r="9" fill="#8e9faf"/>
+  <path d="M14 21L47 21L47 37L14 37Z" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

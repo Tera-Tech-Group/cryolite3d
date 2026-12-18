@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Weld type: ultrasonic (look to be decided)</title>
+  <circle cx="17" cy="27" r="7" fill="#b9ddf8"/>
+  <path d="M21 23L53 23L53 48L21 48Z" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 23L52 50Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

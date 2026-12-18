@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Convert welds to bodies</title>
+  <circle cx="29" cy="41" r="15" fill="#826700"/>
+  <path d="M12 18L29 18L29 48L12 48Z" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="35" cy="23" r="7" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

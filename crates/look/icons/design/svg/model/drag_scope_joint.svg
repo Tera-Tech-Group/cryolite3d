@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Drag local joint</title>
+  <circle cx="29" cy="20" r="7" fill="#e2e8ef"/>
+  <path d="M32 31L57 31L57 70L32 70Z" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

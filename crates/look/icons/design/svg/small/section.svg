@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Section</title>
+  <circle cx="45" cy="25" r="15" fill="#826700"/>
+  <path d="M9 30L46 30L46 47L9 47Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="19" cy="39" r="7" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

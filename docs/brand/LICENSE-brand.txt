@@ -1,0 +1,10 @@
+Norite trademarks
+
+The Norite name, the Norite mark, the Cryolite3D name, and the Cryolite3D icon are trademarks
+of Norite. They are not licensed under the MIT License or the Apache License, Version 2.0.
+
+You may use them to refer to Norite and to Cryolite3D. You may not use them to name, promote,
+or endorse another product, or present a modified build as Norite or Cryolite3D.
+
+The interface icons shipped with Cryolite3D are original geometric artwork under MIT OR
+Apache-2.0, separate from these trademarks. See NOTICE and ATTRIBUTION.md.

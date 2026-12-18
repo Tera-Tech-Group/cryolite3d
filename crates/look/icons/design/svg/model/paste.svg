@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Paste</title>
+  <circle cx="47" cy="47" r="7" fill="#a45000"/>
+  <path d="M26 8L46 8L46 30L26 30Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="17" r="4" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

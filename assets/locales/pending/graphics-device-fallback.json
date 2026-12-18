@@ -1,0 +1,29 @@
+{
+  "en": {
+    "graphics.device_replaced_fallback": "Cryolite3D is now using software rendering."
+  },
+  "ar": {
+    "graphics.device_replaced_fallback": "يستخدم Cryolite3D الآن العرض البرمجي."
+  },
+  "de": {
+    "graphics.device_replaced_fallback": "Cryolite3D verwendet jetzt die Softwaredarstellung."
+  },
+  "fr": {
+    "graphics.device_replaced_fallback": "Cryolite3D utilise maintenant le rendu logiciel."
+  },
+  "he": {
+    "graphics.device_replaced_fallback": "Cryolite3D משתמש כעת בעיבוד תוכנה."
+  },
+  "ja": {
+    "graphics.device_replaced_fallback": "Cryolite3D は現在、ソフトウェアレンダリングを使用しています。"
+  },
+  "ko": {
+    "graphics.device_replaced_fallback": "Cryolite3D는 현재 소프트웨어 렌더링을 사용합니다."
+  },
+  "vi": {
+    "graphics.device_replaced_fallback": "Cryolite3D hiện đang dùng kết xuất phần mềm."
+  },
+  "zh": {
+    "graphics.device_replaced_fallback": "Cryolite3D 目前正在使用软件渲染。"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Point through three planes</title>
+  <circle cx="34" cy="43" r="14" fill="#a28200"/>
+  <path d="M15 16L48 16L48 40L15 40Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#a28200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

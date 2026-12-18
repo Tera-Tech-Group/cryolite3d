@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Another window</title>
+  <circle cx="23" cy="39" r="11" fill="#6f879c"/>
+  <path d="M18 15L55 15L55 34L18 34Z" fill="none" stroke="#6f879c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="41" cy="25" r="5" fill="none" stroke="#6f879c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Weld type: groove</title>
+  <circle cx="16" cy="26" r="12" fill="#a45000"/>
+  <path d="M9 13L42 13L42 34L9 34Z" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="48" cy="38" r="6" fill="none" stroke="#8e9faf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

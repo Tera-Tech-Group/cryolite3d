@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Surface</title>
+  <circle cx="36" cy="22" r="14" fill="#236ead"/>
+  <path d="M16 21L44 21L44 50L16 50Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="28" cy="42" r="7" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

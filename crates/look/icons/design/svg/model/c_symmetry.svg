@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Symmetry</title>
+  <circle cx="46" cy="36" r="14" fill="#236ead"/>
+  <path d="M18 22L44 22L44 38L18 38Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="28" r="7" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

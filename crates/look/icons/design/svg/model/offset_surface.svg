@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Offset surface</title>
+  <circle cx="47" cy="47" r="15" fill="#826700"/>
+  <path d="M18 27L56 27L56 54L18 54Z" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="17" r="7" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

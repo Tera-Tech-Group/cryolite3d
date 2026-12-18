@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Revert position</title>
+  <circle cx="29" cy="31" r="11" fill="#34465b"/>
+  <path d="M25 8L43 8L43 26L25 26Z" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 23L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Endplate Connector: a square tube leaning on a plate with four corner bolt holes</title>
+  <circle cx="47" cy="47" r="11" fill="#6f879c"/>
+  <path d="M19 13L37 13L37 35L19 35Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="17" r="5" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

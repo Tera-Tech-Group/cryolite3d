@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Perforate</title>
+  <circle cx="39" cy="45" r="11" fill="#34465b"/>
+  <path d="M34 26L59 26L59 59L34 59Z" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Rollback</title>
+  <circle cx="46" cy="36" r="10" fill="#826700"/>
+  <path d="M31 18L70 18L70 57L31 57Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="28" r="5" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Replace All — every use of a look switched to another</title>
+  <circle cx="21" cy="17" r="9" fill="#236ead"/>
+  <path d="M33 20L64 20L64 53L33 53Z" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="43" cy="47" r="4" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

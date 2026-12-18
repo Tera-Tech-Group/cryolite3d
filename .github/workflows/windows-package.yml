@@ -1,0 +1,81 @@
+name: Windows package
+
+# Unsigned Windows x64 MSI and portable zip, uploaded as Actions artifacts.
+# Does not sign, tag, or publish a GitHub Release.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/windows-package.yml
+      - packaging/windows/**
+      - assets/platforms/windows/**
+      - apps/solidcraft/build.rs
+      - apps/solidcraft-cli/build.rs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  x64:
+    name: Windows x64 package
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.99.1
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: windows-package-x64
+
+      - name: Install WiX 5.0.2
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:RUNNER_TEMP 'cryolite3d-wix'
+          dotnet tool install --tool-path $tools wix --version 5.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'WiX installation failed.' }
+          $tools >> $env:GITHUB_PATH
+
+      - name: Build the unsigned x64 package
+        shell: pwsh
+        run: ./packaging/windows/package.ps1 -Arch x64
+
+      - name: Require the MSI and portable zip
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^\s*version = "([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          if (-not $version) { throw 'Could not read the workspace version from Cargo.toml.' }
+          $msi = "dist/release/cryolite3d-$version-windows-x64.msi"
+          $zip = "dist/release/cryolite3d-$version-windows-x64-portable.zip"
+          foreach ($path in @($msi, $zip)) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing package: $path" }
+          }
+          $msiCount = @(Get-ChildItem -LiteralPath dist/release -Filter 'cryolite3d-*-windows-x64.msi').Count
+          $zipCount = @(Get-ChildItem -LiteralPath dist/release -Filter 'cryolite3d-*-windows-x64-portable.zip').Count
+          if ($msiCount -ne 1) { throw "Expected exactly one cryolite3d x64 MSI, found $msiCount." }
+          if ($zipCount -ne 1) { throw "Expected exactly one cryolite3d x64 portable zip, found $zipCount." }
+          "msi=$msi" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "zip=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Upload the MSI and portable zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cryolite3d-windows-x64
+          path: |
+            ${{ env.msi }}
+            ${{ env.zip }}
+          if-no-files-found: error

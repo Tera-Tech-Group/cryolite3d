@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Edge-centre rectangle</title>
+  <circle cx="36" cy="22" r="14" fill="#236ead"/>
+  <path d="M8 23L35 23L35 41L8 41Z" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="28" cy="42" r="7" fill="none" stroke="#826700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

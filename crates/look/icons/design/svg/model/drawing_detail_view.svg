@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Detail drawing view</title>
+  <circle cx="41" cy="45" r="13" fill="#b8c3cf"/>
+  <path d="M12 24L51 24L51 59L12 59Z" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="23" cy="19" r="6" fill="none" stroke="#b8c3cf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

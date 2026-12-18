@@ -1,0 +1,17 @@
+Cryolite3D does not ship SolidCraft brand material.
+
+SolidCraft's LICENSE-BRAND (SPDX: LicenseRef-SolidCraft-Brand) covered the SolidCraft name,
+logo, app icon, brand kit, and the interface icon SVG masters in
+`crates/look/icons/design/svg`. Those files have been replaced:
+
+- App icons, installer icons, and the in-app mark are drawn from the Norite Cryolite3D
+  icon (`icons/cryolite.svg` in the Norite brand kit).
+- Every SVG master under `crates/look/icons/design/svg` is new geometric artwork written
+  for Cryolite3D. It is not a copy or a trace of the Tangency Labs / SolidCraft masters.
+
+The Norite name, the Cryolite3D name, and the Cryolite3D icon are Norite trademarks.
+They are not open-source. The code, including the icon compiler, stays under MIT OR
+Apache-2.0. IBM Plex stays under the SIL Open Font License 1.1.
+
+This file is a notice, not a grant of the SolidCraft Brand Licence. That licence's text
+is not reproduced here.

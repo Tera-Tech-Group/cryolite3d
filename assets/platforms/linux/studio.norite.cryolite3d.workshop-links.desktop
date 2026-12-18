@@ -1,0 +1,15 @@
+# solidcraft:// links only (a Workshop page's Open in Cryolite3D button, docs/workshop-links.md).
+# Hidden from menus; the visible entry, studio.norite.cryolite3d.desktop, opens files as before.
+# The link is the one argument the app reads after --open-url; it looks the item up in the signed
+# Workshop index and asks before it opens or installs anything.
+[Desktop Entry]
+Type=Application
+Name=Cryolite3D
+Comment=Opens Workshop links in Cryolite3D
+Exec=cryolite3d --open-url %u
+TryExec=cryolite3d
+Icon=studio.norite.cryolite3d
+Terminal=false
+NoDisplay=true
+StartupNotify=true
+MimeType=x-scheme-handler/solidcraft;
