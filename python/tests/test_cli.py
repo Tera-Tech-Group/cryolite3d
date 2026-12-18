@@ -74,7 +74,7 @@ def test_no_binary_is_a_clear_error_not_a_traceback(tmp_path):
 
 def test_a_path_cli_that_cannot_start_names_the_file(tmp_path):
     # A solidcraft-cli on PATH whose interpreter is gone (as a script left behind by a removed install).
-    cli = tmp_path / "solidcraft-cli"
+    cli = tmp_path / "cryolite3d-cli"
     cli.write_text("#!/nonexistent/interpreter\n")
     cli.chmod(0o755)
     env = env_with(CRYOLITE3D_NO_DOWNLOAD="1", HOME=str(tmp_path), XDG_CACHE_HOME=str(tmp_path / "cache"))

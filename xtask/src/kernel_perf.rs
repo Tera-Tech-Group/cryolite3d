@@ -1098,13 +1098,13 @@ fn base_tree(perf_base: &Path, rev: &str) -> Result<PathBuf, String> {
 }
 
 /// The CLI a build just made in `release` (a `target/profiling` folder). Cargo links the binary it
-/// built in `deps/` to `solidcraft-cli` beside it, and on Windows that link fails without an error
-/// while a process runs the old one (an MCP server, an app): `solidcraft-cli.exe` is then the old
+/// built in `deps/` to `cryolite3d-cli` beside it, and on Windows that link fails without an error
+/// while a process runs the old one (an MCP server, an app): `cryolite3d-cli.exe` is then the old
 /// build. The newer of the two is the one just built, so the gate never compares a stale CLI.
 fn fresh_exe(release: &Path) -> String {
     let suffix = std::env::consts::EXE_SUFFIX;
-    let linked = release.join(format!("solidcraft-cli{suffix}"));
-    let built = release.join("deps").join(format!("solidcraft_cli{suffix}"));
+    let linked = release.join(format!("cryolite3d-cli{suffix}"));
+    let built = release.join("deps").join(format!("cryolite3d_cli{suffix}"));
     let modified = |p: &Path| std::fs::metadata(p).and_then(|m| m.modified()).ok();
     let pick = match (modified(&linked), modified(&built)) {
         (Some(l), Some(b)) if b > l => {
@@ -1145,7 +1145,7 @@ fn built_exe(messages: &str) -> Option<String> {
     messages
         .lines()
         .filter_map(|l| serde_json::from_str::<Value>(l).ok())
-        .filter(|m| m["reason"] == "compiler-artifact" && m["target"]["name"] == "solidcraft-cli")
+        .filter(|m| m["reason"] == "compiler-artifact" && m["target"]["name"] == "cryolite3d-cli")
         .filter_map(|m| m["executable"].as_str().map(str::to_string))
         .next_back()
 }
@@ -1161,7 +1161,7 @@ pub(crate) fn reproduce(case: &str) -> String {
 fn reproduce_against(case: &str, nightly_base: Option<&str>) -> String {
     format!(
         "{}      # the gate, as CI ran it\n\
-         CRYOLITE3D_PROFILE=1 target/profiling/solidcraft-cli kernel-cases tests/kernel-cases/{case}      # where its time goes (and target/perf-base/target/profiling/ for main's)",
+         CRYOLITE3D_PROFILE=1 target/profiling/cryolite3d-cli kernel-cases tests/kernel-cases/{case}      # where its time goes (and target/perf-base/target/profiling/ for main's)",
         perf_command(case, nightly_base)
     )
 }
@@ -1659,11 +1659,11 @@ echo 'RESULT'
         let messages = [
             r#"{"reason":"compiler-artifact","target":{"name":"solidcore"},"executable":null}"#,
             "not json, a stray line",
-            r#"{"reason":"compiler-artifact","target":{"name":"solidcraft-cli"},"executable":"/elsewhere/target/release/solidcraft-cli"}"#,
+            r#"{"reason":"compiler-artifact","target":{"name":"cryolite3d-cli"},"executable":"/elsewhere/target/release/cryolite3d-cli"}"#,
             r#"{"reason":"build-finished","success":true}"#,
         ]
         .join("\n");
-        assert_eq!(built_exe(&messages).as_deref(), Some("/elsewhere/target/release/solidcraft-cli"));
+        assert_eq!(built_exe(&messages).as_deref(), Some("/elsewhere/target/release/cryolite3d-cli"));
         // No CLI artifact (a build that made something else): no path, and `perf` says so.
         assert_eq!(built_exe(r#"{"reason":"build-finished","success":true}"#), None);
     }
@@ -1676,7 +1676,7 @@ echo 'RESULT'
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("deps")).unwrap();
         let suffix = std::env::consts::EXE_SUFFIX;
-        let (linked, built) = (dir.join(format!("solidcraft-cli{suffix}")), dir.join("deps").join(format!("solidcraft_cli{suffix}")));
+        let (linked, built) = (dir.join(format!("cryolite3d-cli{suffix}")), dir.join("deps").join(format!("cryolite3d_cli{suffix}")));
         let at = |p: &Path, secs: u64| {
             std::fs::write(p, b"x").unwrap();
             let t = std::time::SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(secs);

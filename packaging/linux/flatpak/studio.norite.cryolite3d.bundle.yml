@@ -14,7 +14,7 @@ id: studio.norite.cryolite3d
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
-command: solidcraft
+command: cryolite3d
 finish-args:
   # Display: Wayland first; X11 only when no Wayland compositor is running.
   - --socket=wayland
@@ -40,8 +40,8 @@ modules:
   - name: solidcraft
     buildsystem: simple
     build-commands:
-      - install -Dm755 bin/solidcraft /app/bin/solidcraft
-      - install -Dm755 bin/solidcraft-cli /app/bin/solidcraft-cli
+      - install -Dm755 bin/cryolite3d /app/bin/cryolite3d
+      - install -Dm755 bin/cryolite3d-cli /app/bin/cryolite3d-cli
       - install -Dm644 share/applications/studio.norite.cryolite3d.desktop /app/share/applications/studio.norite.cryolite3d.desktop
       # solidcraft:// links (hidden entry; Flatpak exports it with the app id prefix it already has).
       - install -Dm644 share/applications/studio.norite.cryolite3d.workshop-links.desktop /app/share/applications/studio.norite.cryolite3d.workshop-links.desktop

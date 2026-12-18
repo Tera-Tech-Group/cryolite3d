@@ -787,14 +787,6 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/theme-blur-ui.json | SolidCraft contributors | Original blur controls, notices and translations | MIT OR Apache-2.0 |
 | crates/ui-egui/tests/fixtures/theme-blur.json | SolidCraft contributors | Original theme for blur option scenarios and manager review | MIT OR Apache-2.0 |
 | assets/locales/ka.json | Davit Matchakhelidze (devius) | Original Georgian translation of Cryolite3D's English catalog, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/branding/logo/solidcraft-mark.svg | SolidCraft contributors | static Cryolite3D mark: the five faces and gradients of assets/icons/app/macos/source/Cryolite3D.icon/Assets/03-solid-blue-cutout.svg (the final frame of the former web loading animation), cropped to the mark's bounds; original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-mark-mono-black.svg | SolidCraft contributors | one-colour (black) version of assets/branding/logo/solidcraft-mark.svg, same paths; original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-mark-mono-white.svg | SolidCraft contributors | one-colour (white) version of assets/branding/logo/solidcraft-mark.svg, same paths; original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-mark-512.png | SolidCraft contributors | transparent 512 px render of assets/branding/logo/solidcraft-mark.svg (cairosvg); original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-mark-1024.png | SolidCraft contributors | transparent 1024 px render of assets/branding/logo/solidcraft-mark.svg (cairosvg); original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-mark-2048.png | SolidCraft contributors | transparent 2048 px render of assets/branding/logo/solidcraft-mark.svg (cairosvg); original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-wordmark.svg | SolidCraft contributors | the name Cryolite3D set like the loading logo's wordmark (bold, +0.02 em tracking, #15499e) in IBM Plex Sans Bold from crates/look/fonts/ibm-plex-sans (SIL OFL 1.1, IBM Corp.), outlined to paths; no font file is embedded | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| assets/branding/logo/solidcraft-lockup-horizontal.svg | SolidCraft contributors | assets/branding/logo/solidcraft-mark.svg beside assets/branding/logo/solidcraft-wordmark.svg, in the proportions of assets/branding/web/source/og.png; original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/themes/onyx.json | SolidCraft contributors | original Onyx stone-grey palette, option overlays and semantic icon-role mapping; existing Cryolite3D artwork is unchanged | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/window.png | SolidCraft contributors | screenshot of Cryolite3D 0.29.0 itself (`solidcraft --sample`, default dark theme, software renderer, 1280x800) with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/navigate.mp4 | SolidCraft contributors | original screen recording of the actual Cryolite3D 0.29.0 English desktop UI (`--sample`, default dark theme, software renderer) orbiting, panning and zooming, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
@@ -886,8 +878,8 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | tests/step-regressions/cylinder_spline_rims.step | SolidCraft contributors | written entity by entity from formulas (a cylinder whose rims are splines of two half circles); import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/tiny_rounds_coarse_tolerance.step | SolidCraft contributors | written entity by entity from formulas (a 0.05 mm quarter round, corner ball and quarter torus in a file of 0.1 mm uncertainty); import regression fixture | MIT OR Apache-2.0 |
 | solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step | SolidCraft contributors | Original synthetic cylinder from issue #16118; exact rational quadratic circles, no third-party geometry | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/discord.svg | Discord Inc. | the Discord Symbol (white) from the official Discord brand assets, https://discord.com/branding (https://cdn.discordapp.com/assets/content/a736b95923ddbc155e828651c92471292e40727655d770a06cec89c48ba0b41f.zip, Discord_Symbol_White/Discord-Symbol-White.svg); the path is unaltered apart from re-expression in absolute coordinates on the 64 grid, and it is drawn in white on a Discord-blurple pill; used only to link to Cryolite3D's Discord server, as Discord's branding page allows | Discord trademark and brand asset, used under Discord's brand guidelines (https://discord.com/branding); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
-| crates/look/icons/design/svg/flat/kofi.svg | Ko-fi Labs Limited | the Ko-fi symbol (the cup) from the official Ko-fi brand asset kit, https://more.ko-fi.com/brand-assets (https://storage.ko-fi.com/cdn/brandasset/v2/kofi_brandasset.zip, kofi_brandasset/kofi_symbol.svg); the paths and their layering are unaltered apart from re-expression in absolute coordinates on the 64 grid, and the white, dark and orange layers are drawn as one white mark on a coral pill, with the dark and orange layers cut out; used only to link to the Cryolite3D Ko-fi page, as Ko-fi's brand assets page invites | Ko-fi trademark and brand asset, used under Ko-fi's brand asset terms (https://more.ko-fi.com/brand-assets); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
+| crates/look/icons/design/svg/flat/discord.svg | Cryolite3D contributors | original 64-grid stroke mark for the community link; not a Discord trademark | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/kofi.svg | Cryolite3D contributors | original 64-grid stroke mark for the support link; not a Ko-fi trademark | MIT OR Apache-2.0 |
 | tests/step-regressions/cylinder_rim_off_its_wall.step | SolidCraft contributors | written entity by entity from formulas (a cylinder whose upper rim lies 0.2 um outside its wall); import regression fixture | MIT OR Apache-2.0 |
 | assets/locales/pending/history-suppress-selected.json | SolidCraft contributors | Original History menu entries for suppressing several selected features | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/airfoil.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
@@ -1139,7 +1131,7 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/assistant-model-changes.json | SolidCraft contributors | Original Assistant model-change labels and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/component-export-filename.json | SolidCraft contributors | Original component filename template help and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/czech-translation-completion-5.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | MIT OR Apache-2.0 |
 | assets/locales/pending/dogbone.json | SolidCraft contributors | Original Dogbone command strings and translations | MIT OR Apache-2.0 |
 | crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, three-glyph subset U+21A7, U+2334 and U+2335, renamed for drawing text | SIL OFL 1.1 |
 | crates/sketch/assets/fonts/drawing-symbols/OFL.txt | The Adwaita Fonts authors | Unmodified accompanying licence from https://github.com/GNOME/adwaita-fonts/blob/51.0/LICENSE | SIL OFL 1.1 |
@@ -1190,74 +1182,74 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/svg-insert-simplify-auto.json | SolidCraft contributors | Original Insert SVG/DXF Simplify Auto tip strings and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/tab_slot.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | assets/locales/pending/view-frame-set-as.json | SolidCraft contributors | View orientation (Set as Front / Top) strings and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_both_sides.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_corner_mitre.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_corner_wrap.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_end_rounded.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_end_square.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_end_tapered.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_extent_chain.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_extent_staggered.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_face_blended.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_face_concave.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_face_convex.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_face_flat.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_flag_all_around.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_flag_field.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_flag_tack.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_flip_side.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_show_passes.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_show_penetration.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_show_section.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_tangent_chain.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/flat/weld_tint_concave.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_backing_run.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_convert.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_define.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_folder.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_folder_tack.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_bevel.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_hy.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_j.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_k.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_square.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_u.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_v.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_x.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_groove_y.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_new_bead.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_state_clash.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_state_lost_reference.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_state_no_mass.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_state_tight.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_symbol.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_bead_line.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_cold_pressure.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_diffusion.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_edge.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_explosion.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_fillet.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_flanged_butt.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_flanged_corner.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_friction.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_friction_stir.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_fusion_seam.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_fusion_spot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_groove.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_groove_fillet.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_magnetic_pulse.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_overlay.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_plug_slot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_projection.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_resistance_seam.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_root_gap.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_seam_only.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_sheet_rip.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_spot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_stake.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
-| crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_both_sides.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_corner_mitre.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_corner_wrap.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_end_rounded.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_end_square.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_end_tapered.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_extent_chain.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_extent_staggered.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_face_blended.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_face_concave.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_face_convex.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_face_flat.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_flag_all_around.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_flag_field.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_flag_tack.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_flip_side.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_show_passes.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_show_penetration.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_show_section.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_tangent_chain.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_tint_concave.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_backing_run.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_convert.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_define.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_folder.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_folder_tack.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_bevel.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_hy.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_j.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_k.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_square.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_u.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_v.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_x.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_groove_y.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_new_bead.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_state_clash.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_state_lost_reference.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_state_no_mass.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_state_tight.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_symbol.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_bead_line.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_cold_pressure.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_diffusion.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_edge.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_explosion.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_fillet.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_flanged_butt.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_flanged_corner.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_friction.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_friction_stir.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_fusion_seam.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_fusion_spot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_groove.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_groove_fillet.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_magnetic_pulse.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_overlay.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_plug_slot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_projection.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_resistance_seam.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_root_gap.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_seam_only.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_sheet_rip.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_spot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_stake.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
 | assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop | SolidCraft contributors | Written for Cryolite3D | Apache-2.0 |
 
 ## Code adapted from sibling projects

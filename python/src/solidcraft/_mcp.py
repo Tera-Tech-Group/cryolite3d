@@ -56,15 +56,15 @@ def installed_app_clis() -> list[str]:
         roots = [os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA") and os.path.join(os.environ["LOCALAPPDATA"], "Programs")]
         return [os.path.join(r, "Cryolite3D", _download.EXE) for r in roots if r]
     if sys.platform == "darwin":
-        bundle = os.path.join("Cryolite3D.app", "Contents", "MacOS", "solidcraft-cli")
+        bundle = os.path.join("Cryolite3D.app", "Contents", "MacOS", "cryolite3d-cli")
         return [os.path.join("/Applications", bundle), os.path.join(home, "Applications", bundle)]
     # The deb, rpm and Arch packages; the Snap's command; the AppImage's wrapper; Nix; FreeBSD.
     return [
-        "/usr/bin/solidcraft-cli",
-        "/usr/local/bin/solidcraft-cli",
+        "/usr/bin/cryolite3d-cli",
+        "/usr/local/bin/cryolite3d-cli",
         "/snap/bin/solidcraft.cli",
-        os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "solidcraft-cli"),
-        os.path.join(home, ".nix-profile", "bin", "solidcraft-cli"),
+        os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "cryolite3d-cli"),
+        os.path.join(home, ".nix-profile", "bin", "cryolite3d-cli"),
     ]
 
 
@@ -84,7 +84,7 @@ def locate_cli() -> tuple[str, str]:
     if cached:
         return cached, "downloaded for this version"
     skipped = ""
-    found = shutil.which("solidcraft-cli")
+    found = shutil.which("cryolite3d-cli")
     if found:
         ok, skipped = path_cli_ok(found, version)
         if ok:

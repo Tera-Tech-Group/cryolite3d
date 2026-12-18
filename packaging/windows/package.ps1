@@ -209,11 +209,11 @@ Remove-Item -Force $CliZip -ErrorAction SilentlyContinue
 Compress-Archive -Path $CliDir -DestinationPath $CliZip
 
 # ---- debug symbols (separate asset) ------------------------------------------------------------
-# solidcraft.pdb (profile.release debug = "line-tables-only") maps crash offsets to file and line.
+# cryolite3d.pdb (profile.release debug = "line-tables-only") maps crash offsets to file and line.
 # It is not in the MSI or the portable zip, so those downloads stay small.
 $Outputs = @()
 if (-not $PortableOnly) {
-  $Pdb = Join-Path $Bin 'solidcraft.pdb'
+  $Pdb = Join-Path $Bin 'cryolite3d.pdb'
   if (-not (Test-Path $Pdb)) { throw "Missing debug symbols: $Pdb" }
   $PdbZip = Join-Path $Dist "cryolite3d-$Version-windows-$Arch.pdb.zip"
   Remove-Item -Force $PdbZip -ErrorAction SilentlyContinue

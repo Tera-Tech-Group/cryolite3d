@@ -52,14 +52,14 @@ rm -rf "$WORK"
 # FreeBSD's install(1) has no -D: create the directories first.
 mkdir -p "$STAGE/bin" "$STAGE/share/applications" "$STAGE/share/mime/packages" \
   "$STAGE/share/metainfo" "$STAGE/share/icons" "$STAGE/share/doc/solidcraft" "$STAGE/share/solidcraft"
-install -m 755 "$BIN/solidcraft" "$STAGE/bin/solidcraft"
-# One engine binary per package: solidcraft-cli is the launcher that starts bin/solidcraft as the
+install -m 755 "$BIN/cryolite3d" "$STAGE/bin/cryolite3d"
+# One engine binary per package: cryolite3d-cli is the launcher that starts bin/cryolite3d as the
 # CLI (apps/solidcraft-cli/src/bundle_stub.rs). The real CLI ships in the CLI archive below.
-install -m 755 "$BIN/solidcraft-cli-bundle" "$STAGE/bin/solidcraft-cli"
-strip "$STAGE/bin/solidcraft" "$STAGE/bin/solidcraft-cli" 2>/dev/null || true
+install -m 755 "$BIN/cryolite3d-cli-bundle" "$STAGE/bin/cryolite3d-cli"
+strip "$STAGE/bin/cryolite3d" "$STAGE/bin/cryolite3d-cli" 2>/dev/null || true
 # The crash symbol index: the app ships stripped, so its frame names live here
 # (docs/crash-reports.md). Written from the unstripped binary; strip does not move addresses.
-(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/Cryolite3D.sym.gz")
+(cd "$ROOT" && cargo xtask symbols "$BIN/cryolite3d" --out "$WORK/index/Cryolite3D.sym.gz")
 install -m 644 "$WORK/index/Cryolite3D.sym.gz" "$STAGE/share/solidcraft/Cryolite3D.sym.gz"
 # The desktop entry, MIME type, metainfo and icons are the freedesktop files Linux ships.
 install -m 644 "$LINUX/$APP_ID.desktop" "$STAGE/share/applications/$APP_ID.desktop"
@@ -67,20 +67,20 @@ install -m 644 "$LINUX/$APP_ID.workshop-links.desktop" "$STAGE/share/application
 install -m 644 "$LINUX/$APP_ID.mime.xml" "$STAGE/share/mime/packages/$APP_ID.xml"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRYOLITE3D_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
-make_icons "$BIN/solidcraft-cli" "$WORK/icons"
+make_icons "$BIN/cryolite3d-cli" "$WORK/icons"
 cp -R "$WORK/icons/hicolor" "$STAGE/share/icons/"
 copy_docs "$STAGE/share/doc/solidcraft"
 
 # The real CLI alone, for headless use and the Python client (packaging/python/wheels.sh).
 CLI_DIR="$WORK/cli/solidcraft-cli-$VERSION-freebsd-$ARCH"
 mkdir -p "$CLI_DIR"
-install -m 755 "$BIN/solidcraft-cli" "$CLI_DIR/solidcraft-cli"
-strip "$CLI_DIR/solidcraft-cli" 2>/dev/null || true
+install -m 755 "$BIN/cryolite3d-cli" "$CLI_DIR/cryolite3d-cli"
+strip "$CLI_DIR/cryolite3d-cli" 2>/dev/null || true
 copy_docs "$CLI_DIR"
 tar -C "$WORK/cli" -czf "$DIST/solidcraft-cli-$VERSION-freebsd-$ARCH.tar.gz" "solidcraft-cli-$VERSION-freebsd-$ARCH"
 echo "wrote $DIST/solidcraft-cli-$VERSION-freebsd-$ARCH.tar.gz"
 
-for f in bin/solidcraft bin/solidcraft-cli share/solidcraft/Cryolite3D.sym.gz "share/applications/$APP_ID.desktop" "share/applications/$APP_ID.workshop-links.desktop" \
+for f in bin/cryolite3d bin/cryolite3d-cli share/solidcraft/Cryolite3D.sym.gz "share/applications/$APP_ID.desktop" "share/applications/$APP_ID.workshop-links.desktop" \
   "share/icons/hicolor/256x256/apps/$APP_ID.png" "share/icons/hicolor/256x256/mimetypes/$APP_ID.part.png" share/doc/solidcraft/LICENSE-MIT \
   share/doc/solidcraft/LICENSE-APACHE share/doc/solidcraft/THIRD-PARTY-LICENSES.txt; do
   if [ ! -e "$STAGE/$f" ]; then echo "error: $f is missing from the package" >&2; exit 1; fi
@@ -88,5 +88,5 @@ done
 
 tar -C "$WORK" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
 echo "wrote $DIST/$BASENAME.tar.gz"
-"$STAGE/bin/solidcraft-cli" --version
+"$STAGE/bin/cryolite3d-cli" --version
 echo "==> done"

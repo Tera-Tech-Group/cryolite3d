@@ -82,8 +82,8 @@ jobs:
           grep -qF -e '--end-of-life-rebase=' packaging/flatpak-site.sh
           sed -e 's/@VERSION@/0.0.0/' -e 's/@DATE@/2026-01-01/' assets/platforms/linux/studio.norite.cryolite3d.metainfo.xml.in >"$RUNNER_TEMP/studio.norite.cryolite3d.metainfo.xml"
           appstreamcli validate --no-net --explain "$RUNNER_TEMP/studio.norite.cryolite3d.metainfo.xml"
-          python3 -c "import yaml; m = yaml.safe_load(open('packaging/linux/flatpak/studio.norite.cryolite3d.bundle.yml')); assert m['id'] == 'studio.norite.cryolite3d' and m['command'] == 'solidcraft'"
-          python3 -c "import yaml; m = yaml.safe_load(open('packaging/linux/snap/snapcraft.yaml')); assert m['name'] == 'solidcraft' and m['confinement'] == 'strict' and m['apps']['solidcraft']['command'] == 'usr/bin/solidcraft'"
+          python3 -c "import yaml; m = yaml.safe_load(open('packaging/linux/flatpak/studio.norite.cryolite3d.bundle.yml')); assert m['id'] == 'studio.norite.cryolite3d' and m['command'] == 'cryolite3d'"
+          python3 -c "import yaml; m = yaml.safe_load(open('packaging/linux/snap/snapcraft.yaml')); assert m['name'] == 'solidcraft' and m['confinement'] == 'strict' and m['apps']['solidcraft']['command'] == 'usr/bin/cryolite3d' and m['apps']['cli']['command'] == 'usr/bin/cryolite3d-cli'"
           python3 -m py_compile packaging/linux/snap-smoke.py
 
   # The MSI's two install scopes on a real Windows machine: all users (the default, unchanged) and

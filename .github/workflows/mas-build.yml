@@ -93,8 +93,8 @@ jobs:
         with:
           name: mas-bin-${{ matrix.arch }}
           path: |
-            target/${{ matrix.target }}/release/solidcraft
-            target/${{ matrix.target }}/release/solidcraft-cli-bundle
+            target/${{ matrix.target }}/release/cryolite3d
+            target/${{ matrix.target }}/release/cryolite3d-cli-bundle
             target/${{ matrix.target }}/release/solidcraft-thumbnail-extension
             target/${{ matrix.target }}/release/solidcraft-preview-extension
           if-no-files-found: error
@@ -145,7 +145,7 @@ jobs:
           if [ "$MODE" = adhoc ]; then args+=(--adhoc); fi
           if [ "$MODE" = store ] && [ "$UPLOAD" = true ]; then args+=(--upload); fi
           # Artifacts don't keep the executable bit.
-          chmod +x target/*-apple-darwin/release/solidcraft*
+          chmod +x target/*-apple-darwin/release/cryolite3d target/*-apple-darwin/release/cryolite3d-cli-bundle target/*-apple-darwin/release/solidcraft-*
           packaging/macos/mas.sh --skip-build "${args[@]}"
       - name: Remove the keychain, API key and profiles
         if: always() && env.MODE == 'store'

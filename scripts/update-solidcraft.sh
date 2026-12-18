@@ -246,10 +246,10 @@ mkdir -p "$TARGET_DIR/backup"
 
 if [[ "$BUILD_GUI" == true ]]; then
     echo "[STEP 4] Building native GUI binary ($PROFILE)..."
-    if cargo build ${CARGO_PROFILE_FLAG:-} --bin solidcraft ${JOBS_ARG:-}; then
-        SOURCE_GUI="$TARGET_DIR/solidcraft"
+    if cargo build ${CARGO_PROFILE_FLAG:-} --bin cryolite3d ${JOBS_ARG:-}; then
+        SOURCE_GUI="$TARGET_DIR/cryolite3d"
         if [[ -f "$SOURCE_GUI" ]]; then
-            if ! deploy_binary "$SOURCE_GUI" "$REPO_ROOT/solidcraft" "GUI" "$TARGET_DIR/backup"; then
+            if ! deploy_binary "$SOURCE_GUI" "$REPO_ROOT/cryolite3d" "GUI" "$TARGET_DIR/backup"; then
                 TARGET_FAILED=1
             fi
         else
@@ -264,10 +264,10 @@ fi
 
 if [[ "$BUILD_CLI" == true ]]; then
     echo "[STEP 5] Building CLI binary ($PROFILE)..."
-    if cargo build ${CARGO_PROFILE_FLAG:-} --bin solidcraft-cli ${JOBS_ARG:-}; then
-        SOURCE_CLI="$TARGET_DIR/solidcraft-cli"
+    if cargo build ${CARGO_PROFILE_FLAG:-} --bin cryolite3d-cli ${JOBS_ARG:-}; then
+        SOURCE_CLI="$TARGET_DIR/cryolite3d-cli"
         if [[ -f "$SOURCE_CLI" ]]; then
-            if ! deploy_binary "$SOURCE_CLI" "$REPO_ROOT/solidcraft-cli" "CLI" "$TARGET_DIR/backup"; then
+            if ! deploy_binary "$SOURCE_CLI" "$REPO_ROOT/cryolite3d-cli" "CLI" "$TARGET_DIR/backup"; then
                 TARGET_FAILED=1
             fi
         else

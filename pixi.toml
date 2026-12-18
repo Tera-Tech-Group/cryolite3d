@@ -269,4 +269,4 @@ cmd = "cargo xtask typescript"
 [tasks.ts-check]
 description = "Type-check and test the TypeScript client against a ci-profile CLI (Unix: needs bash)"
 depends-on = ["build-ci-cli"]
-cmd = "scripts/ci/typescript-client.sh target/ci/solidcraft-cli"
+cmd = "scripts/ci/typescript-client.sh target/ci/cryolite3d-cli"

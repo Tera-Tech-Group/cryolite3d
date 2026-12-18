@@ -606,21 +606,21 @@ not read-only, `destructiveHint` and `openWorldHint` are true.
 #### The CLI in each package
 
 There is one program. The Cryolite3D app is also the command-line tool: started with `--cli`
-first (`solidcraft --cli mcp`, `Cryolite3D --cli run …` on macOS) it runs the CLI with no window and no
-graphics. Each package ships `solidcraft-cli` beside the app as a small launcher that starts the app
-that way, with the same arguments, input, output and exit code, so `solidcraft-cli mcp` and every
-existing setup keep working:
+first (`cryolite3d --cli mcp`, `Cryolite3D --cli run …` on macOS) it runs the CLI with no window and no
+graphics. Each package ships `cryolite3d-cli` beside the app as a small launcher that starts the app
+that way, with the same arguments, input, output and exit code, so `cryolite3d-cli mcp` works
+the same way:
 
-| Package | `solidcraft-cli` |
+| Package | `cryolite3d-cli` |
 | --- | --- |
-| macOS dmg | `Cryolite3D.app/Contents/MacOS/solidcraft-cli` |
-| Windows MSI and portable zip | `solidcraft-cli.exe` beside `cryolite3d.exe` (the MSI also puts the folder on `PATH`) |
-| deb, rpm, Arch | `/usr/bin/solidcraft-cli` |
-| AppImage | `usr/bin/solidcraft-cli` inside it, and the `~/.local/bin/solidcraft-cli` wrapper it writes |
-| Linux and FreeBSD tar.gz | `bin/solidcraft-cli` |
-| Flatpak | `/app/bin/solidcraft-cli` (`flatpak run --command=solidcraft-cli studio.norite.cryolite3d`) |
-| Snap | `$SNAP/usr/bin/solidcraft-cli` (`solidcraft.cli`) |
-| Nix | `$out/bin/solidcraft-cli` (the standalone CLI, built beside the app) |
+| macOS dmg | `Cryolite3D.app/Contents/MacOS/cryolite3d-cli` |
+| Windows MSI and portable zip | `cryolite3d-cli.exe` beside `cryolite3d.exe` (the MSI also puts the folder on `PATH`) |
+| deb, rpm, Arch | `/usr/bin/cryolite3d-cli` |
+| AppImage | `usr/bin/cryolite3d-cli` inside it, and the `~/.local/bin/cryolite3d-cli` wrapper it writes |
+| Linux and FreeBSD tar.gz | `bin/cryolite3d-cli` |
+| Flatpak | `/app/bin/cryolite3d-cli` (`flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`) |
+| Snap | `$SNAP/usr/bin/cryolite3d-cli` (`solidcraft.cli`) |
+| Nix | `$out/bin/cryolite3d-cli` (the standalone CLI, built beside the app) |
 
 On Windows `cryolite3d.exe` is a window program; started with `--cli` from `solidcraft-cli.exe`
 it attaches to that console, Ctrl+C ends it, and it loads none of the window's graphics libraries,

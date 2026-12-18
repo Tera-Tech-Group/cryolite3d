@@ -340,7 +340,7 @@ def main() -> int:
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=1200)
-    ap.add_argument("--cli", default=os.environ.get("CRYOLITE3D_CLI", str(REPO / "target/ci/solidcraft-cli")))
+    ap.add_argument("--cli", default=os.environ.get("CRYOLITE3D_CLI", str(REPO / "target/ci/cryolite3d-cli")))
     ap.add_argument("--claude", default=shutil.which("claude") or "claude")
     ap.add_argument("--root", default=str(HERE / "work"))
     ap.add_argument("--tag", default=time.strftime("%Y%m%d-%H%M%S"))

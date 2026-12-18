@@ -116,7 +116,7 @@ jobs:
           gh release download "$BASE" --pattern "solidcraft-$base_version-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/base"
           (cd "$RUNNER_TEMP/base" && gh release download "$BASE" --pattern SHA256SUMS.txt && sha256sum --check --ignore-missing SHA256SUMS.txt)
           tar -xzf "$RUNNER_TEMP/base/solidcraft-$base_version-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/base"
-          cli="$(find "$RUNNER_TEMP/base" -type f -name solidcraft-cli | head -n 1)"
+          cli="$(find "$RUNNER_TEMP/base" -type f -name cryolite3d-cli | head -n 1)"
           chmod +x "$cli"
           cd src
           cargo run -q --release -p xtask -- python --cli "$cli"

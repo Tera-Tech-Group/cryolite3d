@@ -260,7 +260,7 @@ try {
     if ($BuildGui) {
         Write-Host "[STEP 4] Building native GUI binary ($Profile)..."
         try {
-            Invoke-Native -Command 'cargo' -Arguments (@('build') + $CargoProfileFlag + @('--bin', 'solidcraft') + $JobsArg)
+            Invoke-Native -Command 'cargo' -Arguments (@('build') + $CargoProfileFlag + @('--bin', 'cryolite3d') + $JobsArg)
             Deploy-Binary -Source (Join-Path $TargetDir 'cryolite3d.exe') -Destination (Join-Path $RepoRoot 'cryolite3d.exe') -Label 'GUI' -BackupDirectory $BackupDir
         }
         catch {
@@ -272,8 +272,8 @@ try {
     if ($BuildCli) {
         Write-Host "[STEP 5] Building CLI binary ($Profile)..."
         try {
-            Invoke-Native -Command 'cargo' -Arguments (@('build') + $CargoProfileFlag + @('--bin', 'solidcraft-cli') + $JobsArg)
-            Deploy-Binary -Source (Join-Path $TargetDir 'solidcraft-cli.exe') -Destination (Join-Path $RepoRoot 'solidcraft-cli.exe') -Label 'CLI' -BackupDirectory $BackupDir
+            Invoke-Native -Command 'cargo' -Arguments (@('build') + $CargoProfileFlag + @('--bin', 'cryolite3d-cli') + $JobsArg)
+            Deploy-Binary -Source (Join-Path $TargetDir 'cryolite3d-cli.exe') -Destination (Join-Path $RepoRoot 'cryolite3d-cli.exe') -Label 'CLI' -BackupDirectory $BackupDir
         }
         catch {
             Write-Host "ERROR: CLI build or deployment failed: $_" -ForegroundColor Red

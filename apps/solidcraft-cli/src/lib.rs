@@ -198,9 +198,9 @@ const COMMANDS: &[Command] = &[
 
 /// Whether this process should run the CLI rather than a window.
 ///
-/// Cryolite3D.app ships one engine binary under two names: its `Contents/MacOS/solidcraft-cli`
+/// Cryolite3D.app ships one engine binary under two names: its `Contents/MacOS/cryolite3d-cli`
 /// starts the same executable with `--cli` (packaging/macos/package.sh). A process started under
-/// the CLI's own name runs the CLI too, as the standalone `solidcraft-cli` binary does.
+/// the CLI's own name runs the CLI too, as the standalone `cryolite3d-cli` binary does.
 pub fn invoked_as_cli() -> bool {
     let mut args = std::env::args_os();
     let program = args.next();
@@ -210,7 +210,7 @@ pub fn invoked_as_cli() -> bool {
 /// The path that runs this CLI again: what `mcp setup` writes into clients' settings, and what
 /// `fuzz` starts its children with.
 ///
-/// The macOS app bundle's `solidcraft-cli` starts the app's own executable with `--cli`; there the
+/// The macOS app bundle's `cryolite3d-cli` starts the app's own executable with `--cli`; there the
 /// path to run again is that launcher beside the app, not the app's executable, which would open
 /// the window.
 pub fn program() -> Result<std::path::PathBuf, String> {
@@ -233,7 +233,7 @@ pub fn program() -> Result<std::path::PathBuf, String> {
     }
 }
 
-/// Whether `program` is the CLI's own name, `solidcraft-cli` (or `solidcraft-cli.exe`).
+/// Whether `program` is the CLI's own name, `cryolite3d-cli` (or `cryolite3d-cli.exe`).
 fn is_cli_name(program: &std::ffi::OsStr) -> bool {
     std::path::Path::new(program).file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("cryolite3d-cli"))
 }
@@ -3237,14 +3237,14 @@ mod dispatch_tests {
 
     #[test]
     fn the_cli_answers_to_its_own_name() {
-        assert!(is_cli_name(OsStr::new("solidcraft-cli")));
-        assert!(is_cli_name(OsStr::new("/Applications/Cryolite3D.app/Contents/MacOS/solidcraft-cli")));
-        assert!(is_cli_name(OsStr::new("solidcraft-cli.exe")));
+        assert!(is_cli_name(OsStr::new("cryolite3d-cli")));
+        assert!(is_cli_name(OsStr::new("/Applications/Cryolite3D.app/Contents/MacOS/cryolite3d-cli")));
+        assert!(is_cli_name(OsStr::new("cryolite3d-cli.exe")));
     }
 
     #[test]
     fn the_window_is_not_the_cli() {
-        assert!(!is_cli_name(OsStr::new("solidcraft")));
+        assert!(!is_cli_name(OsStr::new("cryolite3d")));
         assert!(!is_cli_name(OsStr::new("Cryolite3D")));
         assert!(!is_cli_name(OsStr::new("")));
     }

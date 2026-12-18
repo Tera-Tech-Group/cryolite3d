@@ -74,14 +74,14 @@ rm -rf "$WORK"
 
 # The crash symbol index: the app ships stripped, so its frame names live here
 # (docs/crash-reports.md). Written from the unstripped binary; strip does not move addresses.
-(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/Cryolite3D.sym.gz")
+(cd "$ROOT" && cargo xtask symbols "$BIN/cryolite3d" --out "$WORK/index/Cryolite3D.sym.gz")
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
-# One engine binary per package: solidcraft-cli is the launcher that starts solidcraft as the CLI
+# One engine binary per package: cryolite3d-cli is the launcher that starts cryolite3d as the CLI
 # (apps/solidcraft-cli/src/bundle_stub.rs). The real CLI ships on its own for headless use, in
 # solidcraft-cli-<version>-linux-<arch>.tar.gz below.
-install -Dm755 "$BIN/solidcraft" "$STAGE/usr/bin/solidcraft"
-install -Dm755 "$BIN/solidcraft-cli-bundle" "$STAGE/usr/bin/solidcraft-cli"
+install -Dm755 "$BIN/cryolite3d" "$STAGE/usr/bin/cryolite3d"
+install -Dm755 "$BIN/cryolite3d-cli-bundle" "$STAGE/usr/bin/cryolite3d-cli"
 # The host strip may not understand the target binaries. Report that error on a cross-build.
 strip_binaries() {
   if [ -n "${CROSS_TARGET:-}" ]; then
@@ -90,7 +90,7 @@ strip_binaries() {
     strip "$@" 2>/dev/null || true
   fi
 }
-strip_binaries "$STAGE/usr/bin/solidcraft" "$STAGE/usr/bin/solidcraft-cli"
+strip_binaries "$STAGE/usr/bin/cryolite3d" "$STAGE/usr/bin/cryolite3d-cli"
 install -Dm644 "$WORK/index/Cryolite3D.sym.gz" "$STAGE/usr/lib/solidcraft/Cryolite3D.sym.gz"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # solidcraft:// links: a hidden entry of their own, so the visible one opens files as it always has.
@@ -99,7 +99,7 @@ install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.mime.xml" "$STAGE/usr/share
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRYOLITE3D_BUILD_DATE/g" \
   "$ROOT/assets/platforms/linux/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
-make_icons "$BIN/solidcraft-cli" "$WORK/icons"
+make_icons "$BIN/cryolite3d-cli" "$WORK/icons"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$WORK/icons/hicolor" "$STAGE/usr/share/icons/"
 mkdir -p "$STAGE/usr/share/doc/solidcraft"
@@ -109,8 +109,8 @@ copy_docs "$STAGE/usr/share/doc/solidcraft"
 # package above carries the launcher, so the CLI is published beside it, with the licence files.
 CLI_DIR="$WORK/cli/solidcraft-cli-$VERSION-linux-$ARCH"
 mkdir -p "$CLI_DIR"
-install -m 755 "$BIN/solidcraft-cli" "$CLI_DIR/solidcraft-cli"
-strip_binaries "$CLI_DIR/solidcraft-cli"
+install -m 755 "$BIN/cryolite3d-cli" "$CLI_DIR/cryolite3d-cli"
+strip_binaries "$CLI_DIR/cryolite3d-cli"
 copy_docs "$CLI_DIR"
 tar -C "$WORK/cli" -czf "$DIST/solidcraft-cli-$VERSION-linux-$ARCH.tar.gz" "solidcraft-cli-$VERSION-linux-$ARCH"
 echo "wrote $DIST/solidcraft-cli-$VERSION-linux-$ARCH.tar.gz"
@@ -187,9 +187,9 @@ fi
 
 if [ -n "${CROSS_TARGET:-}" ] && [ -n "${CROSS_RUNNER:-}" ]; then
   # The launcher would exec the app outside the runner. Pass its arguments to the app directly.
-  "$CROSS_RUNNER" "$STAGE/usr/bin/solidcraft" --cli --version
+  "$CROSS_RUNNER" "$STAGE/usr/bin/cryolite3d" --cli --version
 else
-  "$STAGE/usr/bin/solidcraft-cli" --version
+  "$STAGE/usr/bin/cryolite3d-cli" --version
 fi
 echo "==> done"
 ls -lh "$DIST"

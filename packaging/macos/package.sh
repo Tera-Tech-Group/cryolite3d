@@ -173,7 +173,7 @@ arch_of() {
 # does not move addresses.
 write_symbols() {
   local target="$1"
-  (cd "$ROOT" && cargo xtask symbols "$CARGO_TARGET_DIR/$target/release/solidcraft" --out "$CARGO_TARGET_DIR/$target/release/solidcraft.sym.gz")
+  (cd "$ROOT" && cargo xtask symbols "$CARGO_TARGET_DIR/$target/release/cryolite3d" --out "$CARGO_TARGET_DIR/$target/release/cryolite3d.sym.gz")
 }
 
 # The package ships stripped, so the line tables the release profile keeps (for Windows' .pdb)
@@ -249,7 +249,7 @@ rm -rf "$WORK"
 mkdir -p "$WORK/bin"
 # The Quick Look extensions (apps/solidcraft-quicklook): Finder icons and Space previews of designs.
 EXTENSIONS=(thumbnail preview)
-for bin in solidcraft solidcraft-cli solidcraft-cli-bundle solidcraft-thumbnail-extension solidcraft-preview-extension; do
+for bin in cryolite3d cryolite3d-cli cryolite3d-cli-bundle solidcraft-thumbnail-extension solidcraft-preview-extension; do
   inputs=()
   for t in "${TARGETS[@]}"; do inputs+=("$CARGO_TARGET_DIR/$t/release/$bin"); done
   # lipo skips a missing input without an error, which would ship a one-architecture universal app.
@@ -266,19 +266,19 @@ done
 # PyPI's 100 MB limit. The app's frame names are in the symbol indexes written above instead
 # (docs/crash-reports.md). Stripped here, before anything is signed, so every copy carries the same
 # signed bytes.
-strip "$WORK/bin/solidcraft" "$WORK/bin/solidcraft-cli"
-codesign --force --sign - --timestamp=none "$WORK/bin/solidcraft-cli" # runnable here (Apple silicon) until signed for good below
+strip "$WORK/bin/cryolite3d" "$WORK/bin/cryolite3d-cli"
+codesign --force --sign - --timestamp=none "$WORK/bin/cryolite3d-cli" # runnable here (Apple silicon) until signed for good below
 
 # ---- Cryolite3D.app ----------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$WORK/bin/solidcraft" "$APP/Contents/MacOS/Cryolite3D"
-# solidcraft-cli next to the app, as every other package has it: the agent chat starts it as the
-# agent's MCP server (`solidcraft-cli mcp --connect`) and looks for it beside the running program.
+cp "$WORK/bin/cryolite3d" "$APP/Contents/MacOS/Cryolite3D"
+# cryolite3d-cli next to the app, as every other package has it: the agent chat starts it as the
+# agent's MCP server (`cryolite3d-cli mcp --connect`) and looks for it beside the running program.
 # It is the launcher (apps/solidcraft-cli/src/bundle_stub.rs), not a second engine: the launcher
 # starts this app's own executable as the CLI (`Cryolite3D --cli …`), so the app holds one copy of
 # the engine (about 0.86 GB) instead of two (about 1.36 GB).
-cp "$WORK/bin/solidcraft-cli-bundle" "$APP/Contents/MacOS/solidcraft-cli"
+cp "$WORK/bin/cryolite3d-cli-bundle" "$APP/Contents/MacOS/cryolite3d-cli"
 # Apple-compiled layered icon and older-macOS fallback (regeneration: assets/README.md).
 # Keep compiled resources so packaging also works on runners with older Xcode versions.
 # Assets.car was SolidCraft brand artwork and is not shipped. The bundle icon is icon.icns.
@@ -290,7 +290,7 @@ done
 # The crash symbol indexes, one per architecture, beside the stripped app (docs/crash-reports.md).
 if [ "$ARCH" = universal ]; then archs=(aarch64 x86_64); else archs=("$(arch_of "${TARGETS[0]}")"); fi
 for arch in "${archs[@]}"; do
-  cp "$CARGO_TARGET_DIR/${arch}-apple-darwin/release/solidcraft.sym.gz" "$APP/Contents/Resources/Cryolite3D-$arch.sym.gz"
+  cp "$CARGO_TARGET_DIR/${arch}-apple-darwin/release/cryolite3d.sym.gz" "$APP/Contents/Resources/Cryolite3D-$arch.sym.gz"
 done
 mkdir -p "$APP/Contents/Resources/Licenses"
 copy_docs "$APP/Contents/Resources/Licenses"
@@ -312,7 +312,7 @@ done
 # unsigned helper in Contents/MacOS. The entitlements go on the bundle (they apply to the main
 # executable): the 3D mouse driver is loaded by the app, not by the CLI. The extensions get their
 # sandbox entitlements even when ad-hoc signed.
-sign_code "$APP/Contents/MacOS/solidcraft-cli" "$MACOS_BUNDLE_ID.cli" "$SCRIPT_DIR/cli-entitlements.plist"
+sign_code "$APP/Contents/MacOS/cryolite3d-cli" "$MACOS_BUNDLE_ID.cli" "$SCRIPT_DIR/cli-entitlements.plist"
 for appex in "$APP"/Contents/PlugIns/*.appex; do
   sign_code "$appex" "" "$SCRIPT_DIR/quicklook-entitlements.plist" always
 done
@@ -326,7 +326,7 @@ if [ -n "$SIGN_IDENTITY" ]; then
   info="$(codesign --display --entitlements - --xml "$APP" 2>/dev/null)"
   grep -q 'com.apple.security.cs.disable-library-validation' <<<"$info"
 fi
-test -x "$APP/Contents/MacOS/solidcraft-cli" || { echo "solidcraft-cli is missing from $APP" >&2; exit 1; }
+test -x "$APP/Contents/MacOS/cryolite3d-cli" || { echo "cryolite3d-cli is missing from $APP" >&2; exit 1; }
 for appex in "$APP"/Contents/PlugIns/Cryolite3D{Thumbnail,Preview}.appex; do
   # macOS loads an extension only when it is sandboxed.
   info="$(codesign --display --entitlements - --xml "$appex" 2>/dev/null)"
@@ -376,9 +376,9 @@ cmp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$MNT/Cryolite3D.app/Conten
 cmp "$ROOT/assets/platforms/macos/README.txt" "$MNT/README.txt"
 for app_bin in \
   "$MNT/Cryolite3D.app/Contents/MacOS/Cryolite3D" \
-  "$MNT/Cryolite3D.app/Contents/MacOS/solidcraft-cli" \
-  "$MNT/Cryolite3D.app/Contents/PlugIns/SolidCraftThumbnail.appex/Contents/MacOS/solidcraft-thumbnail-extension" \
-  "$MNT/Cryolite3D.app/Contents/PlugIns/SolidCraftPreview.appex/Contents/MacOS/solidcraft-preview-extension"; do
+  "$MNT/Cryolite3D.app/Contents/MacOS/cryolite3d-cli" \
+  "$MNT/Cryolite3D.app/Contents/PlugIns/Cryolite3DThumbnail.appex/Contents/MacOS/solidcraft-thumbnail-extension" \
+  "$MNT/Cryolite3D.app/Contents/PlugIns/Cryolite3DPreview.appex/Contents/MacOS/solidcraft-preview-extension"; do
   assert_macho_archs "$app_bin" "$ARCH"
 done
 test -s "$MNT/Cryolite3D.app/Contents/Resources/Licenses/THIRD-PARTY-LICENSES.txt"
@@ -413,9 +413,9 @@ fi
 echo "==> building $CLI_ZIP"
 CLI_DIR="$WORK/solidcraft-cli-$VERSION-macos-$ARCH"
 mkdir -p "$CLI_DIR"
-cp "$WORK/bin/solidcraft-cli" "$CLI_DIR/"
-assert_macho_archs "$CLI_DIR/solidcraft-cli" "$ARCH"
-sign_code "$CLI_DIR/solidcraft-cli" "$MACOS_BUNDLE_ID.cli" "$SCRIPT_DIR/cli-entitlements.plist"
+cp "$WORK/bin/cryolite3d-cli" "$CLI_DIR/"
+assert_macho_archs "$CLI_DIR/cryolite3d-cli" "$ARCH"
+sign_code "$CLI_DIR/cryolite3d-cli" "$MACOS_BUNDLE_ID.cli" "$SCRIPT_DIR/cli-entitlements.plist"
 copy_docs "$CLI_DIR"
 rm -f "$CLI_ZIP"
 ditto -c -k --keepParent "$CLI_DIR" "$CLI_ZIP"
@@ -425,6 +425,6 @@ if [ "$NOTARIZE" = 1 ]; then
   notarize "$CLI_ZIP"
 fi
 
-smoke_version "$CLI_DIR/solidcraft-cli"
+smoke_version "$CLI_DIR/cryolite3d-cli"
 echo "==> done"
 ls -lh "$DMG" "$CLI_ZIP"

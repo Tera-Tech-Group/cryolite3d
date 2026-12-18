@@ -277,7 +277,7 @@ mod tests {
     /// it is deleted as that process closes.
     #[test]
     fn the_next_start_is_told_why_the_device_was_lost() {
-        let exe = std::path::PathBuf::from("solidcraft");
+        let exe = std::path::PathBuf::from("cryolite3d");
         let args = ["--control".into(), "7979".into()];
         let unkept = ["Bracket: the recovery folder is read-only".to_string()];
         let command = super::command(exe.clone(), args, true, 1_000, "Lost: Device lost\n  (vkQueueSubmit)", &unkept);
@@ -308,13 +308,13 @@ mod tests {
     #[test]
     fn a_restart_from_an_appimage_starts_the_appimage() {
         use std::path::{Path, PathBuf};
-        let mounted = PathBuf::from("/tmp/.mount_SolidCxyz/usr/bin/solidcraft");
+        let mounted = PathBuf::from("/tmp/.mount_SolidCxyz/usr/bin/cryolite3d");
         let image = Path::new("/home/u/Cryolite3D.AppImage");
         let pick = |exe: &PathBuf, appimage, appdir| super::executable(exe.clone(), appimage, appdir, |p: &Path| p == image);
         assert_eq!(pick(&mounted, Some("/home/u/Cryolite3D.AppImage"), Some("/tmp/.mount_SolidCxyz")), image);
         assert_eq!(pick(&mounted, Some("/home/u/Gone.AppImage"), Some("/tmp/.mount_SolidCxyz")), mounted, "no such file");
         assert_eq!(pick(&mounted, None, Some("/tmp/.mount_SolidCxyz")), mounted);
-        let installed = PathBuf::from("/usr/bin/solidcraft");
+        let installed = PathBuf::from("/usr/bin/cryolite3d");
         assert_eq!(pick(&installed, Some("/home/u/Cryolite3D.AppImage"), Some("/tmp/.mount_Other")), installed, "not inside that AppImage");
         assert_eq!(pick(&installed, Some("/home/u/Cryolite3D.AppImage"), None), installed);
     }
