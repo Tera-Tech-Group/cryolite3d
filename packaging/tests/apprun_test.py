@@ -1,4 +1,4 @@
-"""AppRun puts a `solidcraft-cli` wrapper on PATH (~/.local/bin), the wrapper runs the bundled
+"""AppRun puts a `cryolite3d-cli` wrapper on PATH (~/.local/bin), the wrapper runs the bundled
 CLI, and the desktop entry it writes is marked so a user-edited entry is never overwritten."""
 import os
 import shutil
@@ -31,7 +31,7 @@ class AppRunCli(unittest.TestCase):
         self.home = self.tmp / "home"
         self.home.mkdir()
         self.env = {"PATH": os.environ["PATH"], "HOME": str(self.home), "APPIMAGE": str(self.image)}
-        self.wrapper = self.home / ".local/bin/solidcraft-cli"
+        self.wrapper = self.home / ".local/bin/cryolite3d-cli"
 
     def run_apprun(self, *args, **extra):
         env = {**self.env, **extra}
@@ -69,7 +69,7 @@ class AppRunCli(unittest.TestCase):
         self.wrapper.write_text("#!/bin/sh\necho mine\n")
         self.run_apprun()
         self.assertEqual(self.wrapper.read_text(), "#!/bin/sh\necho mine\n")
-        other = self.home / ".local/bin/solidcraft-cli"
+        other = self.home / ".local/bin/cryolite3d-cli"
         other.unlink()
         other.symlink_to("/bin/true")
         self.run_apprun()
@@ -123,9 +123,9 @@ class AppRunCli(unittest.TestCase):
         linux = ROOT / "assets/platforms/linux"
         shipped = (linux / "studio.norite.cryolite3d.desktop").read_text()
         handler = (linux / "studio.norite.cryolite3d.workshop-links.desktop").read_text()
-        self.assertIn("Exec=solidcraft %f\n", shipped)
+        self.assertIn("Exec=cryolite3d %f\n", shipped)
         self.assertNotIn("x-scheme-handler", shipped)
-        self.assertIn("Exec=solidcraft --open-url %u\n", handler)
+        self.assertIn("Exec=cryolite3d --open-url %u\n", handler)
         self.assertIn("NoDisplay=true\n", handler)
         self.assertIn("StartupWMClass=studio.norite.cryolite3d\n", shipped)
         self.assertNotIn("StartupWMClass=", handler)
