@@ -32,7 +32,7 @@ fn app_with_server(status: Option<u16>) -> (SolveApp, Requests) {
 }
 
 /// An app as a user who set no opt-out variable has it: these tests do not read the
-/// developer's own `DO_NOT_TRACK` or `SOLIDCRAFT_NO_TELEMETRY` (#34469).
+/// developer's own `DO_NOT_TRACK` or `CRYOLITE3D_NO_TELEMETRY` (#34469).
 fn plain_app() -> SolveApp {
     let mut app = SolveApp::new(Session::default(), crate::Services::default());
     app.usage.env_off = false;
@@ -153,8 +153,8 @@ fn the_environment_turns_usage_statistics_off() {
     let env = |pairs: &'static [(&'static str, &'static str)]| move |name: &str| pairs.iter().find(|(n, _)| *n == name).map(|(_, v)| v.to_string());
     assert!(!env_off(env(&[])));
     assert!(env_off(env(&[("DO_NOT_TRACK", "1")])));
-    assert!(env_off(env(&[("SOLIDCRAFT_NO_TELEMETRY", "1")])));
-    assert!(env_off(env(&[("SOLIDCRAFT_NO_TELEMETRY", "yes")])));
+    assert!(env_off(env(&[("CRYOLITE3D_NO_TELEMETRY", "1")])));
+    assert!(env_off(env(&[("CRYOLITE3D_NO_TELEMETRY", "yes")])));
     assert!(!env_off(env(&[("DO_NOT_TRACK", "0")])));
     assert!(!env_off(env(&[("DO_NOT_TRACK", "")])));
     assert!(!env_off(env(&[("DO_NOT_TRACK", "false")])));
@@ -656,7 +656,7 @@ fn the_host_reaches_only_the_report_and_delete_addresses() {
         format!("{INSTALL_ENDPOINT}{id}/x"),
         format!("{INSTALL_ENDPOINT}../report"),
         INSTALL_ENDPOINT.to_string(),
-        "https://metrics.solidcraft.io/v1/summary".to_string(),
+        "https://norite.studio/v1/summary".to_string(),
         "https://example.com/v1/report".to_string(),
         format!("{ENDPOINT}?x=1"),
     ] {

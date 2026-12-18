@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Corner: wrap round</title>
-  <path d="M11 53L11 11L53 11" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="27" r="13" fill="currentColor"/>
+  <path d="M11 26L30 26L30 61L11 61Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 23L52 50Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

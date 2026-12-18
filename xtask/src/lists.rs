@@ -139,7 +139,7 @@ const FIXED_ARRAYS: &[(&str, &str)] = &[
     ("crates/ui-egui/src/dialogs_assembly.rs", "TYPE_LABELS"), // Labels for TYPES, index for index.
     ("crates/ui-egui/src/space_mouse_calibration.rs", "STEP_PROMPTS"), // Labels for the twelve fixed calibration motions.
     ("crates/ui-egui/src/space_mouse_calibration.rs", "TRACKBALL_PROMPTS"), // Trackball labels indexed by the same twelve motions.
-    ("crates/viewport/src/app_icon.rs", "FACES"),              // Fixed five-face application mark geometry.
+                                                               // The Cryolite3D mark is a raster of the Norite icon, not a fixed face table.
 ];
 
 fn test_only(attrs: &[syn::Attribute]) -> bool {

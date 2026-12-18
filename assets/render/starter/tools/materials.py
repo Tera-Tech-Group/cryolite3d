@@ -334,7 +334,7 @@ def build():
                 "source_path": RECIPES.relative_to(ROOT).as_posix(),
                 "source_sha256": digest(RECIPES.read_bytes()),
                 "generator_sha256": digest(Path(__file__).read_bytes()),
-                "license": "MIT OR Apache-2.0", "author": "Original SolidCraft contributor work",
+                "license": "MIT OR Apache-2.0", "author": "Original Cryolite3D contributor work",
                 "source_inputs": "Original numerical fields; no external imagery, material library, or commercial-product output.",
                 "items": records}
     MANIFEST.write_bytes((json.dumps(manifest, indent=2, allow_nan=False) + "\n").encode("utf-8"))
@@ -436,7 +436,7 @@ def preview():
     rows = math.ceil(len(data["items"]) / columns)
     out = Image.new("RGB", (columns * (tile + gap) + gap, rows * (tile + label + gap) + 72), (19, 24, 32))
     draw = ImageDraw.Draw(out)
-    draw.text((12, 12), "SolidCraft | Authored surface data, v1", fill=(237, 240, 245))
+    draw.text((12, 12), "Cryolite3D | Authored surface data, v1", fill=(237, 240, 245))
     draw.text((12, 32), "Unlit base-color maps. No scene render or measured material claim.", fill=(171, 184, 201))
     for index, item in enumerate(data["items"]):
         x = gap + (index % columns) * (tile + gap)

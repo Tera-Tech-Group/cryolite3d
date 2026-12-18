@@ -6,7 +6,7 @@ real app, so every figure can be made again with one command when the UI changes
     python3 examples/demo/doc_shots.py ui-tour/window        # one shot
     python3 examples/demo/doc_shots.py --list
 
-Each shot starts a fresh SolidCraft (its own settings folder, so your preferences never show) in
+Each shot starts a fresh Cryolite3D (its own settings folder, so your preferences never show) in
 an Xvfb screen, drives it over the control channel the way a person would (enclosure_ui_mcp.py's
 Demo: the pointer glides to a button and clicks it, values are typed), and writes
 docs/book/src/media/<page>/<name>.png (a still, with numbered callouts where the shot asks for
@@ -72,22 +72,22 @@ def free_port():
 
 
 class App:
-    """A fresh SolidCraft on DISPLAY with its own settings, the control channel on a free port."""
+    """A fresh Cryolite3D on DISPLAY with its own settings, the control channel on a free port."""
 
     def __init__(self, exe, display, start, work):
         self.port = free_port()
         self.token = secrets.token_hex(32)
-        os.environ["SOLIDCRAFT_CONTROL_TOKEN"] = self.token
+        os.environ["CRYOLITE3D_CONTROL_TOKEN"] = self.token
         settings = Path(work) / "settings"
         settings.mkdir(parents=True, exist_ok=True)
         env = dict(
             os.environ,
             DISPLAY=display,
-            SOLIDCRAFT_SETTINGS_DIR=str(settings),
+            CRYOLITE3D_SETTINGS_DIR=str(settings),
             XDG_DATA_HOME=str(Path(work) / "data"),
             XDG_CONFIG_HOME=str(Path(work) / "config"),
             XDG_CACHE_HOME=str(Path(work) / "cache"),
-            SOLIDCRAFT_RENDERER="cpu",
+            CRYOLITE3D_RENDERER="cpu",
             LANG="en_US.UTF-8",
         )
         argv = [exe, "--control", str(self.port)] + (["--sample"] if start == "sample" else [])

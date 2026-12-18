@@ -127,7 +127,7 @@ pub struct ImportRequest {
     pub input_folder: bool,
 }
 
-/// What a successful import made: a SolidCraft design file and what could not be carried over.
+/// What a successful import made: a Cryolite3D design file and what could not be carried over.
 #[derive(Clone, Debug)]
 pub struct Imported {
     pub design: Vec<u8>,

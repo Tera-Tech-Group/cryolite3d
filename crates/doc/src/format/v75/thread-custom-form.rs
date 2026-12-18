@@ -14,6 +14,6 @@
 //! The last release warns about the newer format number and names this change among those it
 //! doesn't know (`crates/doc/src/newer_file.rs`). Its `ThreadForm` has no `custom`, so it can't
 //! read such a Thread. The Thread keeps its place on the timeline as a feature saved by a newer
-//! SolidCraft, which cuts nothing and reports that it needs an update. The other features build,
+//! Cryolite3D, which cuts nothing and reports that it needs an update. The other features build,
 //! though those that pick the thread's faces may fail. Saving writes the Thread and the format
 //! number back as they came.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an electronics enclosure in a running SolidCraft over MCP, one command at a time.
+"""Build an electronics enclosure in a running Cryolite3D over MCP, one command at a time.
 
     solidcraft --control 7878 &
     python3 examples/demo/enclosure_mcp.py --port 7878
@@ -65,16 +65,16 @@ class Mcp:
 
 
 def control_token(port):
-    """The app's control token: SOLIDCRAFT_CONTROL_TOKEN, else the token file the app wrote for
+    """The app's control token: CRYOLITE3D_CONTROL_TOKEN, else the token file the app wrote for
     this port (docs/control-protocol.md)."""
-    if os.environ.get("SOLIDCRAFT_CONTROL_TOKEN"):
-        return os.environ["SOLIDCRAFT_CONTROL_TOKEN"].strip()
-    if os.environ.get("SOLIDCRAFT_CONTROL_DIR"):
-        folder = Path(os.environ["SOLIDCRAFT_CONTROL_DIR"])
+    if os.environ.get("CRYOLITE3D_CONTROL_TOKEN"):
+        return os.environ["CRYOLITE3D_CONTROL_TOKEN"].strip()
+    if os.environ.get("CRYOLITE3D_CONTROL_DIR"):
+        folder = Path(os.environ["CRYOLITE3D_CONTROL_DIR"])
     elif sys.platform == "win32":
-        folder = Path(os.environ["LOCALAPPDATA"]) / "SolidCraft" / "control"
+        folder = Path(os.environ["LOCALAPPDATA"]) / "Cryolite3D" / "control"
     elif sys.platform == "darwin":
-        folder = Path.home() / "Library/Application Support/SolidCraft/control"
+        folder = Path.home() / "Library/Application Support/Cryolite3D/control"
     else:
         data = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local/share")
         folder = Path(data) / "solidcraft" / "control"

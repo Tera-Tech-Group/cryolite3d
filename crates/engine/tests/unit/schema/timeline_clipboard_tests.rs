@@ -315,7 +315,7 @@ fn copy_and_paste_replies_match_the_output_schema() {
 
 /// Set in the child process that [`add_and_export_replies_match_the_output_schema`] runs in a
 /// temporary folder, for its relative path.
-const RELATIVE_CHILD: &str = "SOLIDCRAFT_TIMELINE_RELATIVE_CHILD";
+const RELATIVE_CHILD: &str = "CRYOLITE3D_TIMELINE_RELATIVE_CHILD";
 
 /// A new temporary folder for one test, removed when it goes out of scope, a panic included.
 fn temp_folder() -> tempfile::TempDir {

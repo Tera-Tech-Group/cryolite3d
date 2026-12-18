@@ -1,4 +1,4 @@
-//! Measurements on the anchors of SolidCraft cable and hose routes. The engine places the
+//! Measurements on the anchors of Cryolite3D cable and hose routes. The engine places the
 //! anchors and checks against parts; this crate computes only on the placed points.
 
 use cad_geom::det::DetMath;

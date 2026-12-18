@@ -1,6 +1,6 @@
 //! The model cache: a design's evaluated timeline (every feature's result and the state after
 //! it, [`SavedModel`]), saved with it so opening need not evaluate it again. Bodies use
-//! SolidCraft's exact native B-rep encoding (a mesh body, its own triangles); the key ties the
+//! Cryolite3D's exact native B-rep encoding (a mesh body, its own triangles); the key ties the
 //! cache to the exact document, and to the source, platform and geometry kernel that computed it
 //! (docs/design-container.md).
 use super::*;
@@ -42,7 +42,7 @@ fn build() -> String {
 /// that source as it was (only the interface or the commands changed) reads the caches of the
 /// build before it; one that changed it (a kernel fix, the codec) evaluates the design again.
 fn evaluation() -> String {
-    format!("{}/{}-{}", env!("SOLIDCRAFT_EVALUATION_SOURCE"), std::env::consts::ARCH, std::env::consts::OS)
+    format!("{}/{}-{}", env!("CRYOLITE3D_EVALUATION_SOURCE"), std::env::consts::ARCH, std::env::consts::OS)
 }
 
 pub(super) fn identity() -> Value {
@@ -830,7 +830,7 @@ fn standing(manifest: &Value, document: &[u8]) -> Option<CacheStanding> {
         return None;
     }
     let ours =
-        is("evaluation", &evaluation()) && source_trusted(env!("SOLIDCRAFT_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source")));
+        is("evaluation", &evaluation()) && source_trusted(env!("CRYOLITE3D_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source")));
     Some(if ours { CacheStanding::Current } else { CacheStanding::Stale })
 }
 
@@ -847,7 +847,7 @@ thread_local! {
 /// build trusts no cache (its source could not be hashed) or its kernel keeps none.
 pub(super) fn import_store_identity() -> Option<String> {
     let kernel = solidcraft_kernel::persistent_cache_kernel()?;
-    if !source_trusted(env!("SOLIDCRAFT_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source"))) {
+    if !source_trusted(env!("CRYOLITE3D_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source"))) {
         return None;
     }
     Some(json!([FORMAT, PRODUCER, kernel, evaluation()]).to_string())

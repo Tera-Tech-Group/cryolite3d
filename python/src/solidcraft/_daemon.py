@@ -2,7 +2,7 @@
 lives on between them (an agent runs each script as its own process).
 
 ``solidcraft-session serve`` starts it and writes ``{"port", "token", "pid"}`` to the session file
-(``$SOLIDCRAFT_SESSION``, default ``~/.solidcraft/session.json``, readable by the owner only). A
+(``$CRYOLITE3D_SESSION``, default ``~/.solidcraft/session.json``, readable by the owner only). A
 script's :func:`solidcraft.session` finds the file and connects to ``127.0.0.1:port``. Each request
 is one JSON line ``{"token", "tool", "args"}``, answered with ``{"result", "notes", "images"}`` or
 ``{"error"}``. Only loopback connections that know the token are served."""
@@ -24,7 +24,7 @@ from ._mcp import Client, SolidCraftError
 
 
 def session_file() -> Path:
-    env = os.environ.get("SOLIDCRAFT_SESSION")
+    env = os.environ.get("CRYOLITE3D_SESSION")
     return Path(env) if env else Path.home() / ".solidcraft" / "session.json"
 
 
@@ -99,11 +99,11 @@ def _endpoint(path: Path | None) -> tuple[int, str]:
         if isinstance(port, str) and port.isascii() and port.isdecimal():
             port = int(port)
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise SolidCraftError(f"cannot read SolidCraft session file {path}") from exc
+        raise SolidCraftError(f"cannot read Cryolite3D session file {path}") from exc
     if type(port) is not int or not 1 <= port <= 65535:
-        raise SolidCraftError(f"invalid port in SolidCraft session file {path}")
+        raise SolidCraftError(f"invalid port in Cryolite3D session file {path}")
     if not isinstance(token, str) or not token or not token.isascii():
-        raise SolidCraftError(f"invalid token in SolidCraft session file {path}")
+        raise SolidCraftError(f"invalid token in Cryolite3D session file {path}")
     return port, token
 
 
@@ -128,7 +128,7 @@ class Remote:
         self._file.flush()
         line = self._file.readline()
         if not line:
-            raise SolidCraftError("the SolidCraft session daemon closed the connection")
+            raise SolidCraftError("the Cryolite3D session daemon closed the connection")
         reply = json.loads(line)
         if "error" in reply:
             raise SolidCraftError(reply["error"])

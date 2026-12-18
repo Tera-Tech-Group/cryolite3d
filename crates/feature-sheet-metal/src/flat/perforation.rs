@@ -19,7 +19,7 @@
 //! decided exactly ([`Loop2::holds`]); how near a zone's edge comes to it, on the edge's own curve
 //! (a line or an arc exactly, any other curve by a search refined by Newton's method).
 //!
-//! Not upstream (SolidCraft's perforation physical properties, `crates/doc`'s
+//! Not upstream (Cryolite3D's perforation physical properties, `crates/doc`'s
 //! `sheet_surface_perforation`, moved into the kernel so the layers above compute no geometry,
 //! docs/layers.md §1).
 //!

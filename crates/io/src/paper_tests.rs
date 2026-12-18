@@ -226,7 +226,7 @@ fn a_white_svg_draws_each_kind_of_line_in_its_colour() {
     assert_eq!(black.matches("fill=\"#000\"").count(), 2);
 }
 
-/// A person's own colours (Preferences › Design › Drawings) are written in place of SolidCraft's,
+/// A person's own colours (Preferences › Design › Drawings) are written in place of Cryolite3D's,
 /// each for its own kind only.
 #[test]
 fn a_white_svg_draws_a_chosen_colour_for_its_kind() {

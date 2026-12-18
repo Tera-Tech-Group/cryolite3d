@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::slicers;
 
-/// The formats a target can take, in the order they are offered: `sc` is the SolidCraft design
+/// The formats a target can take, in the order they are offered: `sc` is the Cryolite3D design
 /// file, the rest are what `file.send_to_slicer` writes, and STEP.
 pub const FORMATS: &[&str] = &["3mf", "3mf-tagged", "step", "stl", "sc"];
 

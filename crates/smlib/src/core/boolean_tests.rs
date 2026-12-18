@@ -97,7 +97,7 @@ fn case(name: &str) -> Case {
             None,
         ),
         // Fifteen 10 mm cubes in a row, each overlapping its neighbour by 5 mm along x
-        // (SolidCraft issue #16552's join of fifteen tools): the level-by-level union or the
+        // (Cryolite3D issue #16552's join of fifteen tools): the level-by-level union or the
         // one-by-one retry builds them all into one 80 x 10 x 10 cuboid, 8000 mm3 (each of the
         // 14 adjacent overlaps is 5 x 10 x 10 = 500).
         "union_all_fifteen_chain" => plain(

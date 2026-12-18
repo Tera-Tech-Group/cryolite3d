@@ -2032,7 +2032,7 @@ fn title_bar_pills_open_their_pages_and_the_x_turns_off_only_that_pill() {
     assert!(donate.right() < discord.left() && discord.right() < report.left(), "{donate:?} {discord:?} {report:?}");
     assert!(h.app.preferences.show_donate_button && h.app.preferences.show_discord_button, "both on by default");
     let bar_shown = |h: &Harness, id: &str| h.app.toolbar_custom.app_bar.items.iter().find(|p| p.id == id).unwrap().shown;
-    for (handle, url) in [("titlebar:kofi", "https://ko-fi.com/bherbruck"), ("titlebar:discord", "https://discord.gg/FtU4NQNVDH")] {
+    for (handle, url) in [("titlebar:kofi", "https://norite.studio"), ("titlebar:discord", "https://norite.studio/docs/cryolite3d")] {
         h.step(&json!({"click":{"handle":handle}})).unwrap();
         assert_eq!(opened_url(&mut h).as_deref(), Some(url), "{handle}");
     }
@@ -2126,8 +2126,7 @@ fn the_links_stay_in_help_about_and_home_when_the_pills_are_off() {
     h.app.home.open = false;
     h.settle();
     assert!(rect_of("titlebar:kofi").is_none() && rect_of("titlebar:discord").is_none());
-    for (label, url) in [("Support SolidCraft on Ko-fi…", "https://ko-fi.com/bherbruck"), ("Join the Discord…", "https://discord.gg/FtU4NQNVDH")]
-    {
+    for (label, url) in [("Norite…", "https://norite.studio"), ("Cryolite3D documentation…", "https://norite.studio/docs/cryolite3d")] {
         h.app.help.menu = true;
         h.frames(2);
         let [x, y] = h.widget(label).unwrap_or_else(|| panic!("the Help menu lists {label}"));
@@ -2137,14 +2136,14 @@ fn the_links_stay_in_help_about_and_home_when_the_pills_are_off() {
     }
     h.app.help.about = true;
     h.frames(3);
-    for (handle, url) in [("about:kofi", "https://ko-fi.com/bherbruck"), ("about:discord", "https://discord.gg/FtU4NQNVDH")] {
+    for (handle, url) in [("about:kofi", "https://norite.studio"), ("about:discord", "https://norite.studio/docs/cryolite3d")] {
         h.step(&json!({"click":{"handle":handle}})).unwrap();
         assert_eq!(opened_url(&mut h).as_deref(), Some(url), "{handle}");
     }
     h.app.help.about = false;
     h.app.home.open = true;
     h.frames(3);
-    for (handle, url) in [("home:kofi", "https://ko-fi.com/bherbruck"), ("home:discord", "https://discord.gg/FtU4NQNVDH")] {
+    for (handle, url) in [("home:kofi", "https://norite.studio"), ("home:discord", "https://norite.studio/docs/cryolite3d")] {
         h.step(&json!({"click":{"handle":handle}})).unwrap();
         assert_eq!(opened_url(&mut h).as_deref(), Some(url), "{handle}");
     }

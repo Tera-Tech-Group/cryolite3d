@@ -1,6 +1,6 @@
 // Edge selectors (`edges.vertical()`, `edges.top().and(edges.circles())`, ...). The compiler
-// resolves one against the body SolidCraft built at that step (`model.edges`) and passes each
-// chosen edge as the point halfway along it, the pick SolidCraft's own tools record: SolidCraft
+// resolves one against the body Cryolite3D built at that step (`model.edges`) and passes each
+// chosen edge as the point halfway along it, the pick Cryolite3D's own tools record: Cryolite3D
 // then keeps the fillet on that edge when the design is rebuilt or a parameter changes.
 export type Axis = "x" | "y" | "z";
 type Vec3 = [number, number, number];

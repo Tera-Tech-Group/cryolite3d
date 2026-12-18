@@ -11343,7 +11343,7 @@ fn copies_of_an_offset_face_on_one_body_keep_the_pieces_of_split_faces_apart() {
     }
 }
 
-/// `offset-face-copies-split-sides-0.61.0.sc` was saved by SolidCraft 0.61.0 from
+/// `offset-face-copies-split-sides-0.61.0.sc` was saved by Cryolite3D 0.61.0 from
 /// [`block_with_split_sides_raised`] and a circular pattern of 4 copies of `OffsetFace1`
 /// (`Ring`), when the later copies moved whole sides (17225 mm^3). Opened now, the
 /// rebuild beside the window says the block came out differently, keeps it as it was saved, and
@@ -11363,7 +11363,7 @@ fn offset_face_copies_on_split_sides_saved_by_0_61_0_say_they_came_out_different
     assert!(closed && rel(rebuilt, 16820.0) < 1e-9, "{rebuilt}");
 }
 
-/// `delete-face-copies-split-sides-0.63.0.sc` was saved by SolidCraft 0.63.0, built from its
+/// `delete-face-copies-split-sides-0.63.0.sc` was saved by Cryolite3D 0.63.0, built from its
 /// tag, from [`block_with_split_sides`] (heal off) and a circular pattern of 4 copies of
 /// `DeleteFace1` about Z (`Ring`), when every copy after the second deleted whole sides: 3600 mm^2
 /// in 4 faces. Opened now, the rebuild beside the window says the block came out differently,

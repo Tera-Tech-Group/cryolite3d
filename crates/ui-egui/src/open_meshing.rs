@@ -45,7 +45,7 @@ pub(crate) struct Meshing {
     framed: Option<crate::Camera>,
     /// Draw the design's Home picture when all is meshed.
     remember: Option<String>,
-    /// When it started, and whether the first bodies have been shown (`SOLIDCRAFT_PROFILE_OPEN`).
+    /// When it started, and whether the first bodies have been shown (`CRYOLITE3D_PROFILE_OPEN`).
     began: Option<f64>,
     first_shown: bool,
     /// The parts placed more than once, made ahead for the scenes that draw them as instances.
@@ -285,7 +285,7 @@ pub(crate) fn tick(app: &mut SolveApp, ctx: &egui::Context) {
         crate::operations::ended(app, "meshing", crate::operations::Outcome::Done);
         if profiling() {
             let ms = began.map_or(0.0, |t| (ctx.input(|i| i.time) - t) * 1000.0);
-            solidcraft_engine::note!("SolidCraft open meshing: all {} bodies shown after {ms:.0} ms", world.bodies.len());
+            solidcraft_engine::note!("Cryolite3D open meshing: all {} bodies shown after {ms:.0} ms", world.bodies.len());
         }
         // Framed from outlines and not moved since: frame the meshes.
         if framed == Some(app.cam) {
@@ -397,7 +397,7 @@ pub(crate) fn refresh(app: &mut SolveApp, now: f64) {
     if !m.first_shown && !st.bodies.is_empty() {
         m.first_shown = true;
         if profiling() {
-            solidcraft_engine::note!("SolidCraft open meshing: first {} bodies shown after {:.0} ms", st.bodies.len(), (now - began) * 1000.0);
+            solidcraft_engine::note!("Cryolite3D open meshing: first {} bodies shown after {:.0} ms", st.bodies.len(), (now - began) * 1000.0);
         }
     }
     m.shown = Some((done, Arc::new(st)));

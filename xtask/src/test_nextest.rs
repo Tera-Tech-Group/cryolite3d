@@ -4,7 +4,7 @@
 //!
 //! Like a pull request's CI, it leaves out the heavy tests (the `ci` profile's default filter in
 //! .config/nextest.toml) and the action matrix sample, which the merge queue runs;
-//! `SOLIDCRAFT_TEST_HEAVY=1` runs them too.
+//! `CRYOLITE3D_TEST_HEAVY=1` runs them too.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -15,12 +15,12 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use crate::cargo;
 
 /// Select the full-CI runner without changing `xtask test`'s argument forwarding: nextest when it
-/// is installed, unless `SOLIDCRAFT_TEST_RUNNER` says otherwise or `SOLIDCRAFT_TEST_JOBS` asks
+/// is installed, unless `CRYOLITE3D_TEST_RUNNER` says otherwise or `CRYOLITE3D_TEST_JOBS` asks
 /// for libtest's bound on the test and side commands in flight.
 pub fn run_selected(side: Vec<(String, Command)>) -> Result<(), String> {
-    match std::env::var("SOLIDCRAFT_TEST_RUNNER") {
-        Err(std::env::VarError::NotPresent) if std::env::var_os("SOLIDCRAFT_TEST_JOBS").is_some() => {
-            eprintln!("ci: SOLIDCRAFT_TEST_JOBS is set: running each test binary with libtest within that bound, heavy tests included");
+    match std::env::var("CRYOLITE3D_TEST_RUNNER") {
+        Err(std::env::VarError::NotPresent) if std::env::var_os("CRYOLITE3D_TEST_JOBS").is_some() => {
+            eprintln!("ci: CRYOLITE3D_TEST_JOBS is set: running each test binary with libtest within that bound, heavy tests included");
             crate::test::run(&[], &[], side)
         }
         Err(std::env::VarError::NotPresent) if installed() => run(side),
@@ -33,7 +33,7 @@ pub fn run_selected(side: Vec<(String, Command)>) -> Result<(), String> {
         }
         Ok(value) if value == "libtest" => crate::test::run(&[], &[], side),
         Ok(value) if value == "nextest" => run(side),
-        _ => Err("SOLIDCRAFT_TEST_RUNNER must be libtest or nextest".into()),
+        _ => Err("CRYOLITE3D_TEST_RUNNER must be libtest or nextest".into()),
     }
 }
 
@@ -44,9 +44,9 @@ pub fn installed() -> bool {
     c.status().is_ok_and(|s| s.success())
 }
 
-/// Whether the run includes the heavy tests: `SOLIDCRAFT_TEST_HEAVY` is set (and not `0`).
+/// Whether the run includes the heavy tests: `CRYOLITE3D_TEST_HEAVY` is set (and not `0`).
 fn heavy() -> bool {
-    std::env::var_os("SOLIDCRAFT_TEST_HEAVY").is_some_and(|v| v != "0")
+    std::env::var_os("CRYOLITE3D_TEST_HEAVY").is_some_and(|v| v != "0")
 }
 
 /// The action matrix sample, which pull requests leave to the merge queue
@@ -133,10 +133,10 @@ pub fn run(side: Vec<(String, Command)>) -> Result<(), String> {
     let dir = prepared.cargo_metadata.parent().ok_or("nextest metadata has no folder")?;
     let (overlay, report) = junit_overlay_in(dir, "local-ci")?;
     if heavy() {
-        eprintln!("ci: SOLIDCRAFT_TEST_HEAVY: the heavy tests and the action matrix sample run too");
+        eprintln!("ci: CRYOLITE3D_TEST_HEAVY: the heavy tests and the action matrix sample run too");
     } else {
         eprintln!(
-            "ci: the heavy tests and the action matrix sample are left to the merge queue, as for a pull request; SOLIDCRAFT_TEST_HEAVY=1 runs them"
+            "ci: the heavy tests and the action matrix sample are left to the merge queue, as for a pull request; CRYOLITE3D_TEST_HEAVY=1 runs them"
         );
     }
     let mut native = prepared.command();
@@ -255,7 +255,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn local_ci_fixture() {
-        if std::env::var_os("SOLIDCRAFT_XTASK_NEXTEST_FIXTURE").is_some() {
+        if std::env::var_os("CRYOLITE3D_XTASK_NEXTEST_FIXTURE").is_some() {
             run_selected(Vec::new()).unwrap();
         }
     }
@@ -334,8 +334,8 @@ esac
             }
             let out = Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "test_nextest::tests::local_ci_fixture", "--nocapture"])
-                .env("SOLIDCRAFT_XTASK_NEXTEST_FIXTURE", "1")
-                .env("SOLIDCRAFT_TEST_RUNNER", "nextest")
+                .env("CRYOLITE3D_XTASK_NEXTEST_FIXTURE", "1")
+                .env("CRYOLITE3D_TEST_RUNNER", "nextest")
                 .env("CARGO_MANIFEST_DIR", dir.join("xtask"))
                 .env("CARGO", &fake_cargo)
                 .env("FIXTURE_NEXTEST_STATUS", status)
@@ -391,16 +391,16 @@ esac
 
     #[test]
     fn subprocess_fixture() {
-        let Some(path) = std::env::var_os("SOLIDCRAFT_XTASK_TEST_MARKER") else { return };
+        let Some(path) = std::env::var_os("CRYOLITE3D_XTASK_TEST_MARKER") else { return };
         std::fs::write(path, b"ran").unwrap();
-        assert_ne!(std::env::var("SOLIDCRAFT_XTASK_TEST_FAIL").ok().as_deref(), Some("1"), "intentional child-process failure");
+        assert_ne!(std::env::var("CRYOLITE3D_XTASK_TEST_FAIL").ok().as_deref(), Some("1"), "intentional child-process failure");
     }
 
     fn fixture(path: &std::path::Path, fail: bool) -> Command {
         let mut c = Command::new(std::env::current_exe().unwrap());
         c.args(["--exact", "test_nextest::tests::subprocess_fixture", "--test-threads=1"])
-            .env("SOLIDCRAFT_XTASK_TEST_MARKER", path)
-            .env("SOLIDCRAFT_XTASK_TEST_FAIL", if fail { "1" } else { "0" })
+            .env("CRYOLITE3D_XTASK_TEST_MARKER", path)
+            .env("CRYOLITE3D_XTASK_TEST_FAIL", if fail { "1" } else { "0" })
             // Keep nested libtest reports out of the parent harness transcript.
             .stdout(Stdio::null())
             .stderr(Stdio::null());

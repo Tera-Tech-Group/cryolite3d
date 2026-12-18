@@ -9,7 +9,7 @@
 //! same CLI drew.
 //!
 //! The test that needs a PBR finish is drawn by the GPU alone: the CPU rasterizer draws no
-//! finish, so it skips without an adapter (`SOLIDCRAFT_REQUIRE_GPU=1` makes that a failure).
+//! finish, so it skips without an adapter (`CRYOLITE3D_REQUIRE_GPU=1` makes that a failure).
 // Test helpers outside #[test] functions print what they skip or measure; clippy.toml
 // `allow-print-in-tests` covers only #[test] functions and #[cfg(test)] code.
 #![allow(clippy::print_stderr)]
@@ -25,12 +25,12 @@ static NEXT: AtomicUsize = AtomicUsize::new(0);
 const SIZE: (u32, u32) = (200, 140);
 
 /// Whether pictures can be drawn on the GPU here: the CPU rasterizer draws no finish, so the
-/// test that needs one skips without an adapter (`SOLIDCRAFT_REQUIRE_GPU=1` makes that a
+/// test that needs one skips without an adapter (`CRYOLITE3D_REQUIRE_GPU=1` makes that a
 /// failure).
 fn gpu() -> bool {
     match solidcraft_viewport_gpu::capture::shared(solidcraft_gpu::env::policy().unwrap_or_else(|e| panic!("{e}"))) {
         Ok(_) => true,
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("skipping: {e}");
             false
         }
@@ -100,7 +100,7 @@ impl Scratch {
 
     fn run(&self, script: &Path, out: &str, extra: &[&str]) -> Output {
         let (w, h) = (SIZE.0.to_string(), SIZE.1.to_string());
-        Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
+        Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
             .arg("snapshot")
             .arg(script)
             .arg("--out")
@@ -376,7 +376,7 @@ fn a_body_tool_or_section_that_cannot_be_used_is_an_error_and_writes_nothing() {
 /// The usage text says what the options do.
 #[test]
 fn the_usage_names_the_body_tool_and_section_options() {
-    let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).arg("snapshot").output().unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).arg("snapshot").output().unwrap();
     let stderr = String::from_utf8_lossy(&output.stderr);
     for word in ["--body", "--tool", "--section", "appearance.assign", "inspect.section", "see-through"] {
         assert!(stderr.contains(word), "usage lacks {word}: {stderr}");

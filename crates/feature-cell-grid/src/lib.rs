@@ -46,7 +46,7 @@
 //! exactly. It clips with [`Clip::Whole`] or [`Clip::Free`]; [`Clip::Snap`] is refused. See
 //! [`SketchCell`].
 //!
-//! Not upstream: SolidCraft's cell grid planner, a kernel primitive because it computes
+//! Not upstream: Cryolite3D's cell grid planner, a kernel primitive because it computes
 //! geometry any client could use (docs/layers.md §1). The field is the kernel's own planar profile
 //! ([`Loop2`]); a curve that is neither a line nor an arc is flattened, as
 //! the kernel has no exact clip of a free-form loop against a cell. No recursion.

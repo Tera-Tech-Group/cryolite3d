@@ -1,4 +1,4 @@
-//! The SolidCraft engine.
+//! The Cryolite3D engine.
 //!
 //! Every user-visible action is a command with a stable, dotted, lower-case id
 //! (`solid.extrude`, `sketch.create`, `solid.fillet`, `timeline.rollback`). Commands take JSON
@@ -2414,7 +2414,7 @@ pub fn waits_for_rebuild(id: &str) -> bool {
         || matches!(id, "doc.info" | "document.inspect" | "document.revision" | "engine.commands" | "file.new" | "doc.open" | "doc.recover"))
 }
 
-pub const PROVISIONAL_REFUSAL: &str = "this design is still being rebuilt by this version of SolidCraft: it shows the model saved in its file, view only (no edits, picks, measurements or exports), until the rebuild is done";
+pub const PROVISIONAL_REFUSAL: &str = "this design is still being rebuilt by this version of Cryolite3D: it shows the model saved in its file, view only (no edits, picks, measurements or exports), until the rebuild is done";
 
 const MAX_UNDO: usize = 200;
 /// Maximum bytes of superseded STEP text and `SharedRecords` payloads retained across `Session::undo`
@@ -2496,7 +2496,7 @@ impl Session {
     /// A session on `doc` whose evaluation is the model its file kept (`saved`), when that is
     /// `doc`'s evaluation ([`Model::adopt`]); otherwise the timeline is evaluated.
     /// Use [`Self::opened_at`] when the document's file location is known.
-    /// `SOLIDCRAFT_NO_MODEL_CACHE` set always evaluates.
+    /// `CRYOLITE3D_NO_MODEL_CACHE` set always evaluates.
     pub fn opened(doc: Document, saved: Option<&solidcraft_doc::SavedModel>) -> Self {
         Self::opened_validating(doc, saved, solidcraft_kernel::Validation::default())
     }
@@ -2563,7 +2563,7 @@ impl Session {
     /// to edit ([`solidcraft_doc::Model::adopt_from_another_build`]): nothing is evaluated. The
     /// window rebuilds it beside itself later ([`Session::settle_recheck`]). Gives `doc` back
     /// when the model cannot be taken (other features, another check mode or heal preference,
-    /// or `SOLIDCRAFT_NO_MODEL_CACHE`).
+    /// or `CRYOLITE3D_NO_MODEL_CACHE`).
     pub(crate) fn opened_from_another_build(
         mut doc: Document,
         saved: &solidcraft_doc::SavedModel,

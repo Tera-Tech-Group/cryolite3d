@@ -7,7 +7,7 @@
 //! `u x v` points to the material either way. A bend's metal is the ring sector round its axis
 //! between its inside and outside radii, and its flat zone wraps onto it by its neutral arc.
 //!
-//! Not upstream (SolidCraft's sheet development, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion: the panels are reached by a
 //! breadth-first walk over the joints, each joint followed once.

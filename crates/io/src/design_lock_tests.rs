@@ -10,7 +10,7 @@ fn theirs(now: u64) -> Lock {
         opened: now - 3500,
         refreshed: now - 60,
         process_started: Some(now - 3600),
-        process_exe: Some("solidcraft.exe".into()),
+        process_exe: Some("cryolite3d.exe".into()),
         ..Lock::mine(now)
     }
 }
@@ -45,9 +45,9 @@ fn the_payload_round_trips_with_the_process_identity() {
     let text = String::from_utf8(bytes).unwrap();
     assert!(text.contains("\"process_exe\""), "{text}");
 
-    let full = Lock { process_started: Some(1_700_000_000), process_exe: Some("solidcraft.exe".into()), ..mine.clone() };
+    let full = Lock { process_started: Some(1_700_000_000), process_exe: Some("cryolite3d.exe".into()), ..mine.clone() };
     let again: Lock = serde_json::from_slice(&serde_json::to_vec(&full).unwrap()).unwrap();
-    assert_eq!((again.process_started, again.process_exe.as_deref()), (Some(1_700_000_000), Some("solidcraft.exe")));
+    assert_eq!((again.process_started, again.process_exe.as_deref()), (Some(1_700_000_000), Some("cryolite3d.exe")));
 
     // What is unknown is left out, so such a lock reads as the older versions wrote it.
     let bare = Lock { process_started: None, process_exe: None, ..mine };
@@ -65,8 +65,8 @@ fn a_lock_written_by_an_older_version_still_reads_and_is_judged_by_its_pid() {
     assert_eq!(old.status_by(now, |_| running(Some(5_000_000), Some("other.exe"))), LockStatus::Live);
     assert_eq!(old.status_by(now, |_| ProcessState::Gone), LockStatus::Stale(StaleReason::DeadProcess));
     // A field it does not carry is not compared, whichever of the two it lacks.
-    let exe_only = Lock { process_exe: Some("solidcraft.exe".into()), ..old.clone() };
-    assert_eq!(exe_only.status_by(now, |_| running(Some(now - 10), Some("SolidCraft.EXE"))), LockStatus::Live);
+    let exe_only = Lock { process_exe: Some("cryolite3d.exe".into()), ..old.clone() };
+    assert_eq!(exe_only.status_by(now, |_| running(Some(now - 10), Some("Cryolite3D.EXE"))), LockStatus::Live);
     assert_eq!(exe_only.status_by(now, |_| running(None, Some("other.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
     assert_eq!(exe_only.status_by(now, |_| running(Some(now - 10), Some("other.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
     let start_only = Lock { process_started: Some(now - 3600), ..old };
@@ -81,19 +81,19 @@ fn a_lock_is_live_dead_recycled_expired_or_unknown() {
     let lock = theirs(now);
 
     // Live: the same process still runs (start times within a few seconds are one start).
-    assert_eq!(lock.status_by(now, |_| running(Some(now - 3600), Some("solidcraft.exe"))), LockStatus::Live);
-    assert_eq!(lock.status_by(now, |_| running(Some(now - 3597), Some("solidcraft.exe"))), LockStatus::Live);
+    assert_eq!(lock.status_by(now, |_| running(Some(now - 3600), Some("cryolite3d.exe"))), LockStatus::Live);
+    assert_eq!(lock.status_by(now, |_| running(Some(now - 3597), Some("cryolite3d.exe"))), LockStatus::Live);
     // A clock step moved the start time by more than the slack, but the process started before
     // the lock's last refresh, so it is the one that wrote it; its name is not looked at.
-    assert_eq!(lock.status_by(now, |_| running(Some(now - 3000), Some("solidcraft.exe"))), LockStatus::Live);
+    assert_eq!(lock.status_by(now, |_| running(Some(now - 3000), Some("cryolite3d.exe"))), LockStatus::Live);
     assert_eq!(lock.status_by(now, |_| running(Some(now - 3000), Some("notepad.exe"))), LockStatus::Live);
     // Dead: nothing runs under the pid.
     assert_eq!(lock.status_by(now, |_| ProcessState::Gone), LockStatus::Stale(StaleReason::DeadProcess));
     // Recycled: something runs under the pid that started after the lock's last refresh, or,
     // with no start time to compare, is another program.
-    assert_eq!(lock.status_by(now, |_| running(Some(now - 10), Some("solidcraft.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
+    assert_eq!(lock.status_by(now, |_| running(Some(now - 10), Some("cryolite3d.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
     assert_eq!(lock.status_by(now, |_| running(None, Some("notepad.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
-    assert_eq!(lock.status_by(now, |_| running(None, Some("solidcraft.exe"))), LockStatus::Live);
+    assert_eq!(lock.status_by(now, |_| running(None, Some("cryolite3d.exe"))), LockStatus::Live);
     // Expired: not refreshed for too long, or dated far ahead.
     let expired = Lock { refreshed: now - STALE_SECS - 1, ..lock.clone() };
     assert_eq!(expired.status_by(now, |_| ProcessState::Gone), LockStatus::Stale(StaleReason::Expired));
@@ -103,11 +103,11 @@ fn a_lock_is_live_dead_recycled_expired_or_unknown() {
     // Late, but the very process that wrote it still runs (a laptop that was asleep): live. It
     // must be positively identified; a lock with no identity, or another process, stays expired.
     let late = |lock: &Lock, state: ProcessState| lock.status_by(now, |_| state);
-    assert_eq!(late(&expired, running(Some(now - 3600), Some("solidcraft.exe"))), LockStatus::Live);
-    assert_eq!(late(&expired, running(None, Some("solidcraft.exe"))), LockStatus::Live);
-    assert_eq!(late(&expired, running(Some(now - 10), Some("solidcraft.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
+    assert_eq!(late(&expired, running(Some(now - 3600), Some("cryolite3d.exe"))), LockStatus::Live);
+    assert_eq!(late(&expired, running(None, Some("cryolite3d.exe"))), LockStatus::Live);
+    assert_eq!(late(&expired, running(Some(now - 10), Some("cryolite3d.exe"))), LockStatus::Stale(StaleReason::RecycledPid));
     let unidentified = Lock { process_started: None, process_exe: None, ..expired.clone() };
-    assert_eq!(late(&unidentified, running(Some(now - 3600), Some("solidcraft.exe"))), LockStatus::Stale(StaleReason::Expired));
+    assert_eq!(late(&unidentified, running(Some(now - 3600), Some("cryolite3d.exe"))), LockStatus::Stale(StaleReason::Expired));
     assert_eq!(late(&unidentified, running(None, None)), LockStatus::Stale(StaleReason::Expired));
     // Unknown: another computer or user (never looked up), or a lookup that can't tell.
     assert_eq!(Lock { host: "WORKSHOP-PC".into(), ..lock.clone() }.status_by(now, never), LockStatus::Unknown);
@@ -134,7 +134,7 @@ fn the_real_process_lookup_tells_a_running_process_from_a_missing_one() {
 
 #[test]
 fn program_names_compare_by_their_first_fifteen_characters_ignoring_case() {
-    assert!(same_exe("SolidCraft.exe", "solidcraft.EXE"));
+    assert!(same_exe("Cryolite3D.exe", "solidcraft.EXE"));
     assert!(same_exe("solidcraft-desktop", "solidcraft-desk"));
     assert!(!same_exe("solidcraft", "notepad"));
 }

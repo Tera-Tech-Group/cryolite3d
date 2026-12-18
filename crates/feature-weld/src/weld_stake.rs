@@ -3,7 +3,7 @@
 //! path is drawn on the skin's outer face, a line or a path of lines and arcs as a seam's
 //! ([`crate::weld_seam`]); where it sits, snapped onto the web's middle, is a [`stake_site`].
 //!
-//! SolidCraft's own, as the spot, the seam and the fusion weld are: every body comes from the
+//! Cryolite3D's own, as the spot, the seam and the fusion weld are: every body comes from the
 //! kernel interface; this module adds the weld's rules and sizes. The commands and their storage
 //! come with #15131.
 //!

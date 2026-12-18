@@ -1,10 +1,10 @@
-//! Open CASCADE (OCCT)'s adapter to SolidCraft's kernel interface: an opt-in experiment that
+//! Open CASCADE (OCCT)'s adapter to Cryolite3D's kernel interface: an opt-in experiment that
 //! shows the interface fits a second kernel (`docs/kernel-support.md`). Only builds with the
 //! `backend-occt` feature have it, and no build we ship turns that on.
 //!
 //! OCCT is LGPL-2.1 with the Open CASCADE exception. It lives in its own shared library, the
 //! `occt_capi` module (`vendor/occt-capi`), which this build links dynamically and which can be
-//! rebuilt and swapped on its own; no OCCT header or code is in SolidCraft's crates.
+//! rebuilt and swapped on its own; no OCCT header or code is in Cryolite3D's crates.
 //!
 //! What it takes: the primitives (box, cylinder, sphere, torus), straight extrusions and
 //! revolutions of sketch profiles, booleans and constant-radius fillets with mitred turns.
@@ -178,7 +178,7 @@ impl Backend for Occt {
 
     fn import(&self, record: &Brep) -> Result<Shape, BackendError> {
         let body = Body::from_record(record.clone()).map_err(|e| exchange("the record", e))?;
-        let text = crate::step_export(&[&body], "SolidCraft").map_err(|e| exchange("solidcore's STEP writer", e))?;
+        let text = crate::step_export(&[&body], "Cryolite3D").map_err(|e| exchange("solidcore's STEP writer", e))?;
         Shape::from_step(&text).map_err(|e| exchange("OCCT's STEP reader", e))
     }
 

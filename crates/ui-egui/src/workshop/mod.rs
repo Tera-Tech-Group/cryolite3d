@@ -1,4 +1,4 @@
-//! Open in SolidCraft from the Workshop (workshop.solidcraft.io): the `solidcraft://workshop/…`
+//! Open in Cryolite3D from the Workshop (workshop.solidcraft.io): the `solidcraft://workshop/…`
 //! link a Workshop page hands the desktop app (docs/workshop-links.md).
 //!
 //! The link names an item only. The app looks it up in the Workshop's signed index, fetched

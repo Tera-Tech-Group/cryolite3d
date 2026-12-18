@@ -2,7 +2,7 @@
 //! moved a depth through the sheet, end to end again; and a closed profile moved the same way,
 //! which also joins the corner where it closes (a lip's band edge).
 //!
-//! Not upstream (SolidCraft's contour flange orientation, #6790, moved into the kernel,
+//! Not upstream (Cryolite3D's contour flange orientation, #6790, moved into the kernel,
 //! docs/layers.md §1).
 //!
 //! References: W. Tiller, E. G. Hanson, "Offsets of Two-Dimensional Profiles", IEEE Computer

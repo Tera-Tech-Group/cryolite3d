@@ -1,5 +1,5 @@
 //! MCP resource templates (`resources/templates/list`, `resources/read`) and autocompletion
-//! (`completion/complete`) over SolidCraft's active design, command catalog and bundled skills.
+//! (`completion/complete`) over Cryolite3D's active design, command catalog and bundled skills.
 
 use std::collections::BTreeSet;
 
@@ -41,19 +41,19 @@ pub(crate) fn templates() -> Vec<Value> {
         json!({
             "uriTemplate": COMMAND_TEMPLATE,
             "name": "Command",
-            "description": "Documentation and input/output JSON schemas for one SolidCraft engine command",
+            "description": "Documentation and input/output JSON schemas for one Cryolite3D engine command",
             "mimeType": "application/json",
         }),
         json!({
             "uriTemplate": SKILL_TEMPLATE,
             "name": "Skill document",
-            "description": "Bundled SolidCraft skill guide or reference document",
+            "description": "Bundled Cryolite3D skill guide or reference document",
             "mimeType": "text/markdown",
         }),
     ]
 }
 
-/// Read a URI matching one of SolidCraft's resource templates.
+/// Read a URI matching one of Cryolite3D's resource templates.
 /// Returns `None` when the URI does not match a template or names a missing target (`-32002`).
 pub(crate) fn read_template(backend: &mut dyn Backend, uri: &str) -> Option<Result<Contents, String>> {
     if let Some(raw_name) = uri.strip_prefix("solidcraft://body/") {

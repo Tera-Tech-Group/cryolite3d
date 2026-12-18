@@ -13,7 +13,7 @@
 //! The kinds of teeth, what a new part is, the finish of a straight-sided tooth's tip corners and
 //! the master spline are [`SplineForm`], [`SplineMake`], [`SplineCorner`] and [`SplineMaster`].
 //!
-//! Not upstream: SolidCraft's shaft spline planner, a kernel primitive because it computes geometry
+//! Not upstream: Cryolite3D's shaft spline planner, a kernel primitive because it computes geometry
 //! any client could use (docs/layers.md §1). No recursion. Inputs are hostile: every number is
 //! checked before it is used.
 

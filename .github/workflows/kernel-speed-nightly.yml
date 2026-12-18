@@ -17,9 +17,6 @@
 name: Kernel speed nightly
 
 on:
-  schedule:
-    # 02:47 EST, after the day's merges and away from CI's own nightly (06:17 UTC).
-    - cron: "47 7 * * *"
   workflow_dispatch:
     inputs:
       base_run:

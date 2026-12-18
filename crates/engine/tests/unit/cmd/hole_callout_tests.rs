@@ -1,4 +1,4 @@
-//! Hole callouts follow the model's Hole features (#7605). The parts are made with SolidCraft's
+//! Hole callouts follow the model's Hole features (#7605). The parts are made with Cryolite3D's
 //! own commands and checked against hand-worked values: a 100 x 60 x 40 bearing block with a
 //! 50 x 40 x 5 pocket, a Ø35 bore through from the pocket floor and Ø6.6 counterbored holes; a
 //! flange with 6 Ø9 holes at sketch points; an M8 tapped blind hole; plates moved, edited, in

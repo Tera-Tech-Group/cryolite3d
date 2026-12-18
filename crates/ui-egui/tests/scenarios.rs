@@ -19,8 +19,8 @@ fn run(name: &str) {
 
 include!(concat!(env!("OUT_DIR"), "/scenario_tests.rs"));
 
-/// A scenario file named by `SOLIDCRAFT_SCENARIO_FILE` (for trying one out):
-/// `SOLIDCRAFT_SCENARIO_FILE=x.json cargo test --test scenarios adhoc -- --ignored --nocapture`.
+/// A scenario file named by `CRYOLITE3D_SCENARIO_FILE` (for trying one out):
+/// `CRYOLITE3D_SCENARIO_FILE=x.json cargo test --test scenarios adhoc -- --ignored --nocapture`.
 #[test]
 #[ignore]
 fn adhoc() {

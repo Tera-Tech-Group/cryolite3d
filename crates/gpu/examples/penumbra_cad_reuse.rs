@@ -1,4 +1,4 @@
-//! End-to-end opaque layout reuse in a real SolidCraft command session.
+//! End-to-end opaque layout reuse in a real Cryolite3D command session.
 //! The last-result revision check is the same one as the Workspace UI, but
 //! no GUI or global default is changed or exercised by this example.
 use serde_json::{Value, json};

@@ -1246,7 +1246,7 @@ fn live_jobs_chain_the_samples_between_publications_without_changing_the_film() 
 #[ignore = "manual GPU measurement of live job batching"]
 fn live_job_total_time_probe() {
     let executor = executor().expect("probe requires an adapter");
-    let samples = std::env::var("SOLIDCRAFT_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(64);
+    let samples = std::env::var("CRYOLITE3D_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(64);
     let options = live_options(JobOptions { samples, max_depth: 3, seed: 3, ..Default::default() });
     for round in 0..3 {
         let mut task = Task::new(executor.context.clone(), sphere(white()), request(512), options, CancelToken::default()).unwrap();

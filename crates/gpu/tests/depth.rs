@@ -3,7 +3,7 @@
 //! a face (its edges, a thin label) draws over it at any angle, with a section shown or not, and a
 //! section's cap hides what lies behind it (#6328). Each check runs with the depth the
 //! device draws with (a 32-bit float buffer, reversed, where it has one) and with the 24-bit
-//! fallback. Skipped, with the reason printed, without a GPU adapter (`SOLIDCRAFT_REQUIRE_GPU=1`
+//! fallback. Skipped, with the reason printed, without a GPU adapter (`CRYOLITE3D_REQUIRE_GPU=1`
 //! makes that a failure).
 // Display only: drawing, colour and interaction maths that never reaches a design, so the
 // platform's libm is fine here (the workspace bans it elsewhere, #13866).
@@ -23,7 +23,7 @@ use solidcraft_viewport_gpu::GpuError;
 use solidcraft_viewport_gpu::capture::{self, Capturer};
 use std::sync::{Arc, OnceLock};
 
-/// The adapter policy the app's environment names (`SOLIDCRAFT_GPU`).
+/// The adapter policy the app's environment names (`CRYOLITE3D_GPU`).
 fn policy() -> solidcraft_viewport_gpu::select::Policy {
     solidcraft_gpu::env::policy().unwrap_or_else(|e| panic!("{e}"))
 }
@@ -31,7 +31,7 @@ fn policy() -> solidcraft_viewport_gpu::select::Policy {
 fn or_skip(c: Result<&'static Capturer, &'static GpuError>) -> Option<&'static Capturer> {
     match c {
         Ok(c) => Some(c),
-        Err(e @ GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("skipping: {e}");
             None
         }
@@ -295,7 +295,7 @@ fn the_device_draws_with_float_depth_where_it_has_it() {
     eprintln!("GPU: {}, depth {:?}", c.adapter_name(), c.depth_format());
     let float = c.depth_format() == wgpu::TextureFormat::Depth32FloatStencil8;
     assert_eq!(float, reversed(c));
-    if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_some() {
+    if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_some() {
         assert!(float, "a desktop GPU without Depth32FloatStencil8: {:?}", c.depth_format());
     }
 }

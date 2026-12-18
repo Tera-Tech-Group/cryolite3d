@@ -2162,7 +2162,7 @@ pub(crate) fn middle_double_click(app: &mut SolveApp, ui: &egui::Ui, rect: Rect,
             i.pointer.is_decidedly_dragging(),
         )
     });
-    // FreeCAD's Blender style re-centres the view on a quick middle click. SolidCraft's
+    // FreeCAD's Blender style re-centres the view on a quick middle click. Cryolite3D's
     // double-click preference stays in charge of Home/Fit, so only the opt-in arcball mode adds it.
     // A preset whose middle click already centres (CATIA, `middle_click_recentre`) keeps its own.
     let single = app.preferences.arcball_orbit && !crate::prefs::middle_click_centres(app) && middle && inside && !other && !dragging && !double;
@@ -3062,7 +3062,7 @@ fn arcball_ndc(rect: Rect, at: Pos2) -> (f64, f64) {
 
 /// Rotate the camera by the sheet's rotation from the previous pointer position to the current
 /// one. The maths is [`solidcraft_viewport::arcball`]; FreeCAD's `r.invert()` is the negative sign
-/// below, which also matches SolidCraft's view-axis orbit: dragging right turns the model right.
+/// below, which also matches Cryolite3D's view-axis orbit: dragging right turns the model right.
 fn arcball_camera_styled(app: &mut SolveApp, rect: Rect, dx: f64, dy: f64, current: Pos2, pivot: Option<Vec3>) {
     let (centre, scale) = arcball_centre(app, rect, pivot);
     let previous = current - vec2(dx as f32, dy as f32);
@@ -8321,7 +8321,7 @@ mod view_key_tests {
         assert!(right.dot(Vec3::X) > 0.999, "the sketch's +X points to the screen's right: right {right:?}");
     }
 
-    /// Holding Ctrl (or Shift) before middle-dragging into an unfocused SolidCraft window in
+    /// Holding Ctrl (or Shift) before middle-dragging into an unfocused Cryolite3D window in
     /// SolidWorks navigation must pan (or zoom) immediately rather than orbiting (#20352), both
     /// when modifiers arrive while hovering unfocused and when focus + modifiers arrive one frame
     /// after the press. Once focused, `nav_drag_keeps_mode` still locks the mode (#9557).

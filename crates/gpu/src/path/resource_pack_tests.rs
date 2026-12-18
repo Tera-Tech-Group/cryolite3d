@@ -8,7 +8,7 @@ use solidcraft_render::job::{JobId, Phase};
 fn all_authored_surfaces_and_native_studios_render_from_saved_exact_bindings() {
     let Some(executor) = executor() else { return };
     let host = ImageHost::with_executor(Arc::new(executor)).unwrap();
-    let output = std::env::var_os("SOLIDCRAFT_RESOURCE_EVIDENCE_DIR").map(std::path::PathBuf::from);
+    let output = std::env::var_os("CRYOLITE3D_RESOURCE_EVIDENCE_DIR").map(std::path::PathBuf::from);
     if let Some(folder) = &output {
         assert!(folder.is_absolute() && !folder.exists(), "fresh evidence directory required");
         std::fs::create_dir_all(folder).unwrap();

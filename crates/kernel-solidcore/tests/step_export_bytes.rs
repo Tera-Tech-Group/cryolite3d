@@ -1,4 +1,4 @@
-//! SolidCraft's STEP export, byte for byte, and its round trip.
+//! Cryolite3D's STEP export, byte for byte, and its round trip.
 //!
 //! Every STEP file in the repository's STEP fixtures (`tests/step-conformance`,
 //! `tests/step-regressions`, the import kernel cases and solidcore-step's fixtures) is read
@@ -98,7 +98,7 @@ const NO_READ_BACK: &[&str] = &[];
 /// tolerance after the pcurves of its four raised edges are fitted to the wider zone.
 /// `stepped_tapered_hole.step` is new (solidcore#3253): a block whose stepped, tapered hole has
 /// whole-turn cone faces that close on their seams beside a quarter line.
-/// `bent_strip_micrometre_cuts.step` is new (#22579): SolidCraft's export of a bent strip with two
+/// `bent_strip_micrometre_cuts.step` is new (#22579): Cryolite3D's export of a bent strip with two
 /// cuts, which the reader reads finer than the file states.
 /// `cone-wall-side-edge-bulging-into-its-gap.step` (#25655) and
 /// `cone-wall-starting-at-a-vertex-coarse-tolerance.step` (#25698) are new: a drafted cone wall

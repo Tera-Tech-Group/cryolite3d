@@ -1,9 +1,9 @@
-//! SolidCraft's one boundary to cadmpeg, the codec library that reads the CAD formats SolidCraft
+//! Cryolite3D's one boundary to cadmpeg, the codec library that reads the CAD formats Cryolite3D
 //! does not own (RFC 0021, `docs/rfcs/0021-cadmpeg-boundary.md`): FreeCAD, Rhino, OpenUSD and IGES.
 //!
 //! [`import`] decodes a file with cadmpeg's registry, reads its neutral model's bodies into B-rep
 //! records (through `solidcore-cadir`) and maps its product structure, colours and hidden layers
-//! onto SolidCraft's own types: an [`Imported`], which also holds a FreeCAD file's design history
+//! onto Cryolite3D's own types: an [`Imported`], which also holds a FreeCAD file's design history
 //! and an OpenUSD file's meshes when asked for. No cadmpeg type is in this API, so a caller
 //! never depends on cadmpeg's types, and removing cadmpeg means removing this crate. STEP is not
 //! one of its formats: `solidcore-step` reads and writes it.
@@ -48,7 +48,7 @@ pub const DEFAULT_MAX_BYTES: u64 = 512 << 20;
 type Mat4 = [[f64; 4]; 4];
 
 /// A FreeCAD file's design history in wire form (cadmpeg's CADIR 11 design layer): what
-/// `crates/io` rebuilds as SolidCraft features.
+/// `crates/io` rebuilds as Cryolite3D features.
 #[derive(Clone, Debug)]
 pub struct DesignHistory {
     /// The features, in history order: the order of the design's containers (a PartDesign body's
@@ -320,7 +320,7 @@ fn read_bodies(bytes: &[u8], format: Format, options: &ImportOptions, name: &str
     // shades it; IGES's and OpenUSD's colours are how the part looks. Where OpenUSD gives a
     // B-rep a mesh to show it with, a B-rep that cannot be read comes in as that mesh.
     let (colours, shown) = (matches!(format, Format::Iges | Format::Usd), format == Format::Usd);
-    // The program that wrote the file, named as SolidCraft's own readers name it.
+    // The program that wrote the file, named as Cryolite3D's own readers name it.
     let (records, warnings, refused) = records::records_of(
         name,
         format.codec(),

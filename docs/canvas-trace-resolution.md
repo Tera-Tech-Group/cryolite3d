@@ -74,7 +74,7 @@ duplicate data. They do not automatically solve memory peaks. Cache lifetime,
 compact storage and allocation reuse need separate design and testing. No such
 rewrite is part of this extraction.
 
-The [shared contribution discussion](https://github.com/tangency-labs/solidcraft/discussions/24670)
+The [shared contribution discussion](https://github.com/Tera-Tech-Group/cryolite3d/discussions/24670)
 records the complete candidate, historical evidence and outstanding decisions.
 PR-specific results must identify the tested commit and distinguish executed checks
 from pending native, Linux/macOS, browser, cancellation and format/image coverage.

@@ -35,7 +35,7 @@ macro_rules! design_preferences {
             /// a ruler held to the 100 mm bar in Preferences.
             drawing_calibration: f32 = 1.0, PAGE_DESIGN, accept(0.5..=2.0) => slider("ui.sheet_page.calibration", 0.5..=2.0, 0.005, |v| format!("{v:.3}×"), "prefs:drawing_calibration");
             /// Your colour for a drawing's centre lines, or `None` for the theme's (a theme file's
-            /// `paper_lines`, else SolidCraft's red), on screen and in exports (#18991,
+            /// `paper_lines`, else Cryolite3D's red), on screen and in exports (#18991,
             /// `crate::drawing_sheet_page::line_colours`).
             drawing_centre_line_colour: Option<[u8; 3]> = None, PAGE_DESIGN;
             /// Your colour for a drawing's dimension, extension and leader lines, or `None` for the theme's.
@@ -81,7 +81,7 @@ macro_rules! design_preferences {
             forms_surface_partition:bool = true, PAGE_DESIGN => check_tr("prefs.forms_surface_partition");
             /// GLB export writes each component occurrence as a named node holding its part's bodies, so a
             /// viewer can move each part on its own (#5296). Off: every body under the root in world
-            /// coordinates, named as the model names it, as SolidCraft 0.40 wrote it.
+            /// coordinates, named as the model names it, as Cryolite3D 0.40 wrote it.
             glb_export_hierarchy: bool = true, PAGE_DESIGN => check_id_help("ui.glb_export_hierarchy", "ui.glb_export_hierarchy_help");
             /// A STEP part SMLib's check fails is healed of its tolerance-scale defects (edges shorter
             /// than their tolerance, slivers between coincident edges, curve pieces of no length) in the

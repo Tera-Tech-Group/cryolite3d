@@ -4,7 +4,7 @@
 //! Flanged butt and flanged corner joints are edge welds too (Q170; AWS A2.4 gives them the edge
 //! weld symbol): the cap sits on the flange tips, the same build.
 //!
-//! SolidCraft's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
+//! Cryolite3D's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
 //! this module adds the weld's rules and sizes. The `weld.edge` command and its storage come with
 //! #15131.
 //!

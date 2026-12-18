@@ -1603,14 +1603,14 @@ impl BarResults {
     }
 }
 
-/// The History Play control's names: SolidCraft's commands that play and stop History, and
+/// The History Play control's names: Cryolite3D's commands that play and stop History, and
 /// "Play from the start" while Play starts over (#10798).
 pub(crate) fn play_labels(app: &SolveApp) -> crate::ui_kit::PlayLabels<'static> {
     let play = if play_starts_over(app) { tr!("ui.history_play_from_start") } else { tr!("cmd.timeline_play") };
     crate::ui_kit::PlayLabels { play, stop: tr!("cmd.timeline_stop") }
 }
 
-/// The bar as SolidCraft describes it; the strip sets the marker's slot and the step count.
+/// The bar as Cryolite3D describes it; the strip sets the marker's slot and the step count.
 fn bar(app: &SolveApp, floating: bool) -> history_bar::Bar<'static> {
     let t = Tokens::get();
     history_bar::Bar {
@@ -1747,7 +1747,7 @@ fn click_feature(app: &mut SolveApp, order: &[u64], id: u64, modifiers: egui::Mo
     }
 }
 
-/// SolidCraft's entries of the bar: its features, and its folded runs, folders, joints and trays.
+/// Cryolite3D's entries of the bar: its features, and its folded runs, folders, joints and trays.
 struct BarSteps<'a> {
     app: &'a mut SolveApp,
     history: &'a crate::timeline_fold::History,

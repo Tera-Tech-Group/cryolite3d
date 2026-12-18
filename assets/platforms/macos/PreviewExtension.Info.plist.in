@@ -7,13 +7,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>SolidCraft Preview</string>
+  <string>Cryolite3D Preview</string>
   <key>CFBundleName</key>
-  <string>SolidCraft Preview</string>
+  <string>Cryolite3D Preview</string>
   <key>CFBundleExecutable</key>
   <string>solidcraft-preview-extension</string>
   <key>CFBundleIdentifier</key>
-  <string>io.tangencylabs.solidcraft.preview</string>
+  <string>studio.norite.cryolite3d.preview</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -35,7 +35,7 @@
     <key>NSExtensionAttributes</key>
     <dict>
       <key>QLSupportedContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.design</string><string>io.tangencylabs.solidcraft.part</string><string>io.tangencylabs.solidcraft.assembly</string></array>
+      <array><string>studio.norite.cryolite3d.design</string><string>studio.norite.cryolite3d.part</string><string>studio.norite.cryolite3d.assembly</string></array>
       <!-- A view-controller preview (the model turns with the pointer), not a data-based one. -->
       <key>QLIsDataBasedPreview</key>
       <false/>

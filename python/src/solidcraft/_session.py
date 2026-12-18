@@ -1,4 +1,4 @@
-"""A SolidCraft session: every MCP tool as a method, every command under ``cmd``, and a report
+"""A Cryolite3D session: every MCP tool as a method, every command under ``cmd``, and a report
 of what changed."""
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ try:
     from ._generated.commands import INDEX, Commands
     from ._generated.tools import Tools
 except ImportError as e:  # pragma: no cover - a source checkout before `cargo xtask python`
-    raise ImportError("solidcraft's generated bindings are missing: run `cargo xtask python` in the SolidCraft checkout") from e
+    raise ImportError("solidcraft's generated bindings are missing: run `cargo xtask python` in the Cryolite3D checkout") from e
 
 
 class Session(Tools):
@@ -39,7 +39,7 @@ class Session(Tools):
         self.server_version: str = getattr(transport, "server_version", "")
         if self.server_version and VERSION and self.server_version != VERSION:
             print(
-                f"solidcraft: the bindings are for SolidCraft {VERSION}, the server is {self.server_version}; "
+                f"solidcraft: the bindings are for Cryolite3D {VERSION}, the server is {self.server_version}; "
                 "a command that changed may refuse its arguments",
                 file=sys.stderr,
             )
@@ -110,9 +110,9 @@ class Session(Tools):
         if self._closed or self._start is None:
             return
         try:
-            print("\n[SolidCraft] " + _summary(self._start, self._snapshot()).replace("\n", "\n[SolidCraft] "))
+            print("\n[Cryolite3D] " + _summary(self._start, self._snapshot()).replace("\n", "\n[Cryolite3D] "))
         except Exception as e:  # noqa: BLE001 - never hide the script's own output
-            print(f"[SolidCraft] could not report changes: {e}")
+            print(f"[Cryolite3D] could not report changes: {e}")
 
     # -- lifetime -------------------------------------------------------------------------
 
@@ -183,7 +183,7 @@ def find(word: str = "", limit: int = 20, width: int = 300) -> str:
 
 
 def headless(design: str | None = None, allow_paths: Sequence[str] = (), report: bool = False, cli: str | None = None, extra_args: Sequence[str] = ()) -> Session:
-    """A session on its own headless SolidCraft (closed with the session)."""
+    """A session on its own headless Cryolite3D (closed with the session)."""
     args = ["--headless"]
     if design:
         args += ["--in", design]
@@ -200,7 +200,7 @@ def connect(
     allow_paths: Sequence[str] = (),
     extra_args: Sequence[str] = (),
 ) -> Session:
-    """A session on a running SolidCraft window (its control channel at ``address``).
+    """A session on a running Cryolite3D window (its control channel at ``address``).
     ``allow_paths`` are folders the script may open designs from and save into."""
     args = ["--connect", address] + (["--token", token] if token else [])
     for p in allow_paths:
@@ -210,12 +210,12 @@ def connect(
 
 def session(report: bool | None = None) -> Session:
     """The session daemon's design when one runs (``solidcraft-session serve``), else a headless
-    one. ``report`` (default: ``$SOLIDCRAFT_REPORT``, on with a daemon) prints what changed when
+    one. ``report`` (default: ``$CRYOLITE3D_REPORT``, on with a daemon) prints what changed when
     the script ends."""
     from ._daemon import Remote, daemon_running
 
     if report is None:
-        env = os.environ.get("SOLIDCRAFT_REPORT")
+        env = os.environ.get("CRYOLITE3D_REPORT")
         report = env.strip().lower() in ("1", "true", "yes", "on") if env is not None else None
     if daemon_running():
         s = Session(Remote(), report=True if report is None else report, owns=False)

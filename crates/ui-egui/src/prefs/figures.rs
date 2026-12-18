@@ -1,4 +1,4 @@
-//! SolidCraft's own Preferences specimens: figures drawn from SolidCraft's content (the autosave
+//! Cryolite3D's own Preferences specimens: figures drawn from Cryolite3D's content (the autosave
 //! interval, the agent pointer) with the kit's painters, and the Appearance page's, which are the
 //! kit's ([`ui_kit::prefs_appearance_figures`]). Every colour and metric comes from tokens.
 use crate::ui_kit::{self, BackingTooltipExt as _, dimension};

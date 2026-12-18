@@ -114,7 +114,7 @@ fn checked_creation<T>(device: &wgpu::Device, create: impl FnOnce() -> Result<T>
 }
 
 /// Open and validate a native device before advertising the executor. Failure leaves the
-/// caller's CPU host usable. Respects SOLIDCRAFT_GPU, including the software adapter policy.
+/// caller's CPU host usable. Respects CRYOLITE3D_GPU, including the software adapter policy.
 pub fn host() -> Result<ImageHost> {
     let (adapter, device, queue) = open_headless()?;
     log::info!("gpu-path adapter: {} ({:?})", adapter.get_info().name, adapter.get_info().device_type);
@@ -124,7 +124,7 @@ pub fn host() -> Result<ImageHost> {
 
 /// Open an independent job device on the viewport's selected adapter. In particular,
 /// software fallback and safe mode must not rediscover a failing hardware driver.
-/// An explicit incompatible SOLIDCRAFT_GPU policy leaves this executor unavailable.
+/// An explicit incompatible CRYOLITE3D_GPU policy leaves this executor unavailable.
 /// The path tracer runs on Vulkan, or Metal on macOS. On Windows it must keep the viewport's
 /// backend: opening Vulkan drivers that startup avoided can crash inside native driver code.
 /// Elsewhere a viewport on another backend is reopened on the same GPU through one of them.
@@ -135,14 +135,14 @@ pub fn host_on_adapter(adapter: &wgpu::Adapter) -> Result<ImageHost> {
     if !viewport_path_backends(info.backend, cfg!(target_os = "windows")).intersects(solidcraft_viewport_gpu::select::path_backends()) {
         if cfg!(target_os = "windows") {
             return Err(gpu(format!(
-                "GPU path tracing needs a Vulkan session on Windows; the window uses {:?}. Select Vulkan in Preferences > Graphics > Graphics API and restart SolidCraft, or select a CPU image method",
+                "GPU path tracing needs a Vulkan session on Windows; the window uses {:?}. Select Vulkan in Preferences > Graphics > Graphics API and restart Cryolite3D, or select a CPU image method",
                 info.backend
             )));
         }
         return Err(gpu(format!("{VULKAN_ONLY}; the viewport uses {:?}", info.backend)));
     }
     if !policy.admits(solidcraft_viewport_gpu::select::tier_of(info.device_type)) {
-        return Err(gpu(format!("viewport adapter does not satisfy SOLIDCRAFT_GPU={}", policy.name())));
+        return Err(gpu(format!("viewport adapter does not satisfy CRYOLITE3D_GPU={}", policy.name())));
     }
     if !matches!(info.backend, wgpu::Backend::Vulkan | wgpu::Backend::Metal) {
         let (picked, _) = solidcraft_viewport_gpu::select::pick_path(policy, |i| i.vendor == info.vendor && i.device == info.device)
@@ -197,7 +197,7 @@ fn open_device(adapter: &wgpu::Adapter) -> Result<(wgpu::Device, wgpu::Queue)> {
 fn open_headless() -> Result<(wgpu::Adapter, wgpu::Device, wgpu::Queue)> {
     let policy = crate::env::policy().map_err(gpu)?;
     let (adapter, _) = solidcraft_viewport_gpu::select::pick_path(policy, |_| true)
-        .ok_or_else(|| gpu(format!("{VULKAN_ONLY}; no Vulkan or Metal adapter satisfies SOLIDCRAFT_GPU={}", policy.name())))?;
+        .ok_or_else(|| gpu(format!("{VULKAN_ONLY}; no Vulkan or Metal adapter satisfies CRYOLITE3D_GPU={}", policy.name())))?;
     let (device, queue) = open_device(&adapter)?;
     Ok((adapter, device, queue))
 }

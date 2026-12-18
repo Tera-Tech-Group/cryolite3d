@@ -1,4 +1,4 @@
-//! Capability `themes@0.1`: a plugin adds colour themes to SolidCraft's theme picker. Each theme is
+//! Capability `themes@0.1`: a plugin adds colour themes to Cryolite3D's theme picker. Each theme is
 //! a `solidcraft-theme/1` file in the plugin's folder, the format an imported theme uses, so the
 //! host reads it with its own reader and lists it after the built-in themes.
 //!

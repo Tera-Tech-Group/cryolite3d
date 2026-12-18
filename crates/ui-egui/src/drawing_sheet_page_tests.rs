@@ -4918,7 +4918,7 @@ fn a_sheet_colours_its_lines_unless_it_is_one_ink() {
 }
 
 /// A sheet's line colours (#18991): yours where you chose one, else the theme file's, else
-/// SolidCraft's ([`SheetLines`]); a one-ink sheet stays one ink whatever you chose.
+/// Cryolite3D's ([`SheetLines`]); a one-ink sheet stays one ink whatever you chose.
 #[test]
 fn your_line_colour_comes_before_the_themes_and_ours() {
     let rgb = |[r, g, b]: [u8; 3]| Color32::from_rgb(r, g, b);

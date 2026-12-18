@@ -10,8 +10,8 @@ version = "0.67.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.98"
-authors = ["SolidCraft contributors"]
-repository = "https://github.com/bherbruck/solidcraft"
+authors = ["Norite", "SolidCraft contributors"]
+repository = "https://github.com/Tera-Tech-Group/cryolite3d"
 
 [workspace.dependencies]
 robust = "1.2"
@@ -125,7 +125,7 @@ solidcore-nurbs = { path = "solidcore/crates/solidcore-nurbs" }
 # Geometry as data (solidcore's layers §1, "Record"): the B-rep record, its structural validation
 # and the native body file. Vendored with solidcore, in the same subtree.
 solidcore-record = { path = "solidcore/crates/solidcore-record" }
-# The modelling layer (solidcore's layers §1, "Ops"): the record-level calls SolidCraft makes into the
+# The modelling layer (solidcore's layers §1, "Ops"): the record-level calls Cryolite3D makes into the
 # kernel, converting through solidcore-convert.
 solidcore-ops = { path = "solidcore/crates/solidcore-ops" }
 # Records to kernel bodies and back (solidcore's layers §1, "Convert"): stage A, the feature crates' converters name it.
@@ -134,9 +134,9 @@ solidcore-convert = { path = "solidcore/crates/solidcore-convert" }
 solidcore-step = { path = "solidcore/crates/solidcore-step" }
 # CADIR (cadmpeg's neutral CAD model) read into B-rep records, as the STEP reader assembles them.
 solidcore-cadir = { path = "solidcore/crates/solidcore-cadir" }
-# Geometry made drawable (solidcore's layers §3): the one mesher, SolidCraft's, moved into the
+# Geometry made drawable (solidcore's layers §3): the one mesher, Cryolite3D's, moved into the
 # subtree (RFC 0003, item 1.1), with the display mesh and its levels of detail, the types
-# SolidCraft's meshes are. Vendored with solidcore, in the same subtree.
+# Cryolite3D's meshes are. Vendored with solidcore, in the same subtree.
 solidcore-tess = { path = "solidcore/crates/solidcore-tess" }
 # Threads that a call waits for, shared out the one way (std threads, the browser's worker pool, or none).
 solidcore-par = { path = "solidcore/crates/solidcore-par" }
@@ -461,9 +461,9 @@ opt-level = 3
 [profile.web-release.package.emath]
 opt-level = 3
 
-# Vendored crates with SolidCraft fixes (see vendor/README.md and ATTRIBUTION.md).
+# Vendored crates with Cryolite3D fixes (see vendor/README.md and ATTRIBUTION.md).
 [patch.crates-io]
-# egui 0.37.0, vendored with `git subtree` so SolidCraft can carry its own changes (vendor/README.md).
+# egui 0.37.0, vendored with `git subtree` so Cryolite3D can carry its own changes (vendor/README.md).
 # egui-wgpu keeps OpenGL pipelines, resolve textures and CAD callbacks at the same safe sample count.
 ecolor = { path = "vendor/egui/crates/ecolor" }
 eframe = { path = "vendor/egui/crates/eframe" }

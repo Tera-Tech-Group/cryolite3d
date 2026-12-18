@@ -22,7 +22,7 @@ pub use script::RefusalKind;
 pub enum GeneratorError {
     /// The package is malformed.
     Package(String),
-    /// The package needs a newer SolidCraft.
+    /// The package needs a newer Cryolite3D.
     NeedsNewer { needs: String, have: String },
     /// A bound was exceeded.
     Limit { what: &'static str, limit: usize },
@@ -34,7 +34,7 @@ impl std::fmt::Display for GeneratorError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             GeneratorError::Package(m) => write!(f, "generator package: {m}"),
-            GeneratorError::NeedsNewer { needs, have } => write!(f, "this generator needs SolidCraft {needs} or newer (this is {have})"),
+            GeneratorError::NeedsNewer { needs, have } => write!(f, "this generator needs Cryolite3D {needs} or newer (this is {have})"),
             GeneratorError::Limit { what, limit } => write!(f, "generator limit: more than {limit} {what}"),
             GeneratorError::Script(e) => write!(f, "{e}"),
         }

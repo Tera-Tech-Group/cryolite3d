@@ -86,7 +86,7 @@ pub enum KernelError {
     Datum(DatumRefusal),
     /// An operation the route sends to another kernel (`kernel`) that it did not make (`why`:
     /// it does not take it, failed, or an operand is not its body), refused because the run
-    /// asks for no fallback to solidcore (`SOLIDCRAFT_KERNEL_FALLBACK=refuse`, a measurement).
+    /// asks for no fallback to solidcore (`CRYOLITE3D_KERNEL_FALLBACK=refuse`, a measurement).
     #[error("the operation failed: {op}: the kernel {kernel} {why}, and this run takes no fallback to solidcore")]
     Refused { op: String, kernel: String, why: String },
 }

@@ -10,7 +10,7 @@
 //! `(-y, s cos α)`, and its flat is the kernel's. A plane's chart in its own orthonormal
 //! coordinates is the identity, so a planar panel's region is its flat as drawn.
 //!
-//! Not upstream (SolidCraft's sheet development, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion.
 

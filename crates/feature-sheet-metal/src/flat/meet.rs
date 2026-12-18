@@ -4,7 +4,7 @@
 //! share run. An application refuses a tongue whose flat does not lie clear in its hole from
 //! these; the pieces' common part comes from its planar booleans.
 //!
-//! Not upstream (SolidCraft's tongue check, `crates/doc`'s `refuse_overlaps` and `meeting`, moved
+//! Not upstream (Cryolite3D's tongue check, `crates/doc`'s `refuse_overlaps` and `meeting`, moved
 //! into the kernel so the layers above compute no geometry, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion. [`shared_edge_ways`] reads each pair

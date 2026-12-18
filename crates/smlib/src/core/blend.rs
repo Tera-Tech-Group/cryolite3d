@@ -7,7 +7,7 @@
 //! ([`solidcore_ops::pick`]); the blend itself, its corners, the overflow that goes first and the
 //! refusals are ops' ([`solidcore_ops::blend_with`], [`solidcore_ops::chamfer_sides_facing`],
 //! [`solidcore_ops::fillet_variable_from`]). What stays here is what the entry points check of
-//! their own arguments, and ops' refusals as SolidCraft's errors ([`refused`]).
+//! their own arguments, and ops' refusals as Cryolite3D's errors ([`refused`]).
 //!
 //! The blend executive splits variable-radius faces at corners in their law. An unported kernel
 //! operation maps to [`Error::Unsupported`].
@@ -133,7 +133,7 @@ fn take_input_checked(body: &Body) -> bool {
 /// Runs `f`, a step of the entry point `call` on solidcore-ops, for `body`, the entry point's
 /// input ([`super::call::ops_as`]: the session's fixes, the stop token, the profiler span, the
 /// call running now, and `body` left in the dump folder should it fail), its refusal as
-/// SolidCraft's error ([`blend_refused`]).
+/// Cryolite3D's error ([`blend_refused`]).
 fn ops<T>(call: &'static str, body: &Body, f: impl FnOnce() -> solidcore_ops::Result<T>) -> Result<T> {
     super::call::ops_as(call, &[("brep", body)], blend_refused, f)
 }
@@ -156,7 +156,7 @@ fn failed(call: &'static str, body: &Body, e: Error) -> Error {
     e
 }
 
-/// A refusal of a solidcore-ops blend as SolidCraft's error: the refusals SolidCraft words itself
+/// A refusal of a solidcore-ops blend as Cryolite3D's error: the refusals Cryolite3D words itself
 /// by their fields as they are (a blend too large with the largest size that builds, a setback
 /// too short, a swept turn not built, a corner no blend handles), the kernel's statuses as the
 /// status, the blend refusals and failures ops types carried as they are ([`Error::Refused`]),
@@ -851,7 +851,7 @@ mod tests {
         assert!(matches!(status(surface(SurfaceFailure::OffSurface("the point is off the surface"))), Error::Status(1021)));
     }
 
-    /// SMLib's rejection of its input reaches SolidCraft with solidcore's reason, not as the bare
+    /// SMLib's rejection of its input reaches Cryolite3D with solidcore's reason, not as the bare
     /// `SM_ERR_INVALID_INPUT` (#18570: an Offset Face that the enclosure check rejected; #18568: a
     /// shell whose input had a loop gap), and so does solidcore-ops' typed refusal of its input.
     #[test]
@@ -883,7 +883,7 @@ mod tests {
         assert!(!matches!(status(folds), Error::Status(_)));
     }
 
-    /// An offset's refusal that stands for no status reaches SolidCraft as ops' typed refusal
+    /// An offset's refusal that stands for no status reaches Cryolite3D as ops' typed refusal
     /// ([`Error::Refused`]), its reason and sizes as data, not as solidcore's text (#15032); the
     /// refusals with kinds of their own keep their errors.
     #[test]

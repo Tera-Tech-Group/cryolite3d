@@ -1,6 +1,6 @@
 //! Exact line/arc stock paths: terminal tangents, traversal, section frames and bend clearance.
 //!
-//! Moved from SolidCraft's frame-member evaluator. The sweep itself remains the kernel's sweep
+//! Moved from Cryolite3D's frame-member evaluator. The sweep itself remains the kernel's sweep
 //! along segments; this module prepares its exact inputs.
 //! Frames follow Bishop's parallel transport: constant on a line, Rodrigues rotation on an
 //! arc, carrying the previous span's frame into the next (docs/procedural-sweep.md §3.2).

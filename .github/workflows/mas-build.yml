@@ -1,4 +1,4 @@
-# The Mac App Store build (issue #26091): SolidCraft.app with the `mas` feature, sandboxed and
+# The Mac App Store build (issue #26091): Cryolite3D.app with the `mas` feature, sandboxed and
 # signed for the store, in a signed installer package (packaging/macos/mas.sh).
 # Each architecture builds on its own runner (mas-build); the mas job joins, signs and packages them.
 #
@@ -84,8 +84,8 @@ jobs:
         run: |
           . packaging/env.sh
           {
-            echo "SOLIDCRAFT_VERSION=$VERSION"
-            echo "SOLIDCRAFT_BUILD_DATE=$(date -u +%F)"
+            echo "CRYOLITE3D_VERSION=$VERSION"
+            echo "CRYOLITE3D_BUILD_DATE=$(date -u +%F)"
           } >>"$GITHUB_ENV"
       - name: Build
         run: packaging/macos/mas.sh --build-only ${{ matrix.target }}
@@ -121,8 +121,8 @@ jobs:
         run: |
           . packaging/env.sh
           {
-            echo "SOLIDCRAFT_VERSION=$VERSION"
-            echo "SOLIDCRAFT_BUILD_DATE=$(date -u +%F)"
+            echo "CRYOLITE3D_VERSION=$VERSION"
+            echo "CRYOLITE3D_BUILD_DATE=$(date -u +%F)"
             echo "MAS_BUILD_NUMBER=$GITHUB_RUN_NUMBER"
           } >>"$GITHUB_ENV"
       - name: Set up the store certificates, API key and provisioning profiles

@@ -18,7 +18,7 @@
 //! (in η); where they meet, at the footprint's four corners, the creases are traced as cubic
 //! Bézier chains within [`CREASE_TOL`].
 //!
-//! Not upstream (SolidCraft's sheet-metal bead, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet-metal bead, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart).
 use crate::data::{Bead, BeadFace, BeadForm, BeadOutline, BeadPart, FormEdge, FormFace, FormSurface};

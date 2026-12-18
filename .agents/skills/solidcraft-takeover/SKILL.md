@@ -1,6 +1,6 @@
 ---
 name: solidcraft-takeover
-description: "Use when finishing someone else's SolidCraft pull request, branch or stalled claim: when you may take it, how to keep the original author's credit, and what happens to the old PR."
+description: "Use when finishing someone else's Cryolite3D pull request, branch or stalled claim: when you may take it, how to keep the original author's credit, and what happens to the old PR."
 ---
 
 # Taking over a pull request

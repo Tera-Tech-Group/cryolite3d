@@ -38,9 +38,6 @@
 name: Release
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
-      timezone: America/New_York
   push:
     branches: [release]
   workflow_dispatch:
@@ -131,7 +128,7 @@ jobs:
           fi
           case "$VERSION" in *-*) pre=true ;; *) pre=false ;; esac
           { echo "version=$VERSION"; echo "date=$(date -u +%Y-%m-%d)"; echo "prerelease=$pre"; } >>"$GITHUB_OUTPUT"
-          echo "### SolidCraft v$VERSION (\`${GITHUB_SHA::9}\`)" >>"$GITHUB_STEP_SUMMARY"
+          echo "### Cryolite3D v$VERSION (\`${GITHUB_SHA::9}\`)" >>"$GITHUB_STEP_SUMMARY"
 
   linux:
     name: Linux ${{ matrix.arch }}
@@ -146,8 +143,8 @@ jobs:
           - { arch: x86_64, runner: blacksmith-16vcpu-ubuntu-2204, deb: amd64 }
           - { arch: aarch64, runner: blacksmith-16vcpu-ubuntu-2204-arm, deb: arm64 }
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
       NFPM_VERSION: 2.47.0
       RUSTC_WRAPPER: sccache
       SCCACHE_DIR: /home/runner/.cache/sccache
@@ -225,8 +222,8 @@ jobs:
           - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
           - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -243,7 +240,7 @@ jobs:
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
       - name: Build the Flatpak bundle
-        run: packaging/linux/flatpak-bundle.sh "dist/linux/solidcraft-$SOLIDCRAFT_VERSION-linux-${{ matrix.arch }}.tar.gz"
+        run: packaging/linux/flatpak-bundle.sh "dist/linux/solidcraft-$CRYOLITE3D_VERSION-linux-${{ matrix.arch }}.tar.gz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-flatpak-${{ matrix.arch }}
@@ -272,7 +269,7 @@ jobs:
           path: dist/linux
       # The Craft apps' shared Arch packaging (storytold/craft-common-actions, MIT OR Apache-2.0):
       # makepkg in an archlinux:base-devel container. The package is named after the tarball's
-      # .desktop file (io.tangencylabs.solidcraft) and written as
+      # .desktop file (studio.norite.cryolite3d) and written as
       # dist/release/solidcraft-<version>-linux-<arch>.pkg.tar.zst.
       # An Arch version can't hold a hyphen, and the action reads the version from the tarball's name
       # (a hyphenated one comes out as 0.0.0): 0.40.0-rc.1 goes in as 0.40.0rc.1, which pacman sorts
@@ -303,7 +300,7 @@ jobs:
         run: |
           tar --zstd -tf "$PKG" | grep -E '^usr/bin/solidcraft$|^usr/bin/solidcraft-cli$|^usr/share/applications/io\.tangencylabs\.solidcraft\.desktop$'
           tar --zstd -xOf "$PKG" .PKGINFO | grep -E '^(pkgname|pkgver|arch) = '
-          tar --zstd -xOf "$PKG" .PKGINFO | grep -qx 'pkgname = io.tangencylabs.solidcraft'
+          tar --zstd -xOf "$PKG" .PKGINFO | grep -qx 'pkgname = studio.norite.cryolite3d'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-arch-${{ matrix.arch }}
@@ -316,7 +313,7 @@ jobs:
     name: Snap ${{ matrix.arch }}
     needs: [version, linux]
     if: needs.version.outputs.build == 'true'
-    # The Snap Store hasn't accepted SolidCraft yet, so a snap failure never holds up a release.
+    # The Snap Store hasn't accepted Cryolite3D yet, so a snap failure never holds up a release.
     continue-on-error: true
     # Repackages the Linux job's tarball, like the Flatpak. On 24.04 because the core24 base is
     # Ubuntu 24.04, which lets snapcraft build on the runner itself (--destructive-mode).
@@ -328,8 +325,8 @@ jobs:
           - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
           - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -348,12 +345,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends xvfb xauth weston dbus-x11
       - name: Build the snap
         run: |
-          sudo --preserve-env=SOLIDCRAFT_VERSION,SOLIDCRAFT_BUILD_DATE env "PATH=$PATH" \
-            packaging/linux/snap-pack.sh --destructive-mode "dist/linux/solidcraft-$SOLIDCRAFT_VERSION-linux-${{ matrix.arch }}.tar.gz"
+          sudo --preserve-env=CRYOLITE3D_VERSION,CRYOLITE3D_BUILD_DATE env "PATH=$PATH" \
+            packaging/linux/snap-pack.sh --destructive-mode "dist/linux/solidcraft-$CRYOLITE3D_VERSION-linux-${{ matrix.arch }}.tar.gz"
           sudo chown -R "$(id -u):$(id -g)" dist target
       - name: Install it and start the app on headless X11 and Wayland
         run: |
-          snap_file="dist/release/solidcraft-$SOLIDCRAFT_VERSION-linux-${{ matrix.arch }}.snap"
+          snap_file="dist/release/solidcraft-$CRYOLITE3D_VERSION-linux-${{ matrix.arch }}.snap"
           sudo snap install --dangerous "$snap_file"
           snap info --verbose "$snap_file" | head -n 12
           snap connections solidcraft
@@ -380,8 +377,8 @@ jobs:
     runs-on: blacksmith-16vcpu-ubuntu-2404
     timeout-minutes: 180
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -414,7 +411,7 @@ jobs:
           cpu: ${{ steps.size.outputs.cpu }}
           mem: ${{ steps.size.outputs.mem }}
           # Passed into the VM by name (ssh SendEnv); never templated into the scripts below.
-          envs: "SOLIDCRAFT_VERSION SOLIDCRAFT_BUILD_DATE CARGO_BUILD_JOBS"
+          envs: "CRYOLITE3D_VERSION CRYOLITE3D_BUILD_DATE CARGO_BUILD_JOBS"
           prepare: |
             pkg install -y bash git curl rsync pkgconf libxkbcommon wayland libX11 libXcursor libXrandr libXi libxcb mesa-libs vulkan-loader
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.99.1
@@ -461,8 +458,8 @@ jobs:
           - { arch: aarch64, target: aarch64-apple-darwin }
           - { arch: x86_64, target: x86_64-apple-darwin }
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.99.1
@@ -499,8 +496,8 @@ jobs:
         # solidcraft-macos-universal.dmg, still update in one click; drop it a release or two on.
         arch: [aarch64, x86_64, universal]
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
-      SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_BUILD_DATE: ${{ needs.version.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -565,7 +562,7 @@ jobs:
           # Windows on ARM: cross-compiled on the x64 runner.
           - { arch: arm64, target: aarch64-pc-windows-msvc }
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       # Authenticode signing through SignPath Foundation (docs/releasing.md, "Windows signing").
       # Only when the API token secret exists: forks and repositories without it build unsigned,
       # exactly as before. `if:` can't read secrets, so the check goes through this variable.
@@ -639,7 +636,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $stage = "target/windows-package/${{ matrix.arch }}"
-          foreach ($exe in 'solidcraft.exe', 'solidcraft-cli.exe', 'solidcraft-cli-full.exe') {
+          foreach ($exe in 'cryolite3d.exe', 'solidcraft-cli.exe', 'solidcraft-cli-full.exe') {
             $signed = "target/windows-package/signed-exes-${{ matrix.arch }}/$exe"
             # The artifact configuration matches each file optionally, so check that every file
             # actually came back signed rather than trusting the request's success.
@@ -709,7 +706,7 @@ jobs:
     if: needs.version.outputs.build == 'true'
     runs-on: blacksmith-16vcpu-ubuntu-2404
     env:
-      SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      CRYOLITE3D_VERSION: ${{ needs.version.outputs.version }}
       TRUNK_VERSION: 0.21.14
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -778,7 +775,7 @@ jobs:
           path: dist/python/*.whl
           if-no-files-found: error
       - name: Check the wheel downloads its CLI from these files
-        # Installed into a clean environment with no SOLIDCRAFT_CLI and nothing on PATH, so the
+        # Installed into a clean environment with no CRYOLITE3D_CLI and nothing on PATH, so the
         # client must download the Linux x86_64 archive, from a file:// copy of this release's
         # files with their own SHA256SUMS.txt, check it and cache it; then the client's tests run
         # against it. pytest comes from python/tests/requirements.txt, exact versions with their
@@ -791,17 +788,17 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/wheel-check"
           "$RUNNER_TEMP/wheel-check/bin/pip" install --quiet --require-hashes --only-binary :all: -r python/tests/requirements.txt
           "$RUNNER_TEMP/wheel-check/bin/pip" install --quiet --no-deps dist/python/solidcraft-*-py3-none-any.whl
-          export SOLIDCRAFT_DOWNLOAD_URL="file://$mirror" XDG_CACHE_HOME="$RUNNER_TEMP/cache"
+          export CRYOLITE3D_DOWNLOAD_URL="file://$mirror" XDG_CACHE_HOME="$RUNNER_TEMP/cache"
           export PATH="$RUNNER_TEMP/wheel-check/bin:/usr/bin:/bin"
           # `solidcraft` (what `uvx solidcraft` runs) downloads the CLI, says so once, and runs it.
-          env -u SOLIDCRAFT_CLI solidcraft --version 2>"$RUNNER_TEMP/first.err"
+          env -u CRYOLITE3D_CLI solidcraft --version 2>"$RUNNER_TEMP/first.err"
           cat "$RUNNER_TEMP/first.err"
           grep -q "downloading solidcraft-cli $VERSION" "$RUNNER_TEMP/first.err"
           test -x "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli"
           mkdir -p "$RUNNER_TEMP/x"
           tar -xzf "dist/python/solidcraft-cli-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/x"
           cmp "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli" "$RUNNER_TEMP/x/solidcraft-cli-$VERSION-linux-x86_64/solidcraft-cli"
-          cd "$RUNNER_TEMP" && env -u SOLIDCRAFT_CLI "$RUNNER_TEMP/wheel-check/bin/python" -m pytest -q -p no:cacheprovider "$GITHUB_WORKSPACE/python/tests"
+          cd "$RUNNER_TEMP" && env -u CRYOLITE3D_CLI "$RUNNER_TEMP/wheel-check/bin/python" -m pytest -q -p no:cacheprovider "$GITHUB_WORKSPACE/python/tests"
 
   release:
     name: GitHub Release or dry-run artifacts
@@ -900,7 +897,7 @@ jobs:
           umask 077
           printf '%s\n' "$UPDATE_SIGNING_KEY" >"$RUNNER_TEMP/update.key"
           minisign -S -s "$RUNNER_TEMP/update.key" -m artifacts/SHA256SUMS.txt \
-            -x artifacts/SHA256SUMS.txt.minisig -t "SolidCraft v$VERSION" </dev/null
+            -x artifacts/SHA256SUMS.txt.minisig -t "Cryolite3D v$VERSION" </dev/null
           rm -f "$RUNNER_TEMP/update.key"
           if [ -n "$public_key" ]; then
             minisign -V -P "$public_key" -m artifacts/SHA256SUMS.txt -x artifacts/SHA256SUMS.txt.minisig
@@ -914,7 +911,7 @@ jobs:
           python3 -I ../packaging/release_notes.py "$tag" >>../notes.md
           # Stage all packages before publishing. Published tags are never replaced.
           gh release create "$tag" --draft --prerelease --latest=false \
-            --title "SolidCraft v$VERSION (nightly)" --target "$GITHUB_SHA" \
+            --title "Cryolite3D v$VERSION (nightly)" --target "$GITHUB_SHA" \
             --notes-file ../notes.md -- *
           gh release edit "$tag" --draft=false --prerelease --latest=false
           echo "### Published nightly: $tag (\`${GITHUB_SHA::9}\`)" >>"$GITHUB_STEP_SUMMARY"
@@ -943,17 +940,17 @@ jobs:
             while IFS= read -r asset; do
               if [ -n "$asset" ]; then gh release delete-asset "$tag" "$asset" --yes; fi
             done <<<"$assets"
-            gh release edit "$tag" --draft --title "SolidCraft v$VERSION" \
+            gh release edit "$tag" --draft --title "Cryolite3D v$VERSION" \
               --target "$GITHUB_SHA" --prerelease="$PRERELEASE"
             gh release upload "$tag" --clobber -- *
           else
             python3 -I ../packaging/release_notes.py "$tag" >>../notes.md
-            gh release create "$tag" --draft --title "SolidCraft v$VERSION" \
+            gh release create "$tag" --draft --title "Cryolite3D v$VERSION" \
               --target "$GITHUB_SHA" --notes-file ../notes.md \
               "${pre[@]}" -- *
           fi
           {
-            echo "Draft **SolidCraft v$VERSION** at \`${GITHUB_SHA::9}\`:"
+            echo "Draft **Cryolite3D v$VERSION** at \`${GITHUB_SHA::9}\`:"
             echo
             sed 's/^/    /' SHA256SUMS.txt
           } >>"$GITHUB_STEP_SUMMARY"

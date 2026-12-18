@@ -113,7 +113,7 @@ pub struct CrashReportsCleared {
     pub param_warnings: Vec<String>,
 }
 
-/// Check that crash reports work, by crashing on purpose. Only when the SOLIDCRAFT_CRASH_TEST
+/// Check that crash reports work, by crashing on purpose. Only when the CRYOLITE3D_CRASH_TEST
 /// environment variable is set.
 #[derive(Debug, Deserialize, JsonSchema)]
 #[schemars(deny_unknown_fields)]
@@ -388,7 +388,7 @@ pub(crate) static PROFILE_TESTS: std::sync::Mutex<()> = std::sync::Mutex::new(()
 #[path = "diagnostics_tests.rs"]
 mod tests;
 
-/// File a problem report on tickets.solidcraft.io for the person using SolidCraft, as the report
+/// File a problem report on tickets.solidcraft.io for the person using Cryolite3D, as the report
 /// dialog would: the app gathers system info, the failed operation, the log and a screenshot,
 /// sends them as a draft and opens it in the person's browser to review and file. Ask the person
 /// first. Their design and crash dumps are never sent on an agent's word: asking for them shows

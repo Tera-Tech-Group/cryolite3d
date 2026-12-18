@@ -129,7 +129,7 @@ fn weld_dialog_host_fills_available_tool_height_with_pinned_actions() {
     assert!(!define.intersects(cancel));
     assert!(apply.right() <= cancel.left(), "New weld bead is at the left of the normal Cancel / OK pair");
     assert!(!cancel.intersects(ok));
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_WELD_PANEL_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_WELD_PANEL_EVIDENCE") {
         crate::test_support::capture_tool_panel(&mut h.app, path);
     }
     println!(

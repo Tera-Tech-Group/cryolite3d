@@ -4,7 +4,7 @@
 //! [`stud_site_from_side`], [`stud_site_at_point`]; Q174). The stud is the user's own part; the
 //! weld is the collar only (Q53).
 //!
-//! SolidCraft's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
+//! Cryolite3D's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
 //! this module adds the weld's rules and sizes. The `weld.stud` command and its storage come with
 //! #15131.
 //!

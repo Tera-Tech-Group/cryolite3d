@@ -10,7 +10,7 @@ fn inclined_hole_chamfered(s: &mut Session) {
     run(s, "solid.chamfer", json!({"edges": [[0, 5.0, 0]], "distance": 1, "distance2": 0.8}));
 }
 
-/// T-7073: SolidCraft 0.67.0 saved `chamfer-two-distance-inclined-hole-0.67.0.sc` from the design
+/// T-7073: Cryolite3D 0.67.0 saved `chamfer-two-distance-inclined-hole-0.67.0.sc` from the design
 /// above, when a chamfer by two distances on a closed rim kept one pair of offsets taken at one
 /// wedge (the plate's volume then was 15087.72649724808 mm3). This build holds both setbacks at
 /// every station (the blend family's pending result version,

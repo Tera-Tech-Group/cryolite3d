@@ -22,8 +22,8 @@ pub use solidcraft_kernel_api::asked::{FeatureScope, OpEvent, OpSink, Outcome, f
 use solidcraft_kernel_api::route::Route;
 
 /// The environment variable that names the kernel a run asks first, as for the loopback and
-/// Open CASCADE builds (`SOLIDCRAFT_KERNEL=probe`, say).
-pub const KERNEL_ENV: &str = "SOLIDCRAFT_KERNEL";
+/// Open CASCADE builds (`CRYOLITE3D_KERNEL=probe`, say).
+pub const KERNEL_ENV: &str = "CRYOLITE3D_KERNEL";
 
 /// The kernels the router itself handles by name, never registered: solidcore (the default),
 /// and the loopback and Open CASCADE of builds with those features.
@@ -55,14 +55,14 @@ pub fn choose(name: Option<&str>, compiled: &[Arc<dyn HeldKernel>]) -> Option<Ar
 }
 
 /// The environment variable that routes single operations to a kernel, winning over
-/// [`KERNEL_ENV`]: `SOLIDCRAFT_KERNEL_ROUTE=fillet=probe,boolean=solidcore` (`*` for every other
+/// [`KERNEL_ENV`]: `CRYOLITE3D_KERNEL_ROUTE=fillet=probe,boolean=solidcore` (`*` for every other
 /// operation; see [`solidcraft_kernel_api::route::Route`]).
-pub const ROUTE_ENV: &str = "SOLIDCRAFT_KERNEL_ROUTE";
+pub const ROUTE_ENV: &str = "CRYOLITE3D_KERNEL_ROUTE";
 
 /// The environment variable that says what happens to an operation the route sends to a kernel
 /// that does not make it: `solidcore` (the default: solidcore answers, counted) or `refuse` (a
 /// measurement of what the kernel itself makes: the operation is refused, naming the kernel).
-pub const FALLBACK_ENV: &str = "SOLIDCRAFT_KERNEL_FALLBACK";
+pub const FALLBACK_ENV: &str = "CRYOLITE3D_KERNEL_FALLBACK";
 
 /// The fallback `text` names ([`FALLBACK_ENV`]); `Err` with a line to log for anything else.
 pub fn fallback_of(text: &str) -> Result<Fallback, String> {
@@ -79,7 +79,7 @@ pub fn fallback_of(text: &str) -> Result<Fallback, String> {
 /// have (its operations run on solidcore), a kernel the router handles itself ([`BUILT_IN`]).
 pub fn route_of(kernel: Option<&str>, route: Option<&str>, compiled: &[Arc<dyn HeldKernel>]) -> (Route, Vec<Arc<dyn HeldKernel>>, Vec<String>) {
     let mut notes = Vec::new();
-    // A kernel the router handles itself (`SOLIDCRAFT_KERNEL=loopback`) is not registered: it
+    // A kernel the router handles itself (`CRYOLITE3D_KERNEL=loopback`) is not registered: it
     // asks no kernel first.
     let mut chosen = Route::first(kernel.filter(|k| !BUILT_IN.contains(&k.trim())));
     if let Some(text) = route {
@@ -152,9 +152,9 @@ pub fn install_with(compiled: Vec<Arc<dyn HeldKernel>>, kernel: Option<&str>, ro
     let route = [std::env::var(ROUTE_ENV).ok(), route.map(str::to_owned)].into_iter().flatten().collect::<Vec<_>>().join(",");
     #[cfg_attr(not(feature = "backend-loopback"), expect(unused_mut))]
     let (route, mut kernels, notes) = route_of(kernel.as_deref(), Some(&route), &compiled);
-    // The loopback's operations routed one by one (`SOLIDCRAFT_KERNEL_ROUTE=fillet=loopback`):
+    // The loopback's operations routed one by one (`CRYOLITE3D_KERNEL_ROUTE=fillet=loopback`):
     // a measurement that puts operations on a registered kernel's path one family at a time.
-    // With `SOLIDCRAFT_KERNEL=loopback` too, every body is the loopback's already; without it,
+    // With `CRYOLITE3D_KERNEL=loopback` too, every body is the loopback's already; without it,
     // solidcore makes the bodies and the loopback imports each one a routed operation takes,
     // from its record, as another kernel would.
     #[cfg(feature = "backend-loopback")]

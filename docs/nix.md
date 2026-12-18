@@ -1,4 +1,4 @@
-# SolidCraft with Nix
+# Cryolite3D with Nix
 
 The flake supports `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`. Enable Nix's `nix-command`
 and `flakes` experimental features. The committed `flake.lock` pins nixpkgs and
@@ -35,9 +35,9 @@ nix profile install github:bherbruck/solidcraft#solidcraft
 solidcraft --sample
 ```
 
-On Linux, this installs the SolidCraft desktop entry, MIME definition and generated icon
+On Linux, this installs the Cryolite3D desktop entry, MIME definition and generated icon
 sizes alongside the commands. On macOS the package contains the binaries only; for a bundled
-`SolidCraft.app`, use the release `.dmg`. NixOS/Home Manager can instead put the flake's
+`Cryolite3D.app`, use the release `.dmg`. NixOS/Home Manager can instead put the flake's
 `packages.${system}.solidcraft` in `environment.systemPackages`/`home.packages`.
 If a non-NixOS desktop does not discover profile-installed launchers, ensure that
 its session includes `~/.nix-profile/share` in `XDG_DATA_DIRS`, then log out and
@@ -110,8 +110,8 @@ Rocky Linux 10) at any scale, 200 % included; see
 On Hyprland under XWayland you can also set `WINIT_X11_SCALE_FACTOR` to the compositor
 scale (for example `1.6`) if you keep Window system on X11.
 
-The environment overrides the preference: `SOLIDCRAFT_WAYLAND=1` (always native Wayland) or
-`SOLIDCRAFT_WAYLAND=0` (XWayland whenever an X display is available).
+The environment overrides the preference: `CRYOLITE3D_WAYLAND=1` (always native Wayland) or
+`CRYOLITE3D_WAYLAND=0` (XWayland whenever an X display is available).
 
 ## Development shells
 

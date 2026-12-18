@@ -1565,7 +1565,7 @@ fn translate(bytes: &[u8], decode: &dyn Fn(&[u8]) -> String) -> std::result::Res
     // The global section's native system ID (field 5) is the file's originating system.
     let native = header_system(&f.native_system).replace('\'', "''");
     let mut s = format!(
-        "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('IGES import'),'2;1');\nFILE_NAME('','',(''),(''),'SolidCraft IGES','{}','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n",
+        "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('IGES import'),'2;1');\nFILE_NAME('','',(''),(''),'Cryolite3D IGES','{}','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n",
         native.trim()
     );
     for (i, l) in t.o.lines.iter().enumerate() {
@@ -1927,7 +1927,7 @@ fn brep(t: &mut Tr, seq: i64, face_styles: &mut Vec<(u64, [f32; 3])>) -> R<(u64,
 }
 
 /// The shells (514) that manifold solid B-reps (186) hold, as outer shell or void: every other
-/// shell is a body of its own, as SolidCraft's IGES export writes a surface body.
+/// shell is a body of its own, as Cryolite3D's IGES export writes a surface body.
 /// A void count larger than the fields the record holds reads only the fields there are.
 fn shells_held_by_solids(t: &Tr, seqs: &[usize]) -> R<std::collections::HashSet<i64>> {
     let mut held = std::collections::HashSet::new();

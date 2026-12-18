@@ -4,8 +4,8 @@ version = "0.0.0"
 edition = "2024"
 publish = false
 
-# Standalone (own workspace): an app-side tool outside SolidCraft's workspace members, since it
-# needs SolidCraft's kernel beside solidcore's crates (solidcore itself builds on its own). Built by
+# Standalone (own workspace): an app-side tool outside Cryolite3D's workspace members, since it
+# needs Cryolite3D's kernel beside solidcore's crates (solidcore itself builds on its own). Built by
 # tools/bench/tess/build.sh against whichever tree it is in.
 [workspace]
 

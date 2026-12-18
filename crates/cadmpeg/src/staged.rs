@@ -4,7 +4,7 @@
 //! - [`restate_as_step`]: a FreeCAD or Rhino file as STEP text, the route those files take by
 //!   default until RFC step 4 reads them straight to records.
 //! - [`step_records`]: a STEP file read with cadmpeg's STEP decoder, until step 5 leaves STEP to
-//!   SolidCraft's own reader.
+//!   Cryolite3D's own reader.
 //! - [`export_step`] and [`step_needs`]: a model written as STEP by cadmpeg's STEP writer, until
 //!   step 5.
 //!

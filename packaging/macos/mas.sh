@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build and package SolidCraft for the Mac App Store (issue #26091; .github/workflows/mas-build.yml):
+# Build and package Cryolite3D for the Mac App Store (issue #26091; .github/workflows/mas-build.yml):
 #
-#   $DIST/solidcraft-<version>-mas.pkg    SolidCraft.app built with the `mas` feature (no updater),
+#   $DIST/solidcraft-<version>-mas.pkg    Cryolite3D.app built with the `mas` feature (no updater),
 #                                         sandboxed, signed for the store, in an installer package
 #                                         signed for the store
 #
@@ -27,7 +27,7 @@
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
-MACOS_BUNDLE_ID=io.tangencylabs.solidcraft
+MACOS_BUNDLE_ID=studio.norite.cryolite3d
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SKIP_BUILD=0
@@ -63,7 +63,7 @@ if [ -n "$BUILD_ONLY" ]; then
     aarch64-apple-darwin | x86_64-apple-darwin) ;;
     *) echo "unknown --build-only target $BUILD_ONLY" >&2; exit 2 ;;
   esac
-  echo "==> SolidCraft $VERSION for the Mac App Store ($BUILD_ONLY, build only)"
+  echo "==> Cryolite3D $VERSION for the Mac App Store ($BUILD_ONLY, build only)"
   build "$BUILD_ONLY"
   exit 0
 fi
@@ -85,11 +85,11 @@ TARGETS=(aarch64-apple-darwin x86_64-apple-darwin)
 SHORT_VERSION="${VERSION%%-*}"
 BUILD_NUMBER="${MAS_BUILD_NUMBER:-1}"
 WORK="$CARGO_TARGET_DIR/mas-package"
-APP="$WORK/SolidCraft.app"
+APP="$WORK/Cryolite3D.app"
 PKG="$DIST/solidcraft-$VERSION-mas.pkg"
 ADHOC_ZIP="$DIST/solidcraft-$VERSION-mas-adhoc.zip"
 
-echo "==> SolidCraft $VERSION for the Mac App Store (build $BUILD_NUMBER)"
+echo "==> Cryolite3D $VERSION for the Mac App Store (build $BUILD_NUMBER)"
 if [ "$SKIP_BUILD" = 0 ]; then build "${TARGETS[@]}"; fi
 
 rm -rf "$WORK"
@@ -104,13 +104,13 @@ for bin in solidcraft solidcraft-cli-bundle solidcraft-thumbnail-extension solid
 done
 strip "$WORK/bin/solidcraft"
 
-# ---- SolidCraft.app, laid out as package.sh lays out the DMG's ---------------------------------
+# ---- Cryolite3D.app, laid out as package.sh lays out the DMG's ---------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Licenses"
-cp "$WORK/bin/solidcraft" "$APP/Contents/MacOS/SolidCraft"
+cp "$WORK/bin/solidcraft" "$APP/Contents/MacOS/Cryolite3D"
 cp "$WORK/bin/solidcraft-cli-bundle" "$APP/Contents/MacOS/solidcraft-cli"
-cp "$ROOT/assets/icons/app/macos/exports/Assets.car" "$APP/Contents/Resources/Assets.car"
-cp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$APP/Contents/Resources/SolidCraft.icns"
+# Assets.car was SolidCraft brand artwork and is not shipped. The bundle icon is icon.icns.
+cp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$APP/Contents/Resources/Cryolite3D.icns"
 # The file types' document icons (CFBundleTypeIconFile and UTTypeIconFile in Info.plist).
 for kind in part:Part assembly:Assembly drawing:Drawing drawing-template:DrawingTemplate; do
   cp "$ROOT/assets/icons/documents/macos/exports/${kind%%:*}.icns" "$APP/Contents/Resources/${kind#*:}.icns"
@@ -126,14 +126,14 @@ plutil -lint "$PLIST"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 for ext in "${EXTENSIONS[@]}"; do
   name="$(tr '[:lower:]' '[:upper:]' <<<"${ext:0:1}")${ext:1}"
-  appex="$APP/Contents/PlugIns/SolidCraft$name.appex"
+  appex="$APP/Contents/PlugIns/Cryolite3D$name.appex"
   mkdir -p "$appex/Contents/MacOS"
   # App Store Connect requires an extension's CFBundleExecutable to match its bundle directory
   # name minus ".appex" (validation 409 on the first upload), so the store build names it that way.
-  cp "$WORK/bin/solidcraft-$ext-extension" "$appex/Contents/MacOS/SolidCraft$name"
+  cp "$WORK/bin/solidcraft-$ext-extension" "$appex/Contents/MacOS/Cryolite3D$name"
   sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
     "$ROOT/assets/platforms/macos/${name}Extension.Info.plist.in" >"$appex/Contents/Info.plist"
-  /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable SolidCraft$name" "$appex/Contents/Info.plist"
+  /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable Cryolite3D$name" "$appex/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$appex/Contents/Info.plist"
   plutil -lint "$appex/Contents/Info.plist"
 done
@@ -168,7 +168,7 @@ embed_profile() {
 sign "$APP/Contents/MacOS/solidcraft-cli" "$SCRIPT_DIR/mas-helper-entitlements.plist" "$MACOS_BUNDLE_ID.cli"
 for ext in "${EXTENSIONS[@]}"; do
   name="$(tr '[:lower:]' '[:upper:]' <<<"${ext:0:1}")${ext:1}"
-  appex="$APP/Contents/PlugIns/SolidCraft$name.appex"
+  appex="$APP/Contents/PlugIns/Cryolite3D$name.appex"
   embed_profile "$appex" "$MACOS_BUNDLE_ID.$ext"
   entitlements_for "$MACOS_BUNDLE_ID.$ext" "$SCRIPT_DIR/quicklook-entitlements.plist" "$WORK/$ext.entitlements"
   sign "$appex" "$WORK/$ext.entitlements"
@@ -184,7 +184,7 @@ for code in "$APP" "$APP/Contents/MacOS/solidcraft-cli" "$APP"/Contents/PlugIns/
 done
 # A store-signed app (distribution certificate + App Store profile) can't launch outside the store:
 # macOS kills it on start (exit 137). Only the ad-hoc build is run as a smoke test.
-if [ "$ADHOC" = 1 ]; then "$APP/Contents/MacOS/SolidCraft" --version; fi
+if [ "$ADHOC" = 1 ]; then "$APP/Contents/MacOS/Cryolite3D" --version; fi
 
 if [ "$ADHOC" = 1 ]; then
   rm -f "$ADHOC_ZIP"

@@ -1,4 +1,4 @@
-# Releasing SolidCraft
+# Releasing Cryolite3D
 
 Releases are deliberate operations that an agent can complete end to end. Development lands
 on `main`; pushing the selected commit to `release` builds all packages and creates a **draft**
@@ -8,24 +8,24 @@ version bump and no patch release for every merge.
 
 ## Names and deployment
 
-Every release asset, binary, installer product name and package uses the SolidCraft name
+Every release asset, binary, installer product name and package uses the Cryolite3D name
 (`solidcraft-<version>-linux-<arch>.AppImage`, `solidcraft-<version>-windows-x64.msi`,
 `solidcraft-cli` archives, …). The old name survives only in the shims listed in
 [compatibility.md](compatibility.md) (the end-of-life Flatpak refs of the old Linux app ID, the legacy `.zsync` and `.flatpakrepo`
 copies, the deprecated old-name CLI alias); keep them until that document says they can go. Do not
 rewrite published assets, checksums, tags or historical release notes of earlier versions.
 
-The raw `SolidCraft-<version>-windows-x64.exe` (about 400 MB uncompressed) is no longer published,
-from 0.58.0 on. From 0.54 the updater updates a standalone `.exe` from the same `solidcraft.exe` in
+The raw `Cryolite3D-<version>-windows-x64.exe` (about 400 MB uncompressed) is no longer published,
+from 0.58.0 on. From 0.54 the updater updates a standalone `.exe` from the same `cryolite3d.exe` in
 `solidcraft-windows-x64-portable.zip`, and reads the raw `.exe` only from older releases that have
-no zip; keep that fallback. SolidCraft 0.53 and older look only for the raw `.exe`, so their
+no zip; keep that fallback. Cryolite3D 0.53 and older look only for the raw `.exe`, so their
 Download button opens the release page: those installs download a newer version once by hand
-(the `.msi`, or the portable zip's `solidcraft.exe`). The 0.58.0 release notes say so.
+(the `.msi`, or the portable zip's `cryolite3d.exe`). The 0.58.0 release notes say so.
 
 The main installers (`.msi`, portable `.zip`, `.dmg`, `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `.snap`) are
 also attached without the version in their names, for example `solidcraft-windows-x64.msi` and
 `solidcraft-linux-x86_64.AppImage`, and listed in `SHA256SUMS.txt`. The README's Download section
-links to `https://github.com/bherbruck/solidcraft/releases/latest/download/<name>`, which follows
+links to `https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/<name>`, which follows
 the release marked latest; nightlies never are. Keep these names stable: renaming one breaks the
 README links and the in-app update check, which picks them by name (`crates/ui-egui/src/update.rs`;
 [updates and privacy](book/src/guide/updates.md)).
@@ -86,7 +86,7 @@ deployment. The stable Flatpak repository is not automatically updated with nigh
    `cargo update --workspace --offline` to refresh the workspace packages' versions in
    `Cargo.lock` (it changes only our own crates, never dependency versions, and needs no
    network). Inspect the diff: only `version = ` lines of workspace crates should change.
-   SolidCraft does not currently implement `cargo xtask version set`.
+   Cryolite3D does not currently implement `cargo xtask version set`.
 3. Fix the file format numbers: run `scripts/fold-format-pending.sh`. It moves the pending
    format changes of designs (`crates/doc/src/format/pending/*.rs`) and of drawings
    (`crates/doc/src/drawing/format/pending/*.rs`) into each one's next `v<N>/` folder, so the
@@ -140,7 +140,7 @@ fast-forward fails, inspect and resolve the divergence through the normal review
 Find the `release.yml` Actions run for the recorded SHA and `release` branch, and monitor that
 specific run. The workflow builds Linux (both architectures, including Flatpak), macOS,
 Windows, FreeBSD, and web packages. Once every required job succeeds it creates a draft
-`SolidCraft v<version>` with the artifacts, `SHA256SUMS.txt`, install notes, and generated changes.
+`Cryolite3D v<version>` with the artifacts, `SHA256SUMS.txt`, install notes, and generated changes.
 
 The Flatpak is not required. A failed Flatpak job (a Flathub outage, an aarch64 failure) leaves
 that bundle out of the draft: the run shows the Flatpak job red and a "Flatpak left out" warning,
@@ -238,7 +238,7 @@ change release infrastructure does not itself request publication of the applica
    gh workflow run release-sync.yml -R tangency-labs/website
    ```
 
-   When the run has pushed and Cloudflare Pages has deployed, `curl -s https://solidcraft.io/download/`
+   When the run has pushed and Cloudflare Pages has deployed, `curl -s https://norite.studio/cryolite3d/download/`
    (no JavaScript) shows the new version in its links. A failed run leaves the site on the older
    release, so check it rather than assume.
 
@@ -266,7 +266,7 @@ for 7 days (`solidcraft-<shortsha>-<platform>`).
   diff before adding a label: the PR's code runs on our runners.
 
 The packaging is the release's own scripts. The Windows build is just the portable zip
-(`solidcraft.exe` and the CLI), Linux is the x86_64 AppImage, macOS is an ad-hoc signed Apple Silicon
+(`cryolite3d.exe` and the CLI), Linux is the x86_64 AppImage, macOS is an ad-hoc signed Apple Silicon
 dmg (first launch needs right-click > Open). The version is `<Cargo.toml version>-test+<shortsha>`,
 so About shows a test build and the in-app updater treats it like a development build and never
 offers an update. One build per ref and platform runs at a time; a newer request cancels the older.
@@ -344,9 +344,9 @@ connect with `sudo snap connect solidcraft:removable-media` (getting-started.md)
 
 ## WinGet (Windows Package Manager)
 
-SolidCraft is not in [winget-pkgs](https://github.com/microsoft/winget-pkgs) yet: its first
-version, as `bherbruck.SolidCraft`, has to be submitted and merged there once (by hand, with
-Komac or `wingetcreate`) before `winget install bherbruck.SolidCraft` finds it. A first
+Cryolite3D is not in [winget-pkgs](https://github.com/microsoft/winget-pkgs) yet: its first
+version, as `bherbruck.Cryolite3D`, has to be submitted and merged there once (by hand, with
+Komac or `wingetcreate`) before `winget install bherbruck.Cryolite3D` finds it. A first
 submission, for 0.21.0, is already open as
 [microsoft/winget-pkgs#452486](https://github.com/microsoft/winget-pkgs/pull/452486) (flagged
 `Validation-Executable-Error`): take that one up rather than opening another. Until then the
@@ -405,7 +405,7 @@ published while the secret was missing or expired, submit it afterwards with
 [python-api.md](python-api.md)), `py3-none-any` with no binary, and the CLI archives the client
 downloads on first use, with `packaging/python/wheels.sh`. Every desktop package carries the
 launcher as `solidcraft-cli` (one engine binary per package), so the package jobs write the real CLI
-alone. On Windows the launcher starts `solidcraft.exe --cli`, which delay-loads `opengl32.dll`, so it
+alone. On Windows the launcher starts `cryolite3d.exe --cli`, which delay-loads `opengl32.dll`, so it
 runs on Server Core too; the real CLI is signed with the other binaries as `solidcraft-cli-full.exe`
 and zipped alone as `solidcraft-cli.exe`.
 
@@ -520,7 +520,7 @@ is not affected.
 
 `APPLE_API_ISSUER` and `APPLE_TEAM_ID` are shared with the DMG's signing. Without the four secrets
 the workflow skips and says so. `packaging/macos/mas-signing.sh --setup` downloads the active Mac
-App Store provisioning profiles of `io.tangencylabs.solidcraft` and its two Quick Look extensions
+App Store provisioning profiles of `studio.norite.cryolite3d` and its two Quick Look extensions
 through the API, so they never go into a secret. Every upload gets the run number as
 `CFBundleVersion`, which App Store Connect requires to grow.
 
@@ -529,7 +529,7 @@ through the API, so they never go into a secret. Every upload gets the run numbe
 When the `SIGNPATH_API_TOKEN` secret (the API token of the SignPath CI user) exists, the release
 workflow's Windows jobs Authenticode-sign through [SignPath Foundation](https://signpath.org)
 (organization `fa603ff4-c702-404b-8588-a524371c7a4e`, project `solidcraft`). Each architecture
-sends two signing requests: `solidcraft.exe`, `solidcraft-cli.exe` (the launcher) and
+sends two signing requests: `cryolite3d.exe`, `solidcraft-cli.exe` (the launcher) and
 `solidcraft-cli-full.exe` (the real CLI) first, so the MSI, the portable zip, the plain `.exe` and
 the CLI zip are made from signed binaries, then the MSI. Each
 request uploads the files as a workflow artifact, SignPath fetches and signs it, and the job checks
@@ -570,7 +570,7 @@ matches the release's `SHA256SUMS.txt`, fetched over HTTPS. That protects agains
 tampered downloads in transit, but not against someone who can upload release assets. Signing
 the checksum list closes that gap: once `PUBLIC_KEY` in `crates/ui-egui/src/update/install.rs`
 is set, the app also requires `SHA256SUMS.txt.minisig`, a [minisign](https://jedisct1.github.io/minisign/)
-signature by that key whose trusted comment names the release (`SolidCraft v<version>`), and
+signature by that key whose trusted comment names the release (`Cryolite3D v<version>`), and
 refuses to update in place otherwise. The release workflow signs the list when the
 `UPDATE_SIGNING_KEY` secret exists, and fails when the app expects signatures but the secret is
 missing.

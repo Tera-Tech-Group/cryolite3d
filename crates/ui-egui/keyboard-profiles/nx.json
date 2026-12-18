@@ -1,6 +1,6 @@
 {
   "label": "NX",
-  "provenance": "Written for SolidCraft. The keys are NX defaults described in Siemens' public NX blog posts and support notes, and in issue #15101.",
+  "provenance": "Written for Cryolite3D. The keys are NX defaults described in Siemens' public NX blog posts and support notes, and in issue #15101.",
   "keys": {
     "file.save_as": "Ctrl+Shift+A",
     "sketch.arc.three_point": "A",

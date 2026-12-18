@@ -1,4 +1,4 @@
-//! A design a newer SolidCraft saved: it opens, with a warning, and saving it loses nothing.
+//! A design a newer Cryolite3D saved: it opens, with a warning, and saving it loses nothing.
 //!
 //! A newer format number, or a change the file names that this build doesn't have, says a newer
 //! build saved the file. It may use nothing this build lacks, so it is read as usual. When part of
@@ -35,7 +35,7 @@ use crate::{DocError, Document, Result};
 pub use solidcraft_format::newer::NewerFile;
 
 /// The app, as a newer file's notice names it.
-const APP: &str = "SolidCraft";
+const APP: &str = "Cryolite3D";
 /// How a [`RawFeature`] is written while it is inside this build; [`restore`] unwraps it.
 const FOREIGN_TAG: &str = "newer_file_feature";
 /// Sections a design can't open without: filled in when the file's can't be read.
@@ -56,7 +56,7 @@ impl RawFeature {
 
     /// Why it doesn't build here.
     pub fn why(&self) -> String {
-        format!("saved by a newer SolidCraft: this version can't read a `{}` feature. Update SolidCraft to build it; saving keeps it", self.kind())
+        format!("saved by a newer Cryolite3D: this version can't read a `{}` feature. Update Cryolite3D to build it; saving keeps it", self.kind())
     }
 }
 
@@ -155,7 +155,7 @@ pub(crate) fn read(
 /// Why a design a newer build saved can't be read at all, with the hint to update.
 pub(crate) fn unreadable(newer: &Newer, why: &str) -> DocError {
     DocError::Invalid(format!(
-        "this design was saved by a newer SolidCraft (format {}, this version reads up to {}) and this version can't read it: {why}. Update SolidCraft to open it",
+        "this design was saved by a newer Cryolite3D (format {}, this version reads up to {}) and this version can't read it: {why}. Update Cryolite3D to open it",
         newer.format, newer.reads_up_to
     ))
 }

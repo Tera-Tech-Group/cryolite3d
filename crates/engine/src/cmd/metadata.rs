@@ -1,6 +1,6 @@
 //! Design properties (#1015): `document.metadata` reads the design's `metadata` object, and
 //! `document.metadata.set` and `document.metadata.remove` change it, each in one undo step. The
-//! keys SolidCraft reads, and the checks a change gets, are `solidcraft_doc::metadata`'s
+//! keys Cryolite3D reads, and the checks a change gets, are `solidcraft_doc::metadata`'s
 //! (`KEYS`, the rows the design takes); keys other tools wrote are kept as they are. The UI's Design
 //! Properties dialog, scripts and MCP agents all go through these commands. A change evaluates
 //! nothing: properties are no geometry. A drawing's properties are read and changed by the same
@@ -28,7 +28,7 @@ pub static COMMANDS: &[CommandSpec] = &[
         .contract(&READ_CONTRACT)
         .output(output_schema_for::<MetadataResult>)
         .params(
-            "→ metadata: the design's metadata object as saved (other tools' keys too); properties: each of SolidCraft's design \
+            "→ metadata: the design's metadata object as saved (other tools' keys too); properties: each of Cryolite3D's design \
              properties (project, part number, revision…), its text or null (absent, or not text)",
         ),
     CommandSpec::new("document.metadata.set", "Change Design Properties", crate::checked!("document.metadata.set", set))
@@ -37,7 +37,7 @@ pub static COMMANDS: &[CommandSpec] = &[
         .contract(&SET_CONTRACT)
         .output(output_schema_for::<MetadataSetResult>)
         .params(
-            "key and value, or values: {key: value, …} (all or nothing, one undo step). SolidCraft's keys, the ones document.metadata's \
+            "key and value, or values: {key: value, …} (all or nothing, one undo step). Cryolite3D's keys, the ones document.metadata's \
              properties lists, take text (\"\" or null removes); cache_level takes 1..9, how hard every save of this design \
              compresses its saved model (1 fastest, 9 smallest; null: the default); also_export takes a list of stl, 3mf and step, the \
              files every save of this design also writes beside it with the same name (Also save as, per design; [] or null: none); \
@@ -59,12 +59,12 @@ fn reply(cmd: &str, r: impl serde::Serialize) -> Result<Value> {
     serde_json::to_value(r).map_err(|e| bad(cmd, e.to_string()))
 }
 
-/// SolidCraft's properties in `m`, each its text or null.
+/// Cryolite3D's properties in `m`, each its text or null.
 fn properties(m: &Metadata) -> Map<String, Value> {
     metadata::keys(Owner::Design).map(|k| (k.name.to_string(), json!(m.text(k.name)))).collect()
 }
 
-/// What reading `m` answers: the object as saved, and SolidCraft's properties, each its text or
+/// What reading `m` answers: the object as saved, and Cryolite3D's properties, each its text or
 /// null.
 pub(super) fn reading(m: &Metadata) -> Value {
     json!({"metadata": m, "properties": properties(m)})
@@ -337,7 +337,7 @@ mod tests {
     fn other_tools_keys_and_odd_values_survive_open_edit_and_save() {
         let dir = scratch("roundtrip");
         // A design another tool added metadata to by hand: a namespaced object with every kind of
-        // JSON value, a well-known key of the wrong type, a key a newer SolidCraft might read, and
+        // JSON value, a well-known key of the wrong type, a key a newer Cryolite3D might read, and
         // numbers no feature input could hold.
         let foreign = json!({
             "author": 42,
@@ -496,7 +496,7 @@ mod tests {
         assert_eq!(properties.as_object().map(Map::len), Some(keys.len() + 2), "{properties}");
         assert_eq!((&properties["material"], &properties["finish"]), (&Value::Null, &Value::Null));
         let refused = s.execute("document.metadata.set", &json!({"key": "colour", "value": "red"})).unwrap_err().to_string();
-        assert!(refused.contains("`colour` is not a design property: SolidCraft's are project, part_number,"), "{refused}");
+        assert!(refused.contains("`colour` is not a design property: Cryolite3D's are project, part_number,"), "{refused}");
     }
 
     #[test]

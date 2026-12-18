@@ -1,5 +1,5 @@
 // The old address's side of moving designs out of the browser's storage for
-// https://docs.solidcraft.io/app/ (browsers keep storage per address).
+// https://norite.studio/docs/cryolite3d/app/ (browsers keep storage per address).
 //
 // In a frame of the exact origin NEW_ORIGIN (its move-designs.html, in tangency-labs/solidcraft-app)
 // this answers that page's requests and shows nothing. Opened on its own it lists the designs with

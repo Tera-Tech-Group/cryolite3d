@@ -5452,7 +5452,7 @@ fn shaded_flat(b: &crate::ModelBody) -> bool {
 /// facet to the next, a chamfer 45.
 const SMOOTH_TURN_DEGREES: f64 = 40.0;
 
-/// How far an STL exported for CAD strays from its part, as a share of its size: SolidCraft's
+/// How far an STL exported for CAD strays from its part, as a share of its size: Cryolite3D's
 /// own standard export's chord (`solidcraft_io::MeshQuality::Standard`).
 const STL_CHORD: f64 = 2e-4;
 

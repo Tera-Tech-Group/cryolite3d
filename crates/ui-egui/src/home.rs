@@ -239,7 +239,7 @@ thread_local! {
 fn pictures_dir() -> Option<std::path::PathBuf> {
     // Tests never touch the user's real folder.
     #[cfg(test)]
-    let own = TEST_PICTURES.with(|d| d.borrow().clone()).unwrap_or_else(|| std::env::temp_dir().join("SolidCraft").join("thumbnails"));
+    let own = TEST_PICTURES.with(|d| d.borrow().clone()).unwrap_or_else(|| std::env::temp_dir().join("Cryolite3D").join("thumbnails"));
     #[cfg(test)]
     let dir = Some(own);
     #[cfg(not(test))]
@@ -934,7 +934,7 @@ pub fn show(app: &mut SolveApp, ui: &mut egui::Ui) {
     }
 }
 
-/// SolidCraft's rail: Start, New, Open, Recover; the design's own entries; the app's.
+/// Cryolite3D's rail: Start, New, Open, Recover; the design's own entries; the app's.
 fn rail(app: &SolveApp) -> Vec<start_page::RailItem<'_, FileAction>> {
     let busy = app.file_picker_busy();
     let design = !crate::documents::active_is_blank(app);
@@ -958,7 +958,7 @@ fn rail(app: &SolveApp) -> Vec<start_page::RailItem<'_, FileAction>> {
         ("home:settings", tr!(app, "home.settings").into(), format!("{primary},"), None, true, FileAction::Settings),
         ("home:shortcuts", tr!(app, "home.shortcuts").into(), String::new(), None, true, FileAction::Shortcuts),
         ("home:crashes", tr!(app, "home.crashes").into(), String::new(), None, true, FileAction::Crashes),
-        ("home:about", app.tr_label("About SolidCraft").into(), String::new(), None, true, FileAction::About),
+        ("home:about", app.tr_label("About Cryolite3D").into(), String::new(), None, true, FileAction::About),
     ];
     let mut rail = Vec::with_capacity(nav.len() + 2 + crate::links::LINKS.len() + 1);
     for (index, (id, label, shortcut, section, enabled, chosen)) in nav.into_iter().enumerate() {
@@ -2191,7 +2191,7 @@ mod tests {
     }
 
     /// #5296: the GLB tile writes an assembly's occurrences as named nodes; with the
-    /// `glb_export_hierarchy` preference off it writes the flat file of SolidCraft 0.40.
+    /// `glb_export_hierarchy` preference off it writes the flat file of Cryolite3D 0.40.
     #[test]
     fn the_glb_tile_follows_the_hierarchy_preference() {
         let mut h = crate::scenario::Harness::new();

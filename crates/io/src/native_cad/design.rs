@@ -1,4 +1,4 @@
-//! A FreeCAD design's history rebuilt as SolidCraft features: its sketches, the operations that
+//! A FreeCAD design's history rebuilt as Cryolite3D features: its sketches, the operations that
 //! use them (Pad, Pocket, Revolution, Groove, Fillet, Chamfer) and the bodies they build.
 //!
 //! cadmpeg decodes the file at full depth into its neutral model (CADIR 11); this module reads

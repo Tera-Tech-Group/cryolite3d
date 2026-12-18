@@ -7,7 +7,7 @@
 //! each (the one the design's own joint solver moves). Its two frames are those the solver
 //! mates: A's frame with its lateral offset, and B's frame with the mate (turn, offset and flip)
 //! taken off, so at the joint's zero the two frames coincide and its values and limits mean what
-//! they mean in SolidCraft. A side on the design itself is the world. Rigid, revolute, slider,
+//! they mean in Cryolite3D. A side on the design itself is the world. Rigid, revolute, slider,
 //! cylindrical, planar and ball joints have an OpenUSD form; the writer keeps the limits of
 //! revolute and slider joints only. A joint of another kind and a suppressed joint are left out,
 //! each with a warning. A grounded placement is fixed to the world, in every placement written.

@@ -1,4 +1,4 @@
-//! The system asks SolidCraft to stop (#7345): a shutdown or restart (systemd sends SIGTERM), the
+//! The system asks Cryolite3D to stop (#7345): a shutdown or restart (systemd sends SIGTERM), the
 //! session ending (SIGHUP), or Ctrl+C in a terminal (SIGINT). Their default action kills the
 //! process on the spot, so `on_exit` never ran, the crash journal stayed behind and the next start
 //! reported a crash. Now the first such signal closes the app as a forced quit does: unsaved
@@ -45,11 +45,11 @@ mod tests {
 
     use signal_hook::consts::SIGTERM;
 
-    const CHILD: &str = "SOLIDCRAFT_SYSTEM_QUIT_CHILD";
-    const SIGNALS: &str = "SOLIDCRAFT_SYSTEM_QUIT_SIGNALS";
+    const CHILD: &str = "CRYOLITE3D_SYSTEM_QUIT_CHILD";
+    const SIGNALS: &str = "CRYOLITE3D_SYSTEM_QUIT_SIGNALS";
 
     /// The child half: crash reporting and the handler as the app installs them, then the number
-    /// of SIGTERMs `SOLIDCRAFT_SYSTEM_QUIT_SIGNALS` says. After the first, it ends the session as
+    /// of SIGTERMs `CRYOLITE3D_SYSTEM_QUIT_SIGNALS` says. After the first, it ends the session as
     /// the app's `on_exit` does once the window has closed.
     #[test]
     fn child() {

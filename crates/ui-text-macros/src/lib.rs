@@ -1,4 +1,4 @@
-//! SolidCraft's message ids checked when a crate compiles, and turned into their places.
+//! Cryolite3D's message ids checked when a crate compiles, and turned into their places.
 //!
 //! A message is looked up by its id (`app.tr("ui.file")`, `Locale::text`, `Locale::format`), and
 //! an id the catalogs do not have compiles: the window then shows the id itself. [`msg!`] moves

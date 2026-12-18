@@ -1,12 +1,12 @@
 //! The `solidcraft-cli` each desktop package installs beside the app.
 //!
 //! A package holds one copy of the engine: this small program starts the app's own executable as
-//! the CLI (`SolidCraft --cli …`), so the package does not carry a second, nearly identical binary
+//! the CLI (`Cryolite3D --cli …`), so the package does not carry a second, nearly identical binary
 //! (`packaging/*/package.*`). The CLI-only downloads and the Python client get the real CLI on
 //! every platform.
 //!
 //! On Windows the app is a window program (no console of its own), so this launcher stays running:
-//! it starts `solidcraft.exe --cli …` with the same standard input, output and error, lets Ctrl+C
+//! it starts `cryolite3d.exe --cli …` with the same standard input, output and error, lets Ctrl+C
 //! reach the app (which attaches to this console; see `cli_console` in the app) instead of ending
 //! this launcher first, and exits with the app's exit code. The app loads OpenGL only when its window draws with it (a delay-loaded import), so
 //! this also works on Windows Server Core, which has no opengl32.dll.
@@ -17,7 +17,7 @@ use std::process::ExitCode;
 
 /// The app's executable beside this program.
 #[cfg(unix)]
-const APP: &str = if cfg!(target_os = "macos") { "SolidCraft" } else { "solidcraft" };
+const APP: &str = if cfg!(target_os = "macos") { "Cryolite3D" } else { "solidcraft" };
 
 /// The app's executable beside this program. `current_exe` can name the PATH symlink a package
 /// installed rather than the launcher itself, so resolve the link first and then look beside the
@@ -36,7 +36,7 @@ fn main() -> ExitCode {
     use std::os::unix::process::CommandExt as _;
 
     let Some(app) = app_beside_this_program() else {
-        let _ = writeln!(std::io::stderr(), "solidcraft-cli: SolidCraft is not beside this program ({APP}); install the package again");
+        let _ = writeln!(std::io::stderr(), "solidcraft-cli: Cryolite3D is not beside this program ({APP}); install the package again");
         return ExitCode::FAILURE;
     };
     // `exec` replaces this process, so the CLI keeps its standard input, output and signals.
@@ -49,9 +49,9 @@ fn main() -> ExitCode {
 fn main() -> ExitCode {
     use std::io::Write as _;
 
-    let app = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("solidcraft.exe"))).filter(|app| app.is_file());
+    let app = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("cryolite3d.exe"))).filter(|app| app.is_file());
     let Some(app) = app else {
-        let _ = writeln!(std::io::stderr(), "solidcraft-cli: SolidCraft is not beside this program (solidcraft.exe); install SolidCraft again");
+        let _ = writeln!(std::io::stderr(), "solidcraft-cli: Cryolite3D is not beside this program (cryolite3d.exe); install Cryolite3D again");
         return ExitCode::FAILURE;
     };
     // Ctrl+C reaches every program on the console. The app ends on it, as the real CLI does; this
@@ -78,6 +78,6 @@ fn main() -> ExitCode {
 #[cfg(not(any(unix, windows)))]
 fn main() -> ExitCode {
     use std::io::Write as _;
-    let _ = writeln!(std::io::stderr(), "solidcraft-cli: this launcher starts the SolidCraft app's CLI on Windows, macOS, Linux and FreeBSD");
+    let _ = writeln!(std::io::stderr(), "solidcraft-cli: this launcher starts the Cryolite3D app's CLI on Windows, macOS, Linux and FreeBSD");
     ExitCode::FAILURE
 }

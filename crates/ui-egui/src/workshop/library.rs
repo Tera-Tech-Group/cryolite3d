@@ -1,5 +1,5 @@
 //! Installing a parts library from the Workshop: its release `.zip` (solidcraft-parts
-//! docs/library-format.md, `folder` version 1) unpacks into SolidCraft's data folder, one folder
+//! docs/library-format.md, `folder` version 1) unpacks into Cryolite3D's data folder, one folder
 //! per library and version, and the Parts Library panel shows it.
 //!
 //! The zip is untrusted. It is refused whole, before anything is written, when an entry is a

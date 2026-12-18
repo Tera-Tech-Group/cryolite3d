@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-feature-frames"
-description = "SolidCraft frames: members, gussets, trims and tube copes"
+description = "Cryolite3D frames: members, gussets, trims and tube copes"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

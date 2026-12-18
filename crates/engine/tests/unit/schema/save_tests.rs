@@ -191,7 +191,7 @@ fn save_replies_match_the_output_schema() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A file a newer SolidCraft saved keeps its format number: the reply carries it and matches. What
+/// A file a newer Cryolite3D saved keeps its format number: the reply carries it and matches. What
 /// could not be kept (`warnings`, `not_kept`) is part of the type, and serializes as the handler
 /// has always written it.
 #[test]

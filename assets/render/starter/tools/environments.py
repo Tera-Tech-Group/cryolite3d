@@ -240,7 +240,7 @@ def encode_hdr(rgb: np.ndarray) -> bytes:
     height, width, _ = rgb.shape
     if width != height * 2 or not 8 <= width <= 2048 or height > 1024:
         raise ValueError("unsupported HDR dimensions")
-    header = (f"#?RADIANCE\n# Original SolidCraft analytic relative-radiance environment\n"
+    header = (f"#?RADIANCE\n# Original Cryolite3D analytic relative-radiance environment\n"
               f"FORMAT=32-bit_rle_rgbe\nEXPOSURE=1\nCOLORCORR=1 1 1\n"
               f"PRIMARIES={PRIMARIES}\nPIXASPECT=1\n\n-Y {height} +X {width}\n").encode("ascii")
     pixels = rgbe_pixels(rgb)

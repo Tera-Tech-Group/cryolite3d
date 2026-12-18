@@ -2,7 +2,7 @@
 //! sheets ([`spot_weld`]), where a spot picked on a sheet's outer face sits ([`spot_site`]), and
 //! the named looks a weld tool offers ([`SpotLook`]).
 //!
-//! SolidCraft's own: solidcore and solidcore-ops hold no weld (jyviko and bherbruck on #18409,
+//! Cryolite3D's own: solidcore and solidcore-ops hold no weld (jyviko and bherbruck on #18409,
 //! #21393). Every measurement and every body here is a kernel call; what this module adds is the
 //! weld's rules and sizes. The `weld.spot` command and its storage come with #15131.
 //!

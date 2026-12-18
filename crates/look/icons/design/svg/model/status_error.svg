@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Error</title>
-  <path d="M8 32A24 24 0 1 0 56 32A24 24 0 1 0 8 32Z" fill="#b9ddf8"/>
-  <path d="M8 32A24 24 0 1 0 56 32A24 24 0 1 0 8 32Z" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M23 23L41 41M41 23L23 41" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="16" r="7" fill="#e2e8ef"/>
+  <path d="M29 28L46 28L46 56L29 56Z" fill="none" stroke="#c06f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#e2e8ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

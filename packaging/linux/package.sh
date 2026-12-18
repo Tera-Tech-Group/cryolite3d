@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package SolidCraft for Linux (<arch> is x86_64, aarch64 or riscv64):
+# Build and package Cryolite3D for Linux (<arch> is x86_64, aarch64 or riscv64):
 #
 #   $DIST/solidcraft-<version>-linux-<arch>.AppImage        any distro with glibc >= the build host's
 #   $DIST/solidcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -43,10 +43,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export SOLIDCRAFT_MAINTAINER="${SOLIDCRAFT_MAINTAINER:-Tangency Labs <contact@tangencylabs.io>}"
+export CRYOLITE3D_MAINTAINER="${CRYOLITE3D_MAINTAINER:-Tangency Labs <contact@tangencylabs.io>}"
 BASENAME="solidcraft-$VERSION-linux-$ARCH"
 
-echo "==> SolidCraft $VERSION for Linux $ARCH ($FORMATS)"
+echo "==> Cryolite3D $VERSION for Linux $ARCH ($FORMATS)"
 
 # The package ships stripped, so the line tables the release profile keeps (for Windows' .pdb)
 # would be thrown away here: leave them out. Measured on a clean 16-vCPU build of the app and the
@@ -74,7 +74,7 @@ rm -rf "$WORK"
 
 # The crash symbol index: the app ships stripped, so its frame names live here
 # (docs/crash-reports.md). Written from the unstripped binary; strip does not move addresses.
-(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/SolidCraft.sym.gz")
+(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/Cryolite3D.sym.gz")
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
 # One engine binary per package: solidcraft-cli is the launcher that starts solidcraft as the CLI
@@ -91,13 +91,13 @@ strip_binaries() {
   fi
 }
 strip_binaries "$STAGE/usr/bin/solidcraft" "$STAGE/usr/bin/solidcraft-cli"
-install -Dm644 "$WORK/index/SolidCraft.sym.gz" "$STAGE/usr/lib/solidcraft/SolidCraft.sym.gz"
+install -Dm644 "$WORK/index/Cryolite3D.sym.gz" "$STAGE/usr/lib/solidcraft/Cryolite3D.sym.gz"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # solidcraft:// links: a hidden entry of their own, so the visible one opens files as it always has.
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.workshop-links.desktop" "$STAGE/usr/share/applications/$APP_ID.workshop-links.desktop"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$SOLIDCRAFT_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRYOLITE3D_BUILD_DATE/g" \
   "$ROOT/assets/platforms/linux/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 make_icons "$BIN/solidcraft-cli" "$WORK/icons"
 mkdir -p "$STAGE/usr/share/icons"
@@ -146,7 +146,7 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/SolidCraft.AppDir"
+  APPDIR="$WORK/Cryolite3D.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
   # AppRun is a script, not a symlink: it installs the .desktop entry and icons into

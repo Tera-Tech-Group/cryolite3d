@@ -136,9 +136,9 @@ To offset the fitted CAD surface by a specified distance, finish the open Form
 and apply **Surface Thicken** to the fitted sheet. A negative thickness reverses the offset. The
 result is a separate timeline feature and the Form stays editable. Symmetric
 thickness grows half the distance on each side. For a coplanar Form with
-spline boundaries, SolidCraft joins two exact skins with walls swept from
+spline boundaries, Cryolite3D joins two exact skins with walls swept from
 those boundary curves. When the direct construction on a curved refined Form
-fails validation, SolidCraft joins two half-thickness walls and verifies that
+fails validation, Cryolite3D joins two half-thickness walls and verifies that
 both offset skins survive. The feature keeps its chosen construction when the
 source changes, and refuses offsets that fold or produce an invalid solid.
 The alignment section provides directed or best-fit Flatten and Straighten.

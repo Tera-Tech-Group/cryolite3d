@@ -1,5 +1,5 @@
 //! The STEP route a FreeCAD or Rhino file takes by default: cadmpeg decodes the file into its
-//! neutral model and writes that as STEP AP214, which SolidCraft's STEP reader then reads and the
+//! neutral model and writes that as STEP AP214, which Cryolite3D's STEP reader then reads and the
 //! Import feature keeps like any STEP file. The records route ([`crate::StepReader::Cadmpeg`],
 //! the Preferences switch "Import with cadmpeg", off by default) reads the same model straight
 //! into B-rep records instead. Both are read by `crates/cadmpeg`; this route through

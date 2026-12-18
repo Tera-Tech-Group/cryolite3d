@@ -11,7 +11,7 @@
 //!
 //! The resize zones are as wide as Windows' own resize border at the window's scale
 //! ([`resize_border_px`]), corners win where they overlap the edges ([`resize_hit`]). An app that
-//! answers the system's hit test itself (SolidCraft's `apps/solidcraft/src/native_frame.rs`) uses
+//! answers the system's hit test itself (Cryolite3D's `apps/solidcraft/src/native_frame.rs`) uses
 //! them there for the top edge (the system's own frame is kept on the left, right and bottom), so
 //! the OS shows its resize cursors and resizes from the first frame; elsewhere egui zones above
 //! everything else start an OS resize ([`resize_zones`]). The web build has neither.
@@ -49,7 +49,7 @@ use solidcraft_theme::Tokens;
 pub mod caption;
 pub mod native_menu;
 
-/// Associate a native pop-out with the SolidCraft viewport that opened it.
+/// Associate a native pop-out with the Cryolite3D viewport that opened it.
 pub fn popout_viewport(builder: ViewportBuilder, owner: egui::ViewportId) -> ViewportBuilder {
     builder.with_native_owner(owner)
 }
@@ -1021,7 +1021,7 @@ mod tests {
     fn caption_tooltips_come_from_the_catalog_and_follow_the_window_state() {
         crate::test_support::install_catalog();
         let tips = |max| CAPTIONS.map(|c| caption_tip(c, max));
-        assert_eq!(tips(false), ["Minimize", "Maximize", "Close"], "SolidCraft's English tooltips are unchanged");
+        assert_eq!(tips(false), ["Minimize", "Maximize", "Close"], "Cryolite3D's English tooltips are unchanged");
         assert_eq!(tips(true), ["Minimize", "Restore", "Close"]);
     }
 

@@ -2,7 +2,7 @@
 //! `cargo xtask drawing-remeasure`.
 //!
 //! Resolves each drawing dimension's persistent model references (`ModelPoint`, `ModelEdge`,
-//! `ModelFace`, `Silhouette`) against SolidCraft's exact `model.faces` and `model.edges` data,
+//! `ModelFace`, `Silhouette`) against Cryolite3D's exact `model.faces` and `model.edges` data,
 //! computes the exact analytic value on the view basis, and checks that every paper value agrees
 //! within the displayed precision.
 

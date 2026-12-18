@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-feature-fabrication"
-description = "SolidCraft fabrication: tab and slot, finger joints, plate contact, dogbones and machinability"
+description = "Cryolite3D fabrication: tab and slot, finger joints, plate contact, dogbones and machinability"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

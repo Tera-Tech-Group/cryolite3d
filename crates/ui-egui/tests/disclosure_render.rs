@@ -75,7 +75,7 @@ fn trim_cutting_sheet_and_missing_inputs_render_at_full_and_small_sizes() {
     use solidcraft_engine::Sel;
     use solidcraft_ui_egui::dialogs;
 
-    let dir = std::env::var_os("SOLIDCRAFT_SCENARIO_SHOTS")
+    let dir = std::env::var_os("CRYOLITE3D_SCENARIO_SHOTS")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/trim-review"));
     std::fs::create_dir_all(&dir).unwrap();
@@ -302,7 +302,7 @@ fn stand_up_memory_controls_apply_and_forget_with_visible_evidence() {
     let path = dir.join("plate.step").to_string_lossy().to_string();
     h.app.run("solid.box", json!({"length":10,"width":40,"height":5})).unwrap();
     h.app.run("file.export", json!({"path":path})).unwrap();
-    let text = std::fs::read_to_string(&path).unwrap().replace("'SolidCraft','SolidCraft'", "'SolidCraft','Example CAD'");
+    let text = std::fs::read_to_string(&path).unwrap().replace("'Cryolite3D','Cryolite3D'", "'Cryolite3D','Example CAD'");
     std::fs::write(&path, text).unwrap();
     h.app.open_path_with(&path, &Default::default()).unwrap();
     assert!(h.app.stand_up.is_some());

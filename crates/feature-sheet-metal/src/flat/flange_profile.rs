@@ -7,10 +7,10 @@
 //! the inner one where it turns away, which lies `T·tan(θ/2)` out along the flange from the outer
 //! one ([`anchor_past_outer_sharp`]).
 //!
-//! SolidCraft's sheet metal, moved here from `crates/doc` so that the document computes no
+//! Cryolite3D's sheet metal, moved here from `crates/doc` so that the document computes no
 //! geometry.
 //!
-//! | Rust                        | SolidCraft (`crates/doc`, `sheet_surface_profile`)   |
+//! | Rust                        | Cryolite3D (`crates/doc`, `sheet_surface_profile`)   |
 //! |-----------------------------|------------------------------------------------------|
 //! | [`anchor_past_outer_sharp`] | `anchor_past_outer`                                  |
 //! | [`profile_frame`]           | `SurfaceSheet::profile_frame`                        |

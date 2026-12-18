@@ -24,4 +24,4 @@ To name every face, add `"persistent_face_names": true`: each exported face that
 }
 ```
 
-A design with a single body, built in SolidCraft or imported, exports its named faces without `bodies`. For Netgen, list the placed bodies of an assembly in `bodies` to create a flat STEP file. Netgen 6.2.2607 preserved names in flat exports but dropped them in a hierarchical assembly. The names are supplied for this export. Save the command in a modeling script to reuse the same selection after changing dimensions.
+A design with a single body, built in Cryolite3D or imported, exports its named faces without `bodies`. For Netgen, list the placed bodies of an assembly in `bodies` to create a flat STEP file. Netgen 6.2.2607 preserved names in flat exports but dropped them in a hierarchical assembly. The names are supplied for this export. Save the command in a modeling script to reuse the same selection after changing dimensions.

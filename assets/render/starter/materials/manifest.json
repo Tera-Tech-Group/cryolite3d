@@ -5,7 +5,7 @@
   "source_sha256": "9cf322cf59852d5928194b76202de70456898dcb16b4120ff5f331cd0655bc8a",
   "generator_sha256": "dd722fe3f2c6427da41fd1db5cf151097dcd7f12ff18de161fb295c8da6a27de",
   "license": "MIT OR Apache-2.0",
-  "author": "Original SolidCraft contributor work",
+  "author": "Original Cryolite3D contributor work",
   "source_inputs": "Original numerical fields; no external imagery, material library, or commercial-product output.",
   "items": [
     {

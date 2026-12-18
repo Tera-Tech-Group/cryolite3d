@@ -1,4 +1,4 @@
-//! A character none of SolidCraft's faces has (bundled, chosen, or found for a known script in
+//! A character none of Cryolite3D's faces has (bundled, chosen, or found for a known script in
 //! [`super`]) is drawn with an installed font that has it, not as an empty box (#20005).
 //!
 //! The installed fonts are listed, and the characters each one draws read from it, once on a

@@ -3650,7 +3650,7 @@ impl Body {
         }
     }
 
-    /// The body's triangles, `t` from its exact surfaces: SolidCraft's one mesher (the planner,
+    /// The body's triangles, `t` from its exact surfaces: Cryolite3D's one mesher (the planner,
     /// [`crate::tess`]), evaluated on the CPU, with its edges flagged for display (seams, tangent
     /// joins, protected creases). Triangles carry their face index and the edges their polylines,
     /// in the record's order; neighbouring faces share every boundary node, so the mesh is

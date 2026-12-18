@@ -881,7 +881,7 @@ fn bodies_that_differ_keep_their_own_meshes() {
     assert_eq!(nodes, vec![0, 0, 1, 2]);
 }
 
-/// Without `hierarchy` an assembly is written as SolidCraft 0.40 wrote it: every body a node of the
+/// Without `hierarchy` an assembly is written as Cryolite3D 0.40 wrote it: every body a node of the
 /// root under its world name, its mesh where the world has it, and no occurrence nodes.
 #[test]
 fn without_hierarchy_an_assembly_is_flat_in_world_coordinates() {

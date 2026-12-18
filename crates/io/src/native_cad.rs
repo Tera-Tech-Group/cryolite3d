@@ -41,14 +41,14 @@ pub fn detects_freecad(bytes: &[u8]) -> bool {
 /// A file read by cadmpeg into an import kept as B-rep records.
 #[derive(Clone, Debug)]
 pub struct RecordsRead {
-    /// The records; their `system` is the program that wrote the file, named as SolidCraft's own
+    /// The records; their `system` is the program that wrote the file, named as Cryolite3D's own
     /// reader names it: a STEP header's originating system, an IGES file's native system ID.
     pub records: solidcraft_kernel::ImportRecords,
     /// What cadmpeg could not bring over.
     pub warnings: Vec<String>,
     /// Whether the contents are a FreeCAD design.
     pub freecad: bool,
-    /// A STEP file's FILE_NAME preprocessor version and FILE_DESCRIPTION text, as SolidCraft's
+    /// A STEP file's FILE_NAME preprocessor version and FILE_DESCRIPTION text, as Cryolite3D's
     /// own reader reads them (with the program, they say whether the file has Y up); empty for
     /// other files.
     pub preprocessor: String,
@@ -69,8 +69,8 @@ const STEP_HEADER_BYTES: usize = 256 << 10;
 const STEP_HEADER_ENDS: usize = 64;
 
 /// A STEP file's FILE_NAME originating system and preprocessor version and its FILE_DESCRIPTION,
-/// read by SolidCraft's own STEP parser from the file's HEADER section alone, so they are exactly
-/// what a read of the whole file with SolidCraft's reader gives. cadmpeg's STEP decoder (0.7.0)
+/// read by Cryolite3D's own STEP parser from the file's HEADER section alone, so they are exactly
+/// what a read of the whole file with Cryolite3D's reader gives. cadmpeg's STEP decoder (0.7.0)
 /// checks the header and keeps none of it. The header ends at an `ENDSEC`; one inside a string or
 /// comment is not it, so each is tried in turn until the header parses. Empty when the start of
 /// the file holds no header that parses.
@@ -435,8 +435,8 @@ fn cadmpeg_limit() -> u64 {
     crate::limits::Kind::Step.limit()
 }
 
-/// How SolidCraft reads a file with `crates/cadmpeg`: the import size limit ([`cadmpeg_limit`]),
-/// and an IGES file's program named as SolidCraft's own IGES reader names it, its text encoding
+/// How Cryolite3D reads a file with `crates/cadmpeg`: the import size limit ([`cadmpeg_limit`]),
+/// and an IGES file's program named as Cryolite3D's own IGES reader names it, its text encoding
 /// detected ([`crate::iges_decoder`]).
 fn cadmpeg_options(name: &str) -> solidcraft_cadmpeg::ImportOptions {
     solidcraft_cadmpeg::ImportOptions {
@@ -487,9 +487,9 @@ pub fn native_cad_records(bytes: &[u8], file: &str) -> Result<RecordsRead, Strin
 }
 
 /// Read a STEP file (`file` is its name) with cadmpeg's STEP decoder into an import kept as
-/// B-rep records, as FreeCAD and Rhino files are read: an alternative to SolidCraft's own STEP
+/// B-rep records, as FreeCAD and Rhino files are read: an alternative to Cryolite3D's own STEP
 /// reader, chosen by the caller ([`crate::StepReader`]), to compare the two. The program that wrote
-/// it is named from its header as SolidCraft's own reader names it. Panics inside cadmpeg or the
+/// it is named from its header as Cryolite3D's own reader names it. Panics inside cadmpeg or the
 /// reader become errors.
 pub fn cadmpeg_step_records(bytes: &[u8], file: &str) -> Result<RecordsRead, String> {
     let name = file_name(file);
@@ -516,7 +516,7 @@ fn step_records(name: &str, bytes: &[u8]) -> Result<RecordsRead, String> {
 
 /// Read an IGES file (`file` is its name) with cadmpeg's IGES decoder into an import kept as
 /// B-rep records, as a STEP file is read with [`cadmpeg_step_records`]: the alternative to
-/// SolidCraft's own IGES reader, chosen by the caller ([`crate::StepReader`]). Panics inside
+/// Cryolite3D's own IGES reader, chosen by the caller ([`crate::StepReader`]). Panics inside
 /// cadmpeg or the reader become errors.
 pub fn cadmpeg_iges_records(bytes: &[u8], file: &str) -> Result<RecordsRead, String> {
     let name = file_name(file);
@@ -626,7 +626,7 @@ pub(crate) use export::FREECAD_REFUSED;
 /// The bodies of `world` (the design's model placed in the world; all of them when `bodies` is
 /// empty) as a `format` file called `file`, written by cadmpeg: OpenUSD ([`crate::Format::Usd`],
 /// the extension picking the encoding), Rhino ([`crate::Format::Rhino`]), or STEP and IGES
-/// ([`crate::Format::Step`], [`crate::Format::Iges`]: SolidCraft's own writers are the default; this is
+/// ([`crate::Format::Step`], [`crate::Format::Iges`]: Cryolite3D's own writers are the default; this is
 /// the choice of writing them with cadmpeg); FreeCAD is refused,
 /// as cadmpeg cannot write a new FreeCAD file yet. With no bodies chosen, a design with components
 /// keeps them where the format holds them: `model`, the model before placing, holds each

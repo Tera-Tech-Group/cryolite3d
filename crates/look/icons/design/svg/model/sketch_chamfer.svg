@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Sketch chamfer</title>
-  <path d="M12 32L12 12L32 12" fill="none" stroke="#6f879c" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M12 54L12 32L32 12L54 12" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="12" cy="54" r="3.07" fill="#236ead"/>
-  <circle cx="54" cy="12" r="3.07" fill="#236ead"/>
+  <circle cx="43" cy="25" r="7" fill="#b9ddf8"/>
+  <path d="M11 26L49 26L49 42L11 42Z" fill="none" stroke="#6f879c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 17L52 50Z" fill="none" stroke="#b9ddf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

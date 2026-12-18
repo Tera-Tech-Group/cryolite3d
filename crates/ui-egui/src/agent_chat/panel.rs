@@ -291,7 +291,7 @@ pub struct PanelView {
 }
 
 impl PanelView {
-    /// The view of SolidCraft's state the panel draws from now.
+    /// The view of Cryolite3D's state the panel draws from now.
     pub fn of(app: &mut SolveApp, ctx: &egui::Context) -> Self {
         let current = agents::current(app);
         let permission_agent =
@@ -1147,7 +1147,7 @@ fn header(chat: &mut AgentChat, view: &PanelView, ui: &mut egui::Ui, prefs: &mut
             ui.allocate_exact_size(vec2(0.0, t.space_16 + t.space_2), Sense::hover());
             ui.label(RichText::new(tr!("ui.assistant")).semibold().color(t.text).size(t.font_heading));
             let waiting = chat.waiting();
-            // Ready without SolidCraft's tools can't reach the design: say so, and how to fix it (#12283).
+            // Ready without Cryolite3D's tools can't reach the design: say so, and how to fix it (#12283).
             let without_design = waiting == 0 && chat.without_design();
             let s = if waiting > 0 {
                 tr!("ui.agent_chat_waiting").to_string()
@@ -2062,7 +2062,7 @@ fn switcher(chat: &mut AgentChat, view: &PanelView, ui: &mut egui::Ui) {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-const FLATPAK_OVERRIDE: &str = "flatpak override --user io.tangencylabs.solidcraft --filesystem=~/.nvm:ro --filesystem=~/.local/bin:ro --filesystem=~/.local/share/claude:ro --filesystem=~/.claude --filesystem=~/.claude.json --share=network";
+const FLATPAK_OVERRIDE: &str = "flatpak override --user studio.norite.cryolite3d --filesystem=~/.nvm:ro --filesystem=~/.local/bin:ro --filesystem=~/.local/share/claude:ro --filesystem=~/.claude --filesystem=~/.claude.json --share=network";
 
 /// The strictly confined Snap can neither see nor start the agents installed on the computer, and
 /// no permission the user can grant changes that (#1458).
@@ -4045,7 +4045,7 @@ mod tests {
 
     #[test]
     fn empty_discovery_explains_the_sandbox() {
-        const CHILD: &str = "SOLIDCRAFT_TEST_SANDBOX_MESSAGE";
+        const CHILD: &str = "CRYOLITE3D_TEST_SANDBOX_MESSAGE";
         if let Ok(case) = std::env::var(CHILD) {
             let mut app = SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
             app.agent_chat.detection = Some(discover::Detection::default());
@@ -4098,9 +4098,9 @@ mod tests {
             }
             return;
         }
-        // Another snap's variables (SolidCraft started from a confined editor's terminal) are not the Snap.
+        // Another snap's variables (Cryolite3D started from a confined editor's terminal) are not the Snap.
         let cases: [(&str, &[(&str, &str)]); 4] = [
-            ("flatpak", &[("FLATPAK_ID", "io.tangencylabs.solidcraft")]),
+            ("flatpak", &[("FLATPAK_ID", "studio.norite.cryolite3d")]),
             ("snap", &[("SNAP", "/snap/solidcraft/12"), ("SNAP_NAME", "solidcraft")]),
             ("another snap", &[("SNAP", "/snap/code/200"), ("SNAP_NAME", "code")]),
             ("native", &[]),

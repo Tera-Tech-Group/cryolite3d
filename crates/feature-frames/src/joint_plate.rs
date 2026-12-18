@@ -1,7 +1,7 @@
 //! Joint plates: the flat layout of a steel plate laid over the members meeting at a frame joint,
 //! in the plate's frame with the joint point J at the origin.
 //!
-//! SolidCraft's joint plate layout (#21885).
+//! Cryolite3D's joint plate layout (#21885).
 //!
 //! | Rust                | What it answers                                                       |
 //! |---------------------|-----------------------------------------------------------------------|

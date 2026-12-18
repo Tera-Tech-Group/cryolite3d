@@ -2252,7 +2252,7 @@ mod tests {
         }
     }
 
-    /// The plate with its r16 corner, boss and cut (SolidCraft's filletfile.sc).
+    /// The plate with its r16 corner, boss and cut (Cryolite3D's filletfile.sc).
     fn boss_on_rounded_plate() -> Body {
         let plate = crate::box_solid(Vec3::new(0.0, -10.5, -100.0), Vec3::new(48.5, 0.0, 0.0)).unwrap();
         let plate = fillet(&plate, &[Vec3::new(48.5, -5.25, 0.0)], 16.0).unwrap();

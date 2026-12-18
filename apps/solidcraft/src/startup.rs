@@ -6,13 +6,13 @@
 //!   being dropped silently or stopping the start.
 //! - **Launches that die before the window is up**: a marker file counts them; after two in a
 //!   row the next launch starts in safe mode by itself.
-//! - **Safe mode** (`--safe-mode` or `SOLIDCRAFT_SAFE_MODE=1`): default settings (the saved ones
+//! - **Safe mode** (`--safe-mode` or `CRYOLITE3D_SAFE_MODE=1`): default settings (the saved ones
 //!   are left untouched), no recovery offer, the software renderer and CPU meshing.
 //! - **Safe graphics mode** (`SafeGraphics`): after a launch that failed to come up or lost its
 //!   graphics device, or when Preferences asks for it, the next launch runs on the software
 //!   renderer (wgpu's fallback adapter), with no anti-aliasing and no optional effects.
 //! - **A renderer that cannot start**: the launch starts once more on the software renderer
-//!   (`SOLIDCRAFT_RENDERER=cpu`). An explicit `WGPU_BACKEND` fails cleanly without switching.
+//!   (`CRYOLITE3D_RENDERER=cpu`). An explicit `WGPU_BACKEND` fails cleanly without switching.
 //!   When that fails too, a message box shows the error.
 //! - Otherwise the window's graphics are eframe's and wgpu's own: wgpu picks the backend and the
 //!   adapter, unless Preferences › Graphics or `WGPU_BACKEND` names the API.
@@ -20,9 +20,9 @@
 use std::path::{Path, PathBuf};
 
 /// The environment variable that starts safe mode (any value but `0` or empty).
-pub const SAFE_MODE_ENV: &str = "SOLIDCRAFT_SAFE_MODE";
-/// `SOLIDCRAFT_RENDERER=cpu` picks the software renderer (WARP, lavapipe, llvmpipe).
-pub const RENDERER_ENV: &str = "SOLIDCRAFT_RENDERER";
+pub const SAFE_MODE_ENV: &str = "CRYOLITE3D_SAFE_MODE";
+/// `CRYOLITE3D_RENDERER=cpu` picks the software renderer (WARP, lavapipe, llvmpipe).
+pub const RENDERER_ENV: &str = "CRYOLITE3D_RENDERER";
 /// Consecutive launches that died before the window was up, after which safe mode starts.
 pub const FAILED_STARTS_FOR_SAFE_MODE: u32 = 2;
 const MARKER: &str = "starting";
@@ -36,10 +36,10 @@ pub fn settings_directory(override_path: Option<&std::ffi::OsStr>, default: Opti
         Some(raw) => {
             let path = PathBuf::from(raw);
             if raw.is_empty() || !path.is_absolute() {
-                return Err("SOLIDCRAFT_SETTINGS_DIR must be a nonempty absolute directory path".into());
+                return Err("CRYOLITE3D_SETTINGS_DIR must be a nonempty absolute directory path".into());
             }
             if path.exists() && !path.is_dir() {
-                return Err("SOLIDCRAFT_SETTINGS_DIR names a file, not a directory".into());
+                return Err("CRYOLITE3D_SETTINGS_DIR names a file, not a directory".into());
             }
             Ok(Some(path))
         }
@@ -51,7 +51,7 @@ pub fn env_on(v: Option<&str>) -> bool {
     v.map(str::trim).is_some_and(|v| !v.is_empty() && v != "0" && !v.eq_ignore_ascii_case("false"))
 }
 
-/// Whether `SOLIDCRAFT_RENDERER` asks for the software renderer.
+/// Whether `CRYOLITE3D_RENDERER` asks for the software renderer.
 pub fn cpu_renderer_env(v: Option<&str>) -> bool {
     v.map(str::trim).is_some_and(|v| v.eq_ignore_ascii_case("cpu") || v.eq_ignore_ascii_case("software"))
 }
@@ -596,7 +596,7 @@ pub const WGPU_BACKEND_ENV: &str = "WGPU_BACKEND";
 /// Set on the launch that replaces one the app closed itself (a lost device, a hung GPU) when
 /// that one couldn't keep every design's unsaved changes for recovery: each such design and why
 /// (`recovery_ui::close`). The notice then says so, instead of "kept for recovery" (#3321).
-pub const UNKEPT_ENV: &str = "SOLIDCRAFT_UNKEPT_CHANGES";
+pub const UNKEPT_ENV: &str = "CRYOLITE3D_UNKEPT_CHANGES";
 
 /// The longest list of designs [`UNKEPT_ENV`] passes on and a notice shows, in characters.
 const UNKEPT_CHARS: usize = 1000;
@@ -618,9 +618,9 @@ pub fn unsaved_clause(unkept: Option<&str>, kept: &str) -> String {
 }
 
 /// Internal, process-local retry choice; never written to the graphics preference.
-pub const RETRY_BACKEND_ENV: &str = "SOLIDCRAFT_STARTUP_BACKEND";
+pub const RETRY_BACKEND_ENV: &str = "CRYOLITE3D_STARTUP_BACKEND";
 /// Why this launch is using a fallback, carried to the new process for status and Preferences.
-pub const FALLBACK_NOTE_ENV: &str = "SOLIDCRAFT_GRAPHICS_FALLBACK";
+pub const FALLBACK_NOTE_ENV: &str = "CRYOLITE3D_GRAPHICS_FALLBACK";
 
 /// Keep driver diagnostics on one bounded line: the window could not open (`error`), so the
 /// launch starts once more on the software renderer.
@@ -694,7 +694,7 @@ pub fn relaunch_with_version_compat() -> Result<bool, String> {
         return Ok(false);
     }
     log::info!("startup: OCLP detected; re-launching with {}=1", SYSTEM_VERSION_COMPAT_ENV);
-    solidcraft_engine::note!("SolidCraft: OCLP detected; re-launching with {}=1", SYSTEM_VERSION_COMPAT_ENV);
+    solidcraft_engine::note!("Cryolite3D: OCLP detected; re-launching with {}=1", SYSTEM_VERSION_COMPAT_ENV);
     let exe = std::env::current_exe().map_err(|e| format!("could not find own executable: {e}"))?;
     let status = std::process::Command::new(&exe)
         .args(std::env::args_os().skip(1))
@@ -733,19 +733,19 @@ pub fn max_file_size(value: Option<&str>) -> Result<u64, String> {
 
 /// The message shown when no window could be opened at all.
 pub fn no_window_message(error: &str, settings: Option<&Path>) -> String {
-    let folder = settings.map(|d| d.display().to_string()).unwrap_or_else(|| "the SolidCraft settings folder".into());
+    let folder = settings.map(|d| d.display().to_string()).unwrap_or_else(|| "the Cryolite3D settings folder".into());
     format!(
-        "SolidCraft could not open its window.\n\n{error}\n\n\
+        "Cryolite3D could not open its window.\n\n{error}\n\n\
          The software renderer was tried too. Things to try:\n\
          - Install or update the graphics driver (on Windows, from the GPU maker's site rather than Windows Update).\n\
          - Over Remote Desktop or in a virtual machine, enable 3D acceleration or run it on the machine itself.\n\
          - Start it once with `solidcraft --safe-mode`.\n\
          - Rename the settings folder: {folder}\n\n\
-         More: https://docs.solidcraft.io/guide/troubleshooting.html"
+         More: https://norite.studio/docs/cryolite3d/guide/troubleshooting.html"
     )
 }
 
-/// `solidcraft --open-url LINK`, as the system starts SolidCraft for a `solidcraft://` link
+/// `solidcraft --open-url LINK`, as the system starts Cryolite3D for a `solidcraft://` link
 /// (Windows' `--open-url "%1"`, the Linux handler entry's `--open-url %u`). `None`: no
 /// `--open-url`, an ordinary launch. `Some(link)`: the argument right after the first
 /// `--open-url` (`None` when there is none, or it isn't text). Every other argument is ignored,
@@ -795,6 +795,34 @@ pub fn file_url_path(url: &str) -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    /// `SOLIDCRAFT_CONFIG_DIR` and `SOLIDCRAFT_SETTINGS_DIR` are SolidCraft's variables.
+    /// Cryolite3D does not read them, and selecting a settings folder does not create or
+    /// rewrite a SolidCraft directory.
+    #[test]
+    fn solidcraft_config_dir_and_folders_are_ignored() {
+        let sentinel = std::env::temp_dir().join(format!("solidcraft-sentinel-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&sentinel);
+        std::fs::create_dir_all(sentinel.join("data")).unwrap();
+        std::fs::write(sentinel.join("data").join("graphics.json"), b"SENTINEL").unwrap();
+        let own = std::env::temp_dir().join(format!("cryolite3d-own-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&own);
+        // No override: the app's own default is used. SolidCraft's variables are not arguments.
+        let chosen = super::settings_directory(None, Some(own.clone())).unwrap();
+        assert_eq!(chosen.as_deref(), Some(own.as_path()));
+        assert!(!own.exists(), "the selector must not create a folder");
+        assert_eq!(std::fs::read(sentinel.join("data").join("graphics.json")).unwrap(), b"SENTINEL");
+        let app = include_str!("lib.rs");
+        assert!(app.contains("CRYOLITE3D_SETTINGS_DIR"));
+        assert!(!app.contains("SOLIDCRAFT_SETTINGS_DIR"));
+        assert!(!app.contains("SOLIDCRAFT_CONFIG_DIR"));
+        let storage = include_str!("../../../crates/engine/src/plugin/user_storage.rs");
+        assert!(storage.contains("CRYOLITE3D_SETTINGS_DIR"));
+        assert!(storage.contains("cryolite3d"));
+        assert!(!storage.contains("SOLIDCRAFT_"));
+        assert!(!storage.contains("SolidCraft"));
+        let _ = std::fs::remove_dir_all(&sentinel);
+    }
+
     #[test]
     fn file_urls_name_local_paths() {
         use super::file_url_path;
@@ -1115,7 +1143,7 @@ mod tests {
             assert_eq!(changes.get(OsStr::new(variable)), Some(&None), "{variable}");
         }
         assert!(!changes.contains_key(OsStr::new(crate::startup::WGPU_BACKEND_ENV)));
-        assert!(!changes.contains_key(OsStr::new("SOLIDCRAFT_SETTINGS_DIR")));
+        assert!(!changes.contains_key(OsStr::new("CRYOLITE3D_SETTINGS_DIR")));
         assert!(!changes.contains_key(OsStr::new("WGPU_ADAPTER_NAME")));
     }
 
@@ -1126,7 +1154,7 @@ mod tests {
         let root = std::env::temp_dir().join("solidcraft-graphics-restart-fixture");
         let appdir = root.join("mount");
         let mounted = appdir.join("usr").join("bin").join("solidcraft");
-        let image = root.join("SolidCraft.AppImage");
+        let image = root.join("Cryolite3D.AppImage");
         let outside = root.join("source").join("solidcraft");
         let looks_similar = root.join("mount-other").join("solidcraft");
         let exists = |path: &std::path::Path| path == image;
@@ -1276,7 +1304,7 @@ mod tests {
             assert!(recovered.attempt.is_none());
             assert_eq!(
                 recovered.note,
-                Some(format!("The previous start with Vulkan did not open the window. SolidCraft restored {label}.")),
+                Some(format!("The previous start with Vulkan did not open the window. Cryolite3D restored {label}.")),
                 "recovery describes both APIs using their displayed names"
             );
             expected["backend"] = serde_json::json!(previous);
@@ -1532,7 +1560,7 @@ mod tests {
     fn only_opengl_on_windows_without_child_host_gets_the_system_title_bar() {
         use eframe::wgpu::Backends;
         assert!(system_title_bar(true, Backends::GL, false));
-        assert!(!system_title_bar(true, Backends::GL, true), "child surface host keeps SolidCraft's title bar");
+        assert!(!system_title_bar(true, Backends::GL, true), "child surface host keeps Cryolite3D's title bar");
         for b in [Backends::DX12, Backends::VULKAN, Backends::DX12 | Backends::GL, Backends::VULKAN | Backends::GL, Backends::all()] {
             assert!(!system_title_bar(true, b, false), "{b:?}");
             assert!(!system_title_bar(true, b, true), "{b:?}");
@@ -1564,8 +1592,8 @@ mod tests {
 
     #[test]
     fn the_message_names_the_settings_folder_and_safe_mode() {
-        let m = no_window_message("no adapter", Some(Path::new("/x/SolidCraft")));
-        assert!(m.contains("no adapter") && m.contains("/x/SolidCraft") && m.contains("--safe-mode"));
+        let m = no_window_message("no adapter", Some(Path::new("/x/Cryolite3D")));
+        assert!(m.contains("no adapter") && m.contains("/x/Cryolite3D") && m.contains("--safe-mode"));
     }
 
     #[test]

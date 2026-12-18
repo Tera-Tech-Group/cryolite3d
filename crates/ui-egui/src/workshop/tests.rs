@@ -31,7 +31,7 @@ fn file(role: &str, url: &str) -> Value {
 fn index_json(key_id: &str) -> Value {
     json!({
         "format": "solidcraft-workshop-index/1",
-        "issuer": "https://workshop.solidcraft.io",
+        "issuer": "https://norite.studio",
         "key_id": key_id,
         "sequence": 42,
         "issued_at": "2026-11-16T03:00:00.000Z",
@@ -43,17 +43,17 @@ fn index_json(key_id: &str) -> Value {
                 "author": {"handle": "maker", "name": "A Maker"}, "licence": "MIT",
                 "versions": [
                     {"version": "2.0.0", "min_app_version": "99.0.0", "permissions": ["commands:sketch"],
-                     "files": [file("package", "https://workshop.solidcraft.io/api/files/2/download")]},
+                     "files": [file("package", "https://norite.studio/api/files/2/download")]},
                     {"version": "1.2.0", "min_app_version": "0.40.0", "permissions": ["commands:sketch", "files:read"],
-                     "files": [file("package", "https://workshop.solidcraft.io/api/files/1/download"), file("image", "https://workshop.solidcraft.io/api/files/9")]}
+                     "files": [file("package", "https://norite.studio/api/files/1/download"), file("image", "https://norite.studio/api/files/9")]}
                 ]
             },
             {
                 "id": "k3x9", "kind": "model", "owner": "bherbruck", "slug": "wall-mount-shelf-bracket", "name": "Wall mount shelf bracket",
                 "tier": "unverified", "author": {"handle": "bherbruck"}, "licence": "CC-BY-4.0",
                 "versions": [
-                    {"version": "1.2.0", "files": [file("design", "https://workshop.solidcraft.io/api/files/3/download")]},
-                    {"version": "1.1.0", "files": [file("design", "https://workshop.solidcraft.io/api/files/4/download")]}
+                    {"version": "1.2.0", "files": [file("design", "https://norite.studio/api/files/3/download")]},
+                    {"version": "1.1.0", "files": [file("design", "https://norite.studio/api/files/4/download")]}
                 ]
             },
             {
@@ -135,7 +135,7 @@ fn bad_links_are_refused() {
         "solidcraft://workshop/model",
         "solidcraft://workshop/theme/maker/gears",
         "solidcraft://other/model/maker/gears",
-        "https://workshop.solidcraft.io/model/maker/gears",
+        "https://norite.studio/model/maker/gears",
         "file:///etc/passwd",
         "solidcraft://workshop/model/maker/gears/extra",
         "solidcraft://workshop/model/maker//gears",
@@ -183,12 +183,12 @@ fn the_built_in_key_id_is_its_hash() {
 #[test]
 fn a_good_index_resolves_the_newest_version_that_runs() {
     let item = run(signed(&index_json(&test_key().0)), "solidcraft://workshop/plugin/maker/gears", None).unwrap();
-    // 2.0.0 needs SolidCraft 99; 1.2.0 runs on this 0.48 nightly.
+    // 2.0.0 needs Cryolite3D 99; 1.2.0 runs on this 0.48 nightly.
     assert_eq!(item.version, semver::Version::new(1, 2, 0));
     assert_eq!(item.tier, Tier::Community);
     assert_eq!(item.author, "A Maker (@maker)");
     assert_eq!(item.permissions, ["commands:sketch", "files:read"]);
-    assert_eq!(item.file.url, "https://workshop.solidcraft.io/api/files/1/download");
+    assert_eq!(item.file.url, "https://norite.studio/api/files/1/download");
     assert_eq!(item.warning.as_deref(), Some("Slow on big sketches"));
     // The old id link finds the same item.
     let by_id = run(signed(&index_json(&test_key().0)), "solidcraft://workshop/plugin/gears@1.2.0", None).unwrap();
@@ -208,7 +208,7 @@ fn a_failed_signature_is_refused() {
     assert_eq!(run(tampered, "solidcraft://workshop/plugin/maker/gears", None), Err(Refusal::Untrusted));
     // No signature header.
     assert_eq!(run(Signed { signature: None, ..good.clone() }, "solidcraft://workshop/plugin/maker/gears", None), Err(Refusal::Untrusted));
-    // A key SolidCraft doesn't carry.
+    // A key Cryolite3D doesn't carry.
     assert_eq!(
         run(Signed { key_id: Some("0000000000000000".into()), ..good.clone() }, "solidcraft://workshop/plugin/maker/gears", None),
         Err(Refusal::Untrusted)
@@ -527,7 +527,7 @@ fn the_store_build_refuses_workshop_plugin_installs() {
 }
 
 /// The question as it draws: what it shows, and pictures for review with
-/// `SOLIDCRAFT_WORKSHOP_EVIDENCE=<folder>`.
+/// `CRYOLITE3D_WORKSHOP_EVIDENCE=<folder>`.
 #[test]
 fn the_question_draws_its_rows_and_buttons() {
     let index = signed(&index_json(&test_key().0));
@@ -558,7 +558,7 @@ fn the_question_draws_its_rows_and_buttons() {
                     if name == "plugin" {
                         assert!(text.contains("commands:sketch") && text.contains("Install"), "{text}");
                     }
-                    if let Ok(directory) = std::env::var("SOLIDCRAFT_WORKSHOP_EVIDENCE") {
+                    if let Ok(directory) = std::env::var("CRYOLITE3D_WORKSHOP_EVIDENCE") {
                         let image = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                         std::fs::create_dir_all(&directory).unwrap();
                         image.save(Path::new(&directory).join(std::format!("workshop-{name}-{}x{}.png", size.x, size.y))).unwrap();

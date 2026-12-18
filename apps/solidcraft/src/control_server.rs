@@ -1,6 +1,6 @@
-//! SolidCraft's control channel: the loopback listeners (the app's port and the agent chat's own
+//! Cryolite3D's control channel: the loopback listeners (the app's port and the agent chat's own
 //! endpoint) with their token files, served by the shared control server (`solidcraft_control`)
-//! with what SolidCraft's requests mean ([`SolidCraft`]).
+//! with what Cryolite3D's requests mean ([`Cryolite3D`]).
 
 use std::net::TcpListener;
 use std::sync::mpsc::{Sender, channel};
@@ -44,11 +44,11 @@ impl Wake {
 /// token in each, removed when the app ends unless another launch has written the file since.
 static TOKEN_FILES: std::sync::Mutex<Vec<(std::path::PathBuf, String)>> = std::sync::Mutex::new(Vec::new());
 
-/// What SolidCraft's requests mean to the control server: commands by their ids, batches and
+/// What Cryolite3D's requests mean to the control server: commands by their ids, batches and
 /// scripts by their steps, and which ones read, write a file or change the design.
-struct SolidCraft;
+struct Cryolite3D;
 
-impl Protocol for SolidCraft {
+impl Protocol for Cryolite3D {
     fn summary(&self, method: &str, p: &Value) -> Summary {
         let command = match method {
             "engine.execute" | "command" => p.get("command").and_then(Value::as_str).and_then(solidcraft_engine::find_command).map(|c| c.id),
@@ -127,7 +127,7 @@ fn hub(ctx: egui::Context, wake: Wake) -> Arc<Hub> {
     static HUB: OnceLock<Arc<Hub>> = OnceLock::new();
     Arc::clone(HUB.get_or_init(|| {
         Arc::new(Hub::new(
-            SolidCraft,
+            Cryolite3D,
             move || {
                 ctx.request_repaint();
                 wake.run_logic_now();
@@ -160,7 +160,7 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
     let (tx, rx) = channel::<ControlRequest>();
     // Every connection must show the token before anything runs (docs/control-protocol.md).
     let Some(token) = APP.env_token().or_else(server::new_token) else {
-        solidcraft_engine::note!("SolidCraft: control server not started: no random token available");
+        solidcraft_engine::note!("Cryolite3D: control server not started: no random token available");
         return Err(StartError::Failed("no random token available".into()));
     };
     let listener = match listen_on {
@@ -168,7 +168,7 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
         auth::Listen::Default => auth::bind_with_fallback(APP.default_port, auth::PORT_TRIES),
     };
     let listener = listener.map_err(|e| {
-        solidcraft_engine::note!("SolidCraft: control server failed to bind 127.0.0.1: {e}");
+        solidcraft_engine::note!("Cryolite3D: control server failed to bind 127.0.0.1: {e}");
         match (listen_on, e.kind()) {
             // In use; Windows reports a port another program holds exclusively as denied.
             (auth::Listen::Exact(port), std::io::ErrorKind::AddrInUse | std::io::ErrorKind::PermissionDenied) => StartError::PortTaken(port),
@@ -179,7 +179,7 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
     let (port, stop) =
         listen_on_listener(listener, token.clone(), tx, ctx, false, wake).ok_or_else(|| StartError::Failed("the listener did not start".into()))?;
     if matches!(listen_on, auth::Listen::Default) {
-        solidcraft_engine::note!("SolidCraft: control channel on the default port 127.0.0.1:{port} (Preferences > Assistant turns it off)");
+        solidcraft_engine::note!("Cryolite3D: control channel on the default port 127.0.0.1:{port} (Preferences > Assistant turns it off)");
     }
     // The discovery file: where `solidcraft-cli mcp` finds this app with no arguments.
     match APP.write_current_port(port) {
@@ -188,7 +188,7 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
                 *p = Some((port, token.clone()));
             }
         }
-        Err(e) => solidcraft_engine::note!("SolidCraft: could not write the control discovery file ({e})"),
+        Err(e) => solidcraft_engine::note!("Cryolite3D: could not write the control discovery file ({e})"),
     }
     let stop = Box::new(move || {
         stop.stop();
@@ -204,24 +204,24 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
                 files.retain(|(p, _)| *p != path);
             }
         }
-        solidcraft_engine::note!("SolidCraft: control channel on 127.0.0.1:{port} closed");
+        solidcraft_engine::note!("Cryolite3D: control channel on 127.0.0.1:{port} closed");
     });
     Ok(control_switch::Started { port, requests: rx, stop })
 }
 
 /// The agent chat's own endpoint for its agent's MCP server (docs/agent-chat.md): a free loopback
-/// port with a fresh token of its own (never `SOLIDCRAFT_CONTROL_TOKEN`), written to the usual
+/// port with a fresh token of its own (never `CRYOLITE3D_CONTROL_TOKEN`), written to the usual
 /// token file, where the MCP server finds it, so the token never passes through the agent. Its
 /// requests go to `tx`, where the chat's gate reads them; one may wait long for the user's Allow.
 pub fn listen_agent(tx: Sender<ControlRequest>, ctx: egui::Context, wake: &Wake) -> Option<u16> {
     let Some(token) = server::new_token() else {
-        solidcraft_engine::note!("SolidCraft: agent chat endpoint not started: no random token available");
+        solidcraft_engine::note!("Cryolite3D: agent chat endpoint not started: no random token available");
         return None;
     };
     let listener = match TcpListener::bind(("127.0.0.1", 0)) {
         Ok(l) => l,
         Err(e) => {
-            solidcraft_engine::note!("SolidCraft: control server failed to bind 127.0.0.1: {e}");
+            solidcraft_engine::note!("Cryolite3D: control server failed to bind 127.0.0.1: {e}");
             return None;
         }
     };
@@ -243,27 +243,27 @@ fn listen_on_listener(
     match APP.token_path(port) {
         Some(path) => match APP.write_token_file(&path, &token) {
             Ok(()) => {
-                solidcraft_engine::note!("SolidCraft: control server listening on 127.0.0.1:{port} (token in {})", path.display());
+                solidcraft_engine::note!("Cryolite3D: control server listening on 127.0.0.1:{port} (token in {})", path.display());
                 if let Ok(mut files) = TOKEN_FILES.lock() {
                     files.push((path, token.clone()));
                 }
             }
             Err(e) => solidcraft_engine::note!(
-                "SolidCraft: control server listening on 127.0.0.1:{port}, but its token file {} could not be written ({e}); \
-                 clients need SOLIDCRAFT_CONTROL_TOKEN",
+                "Cryolite3D: control server listening on 127.0.0.1:{port}, but its token file {} could not be written ({e}); \
+                 clients need CRYOLITE3D_CONTROL_TOKEN",
                 path.display()
             ),
         },
         None => {
             solidcraft_engine::note!(
-                "SolidCraft: control server listening on 127.0.0.1:{port}; no data folder for its token, clients need SOLIDCRAFT_CONTROL_TOKEN"
+                "Cryolite3D: control server listening on 127.0.0.1:{port}; no data folder for its token, clients need CRYOLITE3D_CONTROL_TOKEN"
             )
         }
     }
     match hub(ctx, wake).listen_stoppable(listener, token, tx, patient) {
         Ok(stop) => Some((port, stop)),
         Err(e) => {
-            solidcraft_engine::note!("SolidCraft: control server not started: {e}");
+            solidcraft_engine::note!("Cryolite3D: control server not started: {e}");
             None
         }
     }
@@ -319,7 +319,7 @@ mod tests {
             }
         });
         let waits = Waits { short: Duration::from_millis(100), long: Duration::from_secs(60), token: Waits::default().token };
-        let hub = Arc::new(Hub::new(SolidCraft, || {}, MAX_LINE).with_waits(waits));
+        let hub = Arc::new(Hub::new(Cryolite3D, || {}, MAX_LINE).with_waits(waits));
         std::thread::spawn(move || {
             for stream in listener.incoming().flatten() {
                 let (tx, hub) = (tx.clone(), Arc::clone(&hub));
@@ -427,12 +427,12 @@ mod tests {
 
     #[test]
     fn solidcraft_protocol_marks_read_only_inspection_queries() {
-        assert!(SolidCraft.is_read_only("engine.execute", &json!({"command": "document.list"})));
-        assert!(SolidCraft.is_read_only("engine.execute", &json!({"command": "document.revision"})));
-        assert!(SolidCraft.is_read_only("document.selection", &json!({})));
-        assert!(!SolidCraft.is_read_only("document.inspect", &json!({})));
-        assert!(SolidCraft.is_read_only("ui.documents", &json!({})));
-        assert!(!SolidCraft.is_read_only("ui.documents", &json!({"action": "close"})));
-        assert!(!SolidCraft.is_read_only("engine.execute", &json!({"command": "doc.open"})));
+        assert!(Cryolite3D.is_read_only("engine.execute", &json!({"command": "document.list"})));
+        assert!(Cryolite3D.is_read_only("engine.execute", &json!({"command": "document.revision"})));
+        assert!(Cryolite3D.is_read_only("document.selection", &json!({})));
+        assert!(!Cryolite3D.is_read_only("document.inspect", &json!({})));
+        assert!(Cryolite3D.is_read_only("ui.documents", &json!({})));
+        assert!(!Cryolite3D.is_read_only("ui.documents", &json!({"action": "close"})));
+        assert!(!Cryolite3D.is_read_only("engine.execute", &json!({"command": "doc.open"})));
     }
 }

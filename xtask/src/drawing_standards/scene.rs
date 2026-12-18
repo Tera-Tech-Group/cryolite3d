@@ -366,7 +366,7 @@ pub fn text_height_mm(run: &SceneItem, fonts: &[SceneFont]) -> Option<f64> {
 
 const CROCKFORD: &[u8; 32] = b"0123456789abcdefghjkmnpqrstvwxyz";
 
-/// Encode a numeric scene object id into SolidCraft's lowercase Crockford base-32 form.
+/// Encode a numeric scene object id into Cryolite3D's lowercase Crockford base-32 form.
 pub fn encode_crockford(mut n: u64) -> String {
     if n == 0 {
         return "0".to_string();

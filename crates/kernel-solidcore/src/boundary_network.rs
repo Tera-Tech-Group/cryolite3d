@@ -952,7 +952,7 @@ mod tests {
     /// lines. Each arc meets its lines at 180°, so the patch is singular at its corners, and a
     /// boundary walk can run from such a corner onto the surface's extrapolation past its domain
     /// (a planar spline passes through every point of its plane there): the face measured
-    /// 289 mm² for its 158.5. The mesher is SolidCraft's own (`crate::tess::plan`), which keeps
+    /// 289 mm² for its 158.5. The mesher is Cryolite3D's own (`crate::tess::plan`), which keeps
     /// the walk on the domain. Its area is the stadium's, 80 + 25π, by the faces, the measuring
     /// mesh and the display mesh.
     #[test]

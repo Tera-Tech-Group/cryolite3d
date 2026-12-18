@@ -5,17 +5,17 @@ use crate::ui_kit::prefs_appearance_page::AppearanceHost;
 use crate::ui_kit::prefs_appearance_themes::ThemeAction;
 
 /// Renders the Appearance preferences page: the kit's page (theme and its browser, accent, scale
-/// and font, colour vision, figures), with SolidCraft's imported themes, theme options, view rows,
+/// and font, colour vision, figures), with Cryolite3D's imported themes, theme options, view rows,
 /// followed theme file, fonts and file dialogs through its hooks.
 pub(super) fn appearance(app: &mut SolveApp, ui: &mut egui::Ui) {
     ui_kit::prefs_appearance_page::appearance_page(ui, app);
 }
 
-/// The Appearance page's shared settings are the kit's ([`AppearanceSettings`]): SolidCraft keeps
+/// The Appearance page's shared settings are the kit's ([`AppearanceSettings`]): Cryolite3D keeps
 /// them in its preferences under the same keys, beside its own Appearance settings, so the saved
 /// file and `ui.prefs` are as they were. The theme browser and the figures are the kit's, over
-/// SolidCraft's imported themes, option values, followed theme file and file dialogs; the rest of
-/// the page is SolidCraft's: the theme options, the 3D view's background, colours and logo, the
+/// Cryolite3D's imported themes, option values, followed theme file and file dialogs; the rest of
+/// the page is Cryolite3D's: the theme options, the 3D view's background, colours and logo, the
 /// followed theme file's row, and the installed fonts and font files.
 impl AppearanceHost for SolveApp {
     fn appearance(&self) -> AppearanceSettings {

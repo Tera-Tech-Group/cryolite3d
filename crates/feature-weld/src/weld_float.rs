@@ -5,7 +5,7 @@
 //! carry on one another tangent are swept along together as one body (the kernel's sweep along
 //! lines and arcs, exact too).
 //!
-//! SolidCraft's own: solidcore and solidcore-ops hold no weld (bherbruck on #18409). Nothing here
+//! Cryolite3D's own: solidcore and solidcore-ops hold no weld (bherbruck on #18409). Nothing here
 //! reads or writes a part. A spot weld needs nothing new to float: [`crate::weld_spot::spot_weld`]
 //! takes a point and a normal, no part (a sketch point and the sketch's normal).
 //!

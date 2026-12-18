@@ -579,9 +579,9 @@ mod tests {
         assert_eq!(std::fs::read(destination).unwrap(), original);
     }
     #[test]
-    #[ignore = "run with isolated XDG_DATA_HOME and SOLIDCRAFT_TEST_TRASH=1 on Linux"]
+    #[ignore = "run with isolated XDG_DATA_HOME and CRYOLITE3D_TEST_TRASH=1 on Linux"]
     fn library_system_trash_preserves_recoverable_contents() {
-        assert_eq!(std::env::var("SOLIDCRAFT_TEST_TRASH").as_deref(), Ok("1"));
+        assert_eq!(std::env::var("CRYOLITE3D_TEST_TRASH").as_deref(), Ok("1"));
         let data = std::path::PathBuf::from(std::env::var_os("XDG_DATA_HOME").unwrap());
         assert!(data.starts_with(std::env::temp_dir()));
         let f = Fixture::new();

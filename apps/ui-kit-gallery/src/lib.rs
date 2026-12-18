@@ -4,7 +4,7 @@
 //! tokens every example draws with. Desktop (`cargo run -p ui-kit-gallery`) and browser
 //! (docs.solidcraft.io/kit/).
 //!
-//! The gallery is SolidCraft's own reference for contributors; it is not a library for other programs.
+//! The gallery is Cryolite3D's own reference for contributors; it is not a library for other programs.
 // Display only: drawing, colour and interaction maths that never reaches a design, so the
 // platform's libm is fine here (the workspace bans it elsewhere, #13866).
 #![allow(clippy::disallowed_methods)]
@@ -24,7 +24,7 @@ pub use theme_panel::ThemeEditor;
 static ENGLISH: solidcraft_ui_text::Catalog =
     solidcraft_ui_text::Catalog::new("en", "English", include_str!(concat!(env!("OUT_DIR"), "/gallery-en.json")));
 
-/// Install what the kit draws with, once per process before the first frame: SolidCraft's look
+/// Install what the kit draws with, once per process before the first frame: Cryolite3D's look
 /// (icon set, glyphs, built-in themes) and the English messages.
 pub fn install_tables() {
     static LOCALES: [&solidcraft_ui_text::Catalog; 1] = [&ENGLISH];
@@ -122,7 +122,7 @@ const SIDEBAR: f32 = 240.0;
 const THEME_WIDTH: f32 = 320.0;
 
 impl Gallery {
-    /// The gallery on `ctx`, with SolidCraft's interface faces installed into it.
+    /// The gallery on `ctx`, with Cryolite3D's interface faces installed into it.
     pub fn new(ctx: &egui::Context) -> Self {
         solidcraft_look::fonts::install(ctx);
         let page = page_from_location().unwrap_or(0);
@@ -165,7 +165,7 @@ impl Gallery {
         ui.horizontal_centered(|ui| {
             let mark = ui.allocate_exact_size(vec2(24.0, 24.0), egui::Sense::hover()).0;
             solidcraft_look::glyphs::brand_mark(ui.painter(), mark.center());
-            ui.label(egui::RichText::new("SolidCraft UI kit").size(t.font_heading).strong().color(t.app_bar_text));
+            ui.label(egui::RichText::new("Cryolite3D UI kit").size(t.font_heading).strong().color(t.app_bar_text));
             ui.label(egui::RichText::new(format!("{} components", PAGES.len())).size(t.font_small).color(t.text_dim));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let label = if self.theme_open { "Close theme" } else { "Theme…" };

@@ -242,10 +242,10 @@ need the producer contract for source/provenance, outcomes, completeness and
 accuracy, plus an agreed kernel/solidcore boundary. Persistent Drawing files,
 fonts, profiles and PDF are not prerequisites for standalone section work.
 
-[issue]: https://github.com/tangency-labs/solidcraft/issues/2053
-[pr]: https://github.com/tangency-labs/solidcraft/pull/2085
-[plan]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6234779815
-[producer-pr]: https://github.com/tangency-labs/solidcraft/pull/2068
+[issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/2053
+[pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2085
+[plan]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6234779815
+[producer-pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2068
 [section-source]: ../crates/geom/src/section.rs
 [tests-source]: ../crates/geom/src/section_tests.rs
 [plane-source]: ../crates/geom/src/plane.rs

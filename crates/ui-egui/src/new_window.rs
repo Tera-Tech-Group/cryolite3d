@@ -16,7 +16,7 @@ const VIEWS: [&str; 4] = ["model", "sheet", "render", "animation"];
 /// The view the process was asked to start on, until the window takes it.
 static START_VIEW: Mutex<Option<String>> = Mutex::new(None);
 
-/// The arguments that start another SolidCraft on `design`, on `view` when it names one
+/// The arguments that start another Cryolite3D on `design`, on `view` when it names one
 /// (`--view render`). The flag goes first so a design path can never be read as one.
 pub fn command_line(exe: &Path, design: &Path, view: Option<&str>) -> Vec<OsString> {
     let mut line = vec![exe.as_os_str().to_owned()];
@@ -57,7 +57,7 @@ pub fn drag_out_is_tear_off(pointer: egui::Pos2, bar: egui::Rect) -> bool {
     pointer.y > bar.max.y + TEAR_OFF_DISTANCE
 }
 
-/// Start another SolidCraft on the saved `design` (on `view` when it names one), detached so it
+/// Start another Cryolite3D on the saved `design` (on `view` when it names one), detached so it
 /// outlives this window. The error is `ui.new_window.unsupported` in the browser, otherwise the
 /// system's reason; the caller shows it with `ui.new_window.failed`.
 pub fn open_in_new_window(design: &Path, view: Option<&str>) -> Result<(), String> {
@@ -95,7 +95,7 @@ fn process_command(exe: &Path, args: &[OsString]) -> std::process::Command {
     let mut command = std::process::Command::new(exe);
     command
         .args(args)
-        .env_remove("SOLIDCRAFT_CONTROL_PORT")
+        .env_remove("CRYOLITE3D_CONTROL_PORT")
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null());
@@ -113,8 +113,8 @@ mod tests {
         let command = process_command(Path::new("solidcraft"), &args[1..]);
         assert_eq!(command.get_args().collect::<Vec<_>>(), args[1..].iter().map(OsString::as_os_str).collect::<Vec<_>>());
         let changes: Vec<_> = command.get_envs().collect();
-        assert!(changes.iter().any(|(key, value)| *key == "SOLIDCRAFT_CONTROL_PORT" && value.is_none()));
-        assert!(!changes.iter().any(|(key, _)| *key == "SOLIDCRAFT_CONTROL_TOKEN"), "authentication configuration is preserved");
+        assert!(changes.iter().any(|(key, value)| *key == "CRYOLITE3D_CONTROL_PORT" && value.is_none()));
+        assert!(!changes.iter().any(|(key, _)| *key == "CRYOLITE3D_CONTROL_TOKEN"), "authentication configuration is preserved");
     }
 
     #[test]

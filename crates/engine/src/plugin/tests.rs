@@ -417,7 +417,7 @@ fn manifest_checks_the_host_version_before_unknown_fields_and_capabilities() {
     let refused = parse_manifest(&serde_json::to_vec(&m).unwrap(), "sample").unwrap_err();
     assert!(matches!(refused.host_error(), Some(HostError::InvalidManifest { field, .. }) if field == "min_host_version"), "{refused}");
     let text = refused.to_string();
-    assert!(text.contains("SolidCraft") && text.contains("999999.0.0") && text.contains(env!("CARGO_PKG_VERSION")), "{text}");
+    assert!(text.contains("Cryolite3D") && text.contains("999999.0.0") && text.contains(env!("CARGO_PKG_VERSION")), "{text}");
 }
 
 #[test]
@@ -579,7 +579,7 @@ fn layout_file_budgets_are_separate_from_manifest_and_count_distinct_files() {
     let mut bytes = serde_json::to_vec(&panel["layout"]).unwrap();
     bytes.resize(craft_plugin::ui::MAX_LAYOUT_FILE_BYTES, b' ');
     let parse = |m: &Value| {
-        craft_plugin::parse_manifest_with_layouts(&serde_json::to_vec(m).unwrap(), "sample", "SolidCraft", env!("CARGO_PKG_VERSION"), |_| {
+        craft_plugin::parse_manifest_with_layouts(&serde_json::to_vec(m).unwrap(), "sample", "Cryolite3D", env!("CARGO_PKG_VERSION"), |_| {
             Ok(bytes.clone())
         })
     };
@@ -608,7 +608,7 @@ fn layout_file_budgets_are_separate_from_manifest_and_count_distinct_files() {
     assert!(parse(&m).is_ok());
     let mut oversized = serde_json::to_vec(&m).unwrap();
     oversized.resize(MAX_MANIFEST_BYTES + 1, b' ');
-    assert!(craft_plugin::parse_manifest_with_layouts(&oversized, "sample", "SolidCraft", env!("CARGO_PKG_VERSION"), |_| Ok(Vec::new())).is_err());
+    assert!(craft_plugin::parse_manifest_with_layouts(&oversized, "sample", "Cryolite3D", env!("CARGO_PKG_VERSION"), |_| Ok(Vec::new())).is_err());
 }
 
 fn design_host(session: Session) -> SolidCraftHost {
@@ -1060,8 +1060,8 @@ fn capability_refusals_are_plain_and_name_solidcraft() {
         m["capabilities"] = capabilities;
         parse_manifest(&serde_json::to_vec(&m).unwrap(), "sample").unwrap_err().to_string()
     };
-    assert_eq!(refusal(json!(["commands@0.3"])), "plugin: needs commands 0.3; update SolidCraft or the plugin");
-    assert!(refusal(json!(["commands@0.1", "viewport@0.1"])).contains("needs viewport 0.1, which this version of SolidCraft does not have"));
+    assert_eq!(refusal(json!(["commands@0.3"])), "plugin: needs commands 0.3; update Cryolite3D or the plugin");
+    assert!(refusal(json!(["commands@0.1", "viewport@0.1"])).contains("needs viewport 0.1, which this version of Cryolite3D does not have"));
     let mut old = manifest();
     old["runtime"]["api"] = json!("solidcraft:plugin@1.0.0");
     let old = parse_manifest(&serde_json::to_vec(&old).unwrap(), "sample").unwrap_err().to_string();
@@ -5504,9 +5504,9 @@ mod importers {
         for stopped in [true, false] {
             s.plugin_state.set_time_limit_clock_stopped(stopped);
             let error = s.execute("doc.open", &json!({"path": put(&root, "work.smp", &work)})).unwrap_err();
-            // It ran to the end: what it wrote (a W before the design) is what SolidCraft refuses.
+            // It ran to the end: what it wrote (a W before the design) is what Cryolite3D refuses.
             assert!(error.host_error().is_none_or(|e| !matches!(e, HostError::Exhausted { .. })), "{stopped}: {error}");
-            assert!(error.to_string().contains("a design SolidCraft can't read"), "{stopped}: {error}");
+            assert!(error.to_string().contains("a design Cryolite3D can't read"), "{stopped}: {error}");
         }
         std::fs::remove_dir_all(root).unwrap();
     }
@@ -5527,7 +5527,7 @@ mod importers {
         assert_eq!(opened["loss_report"]["items"][0]["severity"], "dropped");
         assert_eq!(s.doc.name, "Bracket");
         assert!(s.path.is_none() && s.is_dirty() && s.undo.is_empty(), "a new design, not saved anywhere yet");
-        // SolidCraft reads .stl itself: doc.open keeps its own reader, file.import uses the plugin.
+        // Cryolite3D reads .stl itself: doc.open keeps its own reader, file.import uses the plugin.
         let stl = put(&root, "part.stl", &design());
         assert!(s.execute("doc.open", &json!({"path": stl})).map_or(true, |r| r.get("loss_report").is_none()));
         assert_eq!(s.execute("file.import", &json!({"path": stl})).unwrap()["format"], "smp.convert");
@@ -6783,24 +6783,24 @@ mod exporters {
         assert_eq!(written, inspected);
         assert_eq!(reply["bytes"].as_u64(), Some(std::fs::metadata(at(&root, "bracket.smp")).unwrap().len()));
         assert_eq!((s.doc.to_json(), s.undo.len()), (before, undo), "an export leaves the design and its history alone");
-        // `format` names a slot even for an extension SolidCraft writes; without it, SolidCraft does.
+        // `format` names a slot even for an extension Cryolite3D writes; without it, Cryolite3D does.
         assert_eq!(s.execute("file.export", &json!({"path": at(&root, "copy.json"), "format": "smp.copy"})).unwrap()["format"], "smp.copy");
         assert_eq!(s.execute("file.export", &json!({"path": at(&root, "own.json")})).unwrap()["format"], "Design");
         assert!(s.execute("file.export", &json!({"path": at(&root, "own.stl"), "options": {}})).is_err(), "options are a plugin's");
         assert!(s.execute("file.export", &json!({"path": at(&root, "b.smp"), "bodies": ["Box"]})).is_err());
-        // A plugin writes its own mesh: SolidCraft's mesh controls are refused, not dropped (#20393).
+        // A plugin writes its own mesh: Cryolite3D's mesh controls are refused, not dropped (#20393).
         for key in [json!({"quality": "fine"}), json!({"chord": 0.05})] {
             let mut p = json!({"path": at(&root, "c.smp")});
             p.as_object_mut().unwrap().extend(key.as_object().unwrap().clone());
             let e = s.execute("file.export", &p).unwrap_err().to_string();
             assert!(e.contains("own formats"), "{p}: {e}");
         }
-        // The flat-face mode is SolidCraft's mesh control too: refused, not dropped (#24520).
+        // The flat-face mode is Cryolite3D's mesh control too: refused, not dropped (#24520).
         let e = s.execute("file.export", &json!({"path": at(&root, "c.smp"), "flat_faces": "compact"})).unwrap_err().to_string();
-        assert!(e.contains("`flat_faces` is for SolidCraft's own formats"), "{e}");
+        assert!(e.contains("`flat_faces` is for Cryolite3D's own formats"), "{e}");
         // So is the curved-face mode (#25950): refused, not dropped; absent or null is accepted.
         let e = s.execute("file.export", &json!({"path": at(&root, "c.smp"), "curved_faces": "chord"})).unwrap_err().to_string();
-        assert!(e.contains("`curved_faces` is for SolidCraft's own formats"), "{e}");
+        assert!(e.contains("`curved_faces` is for Cryolite3D's own formats"), "{e}");
         assert_eq!(files(&root), ["bracket.smp", "copy.json", "own.json"]);
         // A disabled plugin writes nothing.
         s.disabled_plugins.insert("smp".into());
@@ -6941,7 +6941,7 @@ mod install_zip {
     /// #29468: a file over the 80 MiB a package may be is first told whether it is a plugin
     /// package at all, from the `.zip`'s list of entries, without reading it whole. A large `.zip`
     /// with no plugin.json, as an app's download is, and a file that is not a `.zip` are "not a
-    /// SolidCraft plugin package"; only a package with a plugin.json is "too large". Install and
+    /// Cryolite3D plugin package"; only a package with a plugin.json is "too large". Install and
     /// Check give the same answer.
     #[test]
     fn an_oversized_file_says_whether_it_is_a_plugin_package() {
@@ -6953,11 +6953,11 @@ mod install_zip {
         s.plugin_state.plugins_dir = Some(root.join("plugins"));
         let limit = crate::plugin::install::MAX_ZIP_BYTES;
         // An app's .zip: one stored entry just past the limit, and no plugin.json.
-        let app = root.join("SolidCraft-app.zip");
+        let app = root.join("Cryolite3D-app.zip");
         {
             let mut zip = zip::ZipWriter::new(std::fs::File::create(&app).unwrap());
             let stored = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
-            zip.start_file("SolidCraft/solidcraft.bin", stored).unwrap();
+            zip.start_file("Cryolite3D/solidcraft.bin", stored).unwrap();
             let chunk = vec![0u8; 1 << 20];
             for _ in 0..=(limit >> 20) {
                 zip.write_all(&chunk).unwrap();
@@ -6969,7 +6969,7 @@ mod install_zip {
         std::fs::File::create(&data).unwrap().set_len(limit as u64 + 1).unwrap();
         for (path, says) in [(&app, "the .zip has no plugin.json"), (&data, "it is not a .zip file")] {
             let path = path.to_string_lossy();
-            let expected = format!("{path} is not a SolidCraft plugin package: {says}");
+            let expected = format!("{path} is not a Cryolite3D plugin package: {says}");
             let installed = s.execute("plugin.install", &json!({"path": path})).unwrap_err().to_string();
             assert!(installed.contains(&expected), "{installed}");
             assert!(!installed.contains("too large"), "{installed}");
@@ -7591,7 +7591,7 @@ fn background(px: ScPixel) -> vec4<f32> { return sc.top; }
             let refused = s.execute("plugin.install", &json!({"path":path,"dry_run":dry_run})).unwrap_err();
             assert!(matches!(refused.host_error(), Some(HostError::InvalidManifest { field, .. }) if field == "min_host_version"), "{refused}");
             let text = refused.to_string();
-            assert!(text.contains("SolidCraft") && text.contains("999999.0.0") && text.contains(env!("CARGO_PKG_VERSION")), "{text}");
+            assert!(text.contains("Cryolite3D") && text.contains("999999.0.0") && text.contains(env!("CARGO_PKG_VERSION")), "{text}");
             assert!(!root.join("plugins").exists() && s.plugin_state.grants.is_empty());
         }
         std::fs::remove_dir_all(root).unwrap();
@@ -8015,7 +8015,7 @@ fn background(px: ScPixel) -> vec4<f32> { return sc.top; }
         assert_eq!(unpack(&deep).unwrap_err(), InstallError::NotOnePlugin);
         let newer = unpack(&zip(&[("plugin.json", &manifest_bytes("gears", json!(["commands@0.3"]))[..]), ("plugin.wasm", b"x")])).unwrap_err();
         assert!(matches!(&newer, InstallError::Manifest(HostError::UnsupportedCapability { .. })), "{newer}");
-        assert_eq!(newer.to_string(), "needs commands 0.3; update SolidCraft or the plugin");
+        assert_eq!(newer.to_string(), "needs commands 0.3; update Cryolite3D or the plugin");
         // Through the command: refused, and the plugins folder is never created.
         let (mut s, root) = session("refused");
         let path = put(&root, "slip.zip", &zip(&[("plugin.json", good), ("plugin.wasm", b"x"), ("../evil", b"x")]));

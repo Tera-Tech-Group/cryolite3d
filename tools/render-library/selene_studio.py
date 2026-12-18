@@ -36,16 +36,16 @@ class RenderMcp(NativeMcp):
         self.transcript = (directory / "native.rpc.jsonl").open("x", encoding="utf-8")
         env = os.environ.copy()
         for key in list(env):
-            if key.startswith(("SOLIDCRAFT_", "SOLVECRAFT_", "WGPU_")):
+            if key.startswith(("CRYOLITE3D_", "SOLVECRAFT_", "WGPU_")):
                 env.pop(key)
         for name in ("temporary", "recovery", "crash", "control"):
             (directory / name).mkdir()
-        env.update(RAYON_NUM_THREADS="2", SOLIDCRAFT_GPU="hardware", SOLIDCRAFT_REQUIRE_GPU="1",
+        env.update(RAYON_NUM_THREADS="2", CRYOLITE3D_GPU="hardware", CRYOLITE3D_REQUIRE_GPU="1",
                    WGPU_BACKEND="vulkan", RUST_LOG="solidcraft_gpu::path=info,wgpu_core=warn",
                    TEMP=str(directory / "temporary"), TMP=str(directory / "temporary"),
-                   SOLIDCRAFT_RECOVERY_DIR=str(directory / "recovery"),
-                   SOLIDCRAFT_CRASH_DIR=str(directory / "crash"),
-                   SOLIDCRAFT_CONTROL_DIR=str(directory / "control"))
+                   CRYOLITE3D_RECOVERY_DIR=str(directory / "recovery"),
+                   CRYOLITE3D_CRASH_DIR=str(directory / "crash"),
+                   CRYOLITE3D_CONTROL_DIR=str(directory / "control"))
         self.process = subprocess.Popen(
             [str(cli), "mcp", "--in", str(model), "--render-gpu", "--allow-path", str(directory)],
             cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.stderr, env=env)

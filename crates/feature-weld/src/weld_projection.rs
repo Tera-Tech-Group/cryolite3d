@@ -4,7 +4,7 @@
 //! sheets ([`projection_weld_on`]), and the projection size ISO 8167 proposes
 //! ([`proposed_projection`]).
 //!
-//! SolidCraft's own, as [`crate::weld_spot`] and [`crate::weld_seam`] are: every measurement and
+//! Cryolite3D's own, as [`crate::weld_spot`] and [`crate::weld_seam`] are: every measurement and
 //! every body is a kernel call; this module adds the weld's rules and sizes. The `weld.projection`
 //! command and its storage come with #15131.
 //!

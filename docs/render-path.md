@@ -7,7 +7,7 @@ state intended coverage, not a claim that every backend has passed.
 Native applications can register `solidcraft_gpu::path::host()` alongside the
 existing CPU image host. `render.backends` then exposes `builtin/gpu-path` with
 Preview/Final, Image, PNG, Pbr, Progressive and Refraction. The browser keeps its CPU image host.
-Device discovery follows `SOLIDCRAFT_GPU` and `WGPU_BACKEND`; a device which cannot
+Device discovery follows `CRYOLITE3D_GPU` and `WGPU_BACKEND`; a device which cannot
 create the compute pipeline does not register an available path executor.
 The native UI retains a factory for the viewport's selected adapter at installation,
 without opening another device or compiling path shaders in Design (including safe-mode startup).
@@ -196,9 +196,9 @@ pools and each retains the established two-entry queue bound; a document still
 has at most two live jobs across both executors.
 
 Validation lives in `gpu::path::tests` and engine render job tests. Set
-`SOLIDCRAFT_REQUIRE_GPU=1` to make absence of an adapter fail device tests rather
-than skip them. The shared viewport crates (`solidcraft-viewport`, `-gpu`, `-egui`) read none of SolidCraft's
-variables: its own GPU tests take `VIEWPORT_TEST_GPU` (the adapter policy, as `SOLIDCRAFT_GPU`)
+`CRYOLITE3D_REQUIRE_GPU=1` to make absence of an adapter fail device tests rather
+than skip them. The shared viewport crates (`solidcraft-viewport`, `-gpu`, `-egui`) read none of Cryolite3D's
+variables: its own GPU tests take `VIEWPORT_TEST_GPU` (the adapter policy, as `CRYOLITE3D_GPU`)
 and `VIEWPORT_TEST_REQUIRE_GPU=1` (a missing adapter fails), and CI sets both beside the app's.
 
 On a Linux machine with a GPU, the `software` policy picks lavapipe, but the Vulkan loader still
@@ -214,7 +214,7 @@ linear buffers bit-for-bit; cross-adapter bitwise identity is not promised.
 
 The ignored `path_performance` test builds a 1,048,576-triangle procedural sphere
 and measures 1920×1080 dispatches, BVH construction and upload. Select sample count
-with `SOLIDCRAFT_PATH_BENCH_SAMPLES` (default 1). Run it explicitly with a clear GPU
+with `CRYOLITE3D_PATH_BENCH_SAMPLES` (default 1). Run it explicitly with a clear GPU
 timing window; it is excluded from normal CI.
 
 ## Clamping indirect light

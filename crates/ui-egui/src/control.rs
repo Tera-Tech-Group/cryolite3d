@@ -65,7 +65,7 @@ use crate::SolveApp;
 use crate::control_params as params;
 
 // The request, its reply and the design watch are the shared control channel's
-// (`solidcraft_control`); SolidCraft's handlers below answer them.
+// (`solidcraft_control`); Cryolite3D's handlers below answer them.
 pub(crate) use solidcraft_control::{ControlRequest, ControlResponse, DOCUMENT_WATCH, DocumentWatch, cancelled_chat_response, chat_turn_cancelled};
 
 /// Publish the active design for subscribed connections ([`DocumentWatch`]). Called at the end of
@@ -522,9 +522,9 @@ fn batch(app: &mut SolveApp, q: params::Batch) -> Outcome {
 }
 
 /// Whether a batch's runs of `timeline.edit` steps evaluate the design once
-/// (`Session::set_defer_edit_refreshes`); `SOLIDCRAFT_BATCH_DEFER_EDITS=0` turns it off.
+/// (`Session::set_defer_edit_refreshes`); `CRYOLITE3D_BATCH_DEFER_EDITS=0` turns it off.
 pub(crate) fn defer_edit_runs() -> bool {
-    std::env::var("SOLIDCRAFT_BATCH_DEFER_EDITS").map_or(true, |v| v.trim() != "0")
+    std::env::var("CRYOLITE3D_BATCH_DEFER_EDITS").map_or(true, |v| v.trim() != "0")
 }
 
 /// Whether step `i` is a `timeline.edit` the next step of which is one too: it leaves the design
@@ -1039,7 +1039,7 @@ fn as_agent_request(app: &mut SolveApp, req: &ControlRequest, run: impl FnOnce(&
     // What a request does is an agent's action in usage statistics (`usage_stats`).
     #[cfg(feature = "usage-stats")]
     let _source = solidcraft_engine::usage::from(solidcraft_engine::usage::Source::Agent);
-    // Opted in (`SOLIDCRAFT_AGENT_BACKGROUND_CHECKS=1`), an agent's request runs as the
+    // Opted in (`CRYOLITE3D_AGENT_BACKGROUND_CHECKS=1`), an agent's request runs as the
     // window's own commands do: it settles the checks that have ended and does not wait for the
     // rest, so it can answer before the SMLib checks of its last features end (a check that then
     // refuses a feature fails it as it does for a command from the window).
@@ -1068,10 +1068,10 @@ fn as_agent_request(app: &mut SolveApp, req: &ControlRequest, run: impl FnOnce(&
 }
 
 /// Whether agents' requests leave feature checks running as the window's commands do
-/// (`SOLIDCRAFT_AGENT_BACKGROUND_CHECKS=1`): off by default, so a reply has every feature checked.
+/// (`CRYOLITE3D_AGENT_BACKGROUND_CHECKS=1`): off by default, so a reply has every feature checked.
 pub(crate) fn agent_background_checks() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| env_switch_on(std::env::var("SOLIDCRAFT_AGENT_BACKGROUND_CHECKS").ok().as_deref()))
+    *ON.get_or_init(|| env_switch_on(std::env::var("CRYOLITE3D_AGENT_BACKGROUND_CHECKS").ok().as_deref()))
 }
 
 /// An environment switch is on when set to `1`, `true`, `yes` or `on` (in any case).
@@ -6040,7 +6040,7 @@ pub(crate) mod tests {
         assert!(restored.is_ok(), "outer checkpoint must not be evicted: {restored:?}");
     }
 
-    /// `SOLIDCRAFT_AGENT_BACKGROUND_CHECKS` is off unless set to a yes.
+    /// `CRYOLITE3D_AGENT_BACKGROUND_CHECKS` is off unless set to a yes.
     #[test]
     fn agent_background_checks_are_opt_in() {
         for v in [None, Some(""), Some("0"), Some("no"), Some("off")] {
@@ -7436,7 +7436,7 @@ pub(crate) mod tests {
         h.app.session.selection = vec![face_sel.clone()];
         let combined = h.call("document.selection", json!({}));
         let combined_text = combined["result"]["selection"].as_str().expect("viewport selection");
-        assert!(combined_text.starts_with("[Selected in SolidCraft right now:"), "{combined_text}");
+        assert!(combined_text.starts_with("[Selected in Cryolite3D right now:"), "{combined_text}");
         assert!(!combined_text.contains("Picked context in Assistant composer:"), "{combined_text}");
         assert!(combined["result"].get("picked_context").is_some(), "{combined}");
 
@@ -7446,7 +7446,7 @@ pub(crate) mod tests {
             panic!("expected synchronous outcome");
         };
         let turn_text2 = turn_reply2["result"]["selection"].as_str().expect("viewport selection");
-        assert!(turn_text2.starts_with("[Selected in SolidCraft right now:"), "{turn_text2}");
+        assert!(turn_text2.starts_with("[Selected in Cryolite3D right now:"), "{turn_text2}");
         assert!(!turn_text2.contains("Picked context in Assistant composer:"), "{turn_text2}");
         assert!(turn_reply2["result"].get("picked_context").is_none(), "{turn_reply2}");
         h.app.session.selection.clear();

@@ -1,6 +1,6 @@
 # Automated Build & Deployment Pipeline
 
-SolidCraft includes automated build and deployment scripts for Windows (`update-solidcraft.ps1`) and Linux (`update-solidcraft.sh`).
+Cryolite3D includes automated build and deployment scripts for Windows (`update-solidcraft.ps1`) and Linux (`update-solidcraft.sh`).
 
 The scripts check the selected Git branch for updates, build native GUI and CLI executables, optionally build the WebAssembly target, and deploy successful binaries. Builds run in an isolated Git worktree so the user's original checkout, current branch, and uncommitted changes remain untouched.
 
@@ -37,7 +37,7 @@ The original checkout remains on its original branch throughout the process.
 
 | Target | Cargo Package | Output | Supported Host |
 |---|---|---|---|
-| GUI | `solidcraft` | Native executable (`solidcraft` / `solidcraft.exe`) | Windows / Linux |
+| GUI | `solidcraft` | Native executable (`solidcraft` / `cryolite3d.exe`) | Windows / Linux |
 | CLI | `solidcraft-cli` | Native executable (`solidcraft-cli` / `solidcraft-cli.exe`) | Windows / Linux |
 | Web | `solidcraft-web` | WebAssembly | Windows / Linux |
 
@@ -48,7 +48,7 @@ Native executables are deployed to the repository root:
 | Platform | GUI | CLI |
 |---|---|---|
 | Linux | `solidcraft` | `solidcraft-cli` |
-| Windows | `solidcraft.exe` | `solidcraft-cli.exe` |
+| Windows | `cryolite3d.exe` | `solidcraft-cli.exe` |
 
 Before replacing an existing executable, the script creates a timestamped backup under:
 

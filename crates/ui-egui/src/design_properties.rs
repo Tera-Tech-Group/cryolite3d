@@ -33,7 +33,7 @@ const OTHERS_ROWS: f32 = 6.0;
 
 /// What is being typed; the properties themselves live in the document.
 pub struct DesignProperties {
-    /// Each of SolidCraft's design properties' text when the window opened, in
+    /// Each of Cryolite3D's design properties' text when the window opened, in
     /// `keys(Owner::Design)` order.
     pub opened: Vec<String>,
     /// The fields as edited.
@@ -1080,7 +1080,7 @@ mod tests {
         }
         let mut h = Harness::new();
         h.app.preferences.language = "en".into();
-        // A key a newer SolidCraft might read: kept as another tool's data, never labelled as one of ours.
+        // A key a newer Cryolite3D might read: kept as another tool's data, never labelled as one of ours.
         h.app.session.doc_mut().metadata.0.insert("future_key".into(), json!("kept"));
         h.step(&json!({"start": "document.metadata"})).unwrap();
         h.frames(2);

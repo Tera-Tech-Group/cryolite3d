@@ -387,7 +387,7 @@ impl Device {
     fn open_device(preferred: u32, minimum: u32, tiled_final: bool) -> Result<Self> {
         let policy = crate::env::policy()?;
         let (adapter, _) =
-            solidcraft_viewport_gpu::select::pick_path(policy, |_| true).ok_or("no Vulkan or Metal device satisfies SOLIDCRAFT_GPU policy")?;
+            solidcraft_viewport_gpu::select::pick_path(policy, |_| true).ok_or("no Vulkan or Metal device satisfies CRYOLITE3D_GPU policy")?;
         let mut limits = wgpu::Limits::downlevel_defaults();
         limits.max_storage_buffers_per_shader_stage = preferred.min(adapter.limits().max_storage_buffers_per_shader_stage).max(minimum);
         if tiled_final {
@@ -399,7 +399,7 @@ impl Device {
             limits.max_buffer_size = limits.max_buffer_size.max(binding);
         }
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("SolidCraft experimental wavefront"),
+            label: Some("Cryolite3D experimental wavefront"),
             required_limits: limits,
             ..Default::default()
         }))?;

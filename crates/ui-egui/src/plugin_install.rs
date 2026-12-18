@@ -543,7 +543,7 @@ mod tests {
                     if size.x > 1000.0 {
                         assert!(text.contains("Menu: Plugins") && text.contains("Ribbon: Plugins"), "{text}");
                     }
-                    if let Ok(directory) = std::env::var("SOLIDCRAFT_PLUGINS_EVIDENCE") {
+                    if let Ok(directory) = std::env::var("CRYOLITE3D_PLUGINS_EVIDENCE") {
                         let image = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                         std::fs::create_dir_all(&directory).unwrap();
                         image.save(std::path::Path::new(&directory).join(filename)).unwrap();
@@ -616,7 +616,7 @@ mod tests {
                     );
                     let field = crate::scenario::rect_of("prefs:plugins:url").unwrap();
                     assert!(bounds.contains_rect(field), "the URL field fits: {field:?}");
-                    if let Ok(directory) = std::env::var("SOLIDCRAFT_PLUGINS_EVIDENCE") {
+                    if let Ok(directory) = std::env::var("CRYOLITE3D_PLUGINS_EVIDENCE") {
                         let image = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                         std::fs::create_dir_all(&directory).unwrap();
                         image.save(std::path::Path::new(&directory).join(filename)).unwrap();

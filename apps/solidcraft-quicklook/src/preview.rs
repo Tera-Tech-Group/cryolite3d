@@ -1,6 +1,6 @@
-//! macOS Quick Look previews of SolidCraft designs: the model in 3D, turned with the pointer.
+//! macOS Quick Look previews of Cryolite3D designs: the model in 3D, turned with the pointer.
 //!
-//! A Quick Look preview extension (`SolidCraft.app/Contents/PlugIns`). Pressing Space on a design
+//! A Quick Look preview extension (`Cryolite3D.app/Contents/PlugIns`). Pressing Space on a design
 //! in Finder shows the display meshes a save keeps in the design (`cache/preview.bin`, read with
 //! `solidcraft-design-preview`), drawn with Metal ([`viewer`]): drag to turn the model, Shift-drag,
 //! right-drag or middle-drag to pan, scroll or pinch to zoom, and Option-double-click or middle

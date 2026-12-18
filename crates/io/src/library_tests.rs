@@ -122,7 +122,7 @@ fn a_place_or_library_that_cannot_be_read_stays_listed_with_its_reason() {
     assert_eq!(reason("newer-field"), Reason::NewerFormat);
 }
 
-/// A folder can't stand in for SolidCraft's own library, wherever it sits in the list.
+/// A folder can't stand in for Cryolite3D's own library, wherever it sits in the list.
 #[test]
 fn a_library_folder_cannot_take_solidcrafts_own_ids() {
     let dir = tempfile::tempdir().unwrap();
@@ -166,7 +166,7 @@ fn a_bad_entry_stays_listed_as_refused_and_the_rest_of_the_library_reads() {
     assert_eq!(set.entries().filter(|(_, l)| l.entry().is_ok()).count(), 3);
 }
 
-/// A field a newer SolidCraft added deep inside an entry (here in a material card, whose reader
+/// A field a newer Cryolite3D added deep inside an entry (here in a material card, whose reader
 /// puts its own words before serde's) still reads as newer, not as damage.
 #[test]
 fn an_unknown_field_inside_a_material_card_reads_as_newer() {
@@ -673,7 +673,7 @@ fn hostile_place_lists_and_library_files_are_refused_with_a_reason() {
             assert!(found.libraries().is_empty(), "{place:?}");
         }
     }
-    // Never read from wherever SolidCraft started: an empty or relative folder is refused by its text.
+    // Never read from wherever Cryolite3D started: an empty or relative folder is refused by its text.
     for folder in ["", "relative/lib"] {
         let why = Reason::Unreadable("a library place needs an absolute path".into());
         assert_eq!(unavailable(scan(&Place::Library(folder.into())).status()), why, "{folder:?}");
@@ -1011,7 +1011,7 @@ fn a_write_takes_its_id_and_size_from_the_library_on_disk_now() {
 }
 
 /// A refused file still names its id: a new entry takes another one. Two files a sync tool left
-/// with one id are both refused; a third would be refused with them. A file a newer SolidCraft
+/// with one id are both refused; a third would be refused with them. A file a newer Cryolite3D
 /// made reads there as the entry it names, so a second entry with that id would lose both.
 #[test]
 fn a_new_entry_leaves_the_ids_of_refused_files_alone() {
@@ -1089,7 +1089,7 @@ fn library_writes_refuse_a_linked_folder_as_the_scan_does() {
     assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 0, "nothing made where the links point");
 }
 
-/// A new file's name works on every system SolidCraft runs on, hides no format character, and is
+/// A new file's name works on every system Cryolite3D runs on, hides no format character, and is
 /// never one the folder has, whatever the case.
 #[test]
 fn a_new_files_name_is_safe_on_every_system_and_never_one_already_there() {

@@ -1819,7 +1819,7 @@ fn a_mirrored_bend_is_drawn_exact() {
     snap(&mut s, json!({"view": "front", "scale": "1:1", "visual_style": "visible_hidden", "max_error_mm": 1e-7}));
 }
 
-/// `mirrored-bend-0.64.0.sc` was saved by the released SolidCraft 0.64.0 (`solidcraft-cli run`,
+/// `mirrored-bend-0.64.0.sc` was saved by the released Cryolite3D 0.64.0 (`solidcraft-cli run`,
 /// headless) from the design of the test above: the bend's mirror was then a surface of
 /// revolution, not a torus, and the file keeps that result (0.64.0 itself draws it approximate).
 /// Opened now, it is evaluated again and the view is drawn exact (#26246). This does not need the

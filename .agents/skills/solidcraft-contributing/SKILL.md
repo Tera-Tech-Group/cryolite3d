@@ -1,9 +1,9 @@
 ---
 name: solidcraft-contributing
-description: Use when someone wants to contribute code or documentation to SolidCraft, from setting up a fork and choosing an issue through submitting a pull request and responding to review.
+description: Use when someone wants to contribute code or documentation to Cryolite3D, from setting up a fork and choosing an issue through submitting a pull request and responding to review.
 ---
 
-# Contribute to SolidCraft
+# Contribute to Cryolite3D
 
 Read [CONTRIBUTING.md](../../../CONTRIBUTING.md), [AGENTS.md](../../../AGENTS.md) (the router
 to the other skills), the [contributor book page](../../../docs/book/src/dev/contributing.md),
@@ -43,7 +43,7 @@ The PR workflow in detail: `.agents/skills/solidcraft-file-pr/SKILL.md` (writing
   feature under another number, and PRs that change the files you will change
   (`gh pr list ... --json number,title,files`). If someone has it, comment on their PR or issue
   instead of opening a second one: two PRs for one change cannot both land.
-- **Search before you start.** Scan ALL issues and PRs, open and closed, for similar work (`gh issue list` and `gh pr list --state all --search`). New features are discussed on Discord, then get an issue. Kernel functionality goes in `solidcore/`; a feature's own math goes in a SolidCraft feature crate that calls the kernel through `kernel-api` (CONTRIBUTING.md, "Kernel work goes in solidcore/"); work begun before 0.40 is ported onto today's code first.
+- **Search before you start.** Scan ALL issues and PRs, open and closed, for similar work (`gh issue list` and `gh pr list --state all --search`). New features are discussed on Discord, then get an issue. Kernel functionality goes in `solidcore/`; a feature's own math goes in a Cryolite3D feature crate that calls the kernel through `kernel-api` (CONTRIBUTING.md, "Kernel work goes in solidcore/"); work begun before 0.40 is ported onto today's code first.
 - **Claim with a draft PR.** `gh pr list -R tangency-labs/solidcraft --state open --search "#N"`; if none,
   branch from the latest `origin/main`, `git commit --allow-empty -m "claim: #N"`, push, and open a
   draft PR titled `<summary> (#N)`. The lowest-numbered open PR for an issue wins; close yours if it
@@ -192,7 +192,7 @@ git remote -v
 Ensure `origin` points to the person's fork. If `upstream` is absent, add it:
 
 ```sh
-git remote add upstream https://github.com/tangency-labs/solidcraft.git
+git remote add upstream https://github.com/Tera-Tech-Group/cryolite3d.git
 ```
 
 Never push to upstream. If cloning an existing fork instead, check the same remote
@@ -210,7 +210,7 @@ fails, inspect the divergence and preserve existing work; do not reset it away.
 ## 3. Choose an unclaimed task together
 
 Ask about their interests and show a few issues that fit the available resources.
-Kernel and geometry tasks are fine: kernel operations go in `solidcore/`, and a feature's own math goes in a SolidCraft feature crate (CONTRIBUTING.md, "Kernel work goes in solidcore/").
+Kernel and geometry tasks are fine: kernel operations go in `solidcore/`, and a feature's own math goes in a Cryolite3D feature crate (CONTRIBUTING.md, "Kernel work goes in solidcore/").
 Fetch the whole open list, including drafts, before narrowing it:
 
 ```sh

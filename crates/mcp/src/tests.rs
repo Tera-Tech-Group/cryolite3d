@@ -365,7 +365,7 @@ fn renders() -> bool {
             }));
             true
         }
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("screenshots left out: {e}");
             false
         }
@@ -754,7 +754,7 @@ fn handshake_and_tools_list() {
         assert!(!text.contains("    "), "a run of spaces in {text:?}");
     }
     // Headless pictures are drawn on a GPU, by the CPU rasterizer only where no GPU driver can draw
-    // them or SOLIDCRAFT_GPU=cpu (#1555), and the reply names what drew them: the description says
+    // them or CRYOLITE3D_GPU=cpu (#1555), and the reply names what drew them: the description says
     // so, not that each is a CPU render.
     let screenshot = tools["result"]["tools"].as_array().unwrap().iter().find(|t| t["name"] == "screenshot").unwrap();
     let described = screenshot["description"].as_str().unwrap();
@@ -3398,7 +3398,7 @@ fn short_spelling(path: &std::path::Path) -> Option<std::path::PathBuf> {
 /// `NAME~1.XYZ` when its name is long). The server's own folders are spelled with long names
 /// there, so `screenshot` without a `path` (the scratch folder) and `doc.recovery_list` (the
 /// recovery folder) work; on such a machine both were refused as short names. Run in a child
-/// process whose `TMP`, `TEMP` and `SOLIDCRAFT_RECOVERY_DIR` are short spellings.
+/// process whose `TMP`, `TEMP` and `CRYOLITE3D_RECOVERY_DIR` are short spellings.
 #[cfg(windows)]
 #[test]
 fn the_servers_own_folders_work_when_the_temporary_folder_has_a_short_name() {
@@ -3416,8 +3416,8 @@ fn the_servers_own_folders_work_when_the_temporary_folder_has_a_short_name() {
         .args(["--exact", "tests::short_names_child", "--test-threads=1", "--nocapture"])
         .env("TMP", &short_temp)
         .env("TEMP", &short_temp)
-        .env("SOLIDCRAFT_RECOVERY_DIR", &short_recovery)
-        .env("SOLIDCRAFT_MCP_SHORT_NAMES_CHILD", "1")
+        .env("CRYOLITE3D_RECOVERY_DIR", &short_recovery)
+        .env("CRYOLITE3D_MCP_SHORT_NAMES_CHILD", "1")
         .output()
         .unwrap();
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
@@ -3429,7 +3429,7 @@ fn the_servers_own_folders_work_when_the_temporary_folder_has_a_short_name() {
 #[cfg(windows)]
 #[test]
 fn short_names_child() {
-    if std::env::var_os("SOLIDCRAFT_MCP_SHORT_NAMES_CHILD").is_none() {
+    if std::env::var_os("CRYOLITE3D_MCP_SHORT_NAMES_CHILD").is_none() {
         return;
     }
     use solidcraft_engine::io::vfs::windows_refusal;
@@ -4193,7 +4193,7 @@ fn headless_view_pick_answers_rays_on_the_exact_surface() {
     let z = hit["point"][2].as_f64().unwrap_or(f64::NAN);
     assert!((z - 300f64.sqrt()).abs() < 1e-9, "{r}");
     let refused = raw_tool(&mut s, "execute", json!({"command": "view.pick", "params": {"pixels": [[1, 1]]}}));
-    assert!(refused.to_string().contains("running SolidCraft app"), "{refused}");
+    assert!(refused.to_string().contains("running Cryolite3D app"), "{refused}");
 }
 
 /// A connected app sees exactly one engine call; no inventory inspection is needed.
@@ -4895,7 +4895,7 @@ fn batch_falls_back_while_the_agent_cursor_is_shown() {
 fn batch_does_not_resend_after_a_transport_error() {
     solidcraft_engine_app::install();
     let (b, body, is_error) =
-        recorded_batch(Err("SolidCraft at 127.0.0.1:1: timed out".into()), json!({"commands": [{"command": "a.one"}, {"command": "a.two"}]}));
+        recorded_batch(Err("Cryolite3D at 127.0.0.1:1: timed out".into()), json!({"commands": [{"command": "a.one"}, {"command": "a.two"}]}));
     assert_eq!(methods(&b), ["engine.batch"]);
     assert!(is_error);
     assert!(body.as_str().is_some_and(|t| t.contains("may have run") && t.contains("timed out")), "{body}");
@@ -4990,8 +4990,8 @@ fn a_bridge_made_before_the_app_runs_connects_once_it_does() {
     let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
     let addr = format!("127.0.0.1:{port}");
     let mut remote = crate::Remote::new(&addr, Some("0123456789abcdef0123456789abcdef"));
-    // Still "connected to the SolidCraft app", which the skills read as bridged.
-    assert!(remote.describe().starts_with("connected to the SolidCraft app") && remote.describe().contains("not running"), "{}", remote.describe());
+    // Still "connected to the Cryolite3D app", which the skills read as bridged.
+    assert!(remote.describe().starts_with("connected to the Cryolite3D app") && remote.describe().contains("not running"), "{}", remote.describe());
     let e = remote.call("engine.execute", json!({"command": "inspect.measure"})).unwrap_err();
     assert!(e.starts_with(crate::backend::NOT_RUNNING) && e.contains(&format!("solidcraft --control {port}")), "{e}");
     let batch = crate::call_tool(&mut remote, "batch", &json!({"commands": [{"command": "solid.box"}]}));
@@ -6110,7 +6110,7 @@ fn auto_session_bridges_to_a_late_app_only_while_empty() {
     let r = raw_tool(&mut s, "inspect_design", json!({}));
     assert!(!text(&r).contains("headless session"), "{r}");
     assert!(s.backend().has_ui());
-    assert!(s.backend().describe().contains("connected to the SolidCraft app"));
+    assert!(s.backend().describe().contains("connected to the Cryolite3D app"));
     // The headless session's `--param-check` level goes on checking the bridged calls.
     let mut headless = Headless::new(solidcraft_engine_app::session());
     headless.session.param_check = solidcraft_engine::schema::ParamCheck::Strict;
@@ -7202,7 +7202,7 @@ fn every_reply_carries_the_selection_and_none_when_nothing_is_selected() {
     let content = r["result"]["content"].as_array().unwrap();
     assert_eq!(content.len(), 2, "{r}");
     let block = content[1]["text"].as_str().unwrap();
-    assert!(block.starts_with("[Selected in SolidCraft right now: 2 item(s)."), "{block}");
+    assert!(block.starts_with("[Selected in Cryolite3D right now: 2 item(s)."), "{block}");
     for want in ["Elements:", "face ", "· Body1", "Edge ", "index "] {
         assert!(block.contains(want), "{want:?} missing from {block}");
     }
@@ -7230,7 +7230,7 @@ fn selection_resource_and_bridged_tool_calls_expose_picked_composer_context() {
     let body_json: Value = serde_json::from_str(body_res["result"]["contents"][0]["text"].as_str().unwrap()).unwrap();
     assert!(body_json["selection"].as_str().is_some_and(|t| t.contains("Bodies:\n- Box1")), "{body_json}");
 
-    let picked_block = "Picked context in Assistant composer:\n[Selected in SolidCraft when this message was sent: 1 item(s).]\n«1: Flat face · Box1»\nElements:\n- Flat face · Box1: name F1, planar, index 0";
+    let picked_block = "Picked context in Assistant composer:\n[Selected in Cryolite3D when this message was sent: 1 item(s).]\n«1: Flat face · Box1»\nElements:\n- Flat face · Box1: name F1, planar, index 0";
     let picked_json = json!([
         {
             "id": 1,
@@ -8429,7 +8429,7 @@ fn core_listing_offers_a_headless_picture() {
     let listed = call(&mut s, 1, "tools/list", json!({}));
     let shot = listed["result"]["tools"].as_array().unwrap().iter().find(|t| t["name"] == "screenshot").expect("screenshot is listed");
     let description = shot["description"].as_str().unwrap();
-    assert!(description.starts_with("A picture of the SolidCraft design") && description.contains("no arguments"), "{description}");
+    assert!(description.starts_with("A picture of the Cryolite3D design") && description.contains("no arguments"), "{description}");
     assert!(shot["inputSchema"].get("required").is_none_or(|r| r.as_array().is_some_and(Vec::is_empty)), "nothing required: {shot}");
     let init = call(&mut s, 2, "initialize", json!({"protocolVersion": PROTOCOL_VERSION, "capabilities": {}}));
     assert!(init["result"]["instructions"].as_str().unwrap().contains("`screenshot {}`"));
@@ -9351,7 +9351,7 @@ fn side_call_and_remote_read_only_classification_stay_aligned() {
         assert!(crate::backend::remote::is_read_only_query(method, &json!({})), "{method} must be read_only");
     }
     // Design-content inspection waits behind an outstanding request on the same connection
-    // (matching SolidCraft::is_read_only on the control server); concurrent MCP calls use side_call.
+    // (matching Cryolite3D::is_read_only on the control server); concurrent MCP calls use side_call.
     assert!(!crate::backend::remote::is_read_only_query("document.inspect", &json!({})));
     assert!(crate::backend::remote::is_read_only_query("ui.documents", &json!({})));
     assert!(!crate::backend::remote::is_read_only_query("ui.documents", &json!({"action": "close"})));

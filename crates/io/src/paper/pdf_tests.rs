@@ -81,7 +81,7 @@ fn an_a3_sheet_is_its_size_in_points() {
     let file = text(&bytes);
     assert!(file.starts_with("%PDF-"), "{}", &file[..20]);
     assert!(file.contains("/MediaBox [0 0 1190.5511 841.8898]"), "{file}");
-    assert!(file.contains(&format!("/Producer (SolidCraft {})", env!("CARGO_PKG_VERSION"))), "{file}");
+    assert!(file.contains(&format!("/Producer (Cryolite3D {})", env!("CARGO_PKG_VERSION"))), "{file}");
     assert!(!file.contains("/Title"), "no title asked for: {file}");
 }
 
@@ -616,7 +616,7 @@ fn pdf_layers_cover_all_five_kinds_and_preserve_paint_and_styles() {
     assert_eq!(styles, [("w", &[0.35][..]), ("w", &[0.7][..]), ("d", &[3.3, 2.7, 5.65][..]), ("w", &[0.35][..]), ("d", &[0.0][..])]); // [4, 2] under 0.7 mm round caps.
     assert!(check_number_grid(&stream).is_ok());
     // A reviewer may retain these exact asserted bytes for independent PDF readers.
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_PDF_LAYER_REVIEW_OUTPUT") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_PDF_LAYER_REVIEW_OUTPUT") {
         let written = std::fs::write(&path, &bytes);
         assert!(written.is_ok(), "could not write the asserted layer fixture to {path:?}: {written:?}");
     }
@@ -725,7 +725,7 @@ fn flat_pdf_omits_optional_content_and_preserves_vector_paint() {
             .map(|value| value.trim_ascii().to_vec())
             .collect::<Vec<_>>()
     };
-    let producer = format!("(SolidCraft {})", env!("CARGO_PKG_VERSION"));
+    let producer = format!("(Cryolite3D {})", env!("CARGO_PKG_VERSION"));
     for (key, expected) in [
         ("/MediaBox", "[0 0 595.2756 841.8898]"),
         ("/Producer", producer.as_str()),
@@ -740,7 +740,7 @@ fn flat_pdf_omits_optional_content_and_preserves_vector_paint() {
         assert_eq!(flat_value, layered_value, "{key}");
     }
     // Optional independent-reader fixture, after all ordinary acceptance assertions.
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_PDF_FLAT_REVIEW_OUTPUT") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_PDF_FLAT_REVIEW_OUTPUT") {
         let written = std::fs::write(&path, &flat);
         assert!(written.is_ok(), "could not write the asserted flat fixture to {path:?}: {written:?}");
         let layered_path = std::path::PathBuf::from(&path).with_extension("layered.pdf");
@@ -804,7 +804,7 @@ fn flat_pdf_reproduces_the_original_p1_a3_sample_bytes() {
     let options =
         PdfOptions { title: Some("A3 sample".into()), output_time: Some(1_800_000_000), layers: false, actual_size: false, text: PdfText::Outlines };
     let bytes = pdf(&sheet, &options);
-    // The Info dictionary names the build ("SolidCraft <version>"), so the pin is every byte before it:
+    // The Info dictionary names the build ("Cryolite3D <version>"), so the pin is every byte before it:
     // the header, catalog, page tree, page and content stream. Taken at 0.19.0 as the whole file (1063
     // bytes, SHA-256 0de09bc3...); those 721 bytes were unchanged until strokes took round caps and
     // joins (0.46): the content stream then differs in two lines only, `0 J 0 j 4 M` became `1 J 1 j`,
@@ -813,7 +813,7 @@ fn flat_pdf_reproduces_the_original_p1_a3_sample_bytes() {
     let info = bytes.windows(7).position(|w| w == b"5 0 obj").unwrap();
     assert_eq!(info, 726);
     assert_eq!(format!("{:x}", sha2::Sha256::digest(&bytes[..info])), "244c7249a610d749171ba3b4c1ca00bcdbd5fd7bbc773b460b209b6c96bcf5c8");
-    assert!(text(&bytes[info..]).contains(concat!("/Producer (SolidCraft ", env!("CARGO_PKG_VERSION"), ")")));
+    assert!(text(&bytes[info..]).contains(concat!("/Producer (Cryolite3D ", env!("CARGO_PKG_VERSION"), ")")));
     assert_eq!(pdf(&sheet, &options), bytes);
     assert!(check_xref(&bytes).is_ok());
 }
@@ -846,7 +846,7 @@ fn adjacent_pdf_groups_share_one_run_without_reordering_noncontiguous_layers() {
     let starts: Vec<_> = operators.iter().filter(|(op, _)| op == "m").map(|(_, n)| (n[0], n[1])).collect();
     assert_eq!(starts, [(10.0, 10.0), (10.0, 20.0), (10.0, 30.0), (10.0, 40.0)]);
     assert_eq!(operators.iter().filter(|(op, _)| op == "S").count(), 4);
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_PDF_COALESCING_REVIEW_OUTPUT") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_PDF_COALESCING_REVIEW_OUTPUT") {
         let flat = pdf(&sheet, &PdfOptions { layers: false, ..NONE.clone() });
         let written = std::fs::write(&path, &bytes);
         assert!(written.is_ok(), "could not write the asserted coalescing fixture to {path:?}: {written:?}");

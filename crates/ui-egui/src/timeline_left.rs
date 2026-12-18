@@ -2844,14 +2844,14 @@ mod tests {
     }
 
     /// Frame time of the vertical History alone on a large design (P5 measurement, run by hand):
-    /// `SOLIDCRAFT_HISTORY_BENCH=<design> cargo test --release -p solidcraft-ui-egui --lib
+    /// `CRYOLITE3D_HISTORY_BENCH=<design> cargo test --release -p solidcraft-ui-egui --lib
     /// bench_history_panel -- --ignored --nocapture`. Prints one JSON line per case. The folders
     /// cases add 120 folders of 20 features (every fourth nested in the one before).
     #[test]
-    #[ignore = "timing, run by hand with SOLIDCRAFT_HISTORY_BENCH"]
+    #[ignore = "timing, run by hand with CRYOLITE3D_HISTORY_BENCH"]
     fn bench_history_panel_frames() {
-        let Some(path) = std::env::var_os("SOLIDCRAFT_HISTORY_BENCH") else { return };
-        let frames: usize = std::env::var("SOLIDCRAFT_HISTORY_BENCH_FRAMES").ok().and_then(|n| n.parse().ok()).unwrap_or(40);
+        let Some(path) = std::env::var_os("CRYOLITE3D_HISTORY_BENCH") else { return };
+        let frames: usize = std::env::var("CRYOLITE3D_HISTORY_BENCH_FRAMES").ok().and_then(|n| n.parse().ok()).unwrap_or(40);
         let mut h = Harness::new();
         h.app.home.open = false;
         h.app.run("view.history_layout", json!({"dock":"left"})).unwrap();
@@ -2886,8 +2886,8 @@ mod tests {
         let middle = h.app.session.doc.features[features / 2].id;
         let middle_name = h.app.session.doc.features[features / 2].name.clone();
         let moves = |y0: f32, i: usize| vec![egui::Event::PointerMoved(egui::pos2(150.0, y0 + (i % 7) as f32 * 3.0))];
-        // SOLIDCRAFT_HISTORY_BENCH_CASES: "plain", "folders" or both (the default).
-        let cases = std::env::var("SOLIDCRAFT_HISTORY_BENCH_CASES").unwrap_or_default();
+        // CRYOLITE3D_HISTORY_BENCH_CASES: "plain", "folders" or both (the default).
+        let cases = std::env::var("CRYOLITE3D_HISTORY_BENCH_CASES").unwrap_or_default();
         for folders in [false, true] {
             if !cases.is_empty() && cases != if folders { "folders" } else { "plain" } {
                 continue;

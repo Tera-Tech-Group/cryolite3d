@@ -2,7 +2,7 @@
 //! whose "passes shown" is on ([`weld_passes`]). The layout is saved with the weld as passes per
 //! layer, root first ([`crate::weld::WeldSettings::passes`]).
 //!
-//! SolidCraft's own, as the other welds in this crate are: every body is a kernel call that reads
+//! Cryolite3D's own, as the other welds in this crate are: every body is a kernel call that reads
 //! the parts and the weld and never changes them; this module adds the passes' rules. For
 //! display only: the weld's own body stays the one the weld table and the BOM measure.
 //!

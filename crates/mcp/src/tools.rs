@@ -118,8 +118,8 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
     let mut defs = vec![
         tool(
             "version",
-            "SolidCraft version",
-            "The SolidCraft build answering this session: {version, commit, mode}. Connected to an app, reports that app's \
+            "Cryolite3D version",
+            "The Cryolite3D build answering this session: {version, commit, mode}. Connected to an app, reports that app's \
              version and source commit with mode app; otherwise reports this headless build with mode headless. \
              The commit is unknown when unavailable. Reads metadata without opening Help or returning diagnostics.",
             object(json!({}), &[]),
@@ -165,7 +165,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
         tool(
             "find_commands",
             "Find commands",
-            "Search SolidCraft's commands (sketch, solid, surface, sheet metal, assembly joints, parameters, file, view…) by \
+            "Search Cryolite3D's commands (sketch, solid, surface, sheet metal, assembly joints, parameters, file, view…) by \
              words. Returns the best matches, each {id, label, input, types, doc}: `input` is its parameters as a short \
              signature (`name?` optional, `a|b` the choices, `T[]` a list), `types` spells out each named type once, and \
              `doc` is the start of its parameter notes (`detail: true` for all of them). Run one with call_command or as a \
@@ -183,7 +183,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
         tool(
             "call_command",
             "Call a command",
-            "Run any SolidCraft command by id (find_commands finds it) with JSON params, exactly as the toolbar does; never \
+            "Run any Cryolite3D command by id (find_commands finds it) with JSON params, exactly as the toolbar does; never \
              opens a dialog. The params are checked against the command's schema first: a mismatch is refused, naming the \
              field, and nothing runs. Lengths are mm; numbers may be expressions (\"w / 2\", \"30 deg\"). Feature commands \
              return the feature's id and the bodies it created, changed and removed; sketch commands return the ids they \
@@ -213,7 +213,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
              and name, every body (bodies) and the bodies the feature created, changed and removed (created_bodies, changed_bodies, removed_bodies). \
              view.pick {rays: [{origin, dir}…]} answers, for each world ray, the body, face, exact world point, outward normal and depth where it first meets \
              the design (null where it meets nothing), headless too; all: true lists every body it meets, nearest first, and bodies: [names] picks among those bodies only. \
-             Connected to the running SolidCraft app, view.pick {pixels: [[x,y]…]} answers the same \
+             Connected to the running Cryolite3D app, view.pick {pixels: [[x,y]…]} answers the same \
              under pixels of a screenshot; pixels are unavailable in headless MCP, including with frame: \"model\" (read-only; docs/control-protocol.md). \
              `expect` {volume_mm3, tol, bodies, bbox} checks the design after the command (as `batch` does) and flags a mismatch.",
             object(
@@ -406,11 +406,11 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
         tool(
             "screenshot",
             "Look at the design",
-            "A picture of the SolidCraft design: renders it and returns the PNG in the reply as an image, to look at or show \
+            "A picture of the Cryolite3D design: renders it and returns the PNG in the reply as an image, to look at or show \
              the user. Call it with no arguments whenever an image, render, preview or screenshot of the part is wanted; it needs \
              no window. Headless: the whole model fitted to a 960 x 600 picture from the iso view, drawn on a GPU \
              with the viewport's pipelines (a software GPU driver where there is no GPU), or by the CPU rasterizer, without \
-             analysis colours, where no GPU driver can draw it or SOLIDCRAFT_GPU=cpu. \
+             analysis colours, where no GPU driver can draw it or CRYOLITE3D_GPU=cpu. \
              Connected to the app: a screenshot of the window (source \"window\", the default) or a render of the model \
              with the app's camera (source \"model\"). Both show an active section (inspect.section) with its cut face \
              capped. A model render's reply names what drew it in `renderer` (`gpu`, `gpu-software` or `cpu`, with a \
@@ -492,7 +492,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
                     "path": string("Output file"),
                     "format": {"type": "string", "enum": ["step", "stp", "iges", "igs", "3mf", "3mf-tagged", "stl", "stla", "obj", "glb", "usd", "usda", "usdc", "usdz", "3dm", "urdf", "mjcf", "sdf"]},
                     "bodies": {"type": "array", "items": {"type": "string"}, "description": "Body names (default: all; not with urdf or mjcf)"},
-                    "writer": {"type": "string", "enum": ["solidcraft", "cadmpeg"], "description": "STEP and IGES only: SolidCraft's own writer (default), or cadmpeg's, which writes STEP AP242 with the components and colours but no solid names, and IGES 5.3 with each body where the design shows it; refused for other formats"},
+                    "writer": {"type": "string", "enum": ["solidcraft", "cadmpeg"], "description": "STEP and IGES only: Cryolite3D's own writer (default), or cadmpeg's, which writes STEP AP242 with the components and colours but no solid names, and IGES 5.3 with each body where the design shows it; refused for other formats"},
                     "quality": {"type": "string", "enum": ["standard", "fine", "finest"], "description": "stl, stla, obj, 3mf, glb, usd, 3dm, urdf and sdf: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body's size (default standard)"},
                     "chord": {"type": "number", "minimum": 0.001, "maximum": 1000, "description": "Instead of quality, for the same formats: one chord tolerance for every body, in mm; coarser gives fewer triangles (a simulator's limit on triangles per mesh file). Refused with quality"},
                     "lay_on_print_faces": {"type": "boolean", "description": "stl, stla and 3mf: write each body that has a print face (body.print_face) laid on it, as a slicer export lays it; the reply's print_faces names the bodies laid (default false: as they lie in the design)"},
@@ -500,7 +500,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
                     "place_meshes": {"type": "boolean", "description": "urdf: write the meshes where mesh_prefix points, making its folder (default false: next to the .urdf)"},
                     "effort": {"type": "number", "description": "urdf: effort limit for joints with none saved, N or N m (default 1000)"},
                     "velocity": {"type": "number", "description": "urdf: velocity limit for joints with none saved, m/s or rad/s (default 10)"},
-                    "hierarchy": {"type": "boolean", "description": "glb: false writes every body flat under the root in world coordinates, as SolidCraft 0.40 did (default true: a named node per occurrence)"},
+                    "hierarchy": {"type": "boolean", "description": "glb: false writes every body flat under the root in world coordinates, as Cryolite3D 0.40 did (default true: a named node per occurrence)"},
                     "instance_suffix": {"type": "boolean", "description": "step: false omits the :1, :2 occurrence index suffix on exported STEP assembly occurrence names to preserve clean base names (default true: keep :n suffixes)"},
                     "images": {"type": "boolean", "description": "urdf and usd: also write each picture shown on the model as a textured visual; usd writes it only in a .usdz package (default false)"},
                     "physics": {"type": "boolean", "description": "usd: also write the joints, grounded parts and each component's mass as OpenUSD physics, for a simulator (default false)"},
@@ -523,7 +523,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
         tool(
             "crash_reports",
             "Crash reports",
-            "SolidCraft's crash reports on this computer (the app's when connected to it). Without `id`: the list, newest \
+            "Cryolite3D's crash reports on this computer (the app's when connected to it). Without `id`: the list, newest \
              first (id, kind, time, message, command, count, version, path, replayable). With `id`: the whole report: \
              message, location, backtrace, app version and commit, system, the command that crashed and the recent ones, \
              and design_path / replay_path when it can be replayed: `solidcraft-cli crashes replay <id>`, or \
@@ -788,7 +788,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
              that has Y up opens lying on its back: `up: \"y\"` turns its component a quarter turn about X (Y becomes Z). glTF is Y up, \
              so it is turned by default (`up: \"z\"` keeps its axes). `names` picks what the bodies are named after when the solids' own names say nothing useful. \
              An OpenUSD file (.usd/.usda/.usdc/.usdz) opens as meshes, turned to Z up when the stage says Y is up; `geometry: \"exact\"` brings its exact B-rep \
-             where it has one (as SolidCraft's own OpenUSD exports carry) as B-rep bodies of an Import feature instead. \
+             where it has one (as Cryolite3D's own OpenUSD exports carry) as B-rep bodies of an Import feature instead. \
              When the desktop app reuses an open tab, the reply includes `already_open: true`, `reloaded: false` and `dirty` (unsaved changes). \
              The counts describe the tab, which can differ from the file on disk even when clean. \
              A file of another kind opens with an installed importer plugin that claims its extension (the `<plugin>.<entry>` tools \
@@ -815,7 +815,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
             "Save the design to `path` or its current file (a design opened as .solidcraft keeps that name). New designs are .sc files. The default is a design container; a .json path selects plain JSON. Set format to container or json to override the path. \
              For `cache_level`, `compression`, `linked_bodies` and `preview`, call `execute` with `file.save`. \
              By default the path must lie in one of the agent's folders: the folder of a design opened or saved in this session (not its hidden files), \
-             SolidCraft's recovery folder, or a folder this server was started with `--allow-path DIR`. For a folder outside them, ask the user \
+             Cryolite3D's recovery folder, or a folder this server was started with `--allow-path DIR`. For a folder outside them, ask the user \
              to add `--allow-path` and that folder to this server's arguments in their MCP client configuration.",
             object(
                 json!({
@@ -832,8 +832,8 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
         tool(
             "skill_reference",
             "Skill reference",
-            "Read a document of SolidCraft's bundled agent skills (solidcraft-modeling, solidcraft-mechanisms, \
-             solidcraft-editing, solidcraft-checking, solidcraft-reporting, solidcraft-sheetmetal) from the copy built into SolidCraft. \
+            "Read a document of Cryolite3D's bundled agent skills (solidcraft-modeling, solidcraft-mechanisms, \
+             solidcraft-editing, solidcraft-checking, solidcraft-reporting, solidcraft-sheetmetal) from the copy built into Cryolite3D. \
              `file` defaults to reference.md, or SKILL.md for skills without reference.md; each skill also has SKILL.md. \
              Unknown skills or files are refused with the available ones.",
             object(
@@ -1754,11 +1754,11 @@ fn dispatch(b: &mut dyn Backend, name: &str, a: &Map<String, Value>) -> Result<V
     match name {
         "version" => {
             let info = b.call("ui.help", json!({}))?;
-            let version = info.get("version").and_then(Value::as_str).filter(|s| !s.is_empty()).ok_or("SolidCraft did not report a version")?;
+            let version = info.get("version").and_then(Value::as_str).filter(|s| !s.is_empty()).ok_or("Cryolite3D did not report a version")?;
             let commit = match info.get("commit") {
                 None | Some(Value::Null) => "unknown",
                 Some(Value::String(s)) if !s.is_empty() => s,
-                _ => return Err("SolidCraft reported an invalid source commit".into()),
+                _ => return Err("Cryolite3D reported an invalid source commit".into()),
             };
             // Auto may have discovered the app while making this call.
             Ok(json!({"version": version, "commit": commit, "mode": if b.has_ui() { "app" } else { "headless" }}))

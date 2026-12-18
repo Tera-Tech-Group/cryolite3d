@@ -2428,7 +2428,7 @@ fn a_blind_hole_whose_floor_fills_its_rim_is_a_pocket_of_the_flat() {
     }
 }
 
-/// `sheet-slot-equal-halves-0.62.0.sc` was saved by SolidCraft 0.62.0: a 20 x 10 x 1 panel read
+/// `sheet-slot-equal-halves-0.62.0.sc` was saved by Cryolite3D 0.62.0: a 20 x 10 x 1 panel read
 /// with `sheet.recognize`, a 0.2 mm slot cut down its middle, then a flange on the edge at x = 20.
 /// 0.62.0 kept the right half as the panel. The left half is kept now, so the flange's edge is on a
 /// loose piece. Opened, the design says it came out differently and keeps what was saved.

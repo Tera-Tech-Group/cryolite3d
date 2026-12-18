@@ -1,7 +1,7 @@
 //! Byte-level normalization of volatile header fields in STEP (ISO 10303-21)
 //! text, used to key the import caches.
 //!
-//! Every import cache in SolidCraft (the kernel's converted-import store and
+//! Every import cache in Cryolite3D (the kernel's converted-import store and
 //! the design-level import cache) keys on the file's bytes. A STEP file
 //! rewritten by the same generator with unchanged geometry differs from run to
 //! run only in the header — every writer stamps the wall-clock time into

@@ -10,7 +10,7 @@ use super::ids::MaterialName;
 #[non_exhaustive]
 pub struct Material {
     pub name: MaterialName,
-    /// Mass density, the one SolidCraft computes mass with (none when it has none).
+    /// Mass density, the one Cryolite3D computes mass with (none when it has none).
     pub density_kg_m3: Option<f64>,
     /// Engineering data the design holds for the material (a design material's card), as the
     /// user entered it: candidate values, not certified ones.

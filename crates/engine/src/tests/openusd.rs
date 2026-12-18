@@ -1,7 +1,7 @@
 //! OpenUSD through the commands: `file.export` writes `.usda`, `.usdc`, `.usd` and `.usdz`, and
 //! `file.insert_mesh` and `doc.open` read them back as mesh bodies in a component named after the
 //! file, the prim tree as nested components. Expected boxes are those the design's own
-//! dimensions give; nothing is taken from SolidCraft's output.
+//! dimensions give; nothing is taken from Cryolite3D's output.
 
 use cad_geom::det::DetMath;
 use solidcraft_derive::json;
@@ -147,7 +147,7 @@ fn an_assembly_exports_to_openusd_and_reads_back_in_place() {
     }
     let e = s.execute("file.export", &json!({"path": path, "format": "usda"})).unwrap_err().to_string();
     assert!(e.contains("disagrees with the path's extension"), "{e}");
-    // A format SolidCraft writes itself, named, is written whatever the extension, as it always
+    // A format Cryolite3D writes itself, named, is written whatever the extension, as it always
     // was; another format cadmpeg writes is not written under an OpenUSD name.
     let stl = dir.join("named-stl.usda").to_string_lossy().to_string();
     assert_eq!(run(&mut s, "file.export", json!({"path": stl, "format": "stl"}))["format"], "StlBinary");
@@ -922,8 +922,8 @@ fn openusd_exports_pass_openusd_validators() {
         run(&mut s, "file.export", p);
         files.push(path);
     }
-    // `SOLIDCRAFT_USD_PYTHON` names a Python that has the bindings: then nothing may skip.
-    let required = std::env::var("SOLIDCRAFT_USD_PYTHON").ok();
+    // `CRYOLITE3D_USD_PYTHON` names a Python that has the bindings: then nothing may skip.
+    let required = std::env::var("CRYOLITE3D_USD_PYTHON").ok();
     let python = required.clone().unwrap_or_else(|| "python3".into());
     let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/usd-validate.py");
     let out = std::process::Command::new(&python).arg(&script).args(["--ignore", "MissingShaderIdInRegistry"]).args(&files).output();

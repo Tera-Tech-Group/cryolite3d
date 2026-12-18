@@ -1589,8 +1589,8 @@ fn rectangle_hover_distinguishes_an_external_sketch_without_projecting_it() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn evidence_inactive_sketch_and_rectangle_reference_feedback() {
-    let Some(dir) = std::env::var_os("SOLIDCRAFT_SCENARIO_SHOTS").map(std::path::PathBuf::from) else { return };
-    if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() {
+    let Some(dir) = std::env::var_os("CRYOLITE3D_SCENARIO_SHOTS").map(std::path::PathBuf::from) else { return };
+    if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() {
         return;
     }
     let dir = dir.join("inactive-sketch");

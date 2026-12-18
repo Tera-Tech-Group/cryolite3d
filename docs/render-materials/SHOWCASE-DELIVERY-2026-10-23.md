@@ -7,8 +7,8 @@
 
 ## Public downloads verified without authentication
 
-- [MP4: 1080p, 30 fps, 2 minutes 2 seconds](https://raw.githubusercontent.com/0xlillith/solidcraft/970e11b26181bdc3c755c154b7db45acf088c9aa/assets/render/showcase/aging-effects-20261023/SolidCraft-Aging-Effects-Showcase.mp4)
-- [Complete ZIP: video, renders, screenshots, editable scene and thirteen shots](https://raw.githubusercontent.com/0xlillith/solidcraft/970e11b26181bdc3c755c154b7db45acf088c9aa/distribution/SolidCraft-Render-Showcase.zip)
+- [MP4: 1080p, 30 fps, 2 minutes 2 seconds](https://raw.githubusercontent.com/0xlillith/solidcraft/970e11b26181bdc3c755c154b7db45acf088c9aa/assets/render/showcase/aging-effects-20261023/Cryolite3D-Aging-Effects-Showcase.mp4)
+- [Complete ZIP: video, renders, screenshots, editable scene and thirteen shots](https://raw.githubusercontent.com/0xlillith/solidcraft/970e11b26181bdc3c755c154b7db45acf088c9aa/distribution/Cryolite3D-Render-Showcase.zip)
 - [Actual new Backgrounds-page screenshot](https://raw.githubusercontent.com/0xlillith/solidcraft/970e11b26181bdc3c755c154b7db45acf088c9aa/assets/render/showcase/aging-effects-20261023/screenshots/ui-backgrounds-final.png)
 - [Source showcase guide](https://github.com/0xlillith/solidcraft/blob/aea20b0115c402209fb2149558830e95f406ac0e/assets/render/showcase/aging-effects-20261023/README.md)
 - [Pull request #11](https://github.com/0xlillith/solidcraft/pull/11)
@@ -43,7 +43,7 @@ The video contains three explicit background chapters. Solid and radial-gradient
 - Earlier renderer core: 482 CPU-feature tests and 271 default-feature tests passed. Corrected full hardware GPU suite: 115 passed, 0 failed, 3 explicit ignores. These are distinct suites, not an aggregate project CI certificate.
 - Final shipped asset gate: 836 collected files, all attributed. Icon tooling: 17 tests passed. No font files, application/encoder binaries, control credentials, personal settings or raw intermediate EXR pile are bundled.
 
-The user-facing studio guide, source recipes, manifests, exact export hashes and selected screenshots are published alongside the editable sample. `tools/render-showcase/package.py` verifies source identities before packaging. `distribution/SolidCraft-Render-Showcase.json` describes the verified ZIP.
+The user-facing studio guide, source recipes, manifests, exact export hashes and selected screenshots are published alongside the editable sample. `tools/render-showcase/package.py` verifies source identities before packaging. `distribution/Cryolite3D-Render-Showcase.json` describes the verified ZIP.
 
 ## Remaining external state, not hidden by this delivery
 

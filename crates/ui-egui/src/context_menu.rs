@@ -4197,7 +4197,7 @@ pub fn finish_rename(app: &mut SolveApp, text: Option<&str>, commit: bool) -> Re
     Ok(())
 }
 
-/// How the workspace menu shows one of SolidCraft's workspaces ([`Target::Workspace`]): the slug of
+/// How the workspace menu shows one of Cryolite3D's workspaces ([`Target::Workspace`]): the slug of
 /// its handle (`workspace:menu:<slug>`), the message ids of its description and of its tab list,
 /// and its accent ramp (`None`: the main accent).
 struct WorkspaceStyle {
@@ -5437,7 +5437,7 @@ mod tests {
     }
 
     /// #20011: in the browser, Firefox takes a Shift+right-click for itself: it opens its own
-    /// menu and never offers the page its context menu event, which no page can stop. SolidCraft
+    /// menu and never offers the page its context menu event, which no page can stop. Cryolite3D
     /// must open no menu of its own under the browser's, and the user is told what to do.
     #[test]
     fn a_right_click_the_browser_took_opens_no_menu() {
@@ -5456,7 +5456,7 @@ mod tests {
         assert!(status.contains("browser"), "the user is told why: {status:?}");
     }
 
-    /// #21229: on Windows, `pointerup` opens SolidCraft's menu before the browser confirms whether
+    /// #21229: on Windows, `pointerup` opens Cryolite3D's menu before the browser confirms whether
     /// `contextmenu` was swallowed. When post-release confirmation reports `Taken`, the next frame
     /// closes the menu, restores any auto-picked selection, and tells the user why.
     #[test]

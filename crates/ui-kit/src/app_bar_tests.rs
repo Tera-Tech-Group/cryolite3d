@@ -971,7 +971,7 @@ fn home_follows_a_long_app_name() {
 /// and everything left of it move 6 pt left (its cap's centre 3 pt, half the padding growth).
 #[test]
 fn app_bar_old_show_golden() {
-    let recapture = std::env::var_os("SOLIDCRAFT_RECAPTURE_APP_BAR").as_deref() == Some(std::ffi::OsStr::new("1"));
+    let recapture = std::env::var_os("CRYOLITE3D_RECAPTURE_APP_BAR").as_deref() == Some(std::ffi::OsStr::new("1"));
     let mut rows = Vec::new();
     let mut case = 0;
 
@@ -3336,7 +3336,7 @@ fn app_bar_random_sanitized_layouts_never_overlap() {
 }
 
 // Re-captured to give the End stack the same four-point gap before window chrome as
-// between other neighbours. Regenerate with SOLIDCRAFT_RECAPTURE_APP_BAR=1 and the app_bar test
+// between other neighbours. Regenerate with CRYOLITE3D_RECAPTURE_APP_BAR=1 and the app_bar test
 // filter. Each of the same 120 cases records field lengths and millipoint positions/widths.
 #[rustfmt::skip]
 const APP_BAR_ROWS: &[&[i32]] = &[

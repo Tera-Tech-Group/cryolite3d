@@ -1,4 +1,4 @@
-//! SolidCraft's one embedded script runtime: Rhai in a sandbox (docs/design/scripting.md).
+//! Cryolite3D's one embedded script runtime: Rhai in a sandbox (docs/design/scripting.md).
 //!
 //! Only this crate depends on `rhai`, and no caller builds a Rhai `Engine`. A caller describes a
 //! [`Profile`] (its [`Limits`], the host's [`Maths`] and its own functions), turns it into a
@@ -11,7 +11,7 @@
 //! Every run is bounded by the profile's limits and the [`Run`]'s Stop and clock, has no file,
 //! network, process, environment, clock or `eval`, and ends in an [`Outcome`] or a typed
 //! [`ScriptError`], never a panic. The crate is app-agnostic, like `craft-plugin`: it depends on
-//! no SolidCraft crate.
+//! no Cryolite3D crate.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![forbid(unsafe_code)]
 

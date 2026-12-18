@@ -8,7 +8,7 @@
   "items": [
     {
       "id": "ORIGINAL-2026-10-CATALOG",
-      "name": "Original SolidCraft catalog contribution",
+      "name": "Original Cryolite3D catalog contribution",
       "license": "MIT OR Apache-2.0",
       "author": "SolidCraft contributors",
       "authorship": "Original AI-assisted specification and developer tooling prepared for the repository owner.",
@@ -36,7 +36,7 @@
   "sources": [
     {
       "id": "SRC-SOLIDCRAFT-BASE",
-      "name": "SolidCraft personal integration base",
+      "name": "Cryolite3D personal integration base",
       "url": "https://github.com/0xlillith/solidcraft/tree/93a2922c5ee272fb605703ae84c05825b4a74607",
       "use": "Own-project rules and documented architecture.",
       "accessed": "2026-10-21",
@@ -109,7 +109,7 @@
     {
       "id": "SRC-SELENE-SHOWCASE",
       "name": "Improved SELENE mechanism demonstration",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1540#issuecomment-6205857321",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1540#issuecomment-6205857321",
       "use": "Documented improved mechanisms; the owner-supplied native file is now pinned separately in assets/render/selene/source-lock.json.",
       "accessed": "2026-10-21",
       "redistribution": "This public comment is reference only; published demonstration media are not bundled. The separately supplied native file has its own admission and retained-notice record."
@@ -117,7 +117,7 @@
     {
       "id": "SRC-SELENE-EXPORT",
       "name": "SELENE motion export demonstration",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1680",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1680",
       "use": "Identification of SELENE-showcase.solidcraft and existing motion export behavior.",
       "accessed": "2026-10-21",
       "redistribution": "Reference only; no external source assets, media or implementation bundled."
@@ -125,15 +125,15 @@
     {
       "id": "SRC-SELENE-ANALYSIS",
       "name": "SELENE motion analysis demonstration",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1712",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1712",
       "use": "Existing sampled kinematic analysis and its limitations.",
       "accessed": "2026-10-21",
       "redistribution": "Reference only; no external source assets, media or implementation bundled."
     },
     {
       "id": "SRC-SELENE-MECHANISMS",
-      "name": "Pinned SolidCraft mechanism reference",
-      "url": "https://github.com/tangency-labs/solidcraft/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/skills/solidcraft-mechanisms/reference.md",
+      "name": "Pinned Cryolite3D mechanism reference",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/skills/solidcraft-mechanisms/reference.md",
       "use": "Project command conventions and documented actuator planning geometry.",
       "accessed": "2026-10-21",
       "redistribution": "Reference only; no external source assets, media or implementation bundled."

@@ -11,7 +11,7 @@
 //! - `Error`, `face_pair`, `mid_joint` and `mid_sheet`: the midsurface feature's helpers, until a
 //!   Midsurface family takes them.
 //!
-//! They read records and data; none makes a body, so none is routed (§2). The rest of SolidCraft
+//! They read records and data; none makes a body, so none is routed (§2). The rest of Cryolite3D
 //! takes them from here, never from solidcore's crates directly: this crate is solidcore's adapter,
 //! and `cargo xtask layers` keeps the other crates off solidcore. Grouped as `solidcore-ops` groups
 //! them, under the same module names, so a call keeps its path below `services`.

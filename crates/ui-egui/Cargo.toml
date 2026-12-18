@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-ui-egui"
-description = "SolidCraft user interface (egui + wgpu): the swappable front end"
+description = "Cryolite3D user interface (egui + wgpu): the swappable front end"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -57,11 +57,11 @@ solidcraft-feature-forms = { workspace = true }
 solidcraft-control = { workspace = true }
 solidcraft-control-egui = { workspace = true }
 # The UI kit and its components (ribbon, app bar, history bar, navigation bar, view compass,
-# preferences window, start page, window chrome, theme files), drawn from SolidCraft's data.
+# preferences window, start page, window chrome, theme files), drawn from Cryolite3D's data.
 solidcraft-ui-kit = { workspace = true }
 # Toolkit-free UI descriptions, intents and the module runtime (docs/design/ui-architecture.md).
 solidcraft-ui-intent = { workspace = true }
-# SolidCraft's look, installed into the kit: its icon set, glyphs, interface faces and built-in themes.
+# Cryolite3D's look, installed into the kit: its icon set, glyphs, interface faces and built-in themes.
 solidcraft-look = { workspace = true }
 # The widget registry (handles, rects, counts) the UI kit publishes into.
 solidcraft-ui-registry = { workspace = true }
@@ -119,7 +119,7 @@ dhat = "0.3.3"
 solidcraft-io = { workspace = true }
 # Tests report a context locked inside its own lock (#21091).
 egui = { workspace = true, features = ["lock_nesting_report"] }
-# The kit's test fixtures for SolidCraft's tests of the kit with its data.
+# The kit's test fixtures for Cryolite3D's tests of the kit with its data.
 solidcraft-ui-kit = { workspace = true, features = ["test-support"] }
 # test-support: the harness stops the clock its plugin calls' time limits read (see scenario::Harness::new).
 solidcraft-engine = { workspace = true, features = ["bundled-render-library", "profile", "test-support"] }

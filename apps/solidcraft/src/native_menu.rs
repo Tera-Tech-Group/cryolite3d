@@ -1,4 +1,4 @@
-//! SolidCraft's macOS menu bar: its entries as kit menu items
+//! Cryolite3D's macOS menu bar: its entries as kit menu items
 //! (`solidcraft_ui_egui::window_chrome::native_menu`), each with a command id or a `ui.*` id, run
 //! through the same actions as the application bar's File menu (`toolbar::FileAction`).
 //!
@@ -209,10 +209,10 @@ fn menu_bar(app: &SolveApp, recent: &[String]) -> MenuBar {
         .map(|h| Item::action(HELP_ID, help_label(app, h), "").with(json!({ "item": h })))
         .collect();
     MenuBar {
-        title: "SolidCraft".into(),
+        title: "Cryolite3D".into(),
         version: env!("CARGO_PKG_VERSION").into(),
         app: vec![item(&more("ui.preferences"), &FileAction::Settings), item(&more("ui.keyboard_shortcuts"), &FileAction::Shortcuts)],
-        quit: item(&format!("{} SolidCraft", solidcraft_ui_egui::tr!(app, "ui.quit")), &FileAction::Quit),
+        quit: item(&format!("{} Cryolite3D", solidcraft_ui_egui::tr!(app, "ui.quit")), &FileAction::Quit),
         menus: vec![
             submenu("menu.file", solidcraft_ui_egui::tr!(app, "ui.file"), file),
             submenu("menu.edit", app.tr_label("Edit"), edit),

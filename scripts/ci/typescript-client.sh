@@ -10,4 +10,4 @@ cargo xtask typescript --cli "$cli"
 cd typescript
 bun install --frozen-lockfile
 bun run typecheck
-SOLIDCRAFT_CLI="$cli" SOLIDCRAFT_NO_DOWNLOAD=1 bun test
+CRYOLITE3D_CLI="$cli" CRYOLITE3D_NO_DOWNLOAD=1 bun test

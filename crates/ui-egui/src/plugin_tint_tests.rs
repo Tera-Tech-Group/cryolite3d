@@ -11,7 +11,7 @@ fn example(name: &str) -> String {
 }
 
 /// The tint plugins to run: every tint among the docs' examples, and any folders
-/// `SOLIDCRAFT_TINT_PLUGINS` names (separated as `PATH` is), such as a plugin of one's own.
+/// `CRYOLITE3D_TINT_PLUGINS` names (separated as `PATH` is), such as a plugin of one's own.
 fn tint_plugins() -> Vec<(String, String)> {
     let docs = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/plugin-examples");
     let mut folders: Vec<String> = std::fs::read_dir(&docs)
@@ -22,7 +22,7 @@ fn tint_plugins() -> Vec<(String, String)> {
         .map(|p| p.to_string_lossy().into_owned())
         .collect();
     folders.sort();
-    if let Some(extra) = std::env::var_os("SOLIDCRAFT_TINT_PLUGINS") {
+    if let Some(extra) = std::env::var_os("CRYOLITE3D_TINT_PLUGINS") {
         folders.extend(std::env::split_paths(&extra).map(|p| p.to_string_lossy().into_owned()));
     }
     folders

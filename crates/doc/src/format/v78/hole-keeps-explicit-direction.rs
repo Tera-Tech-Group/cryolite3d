@@ -4,7 +4,7 @@
 //! every hole of a design saved before this change `mirror_outward`, which keeps that
 //! mirroring, so the design rebuilds its holes as they were; holes made from now on leave it
 //! off. A design saved with this change lists it in `format_pending`, so the step does not run
-//! on it again. The last release opens such a design with its notice that a newer SolidCraft
+//! on it again. The last release opens such a design with its notice that a newer Cryolite3D
 //! saved it, ignores the field it does not know, and so still mirrors an away direction into
 //! the part where it can (a hole at a cone's apex or a sphere's pole it leaves alone, as it
 //! always did): that hole drills there instead.

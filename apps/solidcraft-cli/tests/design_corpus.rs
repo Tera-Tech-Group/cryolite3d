@@ -1,4 +1,4 @@
-//! Designs saved by older SolidCraft builds (tests/corpus, see its README) open, are upgraded to
+//! Designs saved by older Cryolite3D builds (tests/corpus, see its README) open, are upgraded to
 //! the current format and evaluate (what they rebuild to today is today's, not what the build
 //! that saved them made); damaged and hostile design files never panic.
 

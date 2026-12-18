@@ -40,7 +40,7 @@ from the repository root. This command generates the command reference and
 screenshots before building the book into `target/book`. A fresh checkout needs
 this generation step before `mdbook build docs/book` can read every chapter.
 
-Agents can control the document open in a browser tab through `window.solidcraft.execute(...)`
+Agents can control the document open in a browser tab through `window.cryolite3d.execute(...)`
 and `window.solidcraft.request(...)`; see the [browser command API](browser-api.md).
 
 See [CONTRIBUTING](../CONTRIBUTING.md) for the test and review workflow.

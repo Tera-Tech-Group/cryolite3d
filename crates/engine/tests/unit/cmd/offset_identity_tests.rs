@@ -173,7 +173,7 @@ fn pasted_offset_boundary_has_scoped_identity_and_independent_dimensions_and_mat
     assert!((bounds.max.x - (100. + 37.6)).abs() < 1e-6);
 }
 
-/// A design saved by the released SolidCraft 0.46.2, before picks that close a shape offset as one
+/// A design saved by the released Cryolite3D 0.46.2, before picks that close a shape offset as one
 /// joined outline (#14788): `sketch-offsets-0.46.2.sc`, with the face and edge names 0.46.2 gave
 /// its bodies in `sketch-offsets-0.46.2.names.txt`. Sketch Arch holds a 20 × 20 mm rectangle and an
 /// arc across its top line, offset inwards by `gap` with the arc and the three lines below it

@@ -413,7 +413,7 @@ fn export_name(app: &mut SolveApp, ui: &mut egui::Ui, label_width: f32) {
         if let Some(sample) = crate::export_name::sent(app, body.as_deref()) {
             ui_kit::text(ui, &tr!("prefs.slicer_file_name_sample", name = &format!("{sample}.3mf")), ui_kit::Text::Hint("slicer_file_name"));
         }
-        // GLB export's node tree (#5296); off writes the flat file of SolidCraft 0.40.
+        // GLB export's node tree (#5296); off writes the flat file of Cryolite3D 0.40.
         ui.horizontal_wrapped(|ui| {
             let response = setting::glb_export_hierarchy(app, ui);
             crate::scenario::publish_target("prefs:glb_export_hierarchy", response.rect);

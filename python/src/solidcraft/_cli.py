@@ -5,7 +5,7 @@
     uvx solidcraft run replay.json --in part.sc
     uvx solidcraft install-cli [--from FILE] [--force]   # put solidcraft-cli in a user bin folder
 
-The binary is the one the client uses (``locate_cli``): ``$SOLIDCRAFT_CLI``, the one downloaded for
+The binary is the one the client uses (``locate_cli``): ``$CRYOLITE3D_CLI``, the one downloaded for
 this version, a ``PATH`` one of the same minor version or newer, else this version's own, downloaded
 once (``_download``). With no arguments it prints the CLI's help.
 """
@@ -26,7 +26,7 @@ from ._mcp import SolidCraftError, locate_cli
 
 def cannot_run(cli: str, source: str, e: OSError) -> str:
     """One line naming the file that failed to start, where it came from and what to do."""
-    path = (shutil.which(cli) or cli) if source == "SOLIDCRAFT_CLI" and os.sep not in cli else cli
+    path = (shutil.which(cli) or cli) if source == "CRYOLITE3D_CLI" and os.sep not in cli else cli
     why = e.strerror or str(e)
     if os.path.isfile(path) and isinstance(e, FileNotFoundError):
         # The file is there, so what is missing is what it needs to start: a script's interpreter
@@ -72,7 +72,7 @@ def install_cli(args: list[str]) -> int:
         else:
             cli = _download.cached(version) or (None if _download.disabled() else _download.download(version))
             if cli is None:
-                print(f"solidcraft: no solidcraft-cli {version} downloaded yet and SOLIDCRAFT_NO_DOWNLOAD is set; use --from FILE", file=sys.stderr)
+                print(f"solidcraft: no solidcraft-cli {version} downloaded yet and CRYOLITE3D_NO_DOWNLOAD is set; use --from FILE", file=sys.stderr)
                 return 1
     except (_download.DownloadError, OSError) as e:
         print(f"solidcraft: {e}", file=sys.stderr)
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         if os.name != "nt":
             sys.stdout.flush()
             sys.stderr.flush()
-            os.execvp(cli, [cli, *args])  # a bare SOLIDCRAFT_CLI is looked up on PATH, as Popen does; replaces this process: stdio, signals and exit code are the CLI's
+            os.execvp(cli, [cli, *args])  # a bare CRYOLITE3D_CLI is looked up on PATH, as Popen does; replaces this process: stdio, signals and exit code are the CLI's
         p = subprocess.Popen([cli, *args])
     except OSError as e:
         print(cannot_run(cli, source, e), file=sys.stderr)

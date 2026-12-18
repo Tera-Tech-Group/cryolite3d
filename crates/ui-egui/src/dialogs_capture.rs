@@ -593,7 +593,7 @@ mod tests {
         }
         let Kind::CapturePosition(c) = &h.app.dialog.as_ref().unwrap().kind else { panic!() };
         assert_eq!((c.moves[0].x.as_str(), c.moves[1].x.as_str()), ("11 mm", "22 mm"));
-        if let Some(path) = std::env::var_os("SOLIDCRAFT_CAPTURE_POSITION_CARDS_EVIDENCE") {
+        if let Some(path) = std::env::var_os("CRYOLITE3D_CAPTURE_POSITION_CARDS_EVIDENCE") {
             crate::test_support::capture_tool_panel_with_card(&mut h.app, path, Some(&second_label));
             h.frames(2);
         }
@@ -716,7 +716,7 @@ mod tests {
         let after = params(&dialog, &h.app);
         assert_eq!(after["moves"], before["moves"]);
         assert_eq!(after["joints"][0]["exprs"][0], "60 deg");
-        if let Some(path) = std::env::var_os("SOLIDCRAFT_REVIEW_CAPTURE_POSITION") {
+        if let Some(path) = std::env::var_os("CRYOLITE3D_REVIEW_CAPTURE_POSITION") {
             h.app.home.open = false;
             h.app.dialog = Some(dialog);
             crate::test_support::capture_tool_panel(&mut h.app, path);

@@ -1,6 +1,6 @@
 [package]
 name = "solidcraft-kernel"
-description = "SolidCraft's kernel router: solids, extrude/revolve/booleans/fillets, meshes, measures and STEP behind our own API, answered by the kernels compiled in (today solidcore's adapter, crates/kernel-solidcore)"
+description = "Cryolite3D's kernel router: solids, extrude/revolve/booleans/fillets, meshes, measures and STEP behind our own API, answered by the kernels compiled in (today solidcore's adapter, crates/kernel-solidcore)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -50,6 +50,6 @@ solidcore-attempts = ["solidcore", "solidcraft-kernel-solidcore/solidcore-attemp
 # (docs/kernel-support.md). Off by default; no build we ship, no release and no CI job turns it on.
 backend-occt = ["solidcore", "solidcraft-kernel-solidcore/backend-occt"]
 # solidcore held as if it were another kernel, for measurement only (docs/design/kernel-layer.md
-# §12): with SOLIDCRAFT_KERNEL=loopback every solid body solidcore makes is held behind the
+# §12): with CRYOLITE3D_KERNEL=loopback every solid body solidcore makes is held behind the
 # held-body handle. Off by default; no build we ship turns it on.
 backend-loopback = ["solidcore", "solidcraft-kernel-solidcore/backend-loopback"]

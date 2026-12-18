@@ -17,20 +17,20 @@ pub fn settings_dir() -> Option<PathBuf> {
     if cfg!(target_arch = "wasm32") {
         return None;
     }
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_SETTINGS_DIR") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_SETTINGS_DIR") {
         let path = PathBuf::from(path);
         return path.is_absolute().then_some(path);
     }
     if cfg!(windows) {
-        std::env::var_os("APPDATA").map(|p| PathBuf::from(p).join("SolidCraft/data"))
+        std::env::var_os("APPDATA").map(|p| PathBuf::from(p).join("Cryolite3D/data"))
     } else if cfg!(target_os = "macos") {
-        std::env::home_dir().map(|p| p.join("Library/Application Support/SolidCraft"))
+        std::env::home_dir().map(|p| p.join("Library/Application Support/Cryolite3D"))
     } else {
         std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .or_else(|| std::env::home_dir().map(|p| p.join(".local/share")))
-            .map(|p| p.join("solidcraft"))
+            .map(|p| p.join("cryolite3d"))
     }
 }
 

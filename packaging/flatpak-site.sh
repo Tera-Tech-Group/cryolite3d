@@ -6,7 +6,7 @@ trap 'echo "flatpak-site.sh: line $LINENO: \"$BASH_COMMAND\" failed (exit $?)" >
 
 site="${1:?site directory required}"
 tag="${RELEASE_TAG:-}"
-app_id=io.tangencylabs.solidcraft
+app_id=studio.norite.cryolite3d
 # Compatibility shim (docs/compatibility.md): earlier releases used these app ids (newest first:
 # 0.8 until the move to Tangency Labs, then releases before 0.8). Their refs stay in the
 # repository, marked end-of-life with a rebase to $app_id once a release under $app_id has been
@@ -129,20 +129,20 @@ for arch in x86_64 aarch64; do
     test "$(ostree --repo="$repo_dir" show --print-metadata-key=ostree.endoflife-rebase "$legacy_ref")" = "'$new_ref'"
   done
 done
-flatpak build-update-repo --title="SolidCraft" --comment='Official SolidCraft releases' \
-  --description='Official Flatpak repository for SolidCraft' \
+flatpak build-update-repo --title="Cryolite3D" --comment='Official Cryolite3D releases' \
+  --description='Official Flatpak repository for Cryolite3D' \
   --homepage="https://github.com/$GITHUB_REPOSITORY" --default-branch=stable "$repo_dir"
 test -s "$repo_dir/summary"
 cat >"$site/flatpak/solidcraft.flatpakrepo" <<META
 [Flatpak Repo]
-Title=SolidCraft
-Comment=Official SolidCraft releases
-Description=Official Flatpak repository for SolidCraft
+Title=Cryolite3D
+Comment=Official Cryolite3D releases
+Description=Official Flatpak repository for Cryolite3D
 Url=$base_url/flatpak/repo/
 Homepage=https://github.com/$GITHUB_REPOSITORY
 META
 cat >"$site/flatpak/index.html" <<HTML
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SolidCraft Flatpak repository</title></head><body><main><h1>SolidCraft Flatpak repository</h1><p>Latest published release: <strong>$tag</strong></p><p><a href="solidcraft.flatpakrepo">Add the SolidCraft repository</a></p><p>Flathub provides the required Freedesktop runtime. Add both remotes to the same user installation:</p><pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cryolite3D Flatpak repository</title></head><body><main><h1>Cryolite3D Flatpak repository</h1><p>Latest published release: <strong>$tag</strong></p><p><a href="solidcraft.flatpakrepo">Add the Cryolite3D repository</a></p><p>Flathub provides the required Freedesktop runtime. Add both remotes to the same user installation:</p><pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists solidcraft $base_url/flatpak/solidcraft.flatpakrepo
 flatpak install --user solidcraft $published_id
 flatpak run $published_id</pre></main></body></html>

@@ -30,7 +30,7 @@ const CANCEL_GRACE: Duration = Duration::from_secs(5);
 
 /// Variables the agent doesn't inherit: a control token set for the app's own `--control` port
 /// would otherwise reach the agent and outrank the chat endpoint's own token file.
-const ENV_REMOVE: &[&str] = &["SOLIDCRAFT_CONTROL_TOKEN"];
+const ENV_REMOVE: &[&str] = &["CRYOLITE3D_CONTROL_TOKEN"];
 
 /// Cleanup finishes before a replacement starts. Neither operation holds the window thread.
 struct Restart {
@@ -290,7 +290,7 @@ impl AcpBackend {
             }
             Incoming::ModeChanged(_) | Incoming::ModelChanged(_) | Incoming::ConfigOptions { .. } | Incoming::Usage { .. } => {}
             Incoming::Unsupported { rpc, method } => {
-                self.send(&acp::reply_error(rpc, acp::METHOD_NOT_FOUND, &format!("SolidCraft does not serve `{method}`")));
+                self.send(&acp::reply_error(rpc, acp::METHOD_NOT_FOUND, &format!("Cryolite3D does not serve `{method}`")));
             }
             Incoming::Ignored => {}
         }

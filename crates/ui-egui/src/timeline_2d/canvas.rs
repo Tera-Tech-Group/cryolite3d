@@ -1694,7 +1694,7 @@ fn paint_pinned_left(
         let bottom_line_color = if is_active { t.accent.gamma_multiply(0.25) } else { t.border.gamma_multiply(0.25) };
         row_p.line_segment([row_rect.left_bottom(), row_rect.right_bottom()], Stroke::new(1.0, bottom_line_color));
 
-        // Activation radio indicator (matches SolidCraft browser tree activation radio: empty circle when inactive, centered dot when active)
+        // Activation radio indicator (matches Cryolite3D browser tree activation radio: empty circle when inactive, centered dot when active)
         let dot_pos = pos2(row_rect.left() + 15.0, row_rect.center().y);
         let radio_stroke_color = if is_active {
             t.accent

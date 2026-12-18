@@ -2,7 +2,7 @@
 //! design or one the script applies itself, and without the ground grid and the origin's axes
 //! when asked (the grid lies on Z 0 and cuts through a part that straddles it). Pictures are drawn
 //! on the GPU and compared with a tolerance; without a GPU adapter the tests that draw are skipped
-//! with the reason printed (`SOLIDCRAFT_REQUIRE_GPU=1` makes that a failure).
+//! with the reason printed (`CRYOLITE3D_REQUIRE_GPU=1` makes that a failure).
 // Test helpers outside #[test] functions print what they skip or measure; clippy.toml
 // `allow-print-in-tests` covers only #[test] functions and #[cfg(test)] code.
 #![allow(clippy::print_stderr)]
@@ -26,7 +26,7 @@ fn gpu() -> bool {
             }));
             true
         }
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("skipping: {e}");
             false
         }
@@ -91,7 +91,7 @@ impl Scratch {
 
     fn run(&self, script: &Path, out: &str, extra: &[&str]) -> Output {
         let (w, h) = (SIZE.0.to_string(), SIZE.1.to_string());
-        Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
+        Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
             .arg("snapshot")
             .arg(script)
             .arg("--out")
@@ -308,10 +308,10 @@ fn a_snapshot_shows_the_part_where_the_camera_puts_it() {
     }
 }
 
-/// `snapshot` under a `SOLIDCRAFT_GPU` policy: its reply and stderr.
+/// `snapshot` under a `CRYOLITE3D_GPU` policy: its reply and stderr.
 fn snapshot_under(dir: &Scratch, script: &Path, out: &str, policy: &str) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
-        .env("SOLIDCRAFT_GPU", policy)
+    Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+        .env("CRYOLITE3D_GPU", policy)
         .arg("snapshot")
         .arg(script)
         .arg("--out")
@@ -321,7 +321,7 @@ fn snapshot_under(dir: &Scratch, script: &Path, out: &str, policy: &str) -> Outp
         .unwrap()
 }
 
-/// The last tier: `SOLIDCRAFT_GPU=cpu` draws with the CPU rasterizer whatever adapters there are,
+/// The last tier: `CRYOLITE3D_GPU=cpu` draws with the CPU rasterizer whatever adapters there are,
 /// says so (`renderer: cpu` and a warning that overlays are not drawn), and the picture is the
 /// rasterizer's own.
 #[test]
@@ -360,8 +360,8 @@ fn body_labels_point_into_the_picture_and_report_the_bodies_out_of_view() {
     )
     .unwrap();
     let run = |name: &str, flags: &[&str]| {
-        let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
-            .env("SOLIDCRAFT_GPU", "cpu")
+        let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+            .env("CRYOLITE3D_GPU", "cpu")
             .arg("snapshot")
             .arg(&script)
             .arg("--out")
@@ -398,11 +398,11 @@ fn side_camera() -> Value {
     json!({"target": [40, 0, 0], "yaw": 0.0, "pitch": 0.0, "distance": 160})
 }
 
-/// `snapshot` by [`side_camera`] without grid and axes under a `SOLIDCRAFT_GPU` policy; `first`
+/// `snapshot` by [`side_camera`] without grid and axes under a `CRYOLITE3D_GPU` policy; `first`
 /// goes before the script. → the PNG.
 fn side_under(dir: &Scratch, script: &Path, out: &str, policy: &str, first: &[&str]) -> Vec<u8> {
-    let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
-        .env("SOLIDCRAFT_GPU", policy)
+    let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+        .env("CRYOLITE3D_GPU", policy)
         .arg("snapshot")
         .args(first)
         .arg(script)
@@ -467,7 +467,7 @@ fn a_strict_policy_never_falls_to_the_cpu() {
     let dir = Scratch::new();
     let script = dir.script("part.json", &[]);
     let survey = |policy: &str| {
-        let o = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).args(["gpu", "--policy", policy]).output().unwrap();
+        let o = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).args(["gpu", "--policy", policy]).output().unwrap();
         (o.status.success(), serde_json::from_slice::<Value>(&o.stdout).unwrap_or(Value::Null))
     };
     for policy in ["hardware", "software"] {
@@ -502,7 +502,7 @@ fn linux_software_policy_finds_opengl_llvmpipe_without_vulkan_icd() {
     if !cfg!(target_os = "linux") {
         return;
     }
-    let mut command = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"));
     command.args(["gpu", "--policy", "software"]).env("VK_DRIVER_FILES", "/nonexistent").env("LIBGL_ALWAYS_SOFTWARE", "1").env_remove("WGPU_BACKEND");
     // `LIBGL_ALWAYS_SOFTWARE` is a Mesa setting. Where libglvnd would load another vendor's EGL
     // first (the NVIDIA driver's), ask for Mesa's, as on a machine whose OpenGL is Mesa's (#26297).
@@ -589,7 +589,7 @@ fn repeated_snapshot_input_is_refused_before_loading_or_replacing_files() {
     let dir = Scratch::new();
     let out = dir.0.join("keep.png");
     std::fs::write(&out, b"existing picture").unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
+    let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
         .args(["snapshot", "--in", "missing-first.sc", "--in", "missing-second.sc", "--out"])
         .arg(&out)
         .output()
@@ -604,7 +604,7 @@ fn repeated_snapshot_input_is_refused_before_loading_or_replacing_files() {
 /// The usage text says what the new options do.
 #[test]
 fn the_usage_names_the_camera_and_the_guides() {
-    let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).arg("snapshot").output().unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).arg("snapshot").output().unwrap();
     let stderr = String::from_utf8_lossy(&output.stderr);
     for word in ["--camera", "--view", "view.save", "--no-grid", "--no-axes", "--transparent"] {
         assert!(stderr.contains(word), "usage lacks {word}: {stderr}");

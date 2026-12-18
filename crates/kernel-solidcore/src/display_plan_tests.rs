@@ -204,11 +204,11 @@ fn faces_and_edges_keep_the_body_order() {
 
 /// Side-by-side wireframes, the body's mesh at the chord alone (left) and the plan at the
 /// display angle (right):
-/// `SOLIDCRAFT_TESS_SVG=<dir> cargo test -p solidcraft-kernel render_wireframes -- --ignored`.
+/// `CRYOLITE3D_TESS_SVG=<dir> cargo test -p solidcraft-kernel render_wireframes -- --ignored`.
 #[test]
 #[ignore]
 fn render_wireframes() {
-    let Ok(dir) = std::env::var("SOLIDCRAFT_TESS_SVG") else { return };
+    let Ok(dir) = std::env::var("CRYOLITE3D_TESS_SVG") else { return };
     let tol = 0.02;
     let bx = ok(crate::box_solid(Vec3::ZERO, Vec3::new(10.0, 10.0, 4.0)));
     let pin = ok(crate::cylinder(Vec3::new(5.0, 5.0, -1.0), Vec3::Z, 2.0, 6.0));
@@ -1124,7 +1124,7 @@ fn an_oblique_clevis_meshes_after_a_step_round_trip() {
     let body = cut(&body, &cross_hole);
     let bore = ok(crate::cylinder(Vec3::new(174.611031, -5960.525667, 388.144994), -x, 8.0, 22.0));
     let body = cut(&body, &bore);
-    let step = ok(crate::step_export(&[&body], "SolidCraft"));
+    let step = ok(crate::step_export(&[&body], "Cryolite3D"));
     let imported = ok(crate::step_import(&step)).bodies.into_iter().next().expect("the clevis").body;
     for (name, body) in [("constructed clevis", &body), ("STEP clevis", &imported)] {
         let tolerance = crate::MeshTolerance::export_of(body.size());

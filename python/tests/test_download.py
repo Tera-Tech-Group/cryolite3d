@@ -59,7 +59,7 @@ def release(tmp_path: Path, body: bytes, sums_override: str | None = None, name:
 
 
 def env_for(tmp_path: Path, url: str, **extra: str) -> dict[str, str]:
-    env = env_with(HOME=str(tmp_path / "home"), XDG_CACHE_HOME=str(tmp_path / "cache"), SOLIDCRAFT_DOWNLOAD_URL=url, **extra)
+    env = env_with(HOME=str(tmp_path / "home"), XDG_CACHE_HOME=str(tmp_path / "cache"), CRYOLITE3D_DOWNLOAD_URL=url, **extra)
     env["PATH"] = str(tmp_path / "empty-bin") + os.pathsep + os.path.dirname(sys.executable)
     (tmp_path / "home").mkdir(exist_ok=True)
     return env
@@ -115,14 +115,14 @@ def test_offline_is_a_clear_error(tmp_path):
     r = run(["--version"], env_for(tmp_path, f"http://127.0.0.1:{port}/v{VERSION}"))
     assert r.returncode == 1
     assert f"cannot download solidcraft-cli {VERSION}" in r.stderr
-    assert "SOLIDCRAFT_CLI" in r.stderr and "Traceback" not in r.stderr
+    assert "CRYOLITE3D_CLI" in r.stderr and "Traceback" not in r.stderr
 
 
 def test_no_download_turns_it_off(tmp_path):
     folder = release(tmp_path, fake_binary("downloaded"))
-    r = run(["--version"], env_for(tmp_path, folder.as_uri(), SOLIDCRAFT_NO_DOWNLOAD="1"))
+    r = run(["--version"], env_for(tmp_path, folder.as_uri(), CRYOLITE3D_NO_DOWNLOAD="1"))
     assert r.returncode == 1
-    assert "SOLIDCRAFT_NO_DOWNLOAD" in r.stderr and "downloading" not in r.stderr
+    assert "CRYOLITE3D_NO_DOWNLOAD" in r.stderr and "downloading" not in r.stderr
 
 
 def path_cli(tmp_path: Path, version: str) -> None:
@@ -152,9 +152,9 @@ def test_an_older_path_cli_is_passed_over_for_the_download(tmp_path):
 
 def app_cli(tmp_path: Path, version: str) -> None:
     """A stand-in for the installed app's ``solidcraft-cli`` (on macOS, Linux and FreeBSD the
-    launcher that runs ``SolidCraft --cli``), in the per-user place ``installed_app_clis`` checks."""
+    launcher that runs ``Cryolite3D --cli``), in the per-user place ``installed_app_clis`` checks."""
     if sys.platform == "darwin":
-        p = tmp_path / "home/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
+        p = tmp_path / "home/Applications/Cryolite3D.app/Contents/MacOS/solidcraft-cli"
     else:
         p = tmp_path / "app-bin/solidcraft-cli"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -197,7 +197,7 @@ def test_install_cli_copies_it_to_the_user_bin_folder(tmp_path):
 def test_install_cli_from_a_file_seeds_the_cache_offline(tmp_path):
     folder = release(tmp_path, fake_binary("seeded"))
     archive = folder / _download.asset_name(VERSION)
-    env = env_for(tmp_path, (tmp_path / "nowhere").as_uri(), XDG_BIN_HOME=str(tmp_path / "bin"), SOLIDCRAFT_NO_DOWNLOAD="1")
+    env = env_for(tmp_path, (tmp_path / "nowhere").as_uri(), XDG_BIN_HOME=str(tmp_path / "bin"), CRYOLITE3D_NO_DOWNLOAD="1")
     r = run(["install-cli", "--from", str(archive)], env)
     assert r.returncode == 0, r.stderr
     assert cache_file(tmp_path).read_bytes() == fake_binary("seeded")

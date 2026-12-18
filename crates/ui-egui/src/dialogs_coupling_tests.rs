@@ -32,7 +32,7 @@ fn missing_joint_messages_are_drawn_in_full() {
                 draw(&mut app);
             }
             let output = draw(&mut app);
-            if let Ok(dir) = std::env::var("SOLIDCRAFT_DIALOG_STATUS_EVIDENCE") {
+            if let Ok(dir) = std::env::var("CRYOLITE3D_DIALOG_STATUS_EVIDENCE") {
                 std::fs::create_dir_all(&dir).unwrap();
                 crate::ui_kit::test_raster(
                     &ctx,

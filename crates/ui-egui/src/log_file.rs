@@ -1,4 +1,4 @@
-//! The app's log on disk: what SolidCraft's crates log at info and above, and other crates'
+//! The app's log on disk: what Cryolite3D's crates log at info and above, and other crates'
 //! warnings, one line each, in `<data folder>/logs/solidcraft.log`. Each start moves the last
 //! run's log to `solidcraft.previous.log`, and that one's to `solidcraft.previous.2.log`, keeping
 //! [`KEEP`] earlier runs within [`MAX_KEPT_BYTES`]: a report sent after a crash still has the lines
@@ -26,7 +26,7 @@ pub const KEEP: usize = 5;
 /// Bytes the logs older than [`PREVIOUS`] may take together: the oldest go first.
 pub const MAX_KEPT_BYTES: u64 = 8 << 20;
 /// The first line of each run's log says which run it is ([`run_header`]).
-const RUN_HEADER: &str = "SolidCraft log of process ";
+const RUN_HEADER: &str = "Cryolite3D log of process ";
 /// A log stops growing at this size; the line that reaches it says so.
 const MAX_BYTES: u64 = 4 << 20;
 /// The longest line written.

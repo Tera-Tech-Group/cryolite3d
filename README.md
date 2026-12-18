@@ -1,36 +1,32 @@
 <p align="center">
-  <img src="assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.solidcraft.png" width="96" height="96" alt="SolidCraft" />
+  <img src="assets/icons/app/linux/exports/hicolor/256x256/apps/studio.norite.cryolite3d.png" width="96" height="96" alt="Cryolite3D" />
 </p>
 
-<h1 align="center">SolidCraft</h1>
+<h1 align="center">Cryolite3D</h1>
 
 <p align="center">
-  <strong>Open-source parametric 3D CAD for Windows, macOS, Linux and the web.</strong>
-</p>
-
-<p align="center">
-  <a href="https://solidcraft.io">Website</a> ·
-  <a href="https://solidcraft.io/download">Download</a> ·
-  <a href="https://solidcraft.io/app">Try it in the browser</a> ·
-  <a href="https://docs.solidcraft.io/">Documentation</a> ·
-  <a href="https://discord.gg/FtU4NQNVDH">Discord</a>
+  <strong>Parametric 3D CAD, part of the Norite Suite.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tangency-labs/solidcraft/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/tangency-labs/solidcraft/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://solidcraft.io/download"><img src="https://img.shields.io/endpoint?url=https://solidcraft.io/badges/downloads.json" alt="Downloads" /></a>
-  <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-67ac09" alt="Licence: MIT OR Apache-2.0" /></a>
-  <a href="https://discord.gg/FtU4NQNVDH"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://norite.studio">Norite</a> ·
+  <a href="https://norite.studio/cryolite3d">Cryolite3D</a> ·
+  <a href="https://norite.studio/docs/cryolite3d">Documentation</a>
 </p>
 
-![SolidCraft modelling a Raspberry Pi 4 case from an empty design, then one height change in Parameters that rebuilds everything](docs/screenshots/demo.gif)
+<p align="center">
+  <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-287AA9" alt="Licence: MIT OR Apache-2.0" /></a>
+</p>
+
+Cryolite3D is Norite's parametric 3D CAD application. It is based on SolidCraft
+(MIT OR Apache-2.0) and does not read or replace a SolidCraft installation.
 
 ## Download
 
-- **Windows:** the [installer](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-windows-x64.msi).
-- **macOS:** [Apple silicon](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-macos-aarch64.dmg) or [Intel](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-macos-x86_64.dmg).
-- **Linux:** the [AppImage](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-linux-x86_64.AppImage), or the [apt repository](https://docs.solidcraft.io/guide/getting-started.html#linux-apt-repository) on Debian and Ubuntu.
-- **Web:** [try it in your browser](https://solidcraft.io/app), no install.
+- **Windows:** `cryolite3d-<version>-windows-x64.msi` and `cryolite3d-<version>-windows-x64-portable.zip` from this repository's releases.
+- **macOS and Linux:** packages built from this repository, when published.
+- **Documentation:** [norite.studio/docs/cryolite3d](https://norite.studio/docs/cryolite3d).
+- **Web:** [try it in your browser](https://norite.studio/cryolite3d/app), no install.
 
 Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the [downloads page](docs/downloads.md).
 
@@ -53,15 +49,15 @@ Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the [down
 ## For developers
 
 - **Build:** install Rust and run `cargo run --release -p solidcraft`. More in [docs/building.md](docs/building.md).
-- **Docs:** the user and developer guide is at [docs.solidcraft.io](https://docs.solidcraft.io/); every command is listed in [docs/features.md](docs/features.md).
+- **Docs:** the user and developer guide is at [docs.solidcraft.io](https://norite.studio/docs/cryolite3d/); every command is listed in [docs/features.md](docs/features.md).
 - **Agents and MCP:** [docs/mcp.md](docs/mcp.md). Plugins: [docs/plugin-runtime.md](docs/plugin-runtime.md).
-- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md); open work is in [GitHub issues](https://github.com/tangency-labs/solidcraft/issues).
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md); open work is in [GitHub issues](https://github.com/Tera-Tech-Group/cryolite3d/issues).
 
 ## Sponsors
 
 [![CI powered by Blacksmith](docs/sponsors/blacksmith-ci-powered.png)](https://www.blacksmith.sh)
 
-SolidCraft's CI runs on [Blacksmith](https://www.blacksmith.sh), which sponsors its CI minutes.
+Cryolite3D's CI runs on [Blacksmith](https://www.blacksmith.sh), which sponsors its CI minutes.
 
 ## Disclaimer
 
@@ -70,9 +66,9 @@ Provided as is, without warranty, liability or indemnity: read [DISCLAIMER.md](D
 ## Licence
 
 MIT OR Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
-The SolidCraft name, logo and icon artwork are licensed separately under [LICENSE-BRAND](LICENSE-BRAND);
+The Cryolite3D name, logo and icon artwork are licensed separately under [LICENSE-BRAND](LICENSE-BRAND);
 [ATTRIBUTION.md](ATTRIBUTION.md) lists the licence of every asset file.
 
-SolidCraft is independent and not affiliated with, sponsored by or endorsed by any other CAD vendor.
+Cryolite3D is independent and not affiliated with, sponsored by or endorsed by any other CAD vendor.
 Other product names are trademarks of their respective owners, named only to describe compatibility
 (see [NOTICE](NOTICE)).

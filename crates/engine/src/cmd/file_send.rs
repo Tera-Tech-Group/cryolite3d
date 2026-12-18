@@ -122,7 +122,7 @@ fn write_in_folder(s: &mut Session, r: &Send<'_>) -> Result<Value> {
         // The file replaced in place has the name alone, and Windows can't make `Aux.stl`: `_`
         // first, as Insert STEP's split files get. A numbered one (`Aux-v1.stl`) is a plain file.
         let bare = if solidcraft_io::vfs::is_windows_device_name(&stem) { format!("_{stem}") } else { stem.clone() };
-        // Replacing is for the user's own kept copy: never for the file that is open in SolidCraft.
+        // Replacing is for the user's own kept copy: never for the file that is open in Cryolite3D.
         let overwrite = copy.overwrite && !is_open_file(s, &copy.dir, &bare, ext);
         let (file, numbered, version) = if overwrite {
             let (file, numbered) =

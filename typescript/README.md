@@ -1,6 +1,6 @@
 # solidcraft (TypeScript)
 
-Parametric parts written as TSX that build real [SolidCraft](https://solidcraft.io) designs: a `.sc`
+Parametric parts written as TSX that build real [Cryolite3D](https://norite.studio/cryolite3d) designs: a `.sc`
 file with the whole history (sketches, extrudes, fillets, holes, patterns) and the parameters, so
 the part stays editable in the app. It drives `solidcraft-cli mcp` the way the Python client does
 (`python/`), and every engine command is also there, typed, through `Session`.
@@ -37,16 +37,16 @@ bunx solidcraft-ts build mount.tsx -o mount.sc     # build, save, reopen and che
 bunx solidcraft-ts build mount.tsx -o mount.sc --param size=80 --script replay.json
 ```
 
-`mount.sc` opens in SolidCraft with parameters `thickness` and `size`, a box whose size is
+`mount.sc` opens in Cryolite3D with parameters `thickness` and `size`, a box whose size is
 `size` × `size` × `thickness`, a fillet on its four upright edges, a cut, a counterbored hole and
 one 2 × 2 pattern. Change `size` in the app and the plate, the fillet and the holes follow.
 
 Set `"jsx": "react-jsx"` and `"jsxImportSource": "solidcraft"` in `tsconfig.json`. Bun runs the
 files as they are.
 
-## How it maps to SolidCraft
+## How it maps to Cryolite3D
 
-| TSX | SolidCraft |
+| TSX | Cryolite3D |
 |---|---|
 | `defineParams` (number, int) | user parameters (`parameters.add`); every number in the tree that moves in proportion with one is written as an expression naming it (`size / 2 - 3`) |
 | `<part name material>` | the body's name, its material (`material.assign`; PETG, ASA and TPU are made with `material.create`) |
@@ -70,10 +70,10 @@ used in `.map()`, a boolean).
 `edges.vertical()`, `edges.top()`, `edges.bottom()`, `edges.parallel("x")`,
 `edges.perpendicular("z")`, `edges.circles()`, `edges.radius(r)`, `edges.max("x")`,
 `edges.min("y")`, `edges.within(min, max)`, `edges.index(...)`, and `.and()`, `.or()`, `.not()`.
-Each is resolved against the body SolidCraft built at that step (`model.edges`), and the chosen
-edges are passed as their midpoints, the pick SolidCraft's own tools record. SolidCraft then keeps
+Each is resolved against the body Cryolite3D built at that step (`model.edges`), and the chosen
+edges are passed as their midpoints, the pick Cryolite3D's own tools record. Cryolite3D then keeps
 the fillet on those edges when the design rebuilds or a parameter changes. `edges.index` follows
-SolidCraft's edge order, which changes when the body is built differently.
+Cryolite3D's edge order, which changes when the body is built differently.
 
 ## Commands directly
 
@@ -92,17 +92,17 @@ from the program.
 
 ## Finding solidcraft-cli
 
-As the Python client: `$SOLIDCRAFT_CLI`, the CLI downloaded earlier for this package's version (in
+As the Python client: `$CRYOLITE3D_CLI`, the CLI downloaded earlier for this package's version (in
 the same user cache folder the Python client uses), a `solidcraft-cli` on `PATH` of the same minor
 version or newer, then a download of this version's own from the GitHub release, checked against
-its `SHA256SUMS.txt`. `SOLIDCRAFT_NO_DOWNLOAD=1` turns the download off.
+its `SHA256SUMS.txt`. `CRYOLITE3D_NO_DOWNLOAD=1` turns the download off.
 
 ## Tests
 
 ```sh
 cargo xtask typescript --cli path/to/solidcraft-cli
 cd typescript && bun install && bun run typecheck
-SOLIDCRAFT_CLI=path/to/solidcraft-cli bun test
+CRYOLITE3D_CLI=path/to/solidcraft-cli bun test
 ```
 
 The tests build every example in `examples/`, check its volume against the value worked out by

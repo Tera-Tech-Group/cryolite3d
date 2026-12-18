@@ -258,7 +258,7 @@ fn the_list_shows_a_named_row_per_curve_and_tags_the_curves() {
     let delete = crate::scenario::rect_of("dialog:list:Curves:U1:remove").unwrap();
     assert!(header.right() <= delete.left());
     assert_eq!(header.center().y, delete.center().y);
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_BOUNDARY_NORMS_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_BOUNDARY_NORMS_EVIDENCE") {
         crate::test_support::capture_tool_panel(&mut h.app, path);
         h.frames(2);
     }

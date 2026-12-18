@@ -174,7 +174,7 @@ pub(crate) fn offset_faces_by_index(body: &Body, faces: &[usize], distance: f64)
     const CALL: &str = "smlib_offset_faces";
     let (w, order) = ordered_copy(CALL, body)?;
     // Closed: the input's orientation taken as given and the result tested by topology alone;
-    // SolidCraft checks the feature's body itself, so neither is proved here as well
+    // Cryolite3D checks the feature's body itself, so neither is proved here as well
     ops_as(CALL, &[("brep", body)], offset_error, || {
         solidcore_ops::offset::offset_faces_with(&w, &order, faces, distance, solidcore_ops::Contract::Closed)
     })?;
@@ -187,7 +187,7 @@ pub(crate) fn transform_face(body: &Body, face: usize, translate: [f64; 3], orig
     require_finished(CALL, body)?;
     ops_as(CALL, &[("brep", body)], offset_error, || {
         let (w, order) = body.copy_with_order(&body.own_order())?;
-        // Closed, as offset_faces: the feature's body is checked by SolidCraft, not proved here too
+        // Closed, as offset_faces: the feature's body is checked by Cryolite3D, not proved here too
         let motion = solidcore_ops::offset::Motion { translate, origin, axis, angle };
         let changed = solidcore_ops::offset::transform_face_with(&w, &order, face, motion, solidcore_ops::Contract::Closed)?;
         Ok((w, changed))
@@ -227,7 +227,7 @@ pub(crate) fn offset_sheet(body: &Body, distance: f64) -> Result<Body> {
     }
     const CALL: &str = "smlib_offset_sheet";
     let w = working_copy(CALL, body)?;
-    // Closed, as offset_faces: the feature's body is checked by SolidCraft, not proved here too
+    // Closed, as offset_faces: the feature's body is checked by Cryolite3D, not proved here too
     ops_as(CALL, &[("brep", body)], offset_error, || solidcore_ops::offset::offset_sheet_with(&w, distance, solidcore_ops::Contract::Closed))?;
     Ok(w)
 }

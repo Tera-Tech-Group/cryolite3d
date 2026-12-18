@@ -1,4 +1,4 @@
-//! Experimental one-setup material library for editable opaque SolidCraft CAD bodies.
+//! Experimental one-setup material library for editable opaque Cryolite3D CAD bodies.
 use serde::Deserialize;
 use serde_json::{Value, json};
 use solidcraft_engine::{

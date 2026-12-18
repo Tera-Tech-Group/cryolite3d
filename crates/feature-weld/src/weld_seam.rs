@@ -1,7 +1,7 @@
 //! Resistance seam welds: the display bodies of one seam weld along a path on a stack of lapped
 //! sheets ([`seam_weld`]), and where a seam drawn on a sheet's outer face sits ([`seam_site`]).
 //!
-//! SolidCraft's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
+//! Cryolite3D's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
 //! this module adds the seam's rules and sizes. The `weld.seam` command and its storage come with
 //! #15131.
 //!

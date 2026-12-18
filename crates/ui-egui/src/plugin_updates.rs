@@ -93,7 +93,7 @@ fn checks_allowed(app: &SolveApp) -> bool {
         && crate::plugin_install::from_addresses()
         && app.services.http_get.is_some()
         && crate::policy::check_updates(app)
-        && !std::env::var("SOLIDCRAFT_UPDATE_CHECK").is_ok_and(|v| v == "0")
+        && !std::env::var("CRYOLITE3D_UPDATE_CHECK").is_ok_and(|v| v == "0")
         && unix_now() >= app.preferences.update.rate_limited_until
 }
 

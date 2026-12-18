@@ -279,7 +279,7 @@ fn deleting_one_piece_of_a_split_face_leaves_the_neighbours_split_lines_where_th
     }
 }
 
-/// `delete-face-split-piece-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI from the
+/// `delete-face-split-piece-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI from the
 /// two-sides script above (#32212), when the heal slanted the +Y side's split line: its pieces
 /// 300 and 100 mm². Opened now, the rebuild says the block came out differently and keeps it as
 /// saved; Undo shows it rebuilt, the +Y pieces 200 mm² each.

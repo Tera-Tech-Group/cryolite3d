@@ -3,7 +3,7 @@
 
 The hand counts are worked out again here from assembly.json itself, the command
 script the native tests run, so the recipes can't drift from the assembly. This
-is a static check of a written contract: it runs no SolidCraft command and never
+is a static check of a written contract: it runs no Cryolite3D command and never
 reports a recipe as passed.
 """
 import json

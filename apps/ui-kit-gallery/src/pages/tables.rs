@@ -460,12 +460,12 @@ ui_kit::empty_box(ui, "none", "No crash reports.");
                 ),
                 (
                     "crash2",
-                    "SolidCraft closed unexpectedly",
+                    "Cryolite3D closed unexpectedly",
                     "23 Nov, 18:14 · while running Shell",
                     "stop",
                     t.warning,
                     "solid.shell",
-                    "The previous SolidCraft session did not close cleanly",
+                    "The previous Cryolite3D session did not close cleanly",
                 ),
                 (
                     "crash3",

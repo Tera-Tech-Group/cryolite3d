@@ -3,8 +3,8 @@
 //! reads messages; the process lives in `process.rs` and the state in `mod.rs`, so everything
 //! here is plain data and tested without an agent.
 //!
-//! What SolidCraft says it can do (`clientCapabilities`): no file system and no terminal (the agent
-//! reaches the design through SolidCraft's MCP server instead), and terminal login, so an agent
+//! What Cryolite3D says it can do (`clientCapabilities`): no file system and no terminal (the agent
+//! reaches the design through Cryolite3D's MCP server instead), and terminal login, so an agent
 //! that needs one describes a command for the user to run rather than asking for a key.
 
 use serde::{Deserialize, Serialize};
@@ -151,7 +151,7 @@ pub fn initialize_params(version: &str) -> Value {
             "auth": {"terminal": true},
             "_meta": {"terminal-auth": true},
         },
-        "clientInfo": {"name": "solidcraft", "title": "SolidCraft", "version": version},
+        "clientInfo": {"name": "solidcraft", "title": "Cryolite3D", "version": version},
     })
 }
 
@@ -161,7 +161,7 @@ pub fn initialize_params(version: &str) -> Value {
 pub const BRIDGE_NAME: &str = "solidcraft-app";
 
 /// Whether a permission question is about a tool of the chat's own MCP server, whose calls
-/// SolidCraft's gate checks. The agent writes both values and ACP has nothing better to go on, so
+/// Cryolite3D's gate checks. The agent writes both values and ACP has nothing better to go on, so
 /// the test is strict: the whole title is the tool's name as the Claude adapter forms it
 /// (`mcp__solidcraft-app__batch`), one word with no room for a command line, a path or other free
 /// text, and the kind is `other` (the kind an MCP tool has) or not given. Any other title goes
@@ -277,7 +277,7 @@ pub fn plan_text(call: &Value) -> Option<String> {
 }
 
 /// The MCP server the agent starts to reach the design: `solidcraft-cli mcp --connect` bridged to
-/// this app's control port. `cli` is usually SolidCraft's own executable, with `--cli` first in
+/// this app's control port. `cli` is usually Cryolite3D's own executable, with `--cli` first in
 /// `cli_args` ([`super::bridge_cli`]). The server finds the port's token in the token file the app wrote
 /// (docs/control-protocol.md), so the token never travels through the agent, and it keeps its
 /// folder limits (docs/mcp.md): only folders the user explicitly allowed in `allow_paths`, never
@@ -356,7 +356,7 @@ pub fn wsl_path(path: &std::path::Path) -> std::path::PathBuf {
 }
 
 /// Pass the app's effective token folder directly to its MCP child. XDG_DATA_HOME is also
-/// forwarded for other SolidCraft data lookups, but SOLIDCRAFT_CONTROL_DIR takes precedence in
+/// forwarded for other Cryolite3D data lookups, but CRYOLITE3D_CONTROL_DIR takes precedence in
 /// control_auth and therefore keeps authentication aligned with the exact token_path for this port.
 fn bridge_env(xdg_data_home: Option<std::ffi::OsString>, control_dir: Option<std::path::PathBuf>) -> Value {
     let mut env = Vec::with_capacity(2);
@@ -364,14 +364,14 @@ fn bridge_env(xdg_data_home: Option<std::ffi::OsString>, control_dir: Option<std
         env.push(json!({"name": "XDG_DATA_HOME", "value": value}));
     }
     if let Some(value) = control_dir.as_deref().and_then(|value| value.to_str()) {
-        env.push(json!({"name": "SOLIDCRAFT_CONTROL_DIR", "value": value}));
+        env.push(json!({"name": "CRYOLITE3D_CONTROL_DIR", "value": value}));
     }
     Value::Array(env)
 }
 
 /// What every session is told about where it is. An agent with no route for it in
 /// [`session_new_params`] doesn't get it.
-pub const SYSTEM_NOTE: &str = "You are running inside SolidCraft, a parametric 3D CAD application, as the user's assistant. \
+pub const SYSTEM_NOTE: &str = "You are running inside Cryolite3D, a parametric 3D CAD application, as the user's assistant. \
 The open design is reachable through the `solidcraft-app` MCP server. Call each of its tools by exactly the name your tool list \
 gives it: in Claude Code that is the full name (`mcp__solidcraft-app__inspect_design`, `mcp__solidcraft-app__batch` and so on), \
 not the short name this note and the server's instructions use; where your list gives the short name, use that. Its tools (find_commands, call_command, batch, inspect_design, measure, \
@@ -384,7 +384,7 @@ walls, clearance, joint travel, manufacturability), then build, run them, fix an
 change and compare with what it did; after each step judge it (a refusal, a failing feature, or a wrong result that succeeded), \
 name the cause in one line and fix that. Report the results, say plainly what still fails, and never say done without a \
 passing check. Prefer one `batch` over many small calls. Saving, opening or exporting files waits for the user's approval in \
-the chat, and each message allows a limited number of changes. Don't use shell tools and don't write files: work through the SolidCraft \
+the chat, and each message allows a limited number of changes. Don't use shell tools and don't write files: work through the Cryolite3D \
 tools. Read a file or folder with your own read tools only when the user attached it by path or allowed its folder in Preferences; to read another, ask the user to attach it. \
 For a simple Hole whose placement is uncertain, or if the user asks to review it before applying, use call_command with id `assistant.review_hole` \
 and params {target: exact body name, position: [x,y,z] on its face, diameter, depth?}. All numbers are in millimetres; omit depth for through all. \
@@ -413,18 +413,18 @@ pub fn system_note(instructions: &str) -> String {
     if text.is_empty() {
         return SYSTEM_NOTE.to_string();
     }
-    format!("{SYSTEM_NOTE}\n\nThe user's custom instructions, set in SolidCraft's preferences:\n{text}")
+    format!("{SYSTEM_NOTE}\n\nThe user's custom instructions, set in Cryolite3D's preferences:\n{text}")
 }
 
 /// Note prepended to the next prompt of a running ACP session when the user edits or clears
-/// custom instructions in SolidCraft's preferences (#30782).
+/// custom instructions in Cryolite3D's preferences (#30782).
 pub fn instructions_update_note(instructions: &str) -> String {
     let text = normalized_instructions(instructions);
     if text.is_empty() {
-        "[SolidCraft preferences update] The user cleared their custom instructions in SolidCraft's preferences. Disregard any earlier custom instructions for the rest of this conversation.".to_string()
+        "[Cryolite3D preferences update] The user cleared their custom instructions in Cryolite3D's preferences. Disregard any earlier custom instructions for the rest of this conversation.".to_string()
     } else {
         format!(
-            "[SolidCraft preferences update] The user updated their custom instructions in SolidCraft's preferences. Follow these updated custom instructions for the rest of this conversation (replacing any earlier custom instructions):\n{text}"
+            "[Cryolite3D preferences update] The user updated their custom instructions in Cryolite3D's preferences. Follow these updated custom instructions for the rest of this conversation (replacing any earlier custom instructions):\n{text}"
         )
     }
 }
@@ -448,7 +448,7 @@ pub fn prepend_instructions_update(parts: &[super::backend::PromptPart], instruc
 }
 
 /// The Claude Code adapter's own tools that reach the computer rather than the design: turned off
-/// for the session (`_meta.claudeCode.options.disallowedTools`), so it works through SolidCraft's.
+/// for the session (`_meta.claudeCode.options.disallowedTools`), so it works through Cryolite3D's.
 /// Its read tools ([`CLAUDE_ASK_TOOLS`]) and write tools ([`CLAUDE_PLAN_TOOLS`]) are not among
 /// them when the session is for the adapter the chat recognises ([`is_claude_adapter`]): they ask
 /// instead, and it writes its plan with the write tools.
@@ -463,7 +463,7 @@ pub const CLAUDE_DISALLOWED_TOOLS: &[&str] = &["Bash", "BashOutput", "KillShell"
 pub const CLAUDE_PLAN_TOOLS: &[&str] = &["Write", "Edit"];
 
 /// Claude Code's plan folder (its `plansDirectory` setting), inside the agent's working folder,
-/// which is SolidCraft's own: not the user's `~/.claude/plans`.
+/// which is Cryolite3D's own: not the user's `~/.claude/plans`.
 pub const PLANS_FOLDER: &str = "plans";
 
 /// The Claude Code adapter's settings for a session (`_meta.claudeCode.options.settings`): every
@@ -508,7 +508,7 @@ pub fn session_new_params(cwd: &std::path::Path, bridge: Option<&McpBridge>, ini
         "systemPrompt": {"append": note},
         // Hosts may opt a session out of "bypass permissions" (the Claude adapter reads it):
         // every tool call the agent asks about reaches the panel.
-        // Its own shell and web tools are off: the agent works through SolidCraft's tools. Its
+        // Its own shell and web tools are off: the agent works through Cryolite3D's tools. Its
         // read and write tools ask, so the chat sees every read and write (it may write only its
         // plan), or are off too when the adapter wasn't recognised. Only the MCP servers given here
         // (`strictMcpConfig`): not the user's claude.ai connectors, nor the servers in their own
@@ -539,7 +539,7 @@ pub fn session_new_params(cwd: &std::path::Path, bridge: Option<&McpBridge>, ini
     params
 }
 
-/// The agent is Claude Code's ACP adapter, the one agent whose own tools SolidCraft turns off or
+/// The agent is Claude Code's ACP adapter, the one agent whose own tools Cryolite3D turns off or
 /// limits: its program (or the package `npx` starts) is `claude-agent-acp` or the older
 /// `claude-code-acp`.
 pub fn is_claude_adapter(argv: &[String]) -> bool {
@@ -733,7 +733,7 @@ pub fn auth_methods(init: &Value) -> Vec<AuthMethod> {
                                 .map(|v| v.iter().take(16).filter_map(|x| x.get("name").and_then(Value::as_str).map(str::to_string)).collect())
                                 .unwrap_or_default(),
                         },
-                        // A key the agent would take from the client: SolidCraft never handles
+                        // A key the agent would take from the client: Cryolite3D never handles
                         // keys, so this becomes "set it in your environment" instead.
                         _ if m.get("_meta").and_then(|x| x.get("api-key")).is_some() => {
                             let provider = m
@@ -1221,7 +1221,7 @@ mod tests {
         assert_ne!(BRIDGE_NAME, "solidcraft");
         assert!(SYSTEM_NOTE.contains(&format!("`{BRIDGE_NAME}` MCP server")), "{SYSTEM_NOTE}");
         assert!(!SYSTEM_NOTE.contains("`solidcraft` MCP server"));
-        // The panel still recognises the bridge's tools as SolidCraft's (agents name them after
+        // The panel still recognises the bridge's tools as Cryolite3D's (agents name them after
         // their server, e.g. `mcp__solidcraft-app__batch`).
         assert!(BRIDGE_NAME.contains("solidcraft"));
         assert!(is_bridge_tool(&format!("mcp__{BRIDGE_NAME}__batch"), Some("other")));
@@ -1272,11 +1272,11 @@ mod tests {
         for title in [
             "",
             "solidcraft",
-            "SolidCraft",
+            "Cryolite3D",
             "run solidcraft-cli; ls",
             "solidcraft-cli --version",
             "Edit ~/.local/share/solidcraft/agent-chat/work/notes.txt",
-            // A user's own MCP server (docs/mcp.md), which SolidCraft's gate doesn't see.
+            // A user's own MCP server (docs/mcp.md), which Cryolite3D's gate doesn't see.
             "mcp__solidcraft__batch",
             "mcp__solidcraft-live__batch",
             "mcp__other__solidcraft-app",
@@ -1315,7 +1315,7 @@ mod tests {
         assert!(s.get("allow-any-path").is_none(), "{s}");
         // The env carries folders only, never a token or a token file.
         for e in s["env"].as_array().into_iter().flatten() {
-            assert!(matches!(e["name"].as_str(), Some("XDG_DATA_HOME" | "SOLIDCRAFT_CONTROL_DIR")), "{e}");
+            assert!(matches!(e["name"].as_str(), Some("XDG_DATA_HOME" | "CRYOLITE3D_CONTROL_DIR")), "{e}");
             assert!(!e["value"].as_str().unwrap_or_default().ends_with(".token"), "{e}");
         }
         let text = p.to_string();
@@ -1420,22 +1420,22 @@ mod tests {
         assert!(!runs_in_wsl(&[]));
 
         let wsl = |p: &str| wsl_path(std::path::Path::new(p)).to_string_lossy().into_owned();
-        assert_eq!(wsl(r"C:\Users\u\AppData\Local\SolidCraft\agent-chat\work"), "/mnt/c/Users/u/AppData/Local/SolidCraft/agent-chat/work");
-        assert_eq!(wsl(r"\\?\D:\Program Files\SolidCraft\solidcraft-cli.exe"), "/mnt/d/Program Files/SolidCraft/solidcraft-cli.exe");
+        assert_eq!(wsl(r"C:\Users\u\AppData\Local\Cryolite3D\agent-chat\work"), "/mnt/c/Users/u/AppData/Local/Cryolite3D/agent-chat/work");
+        assert_eq!(wsl(r"\\?\D:\Program Files\Cryolite3D\solidcraft-cli.exe"), "/mnt/d/Program Files/Cryolite3D/solidcraft-cli.exe");
         assert_eq!(wsl("E:/designs"), "/mnt/e/designs");
         assert_eq!(wsl("C:"), "/mnt/c/");
         assert_eq!(wsl("/home/u/designs"), "/home/u/designs");
         assert_eq!(wsl(r"\\server\share\x"), r"\\server\share\x");
 
         let b = McpBridge {
-            cli: r"C:\Program Files\SolidCraft\solidcraft.exe".into(),
+            cli: r"C:\Program Files\Cryolite3D\cryolite3d.exe".into(),
             cli_args: vec!["--cli".into()],
             port: 41234,
             allow_paths: vec![r"D:\Projects\CAD".into()],
         };
         let p = session_new_params(&wsl_path(std::path::Path::new(r"C:\Users\u\work")), Some(&b.in_wsl()), &json!({}), SYSTEM_NOTE, true);
         assert_eq!(p["cwd"], "/mnt/c/Users/u/work");
-        assert_eq!(p["mcpServers"][0]["command"], "/mnt/c/Program Files/SolidCraft/solidcraft.exe");
+        assert_eq!(p["mcpServers"][0]["command"], "/mnt/c/Program Files/Cryolite3D/cryolite3d.exe");
         assert_eq!(p["mcpServers"][0]["args"], json!(["--cli", "mcp", "--connect", "127.0.0.1:41234", "--allow-path", r"D:\Projects\CAD"]));
     }
 
@@ -1462,7 +1462,7 @@ mod tests {
             env,
             json!([
                 {"name": "XDG_DATA_HOME", "value": "/flatpak/data"},
-                {"name": "SOLIDCRAFT_CONTROL_DIR", "value": "/flatpak/data/solidcraft/control"},
+                {"name": "CRYOLITE3D_CONTROL_DIR", "value": "/flatpak/data/solidcraft/control"},
             ])
         );
         assert_eq!(bridge_env(None, None), json!([]));
@@ -1478,7 +1478,7 @@ mod tests {
 
         assert_eq!(
             bridge_env(Some(invalid.clone()), Some("/valid/control".into())),
-            json!([{"name": "SOLIDCRAFT_CONTROL_DIR", "value": "/valid/control"}])
+            json!([{"name": "CRYOLITE3D_CONTROL_DIR", "value": "/valid/control"}])
         );
 
         assert_eq!(bridge_env(Some("/valid/data".into()), Some(invalid.into())), json!([{"name": "XDG_DATA_HOME", "value": "/valid/data"}]));

@@ -28,7 +28,7 @@
 //! compares only neighbours; every comparison the stacks pass makes counts against
 //! [`MAX_CROSSES`], and past it the call refuses rather than go quiet for a long time.
 //!
-//! Not upstream: SolidCraft's hole stacks (tangency-labs/solidcraft#2073, MIT OR Apache-2.0),
+//! Not upstream: Cryolite3D's hole stacks (tangency-labs/solidcraft#2073, MIT OR Apache-2.0),
 //! reworked from the display tessellation onto the exact record.
 //!
 //! Deviations: none (no upstream counterpart). No recursion.

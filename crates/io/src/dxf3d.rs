@@ -307,7 +307,7 @@ pub fn place_entities(geom: &mut [Entity3], pivot: [f64; 2], k: f64, angle: f64,
 }
 
 /// Snap each closed polyline (first point = last) that is flat within `tol` onto a plane, so
-/// SolidCraft finds it as a planar loop: scanner and survey corners are measured, never exactly
+/// Cryolite3D finds it as a planar loop: scanner and survey corners are measured, never exactly
 /// coplanar, and a planar loop needs its points on one plane to 1e-5 mm. Each loop's plane goes
 /// through its centroid with the normal of Newell's method. The loops are flattened together: a
 /// corner two loops share (same coordinates) stays one point and settles where its loops' planes

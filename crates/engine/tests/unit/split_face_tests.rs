@@ -532,7 +532,7 @@ fn split_face_by_a_top_level_sketch_on_a_moved_and_turned_part() {
     assert!(close(a[0], 600.0) && a.iter().filter(|x| close(**x, 1200.0)).count() == 4 && close(a[5], 3000.0) && close(a[6], 3600.0), "{a:?}");
 }
 
-/// `split-face-root-sketch-moved-part-0.62.0.sc` was saved by SolidCraft 0.62.0 from the design
+/// `split-face-root-sketch-moved-part-0.62.0.sc` was saved by Cryolite3D 0.62.0 from the design
 /// above, when the top was split away from the drawn line (1258 and 2342 mm²). Opened now, the
 /// rebuild beside the window says the plate came out differently and keeps it as saved; Undo
 /// shows it rebuilt, split where the line is drawn.

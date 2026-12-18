@@ -1,10 +1,10 @@
-//! SolidCraft's kernel interface (`docs/design/kernel-layer.md`).
+//! Cryolite3D's kernel interface (`docs/design/kernel-layer.md`).
 //!
-//! SolidCraft asks a kernel for bodies through one trait, [`Backend`]. A kernel joins SolidCraft
+//! Cryolite3D asks a kernel for bodies through one trait, [`Backend`]. A kernel joins Cryolite3D
 //! through an adapter that implements it; `solidcraft-kernel` is the router that picks which
 //! adapter runs each operation, and the rest of the application calls only the router.
 //!
-//! solidcore's adapter, over `solidcore-ops`, is the one SolidCraft maintains, and the default.
+//! solidcore's adapter, over `solidcore-ops`, is the one Cryolite3D maintains, and the default.
 //! Which kernels a build holds is decided at compile time, by features of `solidcraft-kernel`.
 //!
 //! This crate holds the contract only: the trait, the operations it covers ([`OpKind`]), their
@@ -435,7 +435,7 @@ pub enum BackendError {
     Exchange(String),
 }
 
-/// One kernel, as SolidCraft uses it, implemented by its adapter.
+/// One kernel, as Cryolite3D uses it, implemented by its adapter.
 ///
 /// The router holds each compiled-in adapter in a closed enum, so a build with solidcore only
 /// makes exactly the call it would make without the router.

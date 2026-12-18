@@ -246,8 +246,8 @@ The record-only container checks above do not qualify all those editing paths. W
 saved-fill integration must retain outer-plus-holes identity after edits. W38b/c/e
 and source-edge projection remain with their existing owners.
 
-[issue]: https://github.com/tangency-labs/solidcraft/issues/7082
-[storage]: https://github.com/tangency-labs/solidcraft/pull/3891
+[issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/7082
+[storage]: https://github.com/Tera-Tech-Group/cryolite3d/pull/3891
 
 ## Shared command-store receiver (R3)
 

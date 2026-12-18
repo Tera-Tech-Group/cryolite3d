@@ -46,11 +46,11 @@ pub fn run(rest: &[&str]) -> Result<(), String> {
     c.args(["test", "--profile", "ci", "-p", "solidcraft-cli", "--test", "naming_corpus", "--features", feature, "--"])
         // The whole corpus, not the sample every merge checks.
         .args(["corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone", "--exact", "--nocapture"])
-        .env_remove("SOLIDCRAFT_KERNEL")
+        .env_remove("CRYOLITE3D_KERNEL")
         .env("NAMING_CORPUS_KERNEL", kernel)
         .env("NAMING_CORPUS_KERNEL_REPORT", &report);
     if operations {
-        c.env("SOLIDCRAFT_LOOPBACK_OPERATIONS", "1");
+        c.env("CRYOLITE3D_LOOPBACK_OPERATIONS", "1");
     }
     if strict {
         c.env("NAMING_CORPUS_KERNEL_STRICT", "1");

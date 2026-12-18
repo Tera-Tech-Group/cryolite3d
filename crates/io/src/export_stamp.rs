@@ -6,7 +6,7 @@
 //!   ([`crate::design_content_sha256`]: SHA-256 of its document and every authoritative part, the
 //!   content a signature binds), the head of its provenance chain (SHA-256 of the newest signed
 //!   record) when it has one, the signer when that record covers exactly the content exported, and
-//!   the SolidCraft version. Every digest is lowercase hex.
+//!   the Cryolite3D version. Every digest is lowercase hex.
 //! - **Where:** a PDF carries it as an XMP packet (ISO 16684-1) in the catalog's `Metadata` stream
 //!   and as Info dictionary entries; an SVG in its `<metadata>`; a STEP file as extra
 //!   `FILE_DESCRIPTION` strings (ISO 10303-21 allows a list), each `solidcraft:<key>=<value>`. A
@@ -45,7 +45,7 @@ pub struct ExportStamp {
     pub signer: Option<String>,
     /// That signer's key fingerprint.
     pub signer_fingerprint: Option<String>,
-    /// The SolidCraft version that wrote the export.
+    /// The Cryolite3D version that wrote the export.
     pub version: String,
 }
 
@@ -157,7 +157,7 @@ impl ExportStamp {
         out.into_bytes()
     }
 
-    /// The PDF Info dictionary entries: `SolidCraft` and the key in title case.
+    /// The PDF Info dictionary entries: `Cryolite3D` and the key in title case.
     pub fn info(&self) -> Vec<(String, String)> {
         self.entries().map(|(key, value)| (info_key(key), value.to_owned())).collect()
     }
@@ -203,7 +203,7 @@ fn clip(text: &str) -> String {
 }
 
 fn info_key(key: &str) -> String {
-    let mut out = String::from("SolidCraft");
+    let mut out = String::from("Cryolite3D");
     for word in key.split('-') {
         let mut chars = word.chars();
         if let Some(first) = chars.next() {

@@ -1,5 +1,5 @@
 # The kernel-coupling ratchet: what each app crate used of solidcore at a snapshot of main. The goal is that
-# SolidCraft builds and runs with solidcore removed: app crates reach a kernel only through
+# Cryolite3D builds and runs with solidcore removed: app crates reach a kernel only through
 # crates/kernel-api (docs/design/kernel-layer.md §3). App crates are every crate outside solidcore/,
 # crates/kernel-api and the solidcore adapter (crates/kernel, crates/smlib). Lines:
 #   dep <crate path> <solidcore crate>   a direct Cargo.toml dependency, of any kind

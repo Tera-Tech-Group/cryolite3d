@@ -13,9 +13,6 @@
 name: Feature builds nightly
 
 on:
-  schedule:
-    # 04:53 EST, after the kernel loopback nightly (09:23 UTC).
-    - cron: "53 9 * * *"
   workflow_dispatch:
 
 permissions:

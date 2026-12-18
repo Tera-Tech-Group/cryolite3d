@@ -1,4 +1,4 @@
-//! SolidCraft mesh fitting and scan alignment: bodies rebuilt from meshes.
+//! Cryolite3D mesh fitting and scan alignment: bodies rebuilt from meshes.
 //!
 //! [`untessellator`] is Convert Mesh's Reconstruct method: a mirror of untessellator-rs's
 //! `untessellator-core`, copied unchanged (its README says how to sync it).

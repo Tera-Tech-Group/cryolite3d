@@ -26,7 +26,7 @@ pub const TOO_MANY_CONNECTIONS: &str = "too many connections";
 /// name in messages.
 #[derive(Clone, Copy)]
 pub struct App {
-    /// The app's name in messages ("restart SolidCraft").
+    /// The app's name in messages ("restart Cryolite3D").
     pub name: &'static str,
     /// The per-user data folder; the token files go in its `control` folder.
     pub data_dir: fn() -> Option<PathBuf>,

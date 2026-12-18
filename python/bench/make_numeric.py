@@ -1,11 +1,11 @@
 """Writes tasks/numeric.json: tasks whose numbers need real computation (a polygon from a formula,
 a least-squares fit, a table, an optimum, a convex hull, a revolved profile, a sizing rule).
 
-Each task is built here with the package, and its expected bodies are what SolidCraft measures.
+Each task is built here with the package, and its expected bodies are what Cryolite3D measures.
 Where a closed form exists, the build is checked against it first, so a wrong reference build
 stops this script instead of becoming the answer. Written before any model run; never tuned on.
 
-    SOLIDCRAFT_CLI=... python bench/make_numeric.py
+    CRYOLITE3D_CLI=... python bench/make_numeric.py
 """
 
 from __future__ import annotations

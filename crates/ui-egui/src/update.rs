@@ -4,9 +4,9 @@
 //! appears in the application bar beside Report a bug; it opens a small window with the version,
 //! the release notes and Download, Skip this version and Remind me later.
 //!
-//! A launcher (ArtCraft Launcher) can manage this copy: `SOLIDCRAFT_MANAGED_BY=<its name>`, or its
+//! A launcher (ArtCraft Launcher) can manage this copy: `CRYOLITE3D_MANAGED_BY=<its name>`, or its
 //! `installed.json` records this installation. The checks run as before, but the window only says
-//! to update SolidCraft in that launcher: no Update now, no AppImage replacement, no Download.
+//! to update Cryolite3D in that launcher: no Update now, no AppImage replacement, no Download.
 //!
 //! The request is the only thing sent: no identifiers, no usage data. A short timeout keeps it
 //! from hanging, a failed check (offline, rate limited) stays silent and is retried later, and
@@ -35,15 +35,14 @@ use solidcraft_theme::Tokens;
 pub const STORE_BUILD: bool = cfg!(feature = "mas");
 
 /// The repository releases come from.
-pub const REPO: &str = "tangency-labs/solidcraft";
+pub const REPO: &str = "Tera-Tech-Group/cryolite3d";
 /// The one request an update check makes.
-pub const LATEST_API: &str = "https://api.github.com/repos/tangency-labs/solidcraft/releases/latest";
+pub const LATEST_API: &str = "https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest";
 /// Where Download goes when no package fits this installation.
-pub const RELEASES_PAGE: &str = "https://github.com/tangency-labs/solidcraft/releases/latest";
-/// Release pages and assets must be on GitHub, under this repository. The repository moved to the
-/// `tangency-labs` organisation, so releases may still name either owner (older releases and the
-/// links GitHub redirects keep the old one).
-const RELEASE_PREFIXES: [&str; 2] = ["https://github.com/bherbruck/solidcraft/releases/", "https://github.com/tangency-labs/solidcraft/releases/"];
+pub const RELEASES_PAGE: &str = "https://norite.studio/cryolite3d";
+/// Release pages and assets must be on this repository. SolidCraft's GitHub releases are not
+/// Cryolite3D packages and are refused.
+const RELEASE_PREFIXES: [&str; 1] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
 
 /// A release page or asset URL: github.com, one of the two owners, exactly `solidcraft`, then
 /// `/releases/` (the trailing slash rules out look-alike names such as `solidcraft-evil`).
@@ -75,13 +74,13 @@ const MAX_ASSETS: usize = 400;
 const TAB_ROOM: f32 = 300.0;
 
 /// The Linux app ID (Flatpak, desktop files).
-pub const APP_ID: &str = "io.tangencylabs.solidcraft";
+pub const APP_ID: &str = "studio.norite.cryolite3d";
 
 pub use solidcraft_engine::plugin::github::{FetchError, HttpGet};
 
 // ---- versions ---------------------------------------------------------------------------------
 
-/// A version as SolidCraft's tags and builds spell it: `0.10.0`, `v0.11.0-rc.1`,
+/// A version as Cryolite3D's tags and builds spell it: `0.10.0`, `v0.11.0-rc.1`,
 /// `0.9.0-nightly.20261014.36.1`.
 pub fn parse_version(v: &str) -> Option<semver::Version> {
     let v = v.trim();
@@ -104,7 +103,7 @@ pub fn comparable(v: &semver::Version) -> semver::Version {
 /// candidate and nightly releases are all tagged `v<version>`), else, for a development build or
 /// a string that is not a version, the release history.
 pub fn release_notes_url(version: &str, release_build: bool) -> String {
-    const HISTORY: &str = "https://github.com/tangency-labs/solidcraft/releases";
+    const HISTORY: &str = "https://github.com/Tera-Tech-Group/cryolite3d/releases";
     if release_build && parse_version(version).is_some() && version.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')) {
         format!("{HISTORY}/tag/v{version}")
     } else {
@@ -118,16 +117,16 @@ pub fn is_newer(latest: &str, current: &str) -> bool {
     latest.pre.is_empty() && latest > comparable(&current)
 }
 
-/// This build's version: the release workflow's `SOLIDCRAFT_VERSION` (with any nightly suffix)
+/// This build's version: the release workflow's `CRYOLITE3D_VERSION` (with any nightly suffix)
 /// when it built this binary, else the crate version.
 pub fn current_version() -> &'static str {
-    option_env!("SOLIDCRAFT_VERSION").filter(|v| !v.is_empty()).unwrap_or(env!("CARGO_PKG_VERSION"))
+    option_env!("CRYOLITE3D_VERSION").filter(|v| !v.is_empty()).unwrap_or(env!("CARGO_PKG_VERSION"))
 }
 
-/// The release workflow built this binary (`SOLIDCRAFT_VERSION` is set there). Anything else is a
+/// The release workflow built this binary (`CRYOLITE3D_VERSION` is set there). Anything else is a
 /// development build, which never checks for updates.
 pub fn release_build() -> bool {
-    option_env!("SOLIDCRAFT_VERSION").is_some_and(|v| !v.is_empty() && !is_test_version(v)) && !cfg!(debug_assertions)
+    option_env!("CRYOLITE3D_VERSION").is_some_and(|v| !v.is_empty() && !is_test_version(v)) && !cfg!(debug_assertions)
 }
 
 /// A one-off test build (`0.43.0-test+abc1234`, from test-build.yml): it is not a release, so it
@@ -138,7 +137,7 @@ pub fn is_test_version(v: &str) -> bool {
 
 // ---- installations ----------------------------------------------------------------------------
 
-/// How this copy of SolidCraft was installed: decides which file Download fetches and whether
+/// How this copy of Cryolite3D was installed: decides which file Download fetches and whether
 /// the system's package manager is the way to update.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum InstallKind {
@@ -154,7 +153,7 @@ pub enum InstallKind {
     Snap {
         store: bool,
     },
-    /// A `.deb`: installed from SolidCraft's apt repository (`repo`: its source is in
+    /// A `.deb`: installed from Cryolite3D's apt repository (`repo`: its source is in
     /// /etc/apt/sources.list.d, so `apt upgrade` updates it), or from a downloaded file.
     Deb {
         repo: bool,
@@ -165,14 +164,14 @@ pub enum InstallKind {
     /// Installed by the `.msi` for all users (under Program Files, or in the folder the installer
     /// recorded).
     WindowsMsi,
-    /// Installed by the `.msi` just for this user (`%LocalAppData%\Programs\SolidCraft` by default,
+    /// Installed by the `.msi` just for this user (`%LocalAppData%\Programs\Cryolite3D` by default,
     /// recorded under HKCU): updates run in that per-user context, with no administrator.
     WindowsMsiPerUser,
     /// The portable `.zip`, unpacked somewhere.
     WindowsPortable,
-    /// The lone `SolidCraft-<version>-windows-x64.exe`.
+    /// The lone `Cryolite3D-<version>-windows-x64.exe`.
     WindowsExe,
-    /// `SolidCraft.app`, at this path (the bundle).
+    /// `Cryolite3D.app`, at this path (the bundle).
     MacApp(PathBuf),
     /// A release build in a place none of the above explains (FreeBSD, a copied binary).
     Other,
@@ -187,10 +186,10 @@ pub struct Probe<'a> {
     /// The running executable.
     pub exe: Option<PathBuf>,
     pub exists: &'a dyn Fn(&Path) -> bool,
-    /// Where the Windows installer put SolidCraft (`HKLM\Software\SolidCraft`, `InstallDir`): a
+    /// Where the Windows installer put Cryolite3D (`HKLM\Software\Cryolite3D`, `InstallDir`): a
     /// folder chosen in its wizard can be anywhere, not only under Program Files (#1870).
     pub msi_dir: Option<PathBuf>,
-    /// The same record for a "just for me" install (`HKCU\Software\SolidCraft`, `InstallDir`).
+    /// The same record for a "just for me" install (`HKCU\Software\Cryolite3D`, `InstallDir`).
     pub msi_user_dir: Option<PathBuf>,
 }
 
@@ -253,7 +252,7 @@ pub fn detect(p: &Probe) -> InstallKind {
     }
 }
 
-/// The SolidCraft Snap is running: `SNAP` is set and `SNAP_NAME`, when set, is ours. SolidCraft
+/// The Cryolite3D Snap is running: `SNAP` is set and `SNAP_NAME`, when set, is ours. Cryolite3D
 /// started from a terminal inside another snap (a confined editor) sees that snap's variables.
 pub(crate) fn is_snap(env: &dyn Fn(&str) -> Option<String>) -> bool {
     env("SNAP").is_some() && env("SNAP_NAME").is_none_or(|n| n.starts_with("solidcraft"))
@@ -303,7 +302,7 @@ pub fn this_install() -> InstallKind {
 #[cfg(windows)]
 fn msi_install_dir(machine: bool) -> Option<PathBuf> {
     let hive = if machine { winreg::enums::HKEY_LOCAL_MACHINE } else { winreg::enums::HKEY_CURRENT_USER };
-    let key = winreg::RegKey::predef(hive).open_subkey(r"Software\SolidCraft").ok()?;
+    let key = winreg::RegKey::predef(hive).open_subkey(r"Software\Cryolite3D").ok()?;
     key.get_value::<String, _>("InstallDir").ok().map(PathBuf::from)
 }
 
@@ -316,12 +315,14 @@ fn msi_install_dir(_machine: bool) -> Option<PathBuf> {
 
 /// Set by a launcher that installed and updates this copy; the value is its display name
 /// ("ArtCraft Launcher"). The window then points to it instead of replacing files itself.
-pub const MANAGED_ENV: &str = "SOLIDCRAFT_MANAGED_BY";
+pub const MANAGED_ENV: &str = "CRYOLITE3D_MANAGED_BY";
 
-/// The ArtCraft Launcher's name, shown when its install record (not the variable) says it manages this copy.
+/// Kept so the old ArtCraft record format stays readable in tests and review. Cryolite3D does not
+/// consult it: [`managed_by`] ignores launcher files.
+#[allow(dead_code)]
 const LAUNCHER_NAME: &str = "ArtCraft Launcher";
 
-/// The key the launcher files SolidCraft under in its `installed.json`.
+/// The key the launcher files Cryolite3D under in its `installed.json`.
 const LAUNCHER_APP_ID: &str = "solidcraft";
 
 /// The longest manager name shown (the variable is untrusted text).
@@ -333,6 +334,7 @@ const MAX_RECORD_FILE: u64 = 1 << 20;
 
 /// `a` is `b` or inside it. Slashes, a trailing separator and Windows' `\\?\` prefix don't count;
 /// case counts only where the file system ignores it.
+#[allow(dead_code)]
 fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
     let norm = |p: &Path| {
         let mut t = p.to_string_lossy().replace('\\', "/");
@@ -349,6 +351,7 @@ fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
 /// Whether the launcher's `installed.json` (`bytes`) records this installation: its `solidcraft`
 /// entry's `path` (the exe, the AppImage, the `.app`, or the folder of an unpacked tarball) is one
 /// of `places` or contains one.
+#[allow(dead_code)]
 pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bool {
     let Ok(json) = serde_json::from_slice::<Value>(bytes) else { return false };
     let Some(path) = json.get("apps").and_then(|a| a.get(LAUNCHER_APP_ID)).and_then(|r| r.get("path")).and_then(Value::as_str) else {
@@ -363,6 +366,7 @@ pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bo
 
 /// Where the launcher keeps `installed.json` for this user, as the launcher itself works it out
 /// (`<local data>/artcraft-launcher`, or `ArtCraft Launcher` on Windows and macOS).
+#[allow(dead_code)]
 fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let var = |k: &str| env(k).filter(|v| !v.trim().is_empty()).map(PathBuf::from);
     let (base, dir) = match os {
@@ -389,16 +393,10 @@ pub fn managed_by(
             return Some(name.trim().to_string());
         }
     }
-    let mut places: Vec<PathBuf> = exe.map(Path::to_path_buf).into_iter().collect();
-    if let InstallKind::AppImage(p) | InstallKind::MacApp(p) = kind {
-        places.push(p.clone());
-    }
-    // The launcher runs an unpacked tarball with its own HOME, so the usual place is out of reach:
-    // `<launcher data>/apps/solidcraft/…` has the record two levels up.
-    let beside_apps = exe.into_iter().flat_map(Path::ancestors).find(|a| a.file_name().is_some_and(|n| n == "apps")).and_then(Path::parent);
-    let records = beside_apps.map(|d| d.join("installed.json")).into_iter().chain(launcher_record_path(os, env));
-    let ignore_case = matches!(os, "windows" | "macos");
-    records.filter_map(|path| read(&path)).any(|bytes| record_matches(&bytes, &places, ignore_case)).then(|| LAUNCHER_NAME.to_string())
+    // Cryolite3D is not managed by ArtCraft Launcher and does not read its installed.json,
+    // or any SolidCraft install record. `read` is unused on purpose.
+    let _ = (os, exe, kind, read);
+    None
 }
 
 /// This machine's manager, looked up once.
@@ -492,7 +490,7 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
         InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
         InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
-        // The lone .exe updates from the portable zip: the same solidcraft.exe, compressed (the
+        // The lone .exe updates from the portable zip: the same cryolite3d.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
         InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),
@@ -580,7 +578,7 @@ impl Release {
             })
             .collect();
         Ok(Release {
-            name: Some(s("name")).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("SolidCraft {tag}")),
+            name: Some(s("name")).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("Cryolite3D {tag}")),
             tag,
             notes,
             page,
@@ -599,7 +597,7 @@ impl Release {
         let name = asset_name(kind, arch, self.version())?;
         self.assets.iter().find(|a| a.name == name).or_else(|| {
             // A release without the portable zip: the raw x64 .exe it has always had.
-            let lone = format!("SolidCraft-{}-windows-x64.exe", self.version());
+            let lone = format!("Cryolite3D-{}-windows-x64.exe", self.version());
             (*kind == InstallKind::WindowsExe && arch == "x86_64").then(|| self.assets.iter().find(|a| a.name == lone)).flatten()
         })
     }
@@ -634,7 +632,7 @@ pub struct Memo {
 }
 
 impl Memo {
-    /// An automatic check is due. `launch`: no automatic check has run since SolidCraft started,
+    /// An automatic check is due. `launch`: no automatic check has run since Cryolite3D started,
     /// so one is due whatever the daily schedule says (someone who started yesterday's version
     /// this morning hears about today's release at the next start). GitHub's rate limit always
     /// holds. A clock set back by more than a day counts as due.
@@ -706,7 +704,7 @@ pub enum Status {
 pub struct Updater {
     /// The installation, looked up at the first frame.
     pub kind: Option<InstallKind>,
-    /// What manages this copy (`SOLIDCRAFT_MANAGED_BY`, or a launcher's record), looked up with
+    /// What manages this copy (`CRYOLITE3D_MANAGED_BY`, or a launcher's record), looked up with
     /// the installation: Some(None) is "nothing does".
     pub managed: Option<Option<String>>,
     pub status: Status,
@@ -719,17 +717,17 @@ pub struct Updater {
     started: bool,
     /// An automatic check has started since launch (until then one is due at once).
     launch_checked: bool,
-    /// `SOLIDCRAFT_UPDATE_CHECK=0`: no checks at all.
+    /// `CRYOLITE3D_UPDATE_CHECK=0`: no checks at all.
     off: bool,
     /// When Check now was last pressed (Unix seconds).
     last_manual: f64,
-    /// A release given by `SOLIDCRAFT_UPDATE_FEED` (a file), for tests and screenshots.
+    /// A release given by `CRYOLITE3D_UPDATE_FEED` (a file), for tests and screenshots.
     feed: Option<PathBuf>,
     /// The one-click update in progress (`install`).
     job: Option<(Receiver<Result<install::Outcome, String>>, Arc<install::Progress>)>,
     /// The last one-click update's result.
     pub installed: Option<Result<install::Outcome, String>>,
-    /// A program for the host to start as SolidCraft exits (restart, installer).
+    /// A program for the host to start as Cryolite3D exits (restart, installer).
     launch: Option<(PathBuf, Vec<String>)>,
     /// The host should drop process-local graphics fallback overrides for this restart.
     graphics_restart: bool,
@@ -783,11 +781,11 @@ pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
         #[cfg(not(target_arch = "wasm32"))]
         {
             install::clean_up_after_update(std::env::current_exe().ok().as_deref());
-            if std::env::var("SOLIDCRAFT_UPDATE_CHECK").is_ok_and(|v| v == "0") {
+            if std::env::var("CRYOLITE3D_UPDATE_CHECK").is_ok_and(|v| v == "0") {
                 app.updater.off = true;
                 return;
             }
-            app.updater.feed = std::env::var_os("SOLIDCRAFT_UPDATE_FEED").map(PathBuf::from);
+            app.updater.feed = std::env::var_os("CRYOLITE3D_UPDATE_FEED").map(PathBuf::from);
         }
     }
     poll(app);
@@ -1007,7 +1005,7 @@ fn poll_install(app: &mut SolveApp) {
     }
     match &result {
         Ok(install::Outcome::Installer(program, args)) => {
-            // The installer replaces this program: start it once SolidCraft has closed. On
+            // The installer replaces this program: start it once Cryolite3D has closed. On
             // Windows the installer is followed by the new version (see install::relaunch_after).
             app.updater.launch = Some(match std::env::current_exe() {
                 #[cfg(windows)]
@@ -1067,7 +1065,7 @@ pub fn take_graphics_restart(app: &mut SolveApp) -> bool {
     std::mem::take(&mut app.updater.graphics_restart) && app.updater.launch.is_some()
 }
 
-/// For the host, as SolidCraft exits: the program to start (the new version, an installer).
+/// For the host, as Cryolite3D exits: the program to start (the new version, an installer).
 pub fn take_launch(app: &mut SolveApp) -> Option<(PathBuf, Vec<String>)> {
     app.updater.launch.take()
 }
@@ -1298,7 +1296,7 @@ enum State {
     Downloading,
     /// The update is installed and waits for a restart.
     Restart,
-    /// An installer is waiting for SolidCraft to close.
+    /// An installer is waiting for Cryolite3D to close.
     Started,
     /// A verified macOS disk image waits for Quit and update before Finder opens.
     ReadyDmg,

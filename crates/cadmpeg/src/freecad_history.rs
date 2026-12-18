@@ -1,5 +1,5 @@
 //! A FreeCAD file's design history (sketches, features, parameters, placements) read from
-//! cadmpeg's decoded model in its wire form, for `crates/io` to rebuild as SolidCraft features.
+//! cadmpeg's decoded model in its wire form, for `crates/io` to rebuild as Cryolite3D features.
 
 use std::collections::HashMap;
 

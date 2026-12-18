@@ -1,4 +1,4 @@
-//! The cell grid as the rest of SolidCraft calls it: the crate's planner, a refusal as
+//! The cell grid as the rest of Cryolite3D calls it: the crate's planner, a refusal as
 //! [`solidcraft_kernel::KernelError::Invalid`] with the planner's words.
 
 use crate::api::CellGridLimits;

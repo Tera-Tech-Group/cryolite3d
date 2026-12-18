@@ -1,7 +1,7 @@
 //! Frames: the profile library structural members are made of (#4003).
 //!
 //! A profile is a closed cross-section, an outline and its holes, built in code from a few
-//! dimensions ([`Profile`]). Every built-in profile is SolidCraft's own parametric definition. A
+//! dimensions ([`Profile`]). Every built-in profile is Cryolite3D's own parametric definition. A
 //! dimension left out takes a default worked out from the others, so `{"kind": "rect_tube",
 //! "width": 40, "height": 40, "wall": 3}` is a complete profile. Standard steel sizes have names
 //! ([`sizes`]): `{"size": "RSC 203x89"}` is that channel with its published dimensions. Any other

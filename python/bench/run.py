@@ -1,6 +1,6 @@
 """The experiment of docs/python-api.md: the same tasks, model and checker on five setups.
 
-    A  plain SolidCraft MCP (`solidcraft-cli mcp --headless`)
+    A  plain Cryolite3D MCP (`solidcraft-cli mcp --headless`)
     B  scx v15.1 as shipped (math and itertools only)
     C  scx v15.1 with imports opened (numpy, scipy, pandas)
     D  the generated full API through the agent's own Python (Bash), with the change report
@@ -61,10 +61,10 @@ def load_tasks(sets: list[str], only: set[str] | None) -> list[tuple[str, str, d
 
 def prompt_for(t: dict) -> str:
     if t.get("assembly"):  # the request as a person makes it: no hints about what a good answer holds
-        return f"{t['spec']}\n\nBuild it in SolidCraft, in the new, empty design that is open. When you are done, reply with a short summary of the design."
+        return f"{t['spec']}\n\nBuild it in Cryolite3D, in the new, empty design that is open. When you are done, reply with a short summary of the design."
     if t.get("edit"):
         return f"{t['spec']}\n\nWhen you are done, reply with one word: DONE."
-    return f"{t['spec']}\n\nBuild it in SolidCraft, in the new, empty design that is open. When you are done, reply with one word: DONE."
+    return f"{t['spec']}\n\nBuild it in Cryolite3D, in the new, empty design that is open. When you are done, reply with one word: DONE."
 
 
 # ---------------------------------------------------------------- starting designs for edits
@@ -73,7 +73,7 @@ def prompt_for(t: dict) -> str:
 def start_daemon(env: dict, work: Path, design: Path | None) -> subprocess.Popen:
     args = [str(PY), "-m", "solidcraft", "serve", "--allow-path", str(work)] + (["--in", str(design)] if design else [])
     p = subprocess.Popen(args, env=env, cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    f = Path(env["SOLIDCRAFT_SESSION"])
+    f = Path(env["CRYOLITE3D_SESSION"])
     for _ in range(600):
         if f.exists():
             return p
@@ -98,7 +98,7 @@ def build_setup(name: str, script: str, cli: str, root: Path) -> Path:
     work = root / "setups" / f"_{name}"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    env = {**os.environ, "SOLIDCRAFT_CLI": cli, "SOLIDCRAFT_SESSION": str(work / "session.json"), "SOLIDCRAFT_REPORT": "0", "PYTHONPATH": str(HERE)}
+    env = {**os.environ, "CRYOLITE3D_CLI": cli, "CRYOLITE3D_SESSION": str(work / "session.json"), "CRYOLITE3D_REPORT": "0", "PYTHONPATH": str(HERE)}
     p = start_daemon(env, out.parent, None)  # its folder: where the setup is saved
     try:
         subprocess.run([str(PY), "-c", "from scx_vocab import *\n" + script], env=env, cwd=work, check=True, capture_output=True, text=True)
@@ -192,12 +192,12 @@ def run_one(arm: str, set_name: str, task: str, t: dict, rep: int, args, root: P
     final_path = work / "final.json"
     design = build_setup(task, t["setup"], args.cli, root) if t.get("setup") else None
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SOLIDCRAFT", "CLAUDE_CODE_SSE", "PYTHON"))}
-    env.update({"SOLIDCRAFT_CLI": args.cli, "PATH": f"{PY.parent}:{env.get('PATH', '')}", "DISABLE_AUTOUPDATER": "1"})
+    env.update({"CRYOLITE3D_CLI": args.cli, "PATH": f"{PY.parent}:{env.get('PATH', '')}", "DISABLE_AUTOUPDATER": "1"})
     if args.no_tool_search:
         env["ENABLE_TOOL_SEARCH"] = "false"
     daemon = None
     if arm in ("D", "E"):
-        env.update({"SOLIDCRAFT_SESSION": str(work / ".session.json"), "SOLIDCRAFT_REPORT": "1"})
+        env.update({"CRYOLITE3D_SESSION": str(work / ".session.json"), "CRYOLITE3D_REPORT": "1"})
         if arm == "E":
             env["PYTHONPATH"] = str(HERE)
         daemon = start_daemon(env, work, design)
@@ -231,7 +231,7 @@ def run_one(arm: str, set_name: str, task: str, t: dict, rep: int, args, root: P
             if native_path:
                 probe += f"try:\n    d.save(path={str(native_path)!r}, overwrite=True)\nexcept Exception:\n    pass\n"
             probe += "print(json.dumps(d.measure(summary=True)))\n"
-            r = subprocess.run([str(PY), "-c", probe], env={**env, "SOLIDCRAFT_REPORT": "0"}, capture_output=True, text=True, timeout=300)
+            r = subprocess.run([str(PY), "-c", probe], env={**env, "CRYOLITE3D_REPORT": "0"}, capture_output=True, text=True, timeout=300)
             final_path.write_text(r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else json.dumps({"error": r.stderr[-500:]}))
         finally:
             stop_daemon(env, daemon)
@@ -340,7 +340,7 @@ def main() -> int:
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=1200)
-    ap.add_argument("--cli", default=os.environ.get("SOLIDCRAFT_CLI", str(REPO / "target/ci/solidcraft-cli")))
+    ap.add_argument("--cli", default=os.environ.get("CRYOLITE3D_CLI", str(REPO / "target/ci/solidcraft-cli")))
     ap.add_argument("--claude", default=shutil.which("claude") or "claude")
     ap.add_argument("--root", default=str(HERE / "work"))
     ap.add_argument("--tag", default=time.strftime("%Y%m%d-%H%M%S"))
@@ -349,7 +349,7 @@ def main() -> int:
     ap.add_argument("--recheck", action="store_true", help="score the real-world rows of --out again from their saved designs")
     ap.add_argument("--budget", type=float, default=0, help="the most one run may spend, in US dollars (claude --max-budget-usd)")
     args = ap.parse_args()
-    os.environ["SOLIDCRAFT_CLI"] = args.cli  # the checker's own sessions use this build too
+    os.environ["CRYOLITE3D_CLI"] = args.cli  # the checker's own sessions use this build too
     if args.recheck:
         return recheck(Path(args.out), Path(args.root))
     root = Path(args.root)

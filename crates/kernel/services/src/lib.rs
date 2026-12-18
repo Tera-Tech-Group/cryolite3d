@@ -1,5 +1,5 @@
 //! Kernel adapter services used by the geometry foundation. These operate on portable
-//! values and have no dependency on SolidCraft bodies or the operation router.
+//! values and have no dependency on Cryolite3D bodies or the operation router.
 #![forbid(unsafe_code)]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 

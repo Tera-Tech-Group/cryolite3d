@@ -1,6 +1,6 @@
 //! Installed generator packages: folders in the user's `generators` folder, each holding a
 //! `generator.toml`. This is the only place generator code looks for packages, and it only reads:
-//! one folder (`generators` in the per-user data folder, or the one `SOLIDCRAFT_GENERATORS_DIR`
+//! one folder (`generators` in the per-user data folder, or the one `CRYOLITE3D_GENERATORS_DIR`
 //! names) and the one folder a command is given.
 
 use std::path::{Path, PathBuf};
@@ -15,7 +15,7 @@ const MAX_LISTED: usize = 256;
 
 /// The folder installed packages live in.
 pub fn dir() -> Option<PathBuf> {
-    match std::env::var_os("SOLIDCRAFT_GENERATORS_DIR").filter(|d| !d.is_empty()) {
+    match std::env::var_os("CRYOLITE3D_GENERATORS_DIR").filter(|d| !d.is_empty()) {
         Some(dir) => Some(PathBuf::from(dir)),
         None => crate::recovery::data_dir().map(|d| d.join("generators")),
     }

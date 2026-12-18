@@ -13,8 +13,8 @@
 //!   lost its device ([`forget`]), tests again. A window that opened on another adapter than the
 //!   test's keeps the window's ([`confirm`]). No adapter or device for the API at all is not
 //!   kept: the window would get none either, and the app already starts once more on software.
-//! - `SOLIDCRAFT_GPU_PROBE=off` skips the test, `=always` runs it even when a result is kept. The
-//!   software renderer chosen any other way (safe mode, `SOLIDCRAFT_RENDERER=cpu`, the `cpu` API)
+//! - `CRYOLITE3D_GPU_PROBE=off` skips the test, `=always` runs it even when a result is kept. The
+//!   software renderer chosen any other way (safe mode, `CRYOLITE3D_RENDERER=cpu`, the `cpu` API)
 //!   needs no test, and neither does an API named by `WGPU_BACKEND`, used as it is. The API the
 //!   test runs is the one the window would start (the user's choice in Preferences, or the
 //!   default); only the software renderer replaces it. One step is added for Automatic on
@@ -33,11 +33,11 @@ use std::time::{Duration, Instant};
 /// The argument that runs this program as the start-up test (before anything else in `main`).
 pub const ARG: &str = "--gpu-probe";
 /// `off`: no test; `always`: test even when a result is kept.
-pub const ENV: &str = "SOLIDCRAFT_GPU_PROBE";
+pub const ENV: &str = "CRYOLITE3D_GPU_PROBE";
 /// Tests only: the child `crash`es, `hang`s, `fail`s or `pass`es without touching the GPU.
-pub const FAKE_ENV: &str = "SOLIDCRAFT_GPU_PROBE_FAKE";
+pub const FAKE_ENV: &str = "CRYOLITE3D_GPU_PROBE_FAKE";
 /// How long the child may take, in milliseconds ([`TIMEOUT`] when unset).
-pub const TIMEOUT_ENV: &str = "SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS";
+pub const TIMEOUT_ENV: &str = "CRYOLITE3D_GPU_PROBE_TIMEOUT_MS";
 /// The kept result, in the settings folder beside `graphics.json`.
 pub use solidcraft_ui_egui::safe_graphics::PROBE_RECORD as RECORD;
 /// How long the child may take before it counts as hung.
@@ -52,7 +52,7 @@ const MAX_OUTPUT: usize = 16 * 1024;
 const PROBE_COLOUR: [u8; 4] = [64, 128, 192, 255];
 const PROBE_SIZE: u32 = 16;
 
-/// What `SOLIDCRAFT_GPU_PROBE` asks for.
+/// What `CRYOLITE3D_GPU_PROBE` asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     /// Test unless a result for this version and these drivers is kept.
@@ -299,7 +299,7 @@ pub fn run_for_launch(settings: Option<&Path>, backend: Option<&str>, adapter: O
             let mut command = std::process::Command::new(exe);
             // The running program itself, even inside an AppImage: its mount lives as long as
             // this process, which waits for the child. The child is never a watchdog's child.
-            command.arg(ARG).arg(backend.unwrap_or("")).env_remove("SOLIDCRAFT_WATCHDOG_CHILD");
+            command.arg(ARG).arg(backend.unwrap_or("")).env_remove("CRYOLITE3D_WATCHDOG_CHILD");
             run_child(command, timeout)
         }
         Err(e) => Outcome::Unavailable(format!("no program to run: {e}")),
@@ -1120,7 +1120,7 @@ mod tests {
         assert_eq!(
             hung_reason(TIMEOUT),
             "the graphics driver did not finish its start-up test in 6 s; a slow driver can be given longer with \
-             SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS=<milliseconds>, up to 60000"
+             CRYOLITE3D_GPU_PROBE_TIMEOUT_MS=<milliseconds>, up to 60000"
         );
         assert!(hung_reason(Duration::from_millis(1500)).starts_with("the graphics driver did not finish its start-up test in 1.5 s;"));
         assert_eq!(timeout(Some("60000")), Duration::from_millis(MAX_TIMEOUT_MS));
@@ -1129,7 +1129,7 @@ mod tests {
 
     /// The fake child: this test binary run again with `FAKE_CHILD` set, as a test that acts
     /// like the probe (it passes, fails, crashes or hangs).
-    const FAKE_CHILD: &str = "SOLIDCRAFT_GPU_PROBE_TEST_CHILD";
+    const FAKE_CHILD: &str = "CRYOLITE3D_GPU_PROBE_TEST_CHILD";
 
     #[test]
     fn fake_probe_child() {

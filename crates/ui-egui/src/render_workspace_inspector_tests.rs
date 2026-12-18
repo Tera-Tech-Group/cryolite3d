@@ -104,7 +104,7 @@ fn render_workspace_shot_and_scene_widgets_fit_inspector_content_width() {
                 }
                 if frame == 2
                     && width == 350.0
-                    && let Some(dir) = std::env::var_os("SOLIDCRAFT_SHOT_LAYOUT_EVIDENCE")
+                    && let Some(dir) = std::env::var_os("CRYOLITE3D_SHOT_LAYOUT_EVIDENCE")
                 {
                     std::fs::create_dir_all(&dir).unwrap();
                     ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, content, &textures)
@@ -580,7 +580,7 @@ fn stage_catalogs_fill_a_290_by_530_panel_and_keep_two_line_labels_inside_tiles(
             }
             assert_eq!(h.app.session.doc.to_json(), document);
             assert_eq!((h.app.session.undo.len(), h.app.session.redo.len()), history);
-            if let Some(dir) = std::env::var_os("SOLIDCRAFT_STAGE_LAYOUT_EVIDENCE") {
+            if let Some(dir) = std::env::var_os("CRYOLITE3D_STAGE_LAYOUT_EVIDENCE") {
                 std::fs::create_dir_all(&dir).unwrap();
                 let frame = output.unwrap();
                 let image = ui_kit::test_raster(&h.ctx, frame.shapes, frame.pixels_per_point, panel, &textures);
@@ -2619,7 +2619,7 @@ fn appearance_inspector_component_and_face_overrides_remove_to_material_from_rea
 
 // Opt-in evidence from the actual application UI, without requiring a window server.
 fn appearance_inspector_capture(h: &mut Harness, name: &str) {
-    let Some(dir) = std::env::var_os("SOLIDCRAFT_INSPECTOR_EVIDENCE") else { return };
+    let Some(dir) = std::env::var_os("CRYOLITE3D_INSPECTOR_EVIDENCE") else { return };
     std::fs::create_dir_all(&dir).unwrap();
     for dark in [false, true] {
         h.app.preferences.theme = if dark { "dark" } else { "light" }.into();

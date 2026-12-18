@@ -6,10 +6,12 @@
 use std::path::{Path, PathBuf};
 
 /// The Linux app id (Flatpak, desktop entry, AppStream, Wayland `app_id`).
-pub const APP_ID: &str = "io.tangencylabs.solidcraft";
-/// Every earlier app id, newest first (compatibility shim, docs/compatibility.md): 0.8 until the
-/// move to Tangency Labs used `ai.storyteller.solidcraft`.
-pub const PREVIOUS_APP_IDS: [&str; 1] = ["ai.storyteller.solidcraft"];
+pub const APP_ID: &str = "studio.norite.cryolite3d";
+/// Nightly builds use a distinct id so they do not replace the stable install.
+pub const APP_ID_NIGHTLY: &str = "studio.norite.cryolite3d.nightly";
+/// Cryolite3D does not adopt SolidCraft, SolveCraft, or earlier Tangency / storyteller ids.
+/// First launch must not copy or replace those profiles.
+pub const PREVIOUS_APP_IDS: [&str; 0] = [];
 
 /// Most files and nesting copied from a legacy folder (it holds preferences, autosaves and
 /// small caches; anything bigger is not ours).
@@ -101,13 +103,14 @@ mod tests {
     }
 
     #[test]
-    fn flatpak_twins_map_our_sandbox_data_to_the_old_app_ids() {
+    fn flatpak_twins_do_not_read_solidcraft_or_earlier_app_ids() {
         let home = Path::new("/home/u");
-        let ours = home.join(".var/app/io.tangencylabs.solidcraft/data/solidcraft");
+        let ours = home.join(".var/app/studio.norite.cryolite3d/data/cryolite3d");
         let id = std::ffi::OsStr::new(APP_ID);
-        assert_eq!(flatpak_twins(&ours, id, home), [home.join(".var/app/ai.storyteller.solidcraft/data/solidcraft")]);
-        // Outside our sandbox folder, or in another app's sandbox, there is nothing to map.
+        assert!(PREVIOUS_APP_IDS.is_empty());
+        assert!(flatpak_twins(&ours, id, home).is_empty(), "no SolidCraft or storyteller profile is adopted");
         assert!(flatpak_twins(&home.join(".local/share/solidcraft"), id, home).is_empty());
+        assert!(flatpak_twins(&home.join(".local/share/cryolite3d"), id, home).is_empty());
         assert!(flatpak_twins(&ours, std::ffi::OsStr::new("org.example.Other"), home).is_empty());
     }
 
@@ -117,13 +120,15 @@ mod tests {
         // name, so docks find the entry and its icon.
         let linux = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/platforms/linux");
         let desktop = std::fs::read_to_string(linux.join(format!("{APP_ID}.desktop"))).unwrap();
+        assert_ne!(APP_ID_NIGHTLY, APP_ID);
+        assert!(APP_ID_NIGHTLY.ends_with(".nightly"));
         assert!(desktop.lines().any(|l| l == format!("StartupWMClass={APP_ID}")));
         assert!(desktop.lines().any(|l| l == format!("Icon={APP_ID}")));
+        assert!(!desktop.contains("ai.storyteller.solidcraft"), "not a rename of the upstream desktop id");
         let metainfo = std::fs::read_to_string(linux.join(format!("{APP_ID}.metainfo.xml.in"))).unwrap();
         assert!(metainfo.contains(&format!("<id>{APP_ID}</id>")));
-        for old in PREVIOUS_APP_IDS {
-            assert!(metainfo.contains(&format!("<id>{old}</id>")) && desktop.contains(&format!("{old}.desktop;")));
-        }
+        assert!(!metainfo.contains("ai.storyteller.solidcraft"), "does not replace or provide the upstream app id");
+        assert!(!metainfo.contains("io.tangencylabs.solidcraft"));
     }
 
     #[test]

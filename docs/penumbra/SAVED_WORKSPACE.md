@@ -1,6 +1,6 @@
 # Opt-in Penumbra rendering from a saved setup
 
-A typed saved SolidCraft `gpu_path` shot can now opt into the registered experimental Penumbra executor without clearing its job or recreating a looser transient approximation. The selector is request-only; it is not saved and it does not change the default.
+A typed saved Cryolite3D `gpu_path` shot can now opt into the registered experimental Penumbra executor without clearing its job or recreating a looser transient approximation. The selector is request-only; it is not saved and it does not change the default.
 
 ```json
 {"setup":"Penumbra Material Library","experimental_executor":"wavefront_v2"}
@@ -15,8 +15,8 @@ The opt-in Render Workspace control forwards a clean saved GPU shot when not in 
 First generate the [material-library demo](MATERIAL_LIBRARY.md) and its portable CAD file. Then run the saved-setup adapter per device:
 
 ```sh
-SOLIDCRAFT_GPU=hardware cargo run -p solidcraft-gpu --example penumbra_saved_material_setup -- ./library-radeon/material-library.sc ./saved-radeon
-SOLIDCRAFT_GPU=software cargo run -p solidcraft-gpu --example penumbra_saved_material_setup -- ./library-radeon/material-library.sc ./saved-software
+CRYOLITE3D_GPU=hardware cargo run -p solidcraft-gpu --example penumbra_saved_material_setup -- ./library-radeon/material-library.sc ./saved-radeon
+CRYOLITE3D_GPU=software cargo run -p solidcraft-gpu --example penumbra_saved_material_setup -- ./library-radeon/material-library.sc ./saved-software
 ```
 
 The example exercises schema validation, preflight, retained job preparation, start, completion and PNG/EXR export with the saved shot. Expected evidence is that named and inline setup requests resolve identically, saved settings and embedded appearance data survive, and explicit refusal never turns into a fallback. Testing the native command pipeline does not substitute for a live desktop UI acceptance run.

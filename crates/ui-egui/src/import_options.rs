@@ -608,7 +608,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(path.parent().unwrap());
     }
 
-    /// A STEP file in a temporary folder, from another program (SolidCraft's own exports are
+    /// A STEP file in a temporary folder, from another program (Cryolite3D's own exports are
     /// never offered to be stood up), with two boxes in one product.
     fn step_file(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!("solidcraft-import-options-{}-{name}", std::process::id()));

@@ -1,8 +1,8 @@
 //! The route: which kernel each operation is asked of first (`docs/design/kernel-layer.md` §8,
 //! "Selection"; §12, step 14).
 //!
-//! A route names a kernel for the whole run (`first`, what `SOLIDCRAFT_KERNEL` sets) and, per
-//! operation, a kernel that wins over it (`SOLIDCRAFT_KERNEL_ROUTE=fillet=alt,boolean=solidcore`).
+//! A route names a kernel for the whole run (`first`, what `CRYOLITE3D_KERNEL` sets) and, per
+//! operation, a kernel that wins over it (`CRYOLITE3D_KERNEL_ROUTE=fillet=alt,boolean=solidcore`).
 //! An operation is named as [`OpKind::name`] spells it; an operation the router asks by another
 //! name (a surface operation with no [`OpKind`] of its own) follows `first`. `solidcore` as an
 //! operation's kernel keeps that operation on solidcore whatever `first` says. The empty route,
@@ -39,7 +39,7 @@ pub struct Ignored {
 }
 
 impl Route {
-    /// The route that asks `kernel` first for every operation (`SOLIDCRAFT_KERNEL=<kernel>`):
+    /// The route that asks `kernel` first for every operation (`CRYOLITE3D_KERNEL=<kernel>`):
     /// empty for solidcore or no name.
     pub fn first(kernel: Option<&str>) -> Route {
         let first = kernel.map(str::trim).filter(|k| !k.is_empty() && *k != SOLIDCORE).map(str::to_owned);
@@ -71,8 +71,8 @@ impl Route {
     }
 
     /// This route with `over`'s choices on top: its `first` when it names one, and each of its
-    /// operations. How the layers combine: the shipped route, then `SOLIDCRAFT_KERNEL`, then
-    /// `SOLIDCRAFT_KERNEL_ROUTE`, then a route file.
+    /// operations. How the layers combine: the shipped route, then `CRYOLITE3D_KERNEL`, then
+    /// `CRYOLITE3D_KERNEL_ROUTE`, then a route file.
     #[must_use]
     pub fn with(mut self, over: Route) -> Route {
         if over.first.is_some() {
@@ -157,7 +157,7 @@ mod tests {
         ["fillet", "boolean", "extrude", "surface_morph"].into_iter().map(|op| (op, route.kernel_for(op))).collect()
     }
 
-    /// The empty route and `SOLIDCRAFT_KERNEL=solidcore` ask no other kernel; a kernel named
+    /// The empty route and `CRYOLITE3D_KERNEL=solidcore` ask no other kernel; a kernel named
     /// first is asked for every operation, named per operation only for that one.
     #[test]
     fn a_route_names_the_kernel_each_operation_is_asked_of() {

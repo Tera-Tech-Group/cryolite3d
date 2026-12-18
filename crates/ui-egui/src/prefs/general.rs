@@ -74,7 +74,7 @@ pub(super) fn show(app: &mut SolveApp, ui: &mut egui::Ui) {
             let reopen = crate::policy::row(ui, locked, |ui| {
                 ui_kit::checkbox(
                     ui,
-                    tr!(app, "Reopen the designs that were open when SolidCraft was last closed"),
+                    tr!(app, "Reopen the designs that were open when Cryolite3D was last closed"),
                     &mut app.preferences.reopen_designs,
                 )
             });

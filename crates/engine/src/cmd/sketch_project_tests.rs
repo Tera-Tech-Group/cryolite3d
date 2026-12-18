@@ -2890,7 +2890,7 @@ fn project_to_surface_from_a_pocket_floor_reaches_the_face_beyond_it() {
     }
 }
 
-/// `project-to-surface-inside-body-0.65.0.sc` was saved by the SolidCraft 0.65.0 release CLI:
+/// `project-to-surface-inside-body-0.65.0.sc` was saved by the Cryolite3D 0.65.0 release CLI:
 /// a radius-20 cylinder (Drum), a circle of radius 3 drawn on the XZ plane inside it, projected
 /// onto the wall picked at (0, 20, 20), and a 2 mm pipe (Rib) along the projected curve. 0.65.0
 /// put the curve on the far wall, so the Rib lies at y -21 to -18.77. Opened now, the rebuild says
@@ -6708,7 +6708,7 @@ fn a_filleted_open_spline_edges_rim_is_the_profiles_offset_as_one_compact_spline
     assert_eq!(si["profiles"].as_array().unwrap().len(), 1, "{}", si["profiles"]);
 }
 
-/// `fillet-rim-sketch-0.51.2.sc`, saved by the released SolidCraft 0.51.2: the filleted blob, a
+/// `fillet-rim-sketch-0.51.2.sc`, saved by the released Cryolite3D 0.51.2: the filleted blob, a
 /// sketch Top on its top face holding the rim as the two splines s1 and s2 (the budget split the
 /// rail), and Extrude2, a 3 mm boss on the profile named by exactly those curves. The rim is read
 /// as one spline now; the saved sketch keeps it in its two pieces, cut where they met, so the

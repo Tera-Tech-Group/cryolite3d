@@ -271,7 +271,7 @@ pub fn chosen_line_colours(prefs: &crate::prefs::Prefs) -> LineColours {
 
 /// The colour of each kind of line on a sheet of `colour` in a theme (`dark`): hidden, centre, line
 /// and text, or `None` when every line is the paper's one ink. Yours where you chose one, else the
-/// theme's: a theme file's `paper_lines` or `paper_dark_lines`, else SolidCraft's ([`SheetLines`]).
+/// theme's: a theme file's `paper_lines` or `paper_dark_lines`, else Cryolite3D's ([`SheetLines`]).
 /// A note is drawn as a dimension is (its words as text, its leader as a line), so the theme's note
 /// colour isn't read.
 pub fn line_colours(prefs: &crate::prefs::Prefs, t: &Tokens, colour: SheetColour, dark: bool) -> Option<[Color32; 4]> {

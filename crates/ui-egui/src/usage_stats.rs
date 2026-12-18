@@ -10,7 +10,7 @@
 //! parameters, error messages, design names, file paths, geometry or plugin data.
 //!
 //! - **Off** with the `usage_statistics` preference, `DO_NOT_TRACK=1` or
-//!   `SOLIDCRAFT_NO_TELEMETRY=1` ([`ENV_OFF`]), or the organization's `UsageStatistics` policy
+//!   `CRYOLITE3D_NO_TELEMETRY=1` ([`ENV_OFF`]), or the organization's `UsageStatistics` policy
 //!   (`policy`). Off, nothing is counted, kept or sent, and what was kept is deleted.
 //! - **Nothing before the notice.** Nothing is counted until the notice that says so has been
 //!   answered with OK ([`Store::notice_ok`]); until then the counter doesn't run at all.
@@ -29,10 +29,10 @@ use crate::SolveApp;
 use crate::agent_chat::backend::HttpRequest;
 
 /// Where reports go: the one address the app ever posts them to.
-pub const ENDPOINT: &str = "https://metrics.solidcraft.io/v1/report";
+pub const ENDPOINT: &str = "https://norite.studio/v1/report";
 
 /// Where Delete my data goes: this followed by the installation id, sent as `DELETE`.
-pub const INSTALL_ENDPOINT: &str = "https://metrics.solidcraft.io/v1/install/";
+pub const INSTALL_ENDPOINT: &str = "https://norite.studio/v1/install/";
 
 /// The most deletions waiting to be sent.
 pub const MAX_FORGET: usize = 10;
@@ -51,7 +51,7 @@ pub const STORAGE_KEY: &str = "usage_statistics";
 
 /// Environment variables that turn usage statistics off: set to anything but empty, `0` or
 /// `false`.
-pub const ENV_OFF: [&str; 2] = ["DO_NOT_TRACK", "SOLIDCRAFT_NO_TELEMETRY"];
+pub const ENV_OFF: [&str; 2] = ["DO_NOT_TRACK", "CRYOLITE3D_NO_TELEMETRY"];
 
 /// A day not sent is dropped after this many days.
 pub const KEEP_DAYS: i64 = 7;

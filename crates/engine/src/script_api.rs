@@ -4,7 +4,7 @@
 //! reads and the functions it calls can't drift apart.
 //!
 //! The binding is a [`craft_script::ts::TsProfile`]: the runtime (QuickJS-NG with oxc's type
-//! stripping, in `craft-script`) knows nothing of SolidCraft. What a call does is the host's
+//! stripping, in `craft-script`) knows nothing of Cryolite3D. What a call does is the host's
 //! ([`ScriptHost`]): the MCP server's `run_script` runs each command as a `batch` step runs, with
 //! its parameter check, a delta and the step's expectations.
 //!
@@ -265,7 +265,7 @@ struct Node {
 /// and its output schema as the result type. The text depends only on the build.
 pub fn declarations(only: &[&str]) -> String {
     let mut out = format!(
-        "// SolidCraft {} code mode: the globals of a run_script script. Generated from the command registry.\n\n",
+        "// Cryolite3D {} code mode: the globals of a run_script script. Generated from the command registry.\n\n",
         env!("CARGO_PKG_VERSION")
     );
     for (_, alias, ty) in ALIASES {

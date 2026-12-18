@@ -6421,7 +6421,7 @@ fn dome_desktop_panel_exposes_its_height_editor() {
     h.app.start("solid.dome");
     h.frames(6);
     assert!(scenario::handle_at("dialog:Height").is_some(), "Height is reachable in the form");
-    if let Ok(path) = std::env::var("SOLIDCRAFT_DOME_DIALOG_EVIDENCE") {
+    if let Ok(path) = std::env::var("CRYOLITE3D_DOME_DIALOG_EVIDENCE") {
         let ctx = crate::fonts::test_context();
         let bounds = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280.0, 720.0));
         let mut textures = Default::default();

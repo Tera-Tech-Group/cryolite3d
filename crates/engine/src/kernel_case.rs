@@ -16,7 +16,7 @@ use crate::Session;
 
 /// The kernel case of the failure the command `command` with `params` gives on a scratch copy of
 /// `session`, rebuilt with the kernel's operations traced, its result not taken from the
-/// evaluation cache. `commit` names the build (SolidCraft's commit, whose `solidcore/` is the kernel).
+/// evaluation cache. `commit` names the build (Cryolite3D's commit, whose `solidcore/` is the kernel).
 ///
 /// # Errors
 /// Why there is no case: the command builds now, or its failure is no kernel call's.

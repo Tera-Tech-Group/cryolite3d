@@ -56,7 +56,7 @@ pub fn sibling_path(design: &str, format: &str) -> String {
 
 /// Export the design in `s` beside its saved file `design`, once for each of `formats` (as
 /// [`formats`] reads them). `writer` is `file.export`'s `writer` for STEP (`cadmpeg` while the
-/// window's Export STEP and IGES with cadmpeg preference is on); `None` keeps SolidCraft's own.
+/// window's Export STEP and IGES with cadmpeg preference is on); `None` keeps Cryolite3D's own.
 /// One entry for each format, its `error` set when that file was not written. A design with no
 /// bodies writes nothing and returns no entries: there is nothing to export yet.
 pub fn export_beside(s: &mut Session, design: &str, formats: &[&str], writer: Option<&str>) -> Vec<AlsoExported> {

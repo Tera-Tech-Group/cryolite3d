@@ -1,5 +1,5 @@
-//! SolidCraft exchange: the one boundary through which analysis tools (electromagnetics,
-//! structural, CFD) read SolidCraft designs.
+//! Cryolite3D exchange: the one boundary through which analysis tools (electromagnetics,
+//! structural, CFD) read Cryolite3D designs.
 //!
 //! Open a design, take a snapshot of it, and get plain, typed data:
 //!
@@ -48,7 +48,7 @@ pub use schema::*;
 /// Largest design file [`open`] reads by default (the design reader's own limit); a raised
 /// limit (`solidcraft_io::limits`, the CLI's `--max-file-size`) replaces it.
 pub const MAX_DESIGN_BYTES: usize = solidcraft_io::MAX_DESIGN_BYTES;
-/// The newest design format [`open`] reads (`"format": "solidcraft/N"`), the one SolidCraft writes.
+/// The newest design format [`open`] reads (`"format": "solidcraft/N"`), the one Cryolite3D writes.
 pub const DESIGN_FORMAT: u32 = solidcraft_doc::format::FORMAT;
 /// Most parameter overrides one snapshot takes.
 pub const MAX_OVERRIDES: usize = 1024;

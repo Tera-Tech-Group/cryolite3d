@@ -19,7 +19,7 @@ import tempfile
 import time
 import zlib
 
-APP_ID = "io.tangencylabs.solidcraft"
+APP_ID = "studio.norite.cryolite3d"
 MAX_PIXELS = 16_000_000
 MAX_PNG_BYTES = 70_000_000
 SANDBOX_PROBE = r'''
@@ -29,8 +29,8 @@ export XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data" XDG_CACHE_HOME=
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
 unset WGPU_BACKEND WGPU_BACKENDS
 # The control channel's token (docs/control-protocol.md), set here so this client knows it.
-SOLIDCRAFT_CONTROL_TOKEN=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
-export SOLIDCRAFT_CONTROL_TOKEN
+CRYOLITE3D_CONTROL_TOKEN=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
+export CRYOLITE3D_CONTROL_TOKEN
 solidcraft --control 18837 >"$work/app.log" 2>&1 &
 app=$!
 cleanup() {
@@ -48,7 +48,7 @@ for ((attempt=0; attempt<300; attempt++)); do
 done
 test "$ready" = 1
 # The control port opens before the first frame, so ui.inspect has no viewport yet; poll until it does.
-inspect="{\"id\":1,\"method\":\"ui.inspect\",\"params\":{},\"token\":\"$SOLIDCRAFT_CONTROL_TOKEN\"}"
+inspect="{\"id\":1,\"method\":\"ui.inspect\",\"params\":{},\"token\":\"$CRYOLITE3D_CONTROL_TOKEN\"}"
 deadline=$((SECONDS + 60))
 until printf '%s\n' "$inspect" >&3 && IFS= read -r -t 30 reply <&3 && [[ "$reply" =~ \"viewport\":\ *\[ ]]; do
   if ! kill -0 "$app" 2>/dev/null || ((SECONDS >= deadline)); then
@@ -197,7 +197,7 @@ def probe(gl_saved_four=False):
     statistics = frame_statistics(base64.b64decode(lines[4], validate=True))
     if (capture["result"]["width"], capture["result"]["height"]) != (statistics["width"], statistics["height"]):
         raise ValueError("presented-frame dimensions disagree")
-    if gl_saved_four and "SolidCraft graphics: Gl, MSAA 1x (requested 4x)" not in result.stderr:
+    if gl_saved_four and "Cryolite3D graphics: Gl, MSAA 1x (requested 4x)" not in result.stderr:
         raise ValueError("forced GL did not apply the safe sample count")
     mode = "GL saved 4x" if gl_saved_four else "default backend"
     print(f"Flatpak desktop PASS: {mode}, renderer={renderer}, box=6000 mm³, frame={statistics}")
@@ -215,7 +215,7 @@ def run_backend(backend):
         env.pop("WAYLAND_DISPLAY", None)
         env.pop("WAYLAND_SOCKET", None)
         env.pop("DISPLAY", None)
-        env.pop("SOLIDCRAFT_WAYLAND", None)
+        env.pop("CRYOLITE3D_WAYLAND", None)
         command = ["dbus-run-session", "--"]
         compositor = None
         with (Path(temporary) / "weston.log").open("wb") as log:

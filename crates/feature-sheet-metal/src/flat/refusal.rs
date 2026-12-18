@@ -1,7 +1,7 @@
 //! Why a sheet is not laid out or folded, as data: the panel or joint it is about and the cause.
 //! An application words these for its users.
 //!
-//! Not upstream (SolidCraft's sheet development, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion.
 

@@ -4,9 +4,9 @@
 //! rebuilds only the program, not io and every crate above it. Shared by the CLI's and the web
 //! app's build scripts (the desktop app takes the CLI's).
 //!
-//! - `SOLIDCRAFT_COMMIT`: the full commit, `"unknown"` without Git (a source archive).
-//! - `SOLIDCRAFT_SHORT_COMMIT`: the short commit, with `+` when the tree had uncommitted changes.
-//! - `SOLIDCRAFT_BUILD_DATE`: `YYYY-MM-DD`, UTC.
+//! - `CRYOLITE3D_COMMIT`: the full commit, `"unknown"` without Git (a source archive).
+//! - `CRYOLITE3D_SHORT_COMMIT`: the short commit, with `+` when the tree had uncommitted changes.
+//! - `CRYOLITE3D_BUILD_DATE`: `YYYY-MM-DD`, UTC.
 
 use std::path::Path;
 use std::process::Command;
@@ -41,9 +41,9 @@ pub fn stamp() {
     let dirty = ask(&["status", "--porcelain", "--untracked-files=no"]).is_some();
     let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
     let (y, m, d) = civil(secs.div_euclid(86_400));
-    println!("cargo:rustc-env=SOLIDCRAFT_COMMIT={commit}");
-    println!("cargo:rustc-env=SOLIDCRAFT_SHORT_COMMIT={short}{}", if dirty { "+" } else { "" });
-    println!("cargo:rustc-env=SOLIDCRAFT_BUILD_DATE={y:04}-{m:02}-{d:02}");
+    println!("cargo:rustc-env=CRYOLITE3D_COMMIT={commit}");
+    println!("cargo:rustc-env=CRYOLITE3D_SHORT_COMMIT={short}{}", if dirty { "+" } else { "" });
+    println!("cargo:rustc-env=CRYOLITE3D_BUILD_DATE={y:04}-{m:02}-{d:02}");
     // A new commit in this checkout (or worktree) restamps the program.
     if let Some(dir) = ask(&["rev-parse", "--git-dir"]) {
         println!("cargo:rerun-if-changed={}", crate_dir.join(dir).join("logs/HEAD").display());

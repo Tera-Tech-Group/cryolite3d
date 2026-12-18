@@ -299,11 +299,11 @@ and intervals:
 - torus ray roots for thin, large and nearly tangent cases, and torus silhouettes near
   the axis direction.
 
-[rfc]: https://github.com/tangency-labs/solidcraft/issues/860
-[plan]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6234779815
-[findings]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6243691483
-[issue]: https://github.com/tangency-labs/solidcraft/issues/2455
-[pr]: https://github.com/tangency-labs/solidcraft/pull/2457
-[pr2]: https://github.com/tangency-labs/solidcraft/pull/3013
-[w05-issue]: https://github.com/tangency-labs/solidcraft/issues/2105
-[w05-pr]: https://github.com/tangency-labs/solidcraft/pull/2106
+[rfc]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860
+[plan]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6234779815
+[findings]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6243691483
+[issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/2455
+[pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2457
+[pr2]: https://github.com/Tera-Tech-Group/cryolite3d/pull/3013
+[w05-issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/2105
+[w05-pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2106

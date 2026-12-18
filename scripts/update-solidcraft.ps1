@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    SolidCraft Update & Build Script for Windows Environments
+    Cryolite3D Update & Build Script for Windows Environments
 .DESCRIPTION
-    Fetches, tests, builds, and deploys SolidCraft binaries. Native binaries
+    Fetches, tests, builds, and deploys Cryolite3D binaries. Native binaries
     are deployed to the repository root; timestamped backups remain under
     target\<profile>\backup\. The WebAssembly
     target is deployed to the configured web root.
@@ -27,7 +27,7 @@ $PreviousCargoTargetDir = $env:CARGO_TARGET_DIR
 
 function Show-Usage {
     @'
-SolidCraft Windows Build & Update Script
+Cryolite3D Windows Build & Update Script
 
 Usage: .\update-solidcraft.ps1 [options]
 
@@ -138,7 +138,7 @@ function Clear-ProfileBuildArtifactsPreservingBackups {
 
 try {
     Write-Host '=================================================='
-    Write-Host "Starting SolidCraft update: $(Get-Date)"
+    Write-Host "Starting Cryolite3D update: $(Get-Date)"
     Write-Host "Selected build profile: $Profile"
     Write-Host "Log file: $LogFile"
 
@@ -261,7 +261,7 @@ try {
         Write-Host "[STEP 4] Building native GUI binary ($Profile)..."
         try {
             Invoke-Native -Command 'cargo' -Arguments (@('build') + $CargoProfileFlag + @('--bin', 'solidcraft') + $JobsArg)
-            Deploy-Binary -Source (Join-Path $TargetDir 'solidcraft.exe') -Destination (Join-Path $RepoRoot 'solidcraft.exe') -Label 'GUI' -BackupDirectory $BackupDir
+            Deploy-Binary -Source (Join-Path $TargetDir 'cryolite3d.exe') -Destination (Join-Path $RepoRoot 'cryolite3d.exe') -Label 'GUI' -BackupDirectory $BackupDir
         }
         catch {
             Write-Host "ERROR: GUI build or deployment failed: $_" -ForegroundColor Red

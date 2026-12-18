@@ -700,7 +700,7 @@ mod tests {
     }
 
     /// #21229: Windows fires `pointerdown` -> `pointerup` -> `lostpointercapture` -> `contextmenu`.
-    /// SolidCraft must keep menus allowed at `pointerup`, survive `lostpointercapture`, and cancel
+    /// Cryolite3D must keep menus allowed at `pointerup`, survive `lostpointercapture`, and cancel
     /// the pending check once `contextmenu` arrives.
     #[test]
     fn windows_right_click_order_keeps_solidcraft_menu_open() {

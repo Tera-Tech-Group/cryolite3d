@@ -1,7 +1,7 @@
 //! Booleans: solidcore-ops' ([`solidcore_ops::boolean`]), on copies of the operands.
 //!
 //! solidcore-ops' booleans take their operands by value, as the kernel does: it edits the first
-//! and consumes the second. A SolidCraft body never changes, so every operation here copies its
+//! and consumes the second. A Cryolite3D body never changes, so every operation here copies its
 //! operands first ([`Body::copy`], `SmApiBrepCopy`).
 
 use solidcore_ops::boolean as ops;
@@ -153,7 +153,7 @@ pub(crate) fn boolean_tagged_owned(a: std::result::Result<&Body, Body>, b: std::
 /// ([`union_one_by_one`]). The union of solids is the same set whichever pairing computes it,
 /// and a pair the level scheme cannot classify may classify fine against the accumulated body,
 /// or recover via [`ops::union_copies`], so a join of many bodies that fails one pairing is
-/// built instead of refused (SolidCraft issue #16552). Any other failure — a deliberate refusal
+/// built instead of refused (Cryolite3D issue #16552). Any other failure — a deliberate refusal
 /// such as the solid leak, an unported step, a cancellation — keeps its own error; so does a
 /// failure of the retry.
 pub(crate) fn union_all(bodies: &[&Body]) -> Result<Body> {

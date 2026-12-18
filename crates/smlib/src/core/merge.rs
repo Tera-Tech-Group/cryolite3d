@@ -44,7 +44,7 @@ fn stitch_by(body: &Body, tolerance: f64, sew: fn(Body, f64) -> solidcore_ops::R
 
 /// The capi's merge contract, as solidcore-ops runs it ([`solidcore_ops::stitch::merge_faces_with`]):
 /// a solid in gives a closed manifold solid by the topology test, the result's tolerances first
-/// grown to cover marginal gaps (SolidCraft issue #10: fuzzer seeds 178 and others).
+/// grown to cover marginal gaps (Cryolite3D issue #10: fuzzer seeds 178 and others).
 const CAPI_MERGE: MergeOptions = MergeOptions { contract: Contract::Closed, grow_tolerances: true };
 
 /// Shared body of [`merge_faces`] and [`merge_faces_keeping_edges`]: solidcore-ops' merge

@@ -1,5 +1,5 @@
 //! How long the window thread spends on each frame, by what the app is doing (#3053): the window
-//! must stay responsive through every phase of opening a design. `SOLIDCRAFT_PROFILE_FRAMES=1`
+//! must stay responsive through every phase of opening a design. `CRYOLITE3D_PROFILE_FRAMES=1`
 //! logs every frame slower than [`SLOW_MS`] with its phase; tests read [`Watch::slowest`].
 //!
 //! A frame that does not end is written down while it runs (#29140): once the crash journal is
@@ -125,7 +125,7 @@ pub(crate) fn end(app: &mut SolveApp) {
     }
     if ms > SLOW_MS && solidcraft_engine::geom::env::var_os("PROFILE_FRAMES").is_some() {
         let steps: Vec<String> = app.frame_watch.steps.iter().filter(|(_, t)| *t >= 1.0).map(|(n, t)| format!("{n} {t:.0}")).collect();
-        solidcraft_engine::note!("SolidCraft slow frame: {ms:.0} ms ({phase}) [{}]", steps.join(", "));
+        solidcraft_engine::note!("Cryolite3D slow frame: {ms:.0} ms ({phase}) [{}]", steps.join(", "));
     }
 }
 

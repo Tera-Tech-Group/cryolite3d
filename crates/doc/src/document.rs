@@ -505,7 +505,7 @@ fn default_hinge_clip() -> solidcraft_feature_cell_grid::living_hinge::data::Hin
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, solidcraft_derive::Walk)]
 pub struct PlatePick {
     /// Stable for the life of the pick: names every tool of the pick's plate joints. Minted by
-    /// SolidCraft (the writers, and the file load for a pick that has none), never by the user;
+    /// Cryolite3D (the writers, and the file load for a pick that has none), never by the user;
     /// `None` only on its way in. A key has no walk label: no parameter reaches it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key: Option<u32>,
@@ -525,7 +525,7 @@ pub struct PlatePick {
 pub enum SheetPick {
     /// A shared sheet metal joint, by its persistent name.
     Joint {
-        /// As a plate pick's key: names the pick's tools, minted by SolidCraft.
+        /// As a plate pick's key: names the pick's tools, minted by Cryolite3D.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         key: Option<u32>,
         /// The joint's persistent name.
@@ -1363,7 +1363,7 @@ impl FoldSide {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, solidcraft_derive::Walk)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum FeatureKind {
-    /// A feature a newer SolidCraft saved that this build can't read ([`crate::newer_file`]): it
+    /// A feature a newer Cryolite3D saved that this build can't read ([`crate::newer_file`]): it
     /// holds its place on the timeline, reports an error when evaluated, and goes back into the
     /// file as it came.
     NewerFileFeature {
@@ -7137,7 +7137,7 @@ impl LinkImporter {
     /// The `format` of the built-in KiCad board reader, which has no plugin.
     pub const KICAD: &'static str = "kicad";
 
-    /// Whether this is the built-in KiCad reader's record: a board SolidCraft reads itself, with
+    /// Whether this is the built-in KiCad reader's record: a board Cryolite3D reads itself, with
     /// the options it was opened with.
     pub fn is_kicad(&self) -> bool {
         self.plugin.is_none() && self.format == Self::KICAD
@@ -7266,7 +7266,7 @@ pub struct Document {
     /// Repairs made while opening this design, reported by `doc.open`; never saved.
     #[serde(skip)]
     pub load_warnings: Vec<String>,
-    /// Set when a newer SolidCraft saved the file this came from: what to tell the user, and what
+    /// Set when a newer Cryolite3D saved the file this came from: what to tell the user, and what
     /// this build couldn't read and keeps for the next save ([`crate::newer_file`]).
     #[serde(skip)]
     pub newer_file: Option<std::sync::Arc<crate::newer_file::NewerFile>>,
@@ -7664,7 +7664,7 @@ pub struct NamedSelection {
     pub name: String,
     #[serde(default)]
     pub items: Vec<serde_json::Value>,
-    /// The name was made by SolidCraft ("Selection3 – 4 faces"), so it follows an update; a
+    /// The name was made by Cryolite3D ("Selection3 – 4 faces"), so it follows an update; a
     /// name the user typed or renamed to stays, whatever it looks like.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub generated: bool,

@@ -221,7 +221,7 @@ fn gltf_survives_mutation() {
 }
 
 /// An IGES file read with "Import with cadmpeg" (cadmpeg's IGES decoder, then the records): a
-/// cylinder as a manifold solid B-rep (186), as SolidCraft's IGES export writes it.
+/// cylinder as a manifold solid B-rep (186), as Cryolite3D's IGES export writes it.
 #[test]
 fn iges_read_by_cadmpeg_survives_mutation() {
     let pin = solidcraft_kernel::cylinder(Vec3::ZERO, Vec3::Z, 5.0, 12.0).unwrap();

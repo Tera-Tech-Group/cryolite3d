@@ -80,7 +80,7 @@ fn edit(s: &mut Session) {
     }
 }
 
-/// When another kernel holds the bodies (`SOLIDCRAFT_KERNEL=loopback`, say), where saving,
+/// When another kernel holds the bodies (`CRYOLITE3D_KERNEL=loopback`, say), where saving,
 /// opening and then editing `name` still read a held body's record: the lines read since
 /// `before`, most first.
 /// Printed (run with `--nocapture --test-threads 1`, the counts are the process's), never failed.

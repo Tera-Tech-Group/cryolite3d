@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-feature-cell-grid"
-description = "SolidCraft cell grids: the cells of one shape that fill a sketch area"
+description = "Cryolite3D cell grids: the cells of one shape that fill a sketch area"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

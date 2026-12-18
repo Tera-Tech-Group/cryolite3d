@@ -7,7 +7,7 @@
 
 /// The environment variable that turns on compact output: `1`, `true`, `yes` or `on`
 /// (`0`, `false`, `no`, `off` or empty: off). `solidcraft-cli mcp --compact` does the same.
-pub const COMPACT_ENV: &str = "SOLIDCRAFT_MCP_COMPACT";
+pub const COMPACT_ENV: &str = "CRYOLITE3D_MCP_COMPACT";
 
 /// The command-line flag that turns on compact output.
 pub const COMPACT_FLAG: &str = "--compact";
@@ -24,7 +24,7 @@ pub const STRUCTURED_FLAG: &str = "--structured";
 pub const ALL_TOOLS_FLAG: &str = "--all-tools";
 
 /// The environment variable that does what [`ALL_TOOLS_FLAG`] does: `1`, `true`, `yes` or `on`.
-pub const ALL_TOOLS_ENV: &str = "SOLIDCRAFT_MCP_ALL_TOOLS";
+pub const ALL_TOOLS_ENV: &str = "CRYOLITE3D_MCP_ALL_TOOLS";
 
 /// The command-line flag that turns on step mode: `execute`, `call_command` and `batch` add a
 /// `delta` (what each command did to the design) unless a call says `delta: false`. For local
@@ -32,7 +32,7 @@ pub const ALL_TOOLS_ENV: &str = "SOLIDCRAFT_MCP_ALL_TOOLS";
 pub const STEP_MODE_FLAG: &str = "--step-mode";
 
 /// The environment variable that does what [`STEP_MODE_FLAG`] does: `1`, `true`, `yes` or `on`.
-pub const STEP_MODE_ENV: &str = "SOLIDCRAFT_MCP_STEP_MODE";
+pub const STEP_MODE_ENV: &str = "CRYOLITE3D_MCP_STEP_MODE";
 
 /// Output options of the MCP server.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

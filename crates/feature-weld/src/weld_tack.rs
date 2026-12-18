@@ -1,7 +1,7 @@
 //! Tack welds: the short welds that hold parts in place before they are welded, placed along a
 //! joint ([`tack_weld`]) and spaced by [`tack_spans`].
 //!
-//! SolidCraft's own, as the spot welds are ([`crate::weld_spot`]): every body is a kernel call
+//! Cryolite3D's own, as the spot welds are ([`crate::weld_spot`]): every body is a kernel call
 //! that reads the parts and never changes them; this module adds the tack's rules. The tack is
 //! its own weld type in the saved record ([`crate::weld::WeldSettings`]: type `tack`, its
 //! `tack_mode` and sizes `l`, `e`, `n`); the `weld.tack` command comes with #15131.

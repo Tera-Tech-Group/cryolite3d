@@ -618,7 +618,7 @@ mod tests {
             } else {
                 assert!(area.center().y < rest.center().y - 3., "model must lift on hover: {rest:?} -> {area:?}");
             }
-            if let Some(dir) = std::env::var_os("SOLIDCRAFT_PART_PREVIEW_EVIDENCE") {
+            if let Some(dir) = std::env::var_os("CRYOLITE3D_PART_PREVIEW_EVIDENCE") {
                 let header = solidcraft_ui_registry::rect_of("dialog:header").unwrap();
                 let footer = solidcraft_ui_registry::rect_of("dialog:footer").unwrap();
                 let filename = if index == 11 { "insert-part-bearing.png" } else { "insert-part-bearing-hover.png" };
@@ -637,7 +637,7 @@ mod tests {
                 .unwrap();
             }
         }
-        if let Some(path) = std::env::var_os("SOLIDCRAFT_REVIEW_INSERT_PART") {
+        if let Some(path) = std::env::var_os("CRYOLITE3D_REVIEW_INSERT_PART") {
             crate::test_support::capture_tool_panel(&mut app, path);
         }
     }

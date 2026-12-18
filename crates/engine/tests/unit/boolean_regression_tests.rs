@@ -717,7 +717,7 @@ fn a_flanged_enclosure_s_near_coplanar_walls_merge_and_the_body_is_valid() {
 /// volume and area, and the number of faces the file holds.
 fn read_back(s: &Session, body: &solidcraft_kernel::Body) -> (String, usize) {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
-    let text = solidcraft_kernel::step_export(&[body], "SolidCraft").unwrap();
+    let text = solidcraft_kernel::step_export(&[body], "Cryolite3D").unwrap();
     let imp = solidcraft_kernel::step_import(&text).unwrap();
     assert!(imp.warnings.is_empty(), "{:?}", imp.warnings);
     assert_eq!(imp.bodies.len(), 1);
@@ -1076,10 +1076,10 @@ static FREED_NEIGHBOURS: std::sync::atomic::AtomicU64 = std::sync::atomic::Atomi
 static OWN_PROCESS_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Set in the child process that [`in_own_process`] runs a test in.
-const OWN_PROCESS: &str = "SOLIDCRAFT_TEST_OWN_PROCESS";
+const OWN_PROCESS: &str = "CRYOLITE3D_TEST_OWN_PROCESS";
 /// Set only by [`in_own_process`], on the children it spawns. A process that has it and cannot
 /// prove it is the child fails instead of spawning again, so the chain stops at depth 1.
-const OWN_PROCESS_DEPTH: &str = "SOLIDCRAFT_TEST_OWN_PROCESS_DEPTH";
+const OWN_PROCESS_DEPTH: &str = "CRYOLITE3D_TEST_OWN_PROCESS_DEPTH";
 /// The child's line on stdout when its measurement has started ([`OwnProcess::measuring`]).
 const MEASURING: &str = "own process: measuring";
 
@@ -1096,7 +1096,7 @@ impl OwnProcess {
     }
 }
 
-/// The spawned child: `SOLIDCRAFT_TEST_OWN_PROCESS` is 32 lowercase hex digits and
+/// The spawned child: `CRYOLITE3D_TEST_OWN_PROCESS` is 32 lowercase hex digits and
 /// `solidcraft-own-process-{nonce}` in the temp dir holds `{parent pid}\n{test}`, with that pid
 /// this process's parent. A leaked `1`, an empty value, the test name, uppercase hex, or a nonce
 /// whose proof a dead parent left behind is not a child.
@@ -4795,7 +4795,7 @@ fn own_process_leaked_env_does_not_hang_or_drop_isolation() {
     let spawn = |value: &str, stdin: std::process::Stdio| {
         std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", probe, "--nocapture", "--test-threads=1"])
-            .env("SOLIDCRAFT_TEST_OWN_PROCESS", value)
+            .env("CRYOLITE3D_TEST_OWN_PROCESS", value)
             .stdin(stdin)
             .stdout(std::process::Stdio::piped())
             .stderr(std::process::Stdio::piped())
@@ -4806,13 +4806,13 @@ fn own_process_leaked_env_does_not_hang_or_drop_isolation() {
     let leaked = "1";
     let mut hung = spawn(leaked, std::process::Stdio::piped());
     let (status, stdout, stderr) = wait_child_output(&mut hung, std::time::Duration::from_secs(45));
-    assert!(status.is_some(), "leaked SOLIDCRAFT_TEST_OWN_PROCESS={leaked:?} hung on an open stdin\nstdout:\n{stdout}\nstderr:\n{stderr}");
+    assert!(status.is_some(), "leaked CRYOLITE3D_TEST_OWN_PROCESS={leaked:?} hung on an open stdin\nstdout:\n{stdout}\nstderr:\n{stderr}");
     for value in [leaked, "", probe, "zzzz"] {
         let mut child = spawn(value, std::process::Stdio::null());
         let (status, stdout, stderr) = wait_child_output(&mut child, std::time::Duration::from_secs(45));
         assert!(
             status.is_some_and(|s| s.success()) && stdout.contains("probe-parent"),
-            "leaked SOLIDCRAFT_TEST_OWN_PROCESS={value:?} status {status:?}\nstdout:\n{stdout}\nstderr:\n{stderr}"
+            "leaked CRYOLITE3D_TEST_OWN_PROCESS={value:?} status {status:?}\nstdout:\n{stdout}\nstderr:\n{stderr}"
         );
     }
 }
@@ -4852,10 +4852,10 @@ fn own_process_ignored_child_runs() {
 #[test]
 fn own_process_neighbour_clears_a_high_water_gap() {
     let name = "unit::boolean_regression_tests::own_process_neighbour_clears_a_high_water_gap";
-    if std::env::var_os("SOLIDCRAFT_GAP_INNER").is_none() {
+    if std::env::var_os("CRYOLITE3D_GAP_INNER").is_none() {
         let mut child = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", name, "--nocapture", "--test-threads=1"])
-            .env("SOLIDCRAFT_GAP_INNER", "1")
+            .env("CRYOLITE3D_GAP_INNER", "1")
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::piped())
             .stderr(std::process::Stdio::piped())
@@ -4912,7 +4912,7 @@ const PROBE: &str = "unit::boolean_regression_tests::own_process_probe_is_isolat
 #[test]
 fn own_process_helper_drains_large_and_non_utf8_output() {
     let name = "unit::boolean_regression_tests::own_process_helper_drains_large_and_non_utf8_output";
-    if std::env::var_os("SOLIDCRAFT_LARGE_PIPE_PROBE").is_some() {
+    if std::env::var_os("CRYOLITE3D_LARGE_PIPE_PROBE").is_some() {
         use std::io::Write;
         let payload = vec![b'a'; 256 * 1024];
         let mut out = std::io::stdout().lock();
@@ -4927,7 +4927,7 @@ fn own_process_helper_drains_large_and_non_utf8_output() {
     }
     let mut child = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "--nocapture", "--test-threads=1", "--", name])
-        .env("SOLIDCRAFT_LARGE_PIPE_PROBE", "1")
+        .env("CRYOLITE3D_LARGE_PIPE_PROBE", "1")
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
@@ -5074,10 +5074,10 @@ fn own_process_child_with_an_unreadable_proof_fails_and_does_not_respawn() {
 #[test]
 fn own_process_second_neighbour_does_not_grow() {
     let name = "unit::boolean_regression_tests::own_process_second_neighbour_does_not_grow";
-    if std::env::var_os("SOLIDCRAFT_NEIGHBOUR_INNER").is_none() {
+    if std::env::var_os("CRYOLITE3D_NEIGHBOUR_INNER").is_none() {
         let mut child = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", name, "--nocapture", "--test-threads=1"])
-            .env("SOLIDCRAFT_NEIGHBOUR_INNER", "1")
+            .env("CRYOLITE3D_NEIGHBOUR_INNER", "1")
             .env_remove(OWN_PROCESS)
             .env_remove(OWN_PROCESS_DEPTH)
             .stdin(std::process::Stdio::null())

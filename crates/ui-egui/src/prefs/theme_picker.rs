@@ -1,6 +1,6 @@
 //! Appearance's theme browser: the kit's ([`ui_kit::prefs_appearance_themes`]), drawn over
-//! SolidCraft's preferences through its `AppearanceHost`. Only the Day/Night assignments are saved
-//! preferences. These are the browser's rules on SolidCraft's preferences, by the names the rest of
+//! Cryolite3D's preferences through its `AppearanceHost`. Only the Day/Night assignments are saved
+//! preferences. These are the browser's rules on Cryolite3D's preferences, by the names the rest of
 //! Preferences and its tests use.
 use super::*;
 use ui_kit::prefs_appearance_themes as themes;

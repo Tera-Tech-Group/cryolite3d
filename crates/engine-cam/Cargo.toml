@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-engine-cam"
-description = "SolidCraft engine commands: Lift Cam (solid.cam), the first command family in a crate of its own"
+description = "Cryolite3D engine commands: Lift Cam (solid.cam), the first command family in a crate of its own"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

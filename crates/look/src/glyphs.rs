@@ -114,7 +114,7 @@ pub fn breadcrumb(p: &egui::Painter, c: egui::Pos2, col: Color32) {
     p.line_segment([pos2(c.x + 1.5, c.y), pos2(c.x - 1.5, c.y + 3.0)], s);
 }
 
-/// The SolidCraft mark in its colours, 20 points high, centred on `c` (the application bar).
+/// The Cryolite3D mark in its colours, 20 points high, centred on `c` (the application bar).
 pub fn brand_mark(p: &egui::Painter, c: Pos2) {
     brand_mark_styled(p, c, 20.0, solidcraft_theme::Tokens::get().logo, true);
 }
@@ -177,7 +177,7 @@ pub fn cross(p: &egui::Painter, r: Rect, s: Stroke) {
     p.line_segment([r.right_top(), r.left_bottom()], s);
 }
 
-/// SolidCraft's code-drawn glyphs, as the kit draws them ([`solidcraft_ui_kit::icons::glyphs`]).
+/// Cryolite3D's code-drawn glyphs, as the kit draws them ([`solidcraft_ui_kit::icons::glyphs`]).
 pub static GLYPHS: Glyphs = Glyphs {
     transport: transport_glyph,
     caption: paint_glyph,

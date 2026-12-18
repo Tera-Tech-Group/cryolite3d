@@ -1,6 +1,6 @@
 {
   "label": "Blender",
-  "provenance": "Written for SolidCraft. The keys are Blender's default number pad view keys, as described in the public Blender manual and in issue #26220.",
+  "provenance": "Written for Cryolite3D. The keys are Blender's default number pad view keys, as described in the public Blender manual and in issue #26220.",
   "keys": {
     "view.back": "Ctrl+1",
     "view.bottom": "Ctrl+7",

@@ -2,7 +2,7 @@
 //! Rhino): nothing passes through STEP text on the way. What each writer can hold differs, and
 //! [`Writes`] says what the model is built with for it: the product structure or the bodies where
 //! the design shows them, a mesh beside each exact shape or only for mesh bodies, looks as
-//! appearances or as each body's colour, and colours linear or as SolidCraft keeps them (sRGB).
+//! appearances or as each body's colour, and colours linear or as Cryolite3D keeps them (sRGB).
 //!
 //! Product structure: each component is a product definition named after it, holding its bodies
 //! in its own frame, and each placement of it an occurrence named after the occurrence, placed in
@@ -15,12 +15,12 @@
 //!
 //! Each body: its exact B-rep (`write_body`, from the body's record), and the
 //! mesh the design is drawn with at the export's quality ([`crate::ExportBody::mesh`]) as a
-//! tessellation of it, so the writer writes SolidCraft's mesh rather than meshing again. A mesh
+//! tessellation of it, so the writer writes Cryolite3D's mesh rather than meshing again. A mesh
 //! body has the mesh alone, as is every body of an export asked for meshes only
 //! ([`crate::ExportOptions::meshes_only`]). A B-rep CADIR cannot hold yet is written as its mesh,
 //! with a warning naming the body.
 //!
-//! Looks: one appearance per distinct look, named after it, its colour linear (SolidCraft's are
+//! Looks: one appearance per distinct look, named after it, its colour linear (Cryolite3D's are
 //! sRGB, CADIR's as USD's linear) with the look's opacity as alpha, and the PBR parameters
 //! (`metallic`, `roughness`, `ior`, the names `UsdPreviewSurface` gives its inputs) when the look
 //! has them. A body's look is bound to the body; a face with a look of its own is bound to a
@@ -223,7 +223,7 @@ fn transform(m: &Mat) -> Option<Transform> {
     Transform::affine([row(0), row(1), row(2)])
 }
 
-/// SolidCraft's sRGB colour (bytes) and an opacity as a CADIR colour, which is sRGB for every
+/// Cryolite3D's sRGB colour (bytes) and an opacity as a CADIR colour, which is sRGB for every
 /// format (cadmpeg's OpenUSD writer makes the file's linear values).
 fn colour(rgb: [u8; 3], opacity: f64) -> Option<Color> {
     let [r, g, b] = rgb.map(|v| f64::from(v) / 255.0);

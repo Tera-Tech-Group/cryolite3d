@@ -1,4 +1,4 @@
-//! From SolidCraft's document and kernel to the snapshot's types: the one place both meet.
+//! From Cryolite3D's document and kernel to the snapshot's types: the one place both meet.
 
 mod body;
 mod features;

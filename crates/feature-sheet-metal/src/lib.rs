@@ -1,4 +1,4 @@
-//! Sheet development for SolidCraft: a sheet metal part's surfaces ([`Sheet`]) laid out flat,
+//! Sheet development for Cryolite3D: a sheet metal part's surfaces ([`Sheet`]) laid out flat,
 //! folded back, and the motions that place panels, all computed here on plain values
 //! (`crate::flat`); curves carried into the flat go through the router's `developables`. This
 //! crate words a refusal for the user ([`DevelopError`]).
@@ -105,7 +105,7 @@ pub mod prelude {
 
 use crate::route::{JointRefusal, PanelRefusal, Refusal, RuleRefusal};
 
-/// Why a sheet is not laid out or folded, in SolidCraft's words (solidcore's [`Refusal`]).
+/// Why a sheet is not laid out or folded, in Cryolite3D's words (solidcore's [`Refusal`]).
 #[derive(Clone, Debug, PartialEq, thiserror::Error)]
 pub enum DevelopError {
     #[error("the sheet has no panel {0}")]

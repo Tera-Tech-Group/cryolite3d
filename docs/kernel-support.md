@@ -1,13 +1,13 @@
 # Kernel support matrix
 
-SolidCraft asks a kernel for bodies through one interface, the `Backend` trait in
+Cryolite3D asks a kernel for bodies through one interface, the `Backend` trait in
 `crates/kernel-api`; `crates/kernel` is the router behind it ([design](design/kernel-layer.md)).
 This page lists every kernel with an adapter to that interface.
 
 We write and maintain one adapter, solidcore's, over `solidcore-ops`. It is the default, and the
 only kernel in any build we ship. Speed and features are fixed inside solidcore.
 
-Anyone who wants another kernel in SolidCraft writes and maintains its adapter to the interface,
+Anyone who wants another kernel in Cryolite3D writes and maintains its adapter to the interface,
 behind a build feature that is off by default. It is listed here, and it is routed for an
 operation only when it passes, on that operation's cases:
 
@@ -20,8 +20,8 @@ later.
 
 | Kernel | Adapter | Maintained by | Build feature | Operations | Naming gate | Accuracy gate |
 |---|---|---|---|---|---|---|
-| solidcore | `crates/kernel` (`Solidcore`) | SolidCraft | always on | all (`OpKind::ALL`) | the reference | the reference |
-| Open CASCADE (OCCT) 8.0.1, experiment | `crates/kernel` (`backend/occt.rs`), over `vendor/occt-capi` | SolidCraft (experiment) | `backend-occt` | box, cylinder, sphere, torus, extrude (not tapered) and revolve of sketch profiles, boolean, fillet (constant radii, mitred turns, the Fillet feature's too), equal chamfer, shell, thicken, offset faces, draft, loft (two sections, or a section to a point; no rails), split of a body by a plane (one piece each side), trim of a sheet by a plane | fails: 179 of 185 corpus designs (solidcore 182) | fails: 2 of 30 cases looser (at most 2.2e-13), 0 wrong |
+| solidcore | `crates/kernel` (`Solidcore`) | Cryolite3D | always on | all (`OpKind::ALL`) | the reference | the reference |
+| Open CASCADE (OCCT) 8.0.1, experiment | `crates/kernel` (`backend/occt.rs`), over `vendor/occt-capi` | Cryolite3D (experiment) | `backend-occt` | box, cylinder, sphere, torus, extrude (not tapered) and revolve of sketch profiles, boolean, fillet (constant radii, mitred turns, the Fillet feature's too), equal chamfer, shell, thicken, offset faces, draft, loft (two sections, or a section to a point; no rails), split of a body by a plane (one piece each side), trim of a sheet by a plane | fails: 179 of 185 corpus designs (solidcore 182) | fails: 2 of 30 cases looser (at most 2.2e-13), 0 wrong |
 
 The Open CASCADE row is an experiment that checks the interface fits a second kernel; no build we
 ship routes anything to it. OCCT is LGPL-2.1 with the Open CASCADE exception: it lives in
@@ -95,7 +95,7 @@ a side, splits and trims by faces or sketch curves, trims keeping picked regions
 solids stay on solidcore. Pieces and trims carry no history yet.
 
 **Naming corpus** (`cargo test --profile ci -p solidcraft-cli --test naming_corpus --features
-solidcraft-kernel/backend-occt`, with `SOLIDCRAFT_KERNEL` set to each kernel, at 650f436b37): 182
+solidcraft-kernel/backend-occt`, with `CRYOLITE3D_KERNEL` set to each kernel, at 650f436b37): 182
 of 185 designs pass on solidcore, whose route runs the code a build without the feature runs. 179
 pass on OCCT, with every primitive, extrude, revolve, boolean, constant fillet, equal chamfer,
 shell, thicken and face offset they make built there, and there their two builds name alike and

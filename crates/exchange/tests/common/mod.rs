@@ -1,6 +1,6 @@
 //! Designs and measures the contract tests share. Each design is built with the document API and
 //! opened through `solidcraft_exchange::open`; expected values come from the geometry it
-//! describes, not from SolidCraft's own output.
+//! describes, not from Cryolite3D's own output.
 #![allow(dead_code)]
 
 use std::collections::BTreeMap;

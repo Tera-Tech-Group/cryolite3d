@@ -11,7 +11,7 @@
 const REPO = "tangency-labs/solidcraft";
 const BRANCH = "apt-repository";
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
-const DOCS = "https://docs.solidcraft.io/guide/getting-started.html#linux-apt-repository";
+const DOCS = "https://norite.studio/docs/cryolite3d/guide/getting-started.html#linux-apt-repository";
 
 // Only names this repository uses: no "..", no query strings passed upstream.
 const SAFE = /^[A-Za-z0-9._+~-]+$/;

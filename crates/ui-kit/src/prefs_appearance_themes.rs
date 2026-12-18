@@ -160,7 +160,7 @@ pub fn sync_window_theme(ctx: &egui::Context, follows_system: bool, dark: bool, 
 /// settings follow it and no file is `followed`) and the interface scale ([`apply_ui_scale`]).
 /// The visuals are set again, and the window told, only when what they follow changed. A host
 /// takes the zoom shortcuts into its scale itself ([`crate::prefs_appearance::zoom_shortcuts`]).
-/// SolidCraft applies the same rules with its own per-tab palettes and icon colours, and calls
+/// Cryolite3D applies the same rules with its own per-tab palettes and icon colours, and calls
 /// [`sync_window_theme`] itself.
 pub fn apply_appearance(
     ctx: &egui::Context,

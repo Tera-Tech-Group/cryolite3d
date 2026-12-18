@@ -58,7 +58,7 @@ for arch in x64 x86 arm64; do
   # The real CLI, not the package's launcher (a launcher is a few hundred KB).
   mkdir -p "$WORK/pkg-windows-$arch"
   unzip -q "$zip" -d "$WORK/pkg-windows-$arch"
-  cli="$(find_one "$WORK/pkg-windows-$arch" solidcraft-cli.exe)"
+  cli="$(find_one "$WORK/pkg-windows-$arch" cryolite3d-cli.exe)"
   [ "$(wc -c <"$cli")" -gt 10000000 ] || { echo "wheels.sh: $zip holds no real CLI" >&2; exit 1; }
   cp "$zip" "$OUT/"
 done

@@ -899,7 +899,7 @@ fn file_material(doc: &mut solidcraft_doc::Document, m: &solidcraft_kernel::File
     Some(new)
 }
 
-/// Seed a component with the product metadata the STEP file gave it: SolidCraft's known keys in
+/// Seed a component with the product metadata the STEP file gave it: Cryolite3D's known keys in
 /// `metadata`, and the free properties in `properties` and under `metadata["step.properties"]`.
 fn seed_component_metadata(doc: &mut Document, component: u64, meta: &StepMetadata) {
     let Some(c) = doc.components.iter_mut().find(|c| c.id == component) else { return };

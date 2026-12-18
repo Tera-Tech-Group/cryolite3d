@@ -2266,7 +2266,7 @@ pub fn complete(ui: &mut egui::Ui, resp: &egui::Response, text: &mut String) -> 
     changed
 }
 
-/// SolidCraft's expression language for the kit's value fields: literals and units as
+/// Cryolite3D's expression language for the kit's value fields: literals and units as
 /// `doc::expr` reads them, completion and stepping by [`complete`].
 pub(crate) struct DocExpressions;
 
@@ -2328,7 +2328,7 @@ impl ui_kit::Expressions for DocExpressions {
     }
 }
 
-/// Give the kit's value fields in `ctx` SolidCraft's expressions, unless they have them already.
+/// Give the kit's value fields in `ctx` Cryolite3D's expressions, unless they have them already.
 /// The app calls this at the start of each frame entry point, so every context it draws into has them.
 pub(crate) fn install_expressions(ctx: &egui::Context) {
     if ui_kit::expressions(ctx).is_none() {
@@ -5081,7 +5081,7 @@ mod tests {
     #[test]
     fn expanded_comment_opens_explicitly_wraps_and_saves_on_click_away() {
         let evidence = |h: &mut crate::scenario::Harness, name: &str| {
-            let Some(directory) = std::env::var_os("SOLIDCRAFT_COMMENT_EVIDENCE") else { return };
+            let Some(directory) = std::env::var_os("CRYOLITE3D_COMMENT_EVIDENCE") else { return };
             let directory = std::path::PathBuf::from(directory);
             std::fs::create_dir_all(&directory).unwrap();
             crate::icons::clear_texture_cache(&h.ctx);

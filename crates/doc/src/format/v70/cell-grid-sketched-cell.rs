@@ -4,5 +4,5 @@
 //! `shape: "sketch"` makes one. Older designs have no sketched cell: their cell grids keep the
 //! built-in `shape` and `size` they always had and nothing in them is rewritten. The last release
 //! opens a design that has this with a warning about the newer format, keeps the feature's place
-//! on the timeline with an error saying a newer SolidCraft is needed to build it, and keeps the
+//! on the timeline with an error saying a newer Cryolite3D is needed to build it, and keeps the
 //! feature as it came when saving.

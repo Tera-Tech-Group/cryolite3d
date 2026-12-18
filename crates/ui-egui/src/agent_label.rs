@@ -32,7 +32,7 @@ fn is_mcp_name(raw: &str) -> bool {
     tool_of(raw) != raw.trim()
 }
 
-/// Whether `raw` is the id of one of SolidCraft's own MCP tools (`mcp__solidcraft-app__batch`
+/// Whether `raw` is the id of one of Cryolite3D's own MCP tools (`mcp__solidcraft-app__batch`
 /// and its dotted forms). Another server's tool is not ours to rename: it keeps its title.
 pub fn is_mcp_id(raw: &str) -> bool {
     is_mcp_name(raw) && raw.to_ascii_lowercase().contains("solidcraft")

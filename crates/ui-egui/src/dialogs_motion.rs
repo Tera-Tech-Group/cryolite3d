@@ -2925,7 +2925,7 @@ mod tests {
         let Mo::MotionStudy { step, .. } = mo else { panic!() };
         *step = 20.;
         h.frames(3);
-        if let Some(path) = std::env::var_os("SOLIDCRAFT_MOTION_TRACK_CARDS_EVIDENCE") {
+        if let Some(path) = std::env::var_os("CRYOLITE3D_MOTION_TRACK_CARDS_EVIDENCE") {
             crate::test_support::capture_tool_panel(&mut h.app, path);
             h.frames(2);
         }

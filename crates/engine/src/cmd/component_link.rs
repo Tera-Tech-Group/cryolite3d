@@ -127,7 +127,7 @@ pub static COMMANDS: &[CommandSpec] = &[
          features in warnings) — reads the linked design or STEP files again and replaces \
          their bodies where they changed, and their part properties (part number, revision…) where the design changed them and this \
          design did not, as one undo step; → updated, unchanged, failed ([{component, name, error}]), warnings (also \
-         features that newly fail and joints whose faces are gone or that no longer solve); a file an importer plugin read is read again by that plugin when its bytes changed, not when they did not, and not at all, with no plugin run, while it is outside the design's folder and its folder is not allowed (Preferences, General); a plugin that is gone, turned off or not the one named keeps the bodies and is named in failed; a KiCad board opened from a .kicad_pcb is read again by SolidCraft with the options it was opened with, replacing the component's bodies, under the same folder rule",
+         features that newly fail and joints whose faces are gone or that no longer solve); a file an importer plugin read is read again by that plugin when its bytes changed, not when they did not, and not at all, with no plugin run, while it is outside the design's folder and its folder is not allowed (Preferences, General); a plugin that is gone, turned off or not the one named keeps the bodies and is named in failed; a KiCad board opened from a .kicad_pcb is read again by Cryolite3D with the options it was opened with, replacing the component's bodies, under the same folder rule",
     ),
     CommandSpec::new("component.relink", "Relink Source", crate::checked!("component.relink", relink))
         .icon("update")
@@ -214,7 +214,7 @@ pub static COMMANDS: &[CommandSpec] = &[
         .contract(&LINKS_CONTRACT)
         .output(output_schema_for::<LinksResult>)
         .params(
-        "→ linked components: component, name, path, importer? ({format, plugin?, version?}: `step`, `kicad` (a board SolidCraft read, with no plugin) or the importer plugin that read the file; for a plugin also available (it is installed and on), installed_version (when it differs or it can't be used) and needs (which plugin and version the link needs and why it can't be used)), configuration (selected row id, omitted when following the saved source state), file (resolved), found (null when the file is on a network location not allowed, \
+        "→ linked components: component, name, path, importer? ({format, plugin?, version?}: `step`, `kicad` (a board Cryolite3D read, with no plugin) or the importer plugin that read the file; for a plugin also available (it is installed and on), installed_version (when it differs or it can't be used) and needs (which plugin and version the link needs and why it can't be used)), configuration (selected row id, omitted when following the saved source state), file (resolved), found (null when the file is on a network location not allowed, \
          or names a device: it is not looked for), changed (whether the file is no longer what this design last read: Update Links \
          reads it again; null when not found or the link is older than this record), structure (whether the link keeps the linked \
          design's components as components inside the linked one), flexible (its flexible occurrences, by id), then host (the \
@@ -375,7 +375,7 @@ fn link_file_problem(doc: &Document, comp: u64, link: &DesignLink, from: Option<
         Some(FeatureKind::Import { records, .. }) => records.is_some(),
         _ => return None,
     };
-    // A STEP file read into records (`reader: cadmpeg`) is read again by SolidCraft's own
+    // A STEP file read into records (`reader: cadmpeg`) is read again by Cryolite3D's own
     // reader, which gives STEP text, not those records.
     if records && link.step_names.is_some() {
         return Some("its STEP file was read into B-rep records, which reading the file again does not give back".into());
@@ -2550,7 +2550,7 @@ fn forget_written_digests(written: Option<&[(PathBuf, u64)]>) {
     }
 }
 
-/// Drop the cached file digests a save of SolidCraft's could have made wrong, under any path
+/// Drop the cached file digests a save of Cryolite3D's could have made wrong, under any path
 /// alias of the files it wrote ([`forget_written_digests`]), and prevent an overlapping
 /// [`file_sha256`] read from publishing a stale digest under the same timestamp tick and size.
 pub(super) fn forget_file_digests(written: Option<&[(PathBuf, u64)]>) {
@@ -2587,7 +2587,7 @@ fn source_bodies(
     STEP_READS.with(|n| n.set(n.get() + 1));
     let parsed_names = solidcraft_io::StepNames::parse(names).ok_or_else(|| EngineError::Other("invalid linked STEP naming policy".into()))?;
     let shown = file.to_string_lossy();
-    let reader = if mode.cadmpeg { solidcraft_io::StepReader::Cadmpeg } else { solidcraft_io::StepReader::SolidCraft };
+    let reader = if mode.cadmpeg { solidcraft_io::StepReader::Cadmpeg } else { solidcraft_io::StepReader::Cryolite3D };
     let mut feature = solidcraft_io::step_import_feature_selection(bytes, &shown, parsed_names, reader, mode.body_index)
         .map_err(|e| EngineError::Other(format!("{shown}: {e}")))?;
     // Assembly body slots and offsets are retained by the Import feature, like body names.
@@ -3018,7 +3018,7 @@ fn evaluate_parsed_design(
         match as_saved {
             Some(saved_part) => {
                 load_warnings.push(format!(
-                    "{design_name}: a feature fails when this version of SolidCraft rebuilds the design ({e}); its bodies are linked as the version that saved it built them"
+                    "{design_name}: a feature fails when this version of Cryolite3D rebuilds the design ({e}); its bodies are linked as the version that saved it built them"
                 ));
                 part = saved_part;
             }
@@ -5554,7 +5554,7 @@ fn update_links(s: &mut Session, p: &Value) -> Result<Value> {
             targets.push(TargetLink::SessionOnly { cname });
             continue;
         }
-        // A KiCad board is read by SolidCraft itself, with the options it was opened with.
+        // A KiCad board is read by Cryolite3D itself, with the options it was opened with.
         if let Some(importer) = link.importer.as_ref().filter(|i| i.is_kicad()).cloned() {
             targets.push(TargetLink::Kicad { comp, cname, link, importer });
             continue;

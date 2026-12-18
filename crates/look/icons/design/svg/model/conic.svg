@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Conic</title>
-  <path d="M8.82 29.6A24 17 0 0 1 55.18 29.6" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="8.82" cy="29.6" r="5.8" fill="#ffffff"/>
-  <circle cx="8.82" cy="29.6" r="3.4" fill="#236ead"/>
-  <circle cx="32" cy="17" r="5.8" fill="#ffffff"/>
-  <circle cx="32" cy="17" r="3.4" fill="#236ead"/>
-  <circle cx="55.18" cy="29.6" r="5.8" fill="#ffffff"/>
-  <circle cx="55.18" cy="29.6" r="3.4" fill="#236ead"/>
+  <circle cx="17" cy="16" r="13" fill="#328bd3"/>
+  <path d="M33 22L64 22L64 49L33 49Z" fill="none" stroke="#f1d2af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32L50 32M32 14L32 50" fill="none" stroke="#328bd3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

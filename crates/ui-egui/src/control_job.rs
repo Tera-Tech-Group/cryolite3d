@@ -2994,7 +2994,7 @@ fn draw_beside(
 
 /// Whether `req` for a background tab's design would wait on the window thread for the SMLib
 /// checks that design's last refresh left running (`control::handle_background_slot` answers with
-/// every feature checked, whatever `SOLIDCRAFT_AGENT_BACKGROUND_CHECKS` says). In the desktop app
+/// every feature checked, whatever `CRYOLITE3D_AGENT_BACKGROUND_CHECKS` says). In the desktop app
 /// it waits for them held in the tab's queue instead, as a request on the active design does
 /// (`SolveApp::control_checks_hold`, #29136), and runs on a frame that finds them ended, with the
 /// same answer. Checks that end within [`crate::dialogs::APPLY_AT_ONCE`] are waited for here, once

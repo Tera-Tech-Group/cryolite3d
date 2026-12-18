@@ -15,7 +15,7 @@
 //! side the face runs on to, its length) with the face's radius beside it. Measured "into the face"
 //! means along the axis from the free end towards the face, so below zero past the end.
 //!
-//! Not upstream: SolidCraft's shaft spline, a kernel primitive because it computes geometry any
+//! Not upstream: Cryolite3D's shaft spline, a kernel primitive because it computes geometry any
 //! client could use (docs/layers.md §1). No recursion; each reading asks a fixed number of probes.
 //! Inputs are hostile: numbers that are not finite, a seat with no frame, probes that cannot be
 //! read give a typed refusal or the plain answer the reading falls back to, never a panic.

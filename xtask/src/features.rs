@@ -1,7 +1,7 @@
-//! `cargo xtask features`: SolidCraft's own feature checklist, `docs/features.md`.
+//! `cargo xtask features`: Cryolite3D's own feature checklist, `docs/features.md`.
 //!
 //! The page lists every registered command by area (the first part of its dotted id), with its
-//! label, id and toolbar place. It comes only from SolidCraft's command registry
+//! label, id and toolbar place. It comes only from Cryolite3D's command registry
 //! (`solidcraft-cli commands`), so it can't drift from what the program does; it compares with
 //! nothing else. Planned commands (registered, not built yet) are listed as planned, with their
 //! issue. Counts are omitted so unrelated command additions do not edit shared headers.
@@ -100,7 +100,7 @@ pub fn page(cmds: &[Value]) -> String {
                 (t, p) => format!("{t} › {p}"),
             };
             let key = c["shortcut"].as_str().map(|k| format!(" ({k})")).unwrap_or_default();
-            let note = planned(c).map(|i| format!(" *(planned: [#{i}](https://github.com/bherbruck/solidcraft/issues/{i}))*")).unwrap_or_default();
+            let note = planned(c).map(|i| format!(" *(planned: [#{i}](https://github.com/Tera-Tech-Group/cryolite3d/issues/{i}))*")).unwrap_or_default();
             md += &format!("| {}{key}{note} | `{}` | {place} |\n", s(c, "label").replace('|', "/"), s(c, "id"));
         }
     }
@@ -126,7 +126,7 @@ mod tests {
         assert!(sk < so && so < other);
         assert!(md.contains("| Extrude (E) | `solid.extrude` | SOLID › CREATE |"));
         assert!(md.contains("| Fit | `view.fit` | – |"));
-        assert!(md.contains("| Knit *(planned: [#9](https://github.com/bherbruck/solidcraft/issues/9))* | `solid.knit` | SOLID › CREATE |"));
+        assert!(md.contains("| Knit *(planned: [#9](https://github.com/Tera-Tech-Group/cryolite3d/issues/9))* | `solid.knit` | SOLID › CREATE |"));
     }
     #[test]
     fn unrelated_additions_do_not_rewrite_existing_lines_and_order_is_stable() {

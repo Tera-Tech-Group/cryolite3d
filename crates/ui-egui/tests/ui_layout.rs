@@ -58,7 +58,7 @@ fn first_sheet_caption_matches_the_preferred_template_and_projection() {
         }
         let out = crate::raster::paint_at(&mut h, &mut textures, Vec::new(), size);
         let found = out.shapes.iter().any(|shape| matches!(&shape.shape, egui::Shape::Text(t) if t.galley.text() == expected));
-        if let Some(dir) = std::env::var_os("SOLIDCRAFT_DRAWING_CAPTION_CAPTURE") {
+        if let Some(dir) = std::env::var_os("CRYOLITE3D_DRAWING_CAPTION_CAPTURE") {
             let dir = std::path::PathBuf::from(dir);
             std::fs::create_dir_all(&dir).unwrap();
             crate::raster::raster(&mut h, &textures, out).save(dir.join(format!("drawing-start-{width}x{height}.png"))).unwrap();
@@ -335,7 +335,7 @@ fn placed_sheet_image_interactions(width: u32, height: u32) {
                 out = crate::raster::paint_at(h, &mut textures, vec![], size);
             }
         }
-        if let (Some(name), Some(dir)) = (picture, std::env::var_os("SOLIDCRAFT_SHEET_IMAGE_CAPTURE")) {
+        if let (Some(name), Some(dir)) = (picture, std::env::var_os("CRYOLITE3D_SHEET_IMAGE_CAPTURE")) {
             let dir = std::path::PathBuf::from(dir);
             std::fs::create_dir_all(&dir).unwrap();
             crate::raster::raster(h, &textures, out).save(dir.join(format!("{name}-{width}x{height}.png"))).unwrap();

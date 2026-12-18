@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Builds the commits that mirror SolidCraft's solidcore/ to tangency-labs/solidcore, incrementally.
+# Builds the commits that mirror Cryolite3D's solidcore/ to tangency-labs/solidcore, incrementally.
 #
 # Usage: scripts/ci/solidcore-mirror.sh <solidcore tip> [<main>]   (main defaults to HEAD)
 # Prints `state=` (in-sync or fast-forward) and `tip=` (the commit solidcore's main should become)
 # for $GITHUB_OUTPUT, and fails on anything else. It creates objects only; it pushes nothing.
 #
-# A mirror commit is one SolidCraft commit C that changes solidcore/: its tree is exactly
+# A mirror commit is one Cryolite3D commit C that changes solidcore/: its tree is exactly
 # C:solidcore, its parent is the previous mirror commit, and it keeps C's author, committer, dates
 # and message, plus a `solidcraft: <C>` trailer. The last commit of each run also carries
 # `solidcraft-main: <main>`, the main commit the run mirrored up to, so the next run walks only
@@ -127,12 +127,12 @@ if [ "$(git rev-parse "$tip^{tree}")" != "$(git rev-parse "$main:$prefix")" ]; t
   [ "$(git rev-parse "$tip^{tree}")" = "$(git rev-parse "$main:$prefix")" ] || { echo "::error::could not reach $main:$prefix" >&2; exit 1; }
 fi
 
-# Fast-forward only, and nothing of SolidCraft's: the new commits sit on solidcore's tip, and none
-# of them is a SolidCraft commit.
+# Fast-forward only, and nothing of Cryolite3D's: the new commits sit on solidcore's tip, and none
+# of them is a Cryolite3D commit.
 git merge-base --is-ancestor "$remote" "$tip"
 for c in $(git rev-list "$remote..$tip"); do
   if git merge-base --is-ancestor "$c" "$main"; then
-    echo "::error::$c is a SolidCraft commit; refusing to mirror it." >&2
+    echo "::error::$c is a Cryolite3D commit; refusing to mirror it." >&2
     exit 1
   fi
 done

@@ -1,4 +1,4 @@
-//! SolidCraft drawing paper maths: section reach, paper gaps, stroke runs, the centre mark, how far a round reaches, whether arcs span a circle and the window a detail view cuts its pictures to.
+//! Cryolite3D drawing paper maths: section reach, paper gaps, stroke runs, the centre mark, how far a round reaches, whether arcs span a circle and the window a detail view cuts its pictures to.
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![forbid(unsafe_code)]

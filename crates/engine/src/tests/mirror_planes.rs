@@ -427,7 +427,7 @@ fn a_feature_mirrored_after_a_move_is_mirrored_where_the_feature_is_now() {
     assert_eq!(hole_centres(&mut s), vec![[-30.0, 20.0], [30.0, 20.0]]);
 }
 
-/// `mirror-after-move-0.64.0.sc` was saved by SolidCraft 0.64.0 from the design above (#32379),
+/// `mirror-after-move-0.64.0.sc` was saved by Cryolite3D 0.64.0 from the design above (#32379),
 /// when the Mirror placed its copy from the hole's drawn spot, at x = -20. Opened now, the saved
 /// model is shown as it was, the rebuild beside the window says the plate came out differently and
 /// keeps it, and Undo shows it rebuilt, with the copy at x = 30.

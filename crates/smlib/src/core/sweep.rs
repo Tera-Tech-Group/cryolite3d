@@ -56,7 +56,7 @@ use crate::sweeps::{Affine, Curve as Profile, DraftCorner, Ends, MAX_CURVES, MAX
 use crate::sweeps::{CURVE_MAX_DEGREE, CURVE_MAX_POINTS};
 use crate::{Error, Result};
 
-/// The capi's statuses as SolidCraft errors: an operation's own result.
+/// The capi's statuses as Cryolite3D errors: an operation's own result.
 type Out<T> = std::result::Result<T, Error>;
 
 /// A coordinate no larger than this (mm, 1000 km), so that SMLib's tolerances stay meaningful.

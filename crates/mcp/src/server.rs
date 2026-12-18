@@ -1,4 +1,4 @@
-//! SolidCraft's MCP server: its tools, instructions and resources over the shared server
+//! Cryolite3D's MCP server: its tools, instructions and resources over the shared server
 //! (`solidcraft-mcp-server`), with the agent's folders and the output options around each call.
 
 use std::collections::{BTreeSet, VecDeque};
@@ -234,7 +234,7 @@ fn say_own_tab_gone(result: &mut Value, own_args: Option<&Value>) {
 /// version-neutral (no workaround for a quirk of the current kernel or solver: those belong in
 /// `skills/solidcraft-modeling/reference.md`, which `skill_reference` serves per release), and
 /// `tests::instructions_name_only_real_tools` checks every tool and command id it names.
-const INSTRUCTIONS: &str = "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is \
+const INSTRUCTIONS: &str = "Cryolite3D is an independent parametric 3D CAD app, and these tools drive it: when its window is \
 open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it \
 with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\n\
 Start: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, \
@@ -284,14 +284,14 @@ Fix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` 
 (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\n\
 Python: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) \
 drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than \
-separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\n\
+separate calls. It needs an installed Cryolite3D or downloads its CLI once.\n\n\
 The user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\n\
 A call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.";
 
 /// [`INSTRUCTIONS`] for the core tool listing ([`Options::core_tools`]): the same guidance, with
 /// commands found by `find_commands` and run by `call_command`, and only tools the listing has.
 /// `tests::core_instructions_name_only_listed_tools` checks the names.
-const CORE_INSTRUCTIONS: &str = "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is \
+const CORE_INSTRUCTIONS: &str = "Cryolite3D is an independent parametric 3D CAD app, and these tools drive it: when its window is \
 open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it \
 with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\n\
 Start: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, \
@@ -339,10 +339,10 @@ Fix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` 
 (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\n\
 Python: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) \
 drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than \
-separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\n\
+separate calls. It needs an installed Cryolite3D or downloads its CLI once.\n\n\
 The user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\n\
 A call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\n\
-These are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or \
+These are the core tools: every other Cryolite3D action is a command, found with `find_commands` and run with `call_command` or \
 as a `batch` step.";
 
 /// The design files a call opens or saves (#7181): `open` and `save`, and the commands they run
@@ -574,7 +574,7 @@ enum WatchMode {
     Backoff { target: Option<String>, since: Instant },
 }
 
-/// SolidCraft's tools as the shared server serves them: the backend they run on, the files they
+/// Cryolite3D's tools as the shared server serves them: the backend they run on, the files they
 /// may reach and the options that shape what they return.
 struct Agent {
     backend: Box<dyn Backend>,
@@ -1116,7 +1116,7 @@ fn run_stdin_reader(
     })
 }
 
-/// SolidCraft's MCP server over a [`Backend`].
+/// Cryolite3D's MCP server over a [`Backend`].
 pub struct Server {
     inner: solidcraft_mcp_server::Server<Agent>,
     #[cfg(not(target_arch = "wasm32"))]
@@ -1131,7 +1131,7 @@ pub struct Server {
 
 impl Server {
     pub fn new(backend: Box<dyn Backend>) -> Self {
-        let info = Info { name: "solidcraft", title: "SolidCraft", version: env!("CARGO_PKG_VERSION"), max_line: solidcraft_engine::MAX_LINE };
+        let info = Info { name: "solidcraft", title: "Cryolite3D", version: env!("CARGO_PKG_VERSION"), max_line: solidcraft_engine::MAX_LINE };
         let agent = Agent {
             backend,
             scope: None,
@@ -1173,7 +1173,7 @@ impl Server {
         self
     }
     /// Shape tool output with `options` (default: as always; `solidcraft-cli mcp --compact` or
-    /// `SOLIDCRAFT_MCP_COMPACT=1` turn on compact output, docs/mcp.md). The app's Preferences can
+    /// `CRYOLITE3D_MCP_COMPACT=1` turn on compact output, docs/mcp.md). The app's Preferences can
     /// turn an option on too ([`Server::options`]).
     pub fn with_options(mut self, options: Options) -> Self {
         let agent = self.inner.tools();

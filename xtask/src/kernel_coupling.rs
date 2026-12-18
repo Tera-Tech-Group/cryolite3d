@@ -1,6 +1,6 @@
 //! The kernel-coupling ratchet (`cargo xtask layers`; docs/design/kernel-layer.md §3).
 //!
-//! The goal: SolidCraft still builds and runs with solidcore removed. The app talks to a kernel
+//! The goal: Cryolite3D still builds and runs with solidcore removed. The app talks to a kernel
 //! only through `crates/kernel-api`, and only the kernel side names solidcore. This check freezes
 //! the coupling of every app crate to solidcore so that a change can only lower it:
 //!

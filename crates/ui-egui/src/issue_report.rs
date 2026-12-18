@@ -23,7 +23,7 @@ const MAX_BODY: usize = 24_000;
 // context.
 const MAX_REPORT: usize = 3 * 4 * MAX_ANSWER + MAX_BODY + 1000;
 const MAX_IMAGE_PIXELS: usize = 16_000_000;
-const ISSUE_URL: &str = "https://github.com/tangency-labs/solidcraft/issues/new";
+const ISSUE_URL: &str = "https://github.com/Tera-Tech-Group/cryolite3d/issues/new";
 /// GitHub turns away a request whose link and headers together pass about 7,000 bytes: someone
 /// who isn't signed in gets "Whoops, something went wrong!" instead of the form (#20510).
 const GITHUB_REQUEST: usize = 7000;
@@ -644,9 +644,9 @@ pub fn crash_draft(report: &serde_json::Value) -> Draft {
     let what = match kind {
         Some("command_panic") => "An internal error stopped a command (the design was left unchanged)",
         Some("kernel_panic_recovered") => "The geometry kernel hit an internal error (caught; the operation failed)",
-        Some("device_lost_recovered") => "The graphics device was lost and SolidCraft made a new one (nothing closed)",
-        Some("unclean_exit") => "An earlier SolidCraft session ended without recording a clean exit",
-        _ => "SolidCraft hit an internal error",
+        Some("device_lost_recovered") => "The graphics device was lost and Cryolite3D made a new one (nothing closed)",
+        Some("unclean_exit") => "An earlier Cryolite3D session ended without recording a clean exit",
+        _ => "Cryolite3D hit an internal error",
     };
     let detection = if kind == Some("unclean_exit") {
         "\n\nDetected on a later launch; the exact exit time was not recorded. A system shutdown or forced stop can also cause an unclean exit."
@@ -689,7 +689,7 @@ pub fn crash_draft(report: &serde_json::Value) -> Draft {
         },
         s("id"),
         block(&format!(
-            "SolidCraft {} ({}, built {})\nOS: {} {}\n{}",
+            "Cryolite3D {} ({}, built {})\nOS: {} {}\n{}",
             field(app, "version"),
             field(app, "commit"),
             field(app, "built"),
@@ -1437,7 +1437,7 @@ mod tests {
         for label in [
             "Open GitHub issue form",
             "Copy report",
-            "SolidCraft cannot submit reports directly. Submit on GitHub; no token is needed in the app.",
+            "Cryolite3D cannot submit reports directly. Submit on GitHub; no token is needed in the app.",
             "If you are offline or GitHub does not open, use Copy report and keep the text to submit later.",
         ] {
             assert!(h.widget(label).is_some(), "missing submission action or explanation: {label}");
@@ -1757,7 +1757,7 @@ mod tests {
     #[test]
     fn crash_draft_marks_later_detection_without_losing_native_evidence() {
         let message =
-            "SolidCraft 0.3.2 (started 2026-10-01T10:00:00Z) crashed with ACCESS_VIOLATION (0xc0000005) in driver.dll+0x1234 between commands";
+            "Cryolite3D 0.3.2 (started 2026-10-01T10:00:00Z) crashed with ACCESS_VIOLATION (0xc0000005) in driver.dll+0x1234 between commands";
         let frame = "0xc0000005 ACCESS_VIOLATION at driver.dll+0x1234";
         let report = json!({
             "kind": "unclean_exit", "count": 2, "first_seen": "2026-10-12T16:23:41Z",
@@ -1838,7 +1838,7 @@ mod tests {
             let ticket = ticket::new_ticket(&mut app, &draft, None);
             let out = ticket::outgoing(&draft, &ticket);
             assert!(ticket.form.title.ends_with('…'));
-            assert_eq!(out.ticket["body"], format!("An earlier SolidCraft session ended without recording a clean exit{suffix}."));
+            assert_eq!(out.ticket["body"], format!("An earlier Cryolite3D session ended without recording a clean exit{suffix}."));
         }
     }
 
@@ -2990,7 +2990,7 @@ mod tests {
                     json!({"device_code":"dev-1","user_code":"WDJB-MJHT","verification_uri":format!("{}/device", tickets::api::server()),"interval":1,"expires_in":600})
                 }
                 ("POST", "/api/device/token") => json!({"access_token":"tkt_secret_token_123","token_type":"Bearer"}),
-                ("GET", "/api/apps") => json!({"apps":[{"slug":"solidcraft","name":"SolidCraft"},{"slug":"pcbcraft","name":"PCBCraft"}]}),
+                ("GET", "/api/apps") => json!({"apps":[{"slug":"solidcraft","name":"Cryolite3D"},{"slug":"pcbcraft","name":"PCBCraft"}]}),
                 ("POST", "/api/tickets") => json!({"id": 42}),
                 ("POST", "/api/drafts") => {
                     json!({"draft_id":"d1","draft_secret":"sec","upload_token":"tdu_draft_token","url":format!("{}/draft/d1#sec", tickets::api::server()),"expires_at":"x","max_bytes":524288000,"max_files":20})
@@ -3041,7 +3041,7 @@ mod tests {
         let mut session = serde_json::Map::new();
         session.insert("session_start".into(), json!("opened"));
         payload::Evidence {
-            system: "SolidCraft 1.0\nTarget: x86_64-linux\n".into(),
+            system: "Cryolite3D 1.0\nTarget: x86_64-linux\n".into(),
             system_fields: serde_json::Map::new(),
             app_version: "1.0".into(),
             os: "linux x86_64".into(),
@@ -3417,9 +3417,9 @@ mod tests {
             let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(screen), events, ..Default::default() }, |ui| show(app, ui.ctx()));
             out.textures_delta.clear();
         };
-        // Pictures for the PR, only when asked for: SOLIDCRAFT_REPORT_EVIDENCE names a folder.
+        // Pictures for the PR, only when asked for: CRYOLITE3D_REPORT_EVIDENCE names a folder.
         let picture = |app: &mut SolveApp, name: &str, size: egui::Vec2| {
-            let Ok(folder) = std::env::var("SOLIDCRAFT_REPORT_EVIDENCE") else { return };
+            let Ok(folder) = std::env::var("CRYOLITE3D_REPORT_EVIDENCE") else { return };
             let ctx = crate::fonts::test_context();
             let bounds = egui::Rect::from_min_size(egui::Pos2::ZERO, size);
             let mut textures = Default::default();
@@ -4497,7 +4497,7 @@ mod tests {
         fields.insert("renderer".into(), json!("GPU"));
         fields.insert("gpu".into(), json!("Microsoft Basic Render Driver (Dx12, Cpu)"));
         fields.insert("graphics_api".into(), json!("dx12"));
-        let mut text = "SolidCraft 0.51.0\nRenderer: GPU, Microsoft Basic Render Driver (Dx12, Cpu)\nGraphics API: dx12\n".to_string();
+        let mut text = "Cryolite3D 0.51.0\nRenderer: GPU, Microsoft Basic Render Driver (Dx12, Cpu)\nGraphics API: dx12\n".to_string();
         ticket::crashed_system(&report, &mut fields, &mut text);
         assert_eq!(fields["gpu"], json!("Intel(R) UHD Graphics 620 (Vulkan, IntegratedGpu)"));
         assert_eq!(fields["graphics_api"], json!("vulkan"));
@@ -4507,7 +4507,7 @@ mod tests {
         assert_eq!(fields["reported_from"]["gpu"], json!("Microsoft Basic Render Driver (Dx12, Cpu)"));
         assert_eq!(
             text,
-            "SolidCraft 0.51.0\n\
+            "Cryolite3D 0.51.0\n\
              Renderer: GPU, Intel(R) UHD Graphics 620 (Vulkan, IntegratedGpu), driver Intel Corporation 31.0.101.2111 (the run that crashed)\n\
              Graphics API: vulkan (the run that crashed)\n\
              Reported from: GPU, Microsoft Basic Render Driver (Dx12, Cpu), dx12\n",
@@ -4602,7 +4602,7 @@ mod tests {
         big.resize(payload::MAX_IMAGE_BYTES + 1, 0);
         ticket::attach_image(&mut app, &file("huge.png", &big));
         let _ = std::fs::remove_dir_all(&dir);
-        if let Ok(path) = std::env::var("SOLIDCRAFT_REPORT_IMAGE_EVIDENCE") {
+        if let Ok(path) = std::env::var("CRYOLITE3D_REPORT_IMAGE_EVIDENCE") {
             let ctx = crate::fonts::test_context();
             let bounds = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1100.0, 1400.0));
             let mut textures = Default::default();

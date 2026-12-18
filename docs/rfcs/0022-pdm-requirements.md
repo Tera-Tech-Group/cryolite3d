@@ -1,14 +1,14 @@
-# RFC 0022: PDM requirements, what people need from data management in and around SolidCraft
+# RFC 0022: PDM requirements, what people need from data management in and around Cryolite3D
 
 | | |
 |---|---|
 | Status | Draft, open for comment |
 | Started | 2026-12-01 |
-| Scope | **Requirements only.** What users need, not how to build it. An official PDM and integration is planned by the SolidCraft maintainers; this RFC collects the needs that will shape it. |
-| Discussion | [#24799](https://github.com/tangency-labs/solidcraft/issues/24799) |
-| Related | [RFC 0017](0017-workshop.md) (the Workshop), [RFC 0018](0018-send-to-app.md) (Send to App), [RFC 0002](0002-plugins.md) (plugins), File → Package ([#23178](https://github.com/tangency-labs/solidcraft/issues/23178)) |
+| Scope | **Requirements only.** What users need, not how to build it. An official PDM and integration is planned by the Cryolite3D maintainers; this RFC collects the needs that will shape it. |
+| Discussion | [#24799](https://github.com/Tera-Tech-Group/cryolite3d/issues/24799) |
+| Related | [RFC 0017](0017-workshop.md) (the Workshop), [RFC 0018](0018-send-to-app.md) (Send to App), [RFC 0002](0002-plugins.md) (plugins), File → Package ([#23178](https://github.com/Tera-Tech-Group/cryolite3d/issues/23178)) |
 
-One or two paragraphs: who manages design data today with SolidCraft (solo makers, small shops, teams, schools), and what breaks or hurts as projects grow.
+One or two paragraphs: who manages design data today with Cryolite3D (solo makers, small shops, teams, schools), and what breaks or hurts as projects grow.
 
 ## 1. Who this is for
 For each group, one line on how they work and what they share:
@@ -34,7 +34,7 @@ Describe each as steps a person takes, not features:
 |---|---|---|---|
 | | | | |
 
-## 4. What it must look like inside SolidCraft
+## 4. What it must look like inside Cryolite3D
 - Where status shows (Browser, title bar, file dialogs)
 - What happens when you open a file someone else has checked out
 - Linked designs and assemblies: how references stay valid across revisions

@@ -1994,7 +1994,7 @@ fn relink_names_when_the_body_count_changes() {
 }
 
 /// A session on `source`'s design with its id counter set back to `next`, as in a file another
-/// program wrote. SolidCraft itself never gives an id twice (#28014), not even after an undo, so
+/// program wrote. Cryolite3D itself never gives an id twice (#28014), not even after an undo, so
 /// this is how a test makes a row id that names another row.
 fn with_counter_at(source: &Session, next: u64) -> Session {
     let mut design = (*source.doc).clone();

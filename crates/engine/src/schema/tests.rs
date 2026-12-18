@@ -780,7 +780,7 @@ fn recorder_lines_have_the_documented_shape() {
     assert_eq!(outcome_text(Some(&Ok(json!({})))), "ok");
     assert_eq!(outcome_text(Some(&Err(crate::EngineError::Other("boom".into())))), "error: boom");
     // The recorder is on exactly when built with `param-audit` and the variable names a directory.
-    let set = std::env::var_os("SOLIDCRAFT_PARAM_AUDIT").is_some_and(|v| !v.is_empty());
+    let set = std::env::var_os("CRYOLITE3D_PARAM_AUDIT").is_some_and(|v| !v.is_empty());
     assert_eq!(super::record::enabled(), cfg!(feature = "param-audit") && set);
 }
 
@@ -1452,7 +1452,7 @@ fn step_and_component_link_schema_keys_and_replies() {
         ("component.links", json!({"links": [], "param_warnings": ["unknown parameter"]})),
         (
             "file.insert_step",
-            json!({"path": "part.step", "feature": 1, "name": "Import", "component": 1, "component_name": "Part", "occurrence": 1, "bodies": ["Box"], "created_bodies": ["Box"], "warnings": [], "system": "SolidCraft", "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000"}),
+            json!({"path": "part.step", "feature": 1, "name": "Import", "component": 1, "component_name": "Part", "occurrence": 1, "bodies": ["Box"], "created_bodies": ["Box"], "warnings": [], "system": "Cryolite3D", "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000"}),
         ),
     ];
     for (id, reply) in examples {

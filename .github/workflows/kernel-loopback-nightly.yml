@@ -1,5 +1,5 @@
 # The naming corpus on the loopback kernel, nightly (docs/design/kernel-layer.md §12 step 12, §8
-# "One comparison table"): every design built on solidcore and again with SOLIDCRAFT_KERNEL=loopback,
+# "One comparison table"): every design built on solidcore and again with CRYOLITE3D_KERNEL=loopback,
 # which takes each body through the kernel interface (record -> the kernel's own form -> record,
 # history by tag and read), compared design by design (`NAMING_CORPUS_KERNEL`,
 # apps/solidcraft-cli/tests/naming_corpus.rs). A design that is not identical fails the job, so a
@@ -19,9 +19,6 @@
 name: Kernel loopback nightly
 
 on:
-  schedule:
-    # 04:23 EST, after CI's own nightly (06:17 UTC) and SolidCore's (03:41 UTC) have started.
-    - cron: "23 9 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,4 @@
-//! SolidCraft's specimens of the kit: the elements drawn from SolidCraft's data (its menus
+//! Cryolite3D's specimens of the kit: the elements drawn from Cryolite3D's data (its menus
 //! from `context_menu`, the history strip and browser of a sample design, the continuity rows
 //! of its surface dialogs) and the boards that need a running app. The kit's own gallery,
 //! drawn from plain data, is `ui_kit::gallery`; these are checked with its `check_elements`.
@@ -176,7 +176,7 @@ fn menu_board_in_both_themes() {
         }
         let image = image.unwrap();
         assert!(image.pixels().any(|p| p.0[3] != 0));
-        if let Ok(dir) = std::env::var("SOLIDCRAFT_MENU_EVIDENCE") {
+        if let Ok(dir) = std::env::var("CRYOLITE3D_MENU_EVIDENCE") {
             std::fs::create_dir_all(&dir).unwrap();
             image.save(std::path::Path::new(&dir).join(if dark { "menus-dark.png" } else { "menus-light.png" })).unwrap();
         }
@@ -247,7 +247,7 @@ fn command_search_board_in_both_themes() {
             }
             let image = image.unwrap();
             assert!(image.pixels().any(|p| p.0[3] != 0));
-            if let Ok(dir) = std::env::var("SOLIDCRAFT_SEARCH_EVIDENCE") {
+            if let Ok(dir) = std::env::var("CRYOLITE3D_SEARCH_EVIDENCE") {
                 std::fs::create_dir_all(&dir).unwrap();
                 image.save(std::path::Path::new(&dir).join(format!("search-{state}-{}.png", if dark { "dark" } else { "light" }))).unwrap();
             }
@@ -405,7 +405,7 @@ fn confirm_radial_and_history_rows_keep_multitone_artwork() {
                 let group = if matches!(surface, "warning" | "danger" | "info") { "confirm" } else { surface };
                 dominant_accents.entry(group).or_default().insert(dominant.1);
             }
-            if let Ok(dir) = std::env::var("SOLIDCRAFT_ICON_SURFACE_EVIDENCE") {
+            if let Ok(dir) = std::env::var("CRYOLITE3D_ICON_SURFACE_EVIDENCE") {
                 let mut textures = std::collections::HashMap::new();
                 crate::ui_kit::test_textures_update(&mut textures, &output.textures_delta);
                 let capture = crate::ui_kit::test_raster(&ctx, output.shapes.clone(), output.pixels_per_point, bounds, &textures);
@@ -496,7 +496,7 @@ fn command_search_ribbon_transition_clips_content_in_both_themes() {
             } else if frame == 25 {
                 assert_eq!(field, closed);
             }
-            if let (Some(state), Ok(dir)) = (state, std::env::var("SOLIDCRAFT_SEARCH_EVIDENCE")) {
+            if let (Some(state), Ok(dir)) = (state, std::env::var("CRYOLITE3D_SEARCH_EVIDENCE")) {
                 std::fs::create_dir_all(&dir).unwrap();
                 let image = raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                 image.save(std::path::Path::new(&dir).join(format!("ribbon-{state}-{}.png", if dark { "dark" } else { "light" }))).unwrap();
@@ -508,11 +508,11 @@ fn command_search_ribbon_transition_clips_content_in_both_themes() {
 
 /// Opt-in CPU capture of the actual File view, with public temporary fixtures only.
 #[test]
-#[ignore = "set SOLIDCRAFT_FILE_EVIDENCE to an output directory and run explicitly"]
+#[ignore = "set CRYOLITE3D_FILE_EVIDENCE to an output directory and run explicitly"]
 fn file_view_application_evidence_in_both_themes_and_widths() {
     use crate::ui_kit::{test_raster as raster, test_textures_update as textures_update};
     use std::collections::HashMap;
-    let output_dir = std::path::PathBuf::from(std::env::var("SOLIDCRAFT_FILE_EVIDENCE").expect("set SOLIDCRAFT_FILE_EVIDENCE"));
+    let output_dir = std::path::PathBuf::from(std::env::var("CRYOLITE3D_FILE_EVIDENCE").expect("set CRYOLITE3D_FILE_EVIDENCE"));
     std::fs::create_dir_all(&output_dir).unwrap();
     let fixture_dir = std::env::temp_dir().join(format!("solidcraft-file-evidence-{}", std::process::id()));
     std::fs::create_dir_all(&fixture_dir).unwrap();

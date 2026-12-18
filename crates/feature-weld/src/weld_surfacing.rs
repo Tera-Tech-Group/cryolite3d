@@ -3,7 +3,7 @@
 //! the layer's edges square, run out at 45° or rounded (Q195: rounded by default), and optionally
 //! the top laid as bead rows (Q197).
 //!
-//! SolidCraft's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
+//! Cryolite3D's own, as [`crate::weld_spot`] is: every measurement and every body is a kernel call;
 //! this module adds the weld's rules and sizes. The `weld.surfacing` command and its storage come
 //! with #15131.
 //!

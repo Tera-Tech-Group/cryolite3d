@@ -3861,10 +3861,10 @@ fn trim_dialog_shows_why_ok_is_disabled() {
     #[cfg(not(target_arch = "wasm32"))]
     {
         // Review captures use the existing real viewport renderer; normal regression runs need no GPU.
-        if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() {
+        if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() {
             return;
         }
-        let Some(dir) = std::env::var_os("SOLIDCRAFT_SCENARIO_SHOTS").map(std::path::PathBuf::from) else { return };
+        let Some(dir) = std::env::var_os("CRYOLITE3D_SCENARIO_SHOTS").map(std::path::PathBuf::from) else { return };
         let dir = dir.join("viewport");
         std::fs::create_dir_all(&dir).unwrap();
         for (width, height) in [(1280, 720), (640, 480)] {
@@ -6360,7 +6360,7 @@ fn plane_through_two_picked_edges() {
 }
 
 fn axis_point_evidence(h: &mut crate::scenario::Harness, name: &str) {
-    if let Ok(dir) = std::env::var("SOLIDCRAFT_AXIS_POINT_EVIDENCE") {
+    if let Ok(dir) = std::env::var("CRYOLITE3D_AXIS_POINT_EVIDENCE") {
         // Real egui output, with the font/icon texture deltas retained for the rasteriser.
         h.ctx = egui::Context::default();
         crate::fonts::setup_bundled_fonts(&h.ctx);

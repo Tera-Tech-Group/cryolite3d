@@ -1,9 +1,9 @@
 //! Agent chat: a side panel that talks to a coding agent the user already has (Claude Code,
 //! Codex, Antigravity, OpenCode, …) over the Agent Client Protocol, and gives that agent
-//! SolidCraft's MCP server, bridged to this window, as its way to read and change the open design
+//! Cryolite3D's MCP server, bridged to this window, as its way to read and change the open design
 //! (docs/agent-chat.md, docs/design/in-app-agent-chat.md).
 //!
-//! Desktop only: the agent is a child process. Off unless turned on in Preferences. SolidCraft
+//! Desktop only: the agent is a child process. Off unless turned on in Preferences. Cryolite3D
 //! never handles the agent's credentials: an agent that needs a login says so, and the panel
 //! shows the agent's own login command for the user to run.
 //!
@@ -340,7 +340,7 @@ pub enum Item {
         answer: Option<String>,
         plan: Option<String>,
     },
-    /// A request of the agent's that SolidCraft holds for the user (files, replacing the design,
+    /// A request of the agent's that Cryolite3D holds for the user (files, replacing the design,
     /// or any change while the mode is "ask"); `tool`: what "Always allow" remembers.
     Approval {
         id: u64,
@@ -575,7 +575,7 @@ const PLAN_MODE_REFUSAL: &str =
 
 /// The user approved the agent's plan with the answer that promises they approve each change
 /// (Claude Code's "Yes, manually approve edits", the plan question's one "allow once" answer):
-/// every design change then asks first, whatever SolidCraft's permission setting, until the
+/// every design change then asks first, whatever Cryolite3D's permission setting, until the
 /// agent's mode moves on from the one that answer put it in (#19571).
 #[derive(Debug)]
 struct ManualEdits {
@@ -774,7 +774,7 @@ pub struct AgentChat {
     /// with a shared conversation informs the agent on its next turn (#16282).
     seen_design: Option<Box<(u64, String, Option<String>)>>,
     tools_available: Option<bool>,
-    /// The agent was started with SolidCraft's tools (solidcraft-cli and the control port were
+    /// The agent was started with Cryolite3D's tools (solidcraft-cli and the control port were
     /// both there): if they are still unavailable, they failed to start, not to be found.
     tools_bridged: bool,
     /// The latest completed turn's notice; older notices remain in the transcript.
@@ -1106,7 +1106,7 @@ impl AgentChat {
     pub fn state(&self) -> State {
         self.state.unwrap_or(State::Off)
     }
-    /// The agent is ready but was started without SolidCraft's tools (no `solidcraft-cli` was
+    /// The agent is ready but was started without Cryolite3D's tools (no `solidcraft-cli` was
     /// found, or no control port), so no reply can read or change the design (#12283).
     pub(crate) fn without_design(&self) -> bool {
         self.state() == State::Ready && self.tools_available == Some(false)
@@ -1265,7 +1265,7 @@ impl AgentChat {
         *answer = Some(label);
         let key = *key;
         // A plan approved with its "allow once" answer, the one that promises the user approves
-        // each change: SolidCraft asks before each from now on ([`ManualEdits`]). Another yes
+        // each change: Cryolite3D asks before each from now on ([`ManualEdits`]). Another yes
         // (auto-accept, auto mode) leaves it to the permission setting again.
         // Only the plan of the message in progress: a card left from an earlier message can't
         // approve the next plan.
@@ -1631,7 +1631,7 @@ pub(crate) enum AssistantMark {
     NeedsAuth,
     Stopped,
     Waiting(usize),
-    /// The agent runs, but without SolidCraft's tools: it can't read or change the design (#12283).
+    /// The agent runs, but without Cryolite3D's tools: it can't read or change the design (#12283).
     NoDesign,
 }
 
@@ -1694,7 +1694,7 @@ pub(crate) fn assistant_tip(app: &SolveApp, mark: AssistantMark) -> String {
     }
 }
 
-/// Set once by a program that runs the CLI itself when started with `--cli` (the SolidCraft app:
+/// Set once by a program that runs the CLI itself when started with `--cli` (the Cryolite3D app:
 /// one executable is the window and the CLI on every platform).
 #[cfg(not(target_arch = "wasm32"))]
 static RUNS_CLI: std::sync::OnceLock<()> = std::sync::OnceLock::new();
@@ -1707,7 +1707,7 @@ pub fn set_runs_cli() {
 }
 
 /// The program and its leading arguments that run the CLI for the agent chat's MCP bridge:
-/// `SOLIDCRAFT_CLI` when set, else this app's own executable with `--cli` (it is the CLI; no file
+/// `CRYOLITE3D_CLI` when set, else this app's own executable with `--cli` (it is the CLI; no file
 /// beside it to find or lose), else a `solidcraft-cli` found by [`find_cli`] (a host that is not
 /// the app, such as tests).
 #[cfg(not(target_arch = "wasm32"))]
@@ -1723,14 +1723,14 @@ pub(crate) fn bridge_cli() -> Option<(std::path::PathBuf, Vec<String>)> {
     find_cli().map(|p| (p, Vec::new()))
 }
 
-/// `SOLIDCRAFT_CLI`, when it names a file.
+/// `CRYOLITE3D_CLI`, when it names a file.
 #[cfg(not(target_arch = "wasm32"))]
 fn cli_override() -> Option<std::path::PathBuf> {
     solidcraft_engine::geom::env::var("CLI").map(std::path::PathBuf::from).filter(|p| p.is_file())
 }
 
 /// `solidcraft-cli` next to this program, else on the search path: the command an assistant
-/// outside SolidCraft is given (Help > Connect, the AI connect switch), which must outlive this
+/// outside Cryolite3D is given (Help > Connect, the AI connect switch), which must outlive this
 /// window.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn find_cli() -> Option<std::path::PathBuf> {
@@ -1745,7 +1745,7 @@ pub(crate) fn find_cli() -> Option<std::path::PathBuf> {
         .or_else(|| discover::find_in("solidcraft-cli", &discover::search_dirs()))
 }
 
-/// The agent's working folder: an empty folder of SolidCraft's own, so an agent's own file tools
+/// The agent's working folder: an empty folder of Cryolite3D's own, so an agent's own file tools
 /// (where it has them) see nothing of the user's.
 fn working_dir() -> std::path::PathBuf {
     let d = solidcraft_engine::recovery::data_dir()
@@ -3533,7 +3533,7 @@ pub fn attach_path(app: &mut SolveApp, path: &str) -> std::result::Result<String
 }
 
 /// The conversation's agent reads files with tools of its own (a coding agent), so files and
-/// folders go to it by their path. An endpoint has only SolidCraft's tools: it gets their contents.
+/// folders go to it by their path. An endpoint has only Cryolite3D's tools: it gets their contents.
 fn takes_paths(app: &SolveApp) -> bool {
     agents::current(app).is_some_and(|e| !e.kind.is_api())
 }
@@ -3717,7 +3717,7 @@ pub fn answer_permission(app: &mut SolveApp, index: usize, option: Option<&str>)
 }
 
 /// The agent asks before running something of its own. The chat's own MCP tools are checked by
-/// SolidCraft's gate, so they're allowed here (no double question, see [`acp::is_bridge_tool`]);
+/// Cryolite3D's gate, so they're allowed here (no double question, see [`acp::is_bridge_tool`]);
 /// so is a read of a file or folder the user attached by path in this conversation or (when
 /// `ai_permissions` is not locked by organization policy) explicitly configured in
 /// Preferences → Assistant → Allowed Folders (`reads`, see [`acp::read_path`]), and
@@ -3785,7 +3785,7 @@ fn on_permission_on(chat: &mut AgentChat, question: Question, preferences: &crat
         // A plan to approve is always the user's to read and answer.
         None
     } else if acp::is_bridge_tool(&title, kind.as_deref()) {
-        Some("SolidCraft's own tool")
+        Some("Cryolite3D's own tool")
     } else if attached {
         Some("attached by path")
     } else if allowed_folder {
@@ -4804,7 +4804,7 @@ pub fn poll(app: &mut SolveApp, ctx: &egui::Context) {
     }
     // AI features turned off: nothing keeps running, nothing is looked for.
     if !shown(app) {
-        // Turned back on later, AI features don't connect as if SolidCraft were starting.
+        // Turned back on later, AI features don't connect as if Cryolite3D were starting.
         app.agent_chat.connect_at_start = false;
         app.agent_chat.clear_model_probes(false);
         crate::documents::disconnect_background_chats(app, false);

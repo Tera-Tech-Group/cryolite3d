@@ -1,4 +1,4 @@
-//! STEP (ISO 10303-21) export of SolidCraft bodies: AP242 product structure, assemblies, names,
+//! STEP (ISO 10303-21) export of Cryolite3D bodies: AP242 product structure, assemblies, names,
 //! colours, layers and physical materials, written by solidcore-step
 //! ([`solidcore_step::write::product`]) from each body's record, paint and material.
 
@@ -21,16 +21,16 @@ pub type ExportBody<'a> = solidcraft_kernel_api::step_export::ExportBody<'a, Bod
 pub type ExportProduct<'a> = solidcraft_kernel_api::step_export::ExportProduct<'a, Body>;
 pub use solidcraft_kernel_api::step_export::{StepExport, StepHeader};
 
-/// The header solidcore-step writes: SolidCraft as the program and system that wrote the file.
+/// The header solidcore-step writes: Cryolite3D as the program and system that wrote the file.
 fn product_header(h: &StepHeader) -> product::Header {
     product::Header {
         file_name: h.file_name.clone(),
         time_stamp: h.time_stamp.clone(),
         author: h.author.clone(),
         organization: h.organization.clone(),
-        description: if h.description.is_empty() { "SolidCraft model".into() } else { h.description.clone() },
-        preprocessor_version: "SolidCraft".into(),
-        originating_system: "SolidCraft".into(),
+        description: if h.description.is_empty() { "Cryolite3D model".into() } else { h.description.clone() },
+        preprocessor_version: "Cryolite3D".into(),
+        originating_system: "Cryolite3D".into(),
     }
 }
 

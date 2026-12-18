@@ -1,6 +1,6 @@
 //! The flux of a field through a face of a B-rep record, by Green's theorem over the face's
 //! pcurves: a quadrature for the sign of a shell's volume or a winding number. Moved here from
-//! SolidCraft's record evaluator (`solidcraft_kernel_services::brep::eval`), as it was: its pieces and
+//! Cryolite3D's record evaluator (`solidcraft_kernel_services::brep::eval`), as it was: its pieces and
 //! pcurve points are solidcore's (`solidcore_ops::pcurve`), so it belongs to the kernel adapter.
 use solidcore_ops::eval_surface::ExactSurface;
 use solidcore_ops::pcurve::FluxPcurve;

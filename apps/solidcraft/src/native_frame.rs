@@ -157,7 +157,7 @@ fn replaced() -> MutexGuard<'static, Vec<(u64, isize)>> {
     PREVIOUS.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Let every window that draws SolidCraft's title bar hand it to Windows: the UI asks for the
+/// Let every window that draws Cryolite3D's title bar hand it to Windows: the UI asks for the
 /// procedure when a window first publishes its bar ([`hook`]), and publishes from the first
 /// frame of `ctx`. Call it once, before that frame.
 pub fn register(ctx: &egui::Context) {
@@ -1038,7 +1038,7 @@ impl GlChildSurfaceHost {
             )
         };
         let Some(hwnd) = NonZeroIsize::new(child as isize) else {
-            log::warn!("SolidCraft window: failed to create OpenGL child surface window");
+            log::warn!("Cryolite3D window: failed to create OpenGL child surface window");
             if viewport_id == egui::ViewportId::ROOT {
                 self.root_hosted.store(false, Ordering::Release);
             }

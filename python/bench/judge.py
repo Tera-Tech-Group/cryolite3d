@@ -116,7 +116,7 @@ def main() -> int:
     ap.add_argument("--results", required=True)
     ap.add_argument("--model", default="opus")
     ap.add_argument("--root", default=str(HERE / "work"))
-    ap.add_argument("--cli", default=os.environ.get("SOLIDCRAFT_CLI", str(HERE / "work/bin/solidcraft-cli")))
+    ap.add_argument("--cli", default=os.environ.get("CRYOLITE3D_CLI", str(HERE / "work/bin/solidcraft-cli")))
     ap.add_argument("--claude", default=shutil.which("claude") or "claude")
     ap.add_argument("--arms", default="", help="judge only these setups (default: all)")
     ap.add_argument("--rubric", default="v1", choices=["v1", "v2"], help="v2 scores electrical architecture, wiring and sensing apart")

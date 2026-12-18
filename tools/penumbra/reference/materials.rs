@@ -1,5 +1,5 @@
 //! Experimental physical material intent. Scalar values are in linear RGB and millimetres.
-//! Does not change the default SolidCraft renderer or implement a BSDF.
+//! Does not change the default Cryolite3D renderer or implement a BSDF.
 pub type Rgb = [f64; 3];
 pub type Vec3 = [f64; 3];
 
@@ -215,7 +215,7 @@ pub enum ExportNote {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OpenPbrExport {
     pub values: OpenPbrSubset,
-    /// A SolidCraft sidecar. These properties are *not* standard OpenPBR float inputs.
+    /// A Cryolite3D sidecar. These properties are *not* standard OpenPBR float inputs.
     pub native_brush: Option<Brush>,
     /// Write a matching length unit to the interchange metadata. OpenPBR
     /// consumers otherwise assume cm, not the scaled scene unit.

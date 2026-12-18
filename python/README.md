@@ -1,6 +1,6 @@
 # solidcraft (Python)
 
-Drive [SolidCraft](https://github.com/tangency-labs/solidcraft) from Python. Every engine command
+Drive [Cryolite3D](https://github.com/Tera-Tech-Group/cryolite3d) from Python. Every engine command
 and every MCP tool is a typed method, generated from the build, and NumPy, SciPy or pandas values
 can be passed straight in.
 
@@ -17,7 +17,7 @@ with sc.session() as d:
 ```
 
 `sc.session()` uses a running session daemon (`solidcraft-session serve`) when there is one, so
-several scripts work on one design, and otherwise starts its own headless SolidCraft. It talks to
+several scripts work on one design, and otherwise starts its own headless Cryolite3D. It talks to
 `solidcraft-cli mcp --structured`, the same MCP server agents use. Design notes: `docs/python-api.md`.
 
 ```sh
@@ -31,14 +31,14 @@ The `solidcraft` command runs `solidcraft-cli` with the same arguments and exit 
 The package is pure Python and carries no binary. The first run downloads this version's
 `solidcraft-cli` for your platform (100 to 250 MB, once) from the GitHub release, checks
 it against the release's `SHA256SUMS.txt`, and keeps it in your user cache. An installed
-SolidCraft of the same minor version or newer is used instead, with no second copy: a
+Cryolite3D of the same minor version or newer is used instead, with no second copy: a
 `solidcraft-cli` on `PATH`, or the one the app installs beside itself (a small launcher that
-runs the app as the CLI, `SolidCraft --cli`). The places it looks: `/Applications` and `~/Applications` on macOS;
+runs the app as the CLI, `Cryolite3D --cli`). The places it looks: `/Applications` and `~/Applications` on macOS;
 `/usr/bin`, `/usr/local/bin`, `/snap/bin/solidcraft.cli`, `~/.local/bin` (the AppImage's
-wrapper) and `~/.nix-profile/bin` on Linux and FreeBSD; `Program Files\SolidCraft` and
-`%LocalAppData%\Programs\SolidCraft` on Windows. `SOLIDCRAFT_CLI` overrides all of them.
+wrapper) and `~/.nix-profile/bin` on Linux and FreeBSD; `Program Files\Cryolite3D` and
+`%LocalAppData%\Programs\Cryolite3D` on Windows. `CRYOLITE3D_CLI` overrides all of them.
 Offline: `solidcraft install-cli --from <archive>` puts a
-downloaded archive in the cache; `SOLIDCRAFT_NO_DOWNLOAD=1` turns the download off.
+downloaded archive in the cache; `CRYOLITE3D_NO_DOWNLOAD=1` turns the download off.
 `solidcraft install-cli` also copies the CLI to `~/.local/bin` (it never edits `PATH`).
 
 The generated bindings come from `cargo xtask python` and are not committed.

@@ -1,4 +1,4 @@
-//! `cargo xtask drawing-corpus`: run SolidCraft's headless drawing pipeline and checkers
+//! `cargo xtask drawing-corpus`: run Cryolite3D's headless drawing pipeline and checkers
 //! (`drawing-standards`, `drawing-remeasure`, and the `drawing-sufficiency` hook) end-to-end
 //! over a manifest of public synthetic STEP parts.
 //!
@@ -508,7 +508,7 @@ pub fn sha256_file(path: &Path) -> Result<String, String> {
 
 /// Locate an already-built `solidcraft-cli` binary without triggering a build.
 pub fn find_prebuilt_cli(root: &Path) -> Option<PathBuf> {
-    if let Ok(env_path) = std::env::var("SOLIDCRAFT_CLI") {
+    if let Ok(env_path) = std::env::var("CRYOLITE3D_CLI") {
         let p = PathBuf::from(env_path);
         if p.is_file() {
             return Some(p);

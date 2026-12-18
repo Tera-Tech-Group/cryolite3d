@@ -24,7 +24,7 @@ pub const UI_SCALE_STEP: f32 = 0.1;
 pub const FIELDS: &[&str] = &["color_vision", "theme", "theme_day", "theme_night", "ui_font", "ui_scale"];
 
 /// The Appearance page's shared settings. Every field's default is the one a fresh install starts
-/// from, and the page's Restore Defaults puts them all back. SolidCraft's saved preferences hold
+/// from, and the page's Restore Defaults puts them all back. Cryolite3D's saved preferences hold
 /// these fields at the top level under the same keys.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

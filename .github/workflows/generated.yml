@@ -8,8 +8,6 @@ name: Generated files
 on:
   # Nightly, outside merge hours. A push straight to main resets every merge-queue batch, so the
   # regeneration no longer runs on each push.
-  schedule:
-    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions:

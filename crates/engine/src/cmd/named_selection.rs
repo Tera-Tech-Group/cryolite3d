@@ -312,7 +312,7 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
     let i = index_of(s, &name, cmd)?;
     let items = items_of(s, p, cmd)?;
     let count = items.len();
-    // A name SolidCraft made says what the selection holds, so it follows the update (keeping
+    // A name Cryolite3D made says what the selection holds, so it follows the update (keeping
     // its number) unless another selection already has the new name. A name the user typed
     // stays, even one in the same shape ("Selection7 – 2 faces").
     let generated = s.doc.named_selections.get(i).is_some_and(|x| x.generated);

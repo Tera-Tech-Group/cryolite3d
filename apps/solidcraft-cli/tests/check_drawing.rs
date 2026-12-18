@@ -62,7 +62,7 @@ fn without_chamfer(s: &mut Session) {
 }
 
 fn check(design: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).arg("check").arg(design).args(args).output().unwrap()
+    Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).arg("check").arg(design).args(args).output().unwrap()
 }
 
 fn report(output: &Output) -> Value {

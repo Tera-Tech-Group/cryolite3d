@@ -46,10 +46,10 @@
 //! The data has a record twin (`solidcore-record`'s `develop`), copied field by field by
 //! `solidcore-convert`; `solidcore-ops`' `develop` is the call applications make.
 //!
-//! Not upstream: SolidCraft's sheet development (`crates/feature-sheet-metal`, MIT OR Apache-2.0), moved into
+//! Not upstream: Cryolite3D's sheet development (`crates/feature-sheet-metal`, MIT OR Apache-2.0), moved into
 //! the kernel so that the application computes no geometry (docs/layers.md §1).
 //!
-//! | Rust                         | SolidCraft (`crates/feature-sheet-metal`)        |
+//! | Rust                         | Cryolite3D (`crates/feature-sheet-metal`)        |
 //! |------------------------------|--------------------------------------|
 //! | [`develop`]                  | `develop::develop`                   |
 //! | [`fold`]                     | `fold::fold`                         |

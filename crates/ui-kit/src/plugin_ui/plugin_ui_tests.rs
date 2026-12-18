@@ -29,11 +29,11 @@ fn data(path: &str) -> Option<Value> {
     }
 }
 
-/// `SOLIDCRAFT_WRITE_PLUGIN_UI=1` (what `cargo xtask plugin-ui` sets) rewrites the files.
+/// `CRYOLITE3D_WRITE_PLUGIN_UI=1` (what `cargo xtask plugin-ui` sets) rewrites the files.
 #[test]
 fn generated_plugin_ui_files_are_current() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("plugin-ui");
-    let write = std::env::var_os("SOLIDCRAFT_WRITE_PLUGIN_UI").is_some();
+    let write = std::env::var_os("CRYOLITE3D_WRITE_PLUGIN_UI").is_some();
     if write {
         std::fs::create_dir_all(&dir).unwrap();
     }

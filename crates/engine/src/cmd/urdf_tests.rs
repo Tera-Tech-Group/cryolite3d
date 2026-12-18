@@ -71,7 +71,7 @@ fn urdf_writes_decals_as_textured_visuals() {
     assert!(link_b.contains(r#"<mesh filename="t-B-Logo.dae"/>"#) && link_b.contains(r#"<mesh filename="t-B.stl"/>"#), "{xml}");
     let dae = std::fs::read_to_string(d.join("t-B-Logo.dae")).unwrap();
     assert!(dae.contains("<init_from>t-B-Logo.png</init_from>"), "{dae}");
-    // The front quad is the decal as SolidCraft shows it, in B's frame, in metres, 0.2 mm off the
+    // The front quad is the decal as Cryolite3D shows it, in B's frame, in metres, 0.2 mm off the
     // face along its normal; the back quad as far the other way.
     let positions: Vec<f64> = dae
         .split(r#"<float_array id="decal-positions-array" count="24">"#)
@@ -95,9 +95,9 @@ fn urdf_writes_decals_as_textured_visuals() {
     assert!(corners[..4].iter().all(|p| (p[2] - 10.2).abs() < 1e-9) && corners[4..].iter().all(|p| (p[2] - 9.8).abs() < 1e-9), "{corners:?}");
 }
 
-/// A photo stored on its side with an EXIF orientation is exported as SolidCraft shows it
+/// A photo stored on its side with an EXIF orientation is exported as Cryolite3D shows it
 /// (#19112): its picture is written upright, as a PNG, on a quad of the upright shape, so a reader
-/// that ignores the tag shows it as SolidCraft does.
+/// that ignores the tag shows it as Cryolite3D does.
 #[test]
 fn urdf_writes_a_turned_photo_decal_upright() {
     let mut s = two_cubes();
@@ -242,7 +242,7 @@ fn urdf_forward_kinematics_match_the_assembly() {
             let p = package(&s);
             let what = format!("{kind} (B grounded: {b_grounded})");
             assert_fk(&p.model, &s, &what);
-            // The same URDF follows SolidCraft to other values.
+            // The same URDF follows Cryolite3D to other values.
             run(&mut s, "joint.drive", json!({"joint": "J", "values": second}));
             assert_fk(&p.model, &s, &what);
             let moving = p.model.joints.iter().filter(|j| j.step != Step::Fixed).count();
@@ -1816,7 +1816,7 @@ fn file_export_urdf_takes_the_mesh_chord() {
 // Robot exports read back as any URDF reader reads them. Each design is exported with
 // `file.export` as the desktop dialog does it (motion links as `<mimic>`), the written file is
 // read with a general XML reader, and the expected values are worked out by hand, never taken
-// from SolidCraft's output. What a simulator does with the file is checked through the numbers it
+// from Cryolite3D's output. What a simulator does with the file is checked through the numbers it
 // reads: the pendulum's period from the written inertia, a free slide from the joint's axis and
 // dynamics, and where a dropped ball first touches each collision shape.
 

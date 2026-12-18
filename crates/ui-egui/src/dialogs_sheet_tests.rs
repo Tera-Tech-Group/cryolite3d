@@ -1325,7 +1325,7 @@ fn edge_reference_cards_keep_overrides_with_their_rims_and_corner_actions_in_one
         swap.right() <= chooser.left() && (swap.center().y - chooser.center().y).abs() <= 1.0,
         "direction precedes the corner type in the same row: {swap:?} {chooser:?}"
     );
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_FLANGE_PANEL_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_FLANGE_PANEL_EVIDENCE") {
         crate::test_support::capture_tool_panel(&mut h.app, path);
     }
     let other_pick = edge_sel(&h.app.session, Vec3::new(25., 0., 0.)).unwrap();
@@ -1352,7 +1352,7 @@ fn edge_reference_cards_keep_overrides_with_their_rims_and_corner_actions_in_one
     list[1].angle = "80 deg".into();
     list[1].height = "22 mm".into();
     h.frames(5);
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_FLANGE_SEGMENTS_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_FLANGE_SEGMENTS_EVIDENCE") {
         crate::test_support::capture_tool_panel(&mut h.app, path);
     }
     h.frames(2);
@@ -1375,7 +1375,7 @@ fn edge_reference_cards_keep_overrides_with_their_rims_and_corner_actions_in_one
 #[test]
 fn split_flange_keeps_its_bindings_when_the_panel_narrows() {
     fn evidence(h: &mut crate::scenario::Harness, name: &str) {
-        let Some(dir) = std::env::var_os("SOLIDCRAFT_FLANGE_RESPONSIVE_EVIDENCE") else { return };
+        let Some(dir) = std::env::var_os("CRYOLITE3D_FLANGE_RESPONSIVE_EVIDENCE") else { return };
         let dir = std::path::PathBuf::from(dir);
         std::fs::create_dir_all(&dir).unwrap();
         let screen = h.ctx.content_rect();

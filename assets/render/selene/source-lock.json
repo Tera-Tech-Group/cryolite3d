@@ -4,7 +4,7 @@
     "language": "en",
     "status": "pinned_native",
     "name": "SELENE improved showcase source lock",
-    "authorship": "Original SolidCraft source-admission metadata based on the supplied native file and public source history; the unchanged improved native source is retained.",
+    "authorship": "Original Cryolite3D source-admission metadata based on the supplied native file and public source history; the unchanged improved native source is retained.",
     "license": "MIT OR Apache-2.0",
     "provenance_id": "ORIGINAL-2026-10-CATALOG",
     "inspected_on": "2026-10-22"
@@ -43,11 +43,11 @@
       "https://github.com/SychPL/solidcraft/blob/32ec1720447e3fcc6bb6cc53a63fb5b39cfa21b9/SELENE-showcase.solidcraft",
       "https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/ATTRIBUTION.md",
       "https://github.com/SychPL/solidcraft/commit/df2e74230e6659409d65501b5d9396b55c6503d3",
-      "https://github.com/tangency-labs/solidcraft/pull/5494#issuecomment-6375788360"
+      "https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360"
     ],
     "notices": [
       {
-        "scope": "Original rover geometry and SolidCraft emblem",
+        "scope": "Original rover geometry and Cryolite3D emblem",
         "author": "0xlillith and SolidCraft contributors",
         "license": "MIT OR Apache-2.0",
         "source": "https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/ATTRIBUTION.md"
@@ -65,7 +65,7 @@
         "source": "https://github.com/SychPL/solidcraft/blob/32ec1720447e3fcc6bb6cc53a63fb5b39cfa21b9/SELENE-showcase.solidcraft",
         "note": "Explicit author permission covers redistribution and derivatives, including SELENE-functional.solidcraft.",
         "license": "MIT OR Apache-2.0",
-        "license_grant_url": "https://github.com/tangency-labs/solidcraft/pull/5494#issuecomment-6375788360",
+        "license_grant_url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360",
         "license_grant_created_at": "2026-10-23T22:13:37Z"
       }
     ],
@@ -108,7 +108,7 @@
     {
       "id": "SELENE-REF-001",
       "type": "pinned_document",
-      "url": "https://github.com/tangency-labs/solidcraft/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/skills/solidcraft-mechanisms/reference.md",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/skills/solidcraft-mechanisms/reference.md",
       "repository": "tangency-labs/solidcraft",
       "commit": "463cea0615a22be2f7d6c30512211f9eda97ff28",
       "path": "skills/solidcraft-mechanisms/reference.md",
@@ -118,7 +118,7 @@
     {
       "id": "SELENE-REF-002",
       "type": "author_comment",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1540#issuecomment-6205857321",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1540#issuecomment-6205857321",
       "repository": "tangency-labs/solidcraft",
       "author": "SychPL",
       "comment_id": 6205857321,
@@ -130,7 +130,7 @@
     {
       "id": "SELENE-REF-003",
       "type": "merged_pull_request",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1540",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1540",
       "repository": "tangency-labs/solidcraft",
       "author": "SychPL",
       "merged_at": "2026-10-16T03:58:34Z",
@@ -142,7 +142,7 @@
     {
       "id": "SELENE-REF-004",
       "type": "merged_pull_request",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1680",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1680",
       "repository": "tangency-labs/solidcraft",
       "author": "SychPL",
       "merged_at": "2026-10-16T11:26:15Z",
@@ -154,7 +154,7 @@
     {
       "id": "SELENE-REF-005",
       "type": "merged_pull_request",
-      "url": "https://github.com/tangency-labs/solidcraft/pull/1712",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1712",
       "repository": "tangency-labs/solidcraft",
       "author": "SychPL",
       "merged_at": "2026-10-16T22:09:37Z",
@@ -223,7 +223,7 @@
     {
       "id": "SELENE-REF-010",
       "type": "pinned_document",
-      "url": "https://github.com/tangency-labs/solidcraft/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/ATTRIBUTION.md",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/blob/463cea0615a22be2f7d6c30512211f9eda97ff28/ATTRIBUTION.md",
       "repository": "tangency-labs/solidcraft",
       "commit": "463cea0615a22be2f7d6c30512211f9eda97ff28",
       "path": "ATTRIBUTION.md",
@@ -266,14 +266,14 @@
       "repository": "tangency-labs/solidcraft",
       "commit": "ac1768e08b83ed33212459951f5b50aa7a57cddc",
       "path": "skills/solidcraft-mechanisms/reference.md",
-      "url": "https://github.com/tangency-labs/solidcraft/blob/ac1768e08b83ed33212459951f5b50aa7a57cddc/skills/solidcraft-mechanisms/reference.md",
+      "url": "https://github.com/Tera-Tech-Group/cryolite3d/blob/ac1768e08b83ed33212459951f5b50aa7a57cddc/skills/solidcraft-mechanisms/reference.md",
       "scope": "The exact reference supplied by the owner; command contracts and the earlier SELENE closed-loop example.",
       "evidence_level": "documentation"
     }
   ],
   "public_search": {
     "inspected_on": "2026-10-21",
-    "method": "Read-only GitHub repository, tree, release, pull-request and comment APIs. Only the SolidCraft project, its original rover repository and contributor fork were inspected.",
+    "method": "Read-only GitHub repository, tree, release, pull-request and comment APIs. Only the Cryolite3D project, its original rover repository and contributor fork were inspected.",
     "conclusion": "The improved filename and behavior are documented, but no improved native model or native ZIP attachment was found in the public locations listed below. This is a bounded search result, not proof that the file does not exist elsewhere.",
     "repositories": [
       {
@@ -474,21 +474,21 @@
     "pull_request_discussions": [
       {
         "number": 1540,
-        "url": "https://github.com/tangency-labs/solidcraft/pull/1540",
+        "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1540",
         "combined_issue_review_and_submission_records": 3,
         "review_threads": 0,
         "native_or_zip_attachments_found": 0
       },
       {
         "number": 1680,
-        "url": "https://github.com/tangency-labs/solidcraft/pull/1680",
+        "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1680",
         "combined_issue_review_and_submission_records": 1,
         "review_threads": 0,
         "native_or_zip_attachments_found": 0
       },
       {
         "number": 1712,
-        "url": "https://github.com/tangency-labs/solidcraft/pull/1712",
+        "url": "https://github.com/Tera-Tech-Group/cryolite3d/pull/1712",
         "combined_issue_review_and_submission_records": 0,
         "review_threads": 0,
         "native_or_zip_attachments_found": 0
@@ -534,7 +534,7 @@
     {
       "id": "SELENE-ADMIT-007",
       "check": "Keep runtime evidence separate.",
-      "acceptance": "A pinned source is not a replay or physics result. Runtime motion needs a recorded SolidCraft revision, command inputs, tolerances, source digest, solved poses, stop/contact reports and review. Changed source bytes invalidate dependent bindings and recordings."
+      "acceptance": "A pinned source is not a replay or physics result. Runtime motion needs a recorded Cryolite3D revision, command inputs, tolerances, source digest, solved poses, stop/contact reports and review. Changed source bytes invalidate dependent bindings and recordings."
     }
   ],
   "native_inspection": {
@@ -559,10 +559,10 @@
   },
   "authoring_runtime": {
     "status": "derivative_native_acceptance_passed",
-    "name": "Official SolidCraft CLI",
+    "name": "Official Cryolite3D CLI",
     "version": "0.18.2",
     "platform": "linux-x86_64",
-    "release_url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.18.2",
+    "release_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/tag/v0.18.2",
     "source_commit": "4927214976ff20758fde35af03bd6b2d6cf73e18",
     "archive_sha256": "9d0c922ac72204f34ad22ca7a171be78016ab002e304ace3c07d34d187d830ff",
     "cli_sha256": "e50fe78292d569c36052b24f46f1732bc4e43d1ecdac6a64092aa1cee3b97086",

@@ -1,7 +1,7 @@
 //! Bounded reader for the KiCad PCB s-expression format.
 //!
 //! Board coordinates are read as KiCad stores them (X right, Y down) and the board itself is
-//! placed in SolidCraft's Z-up frame with Y negated: a board point `(x, y)` becomes `(x, -y)`.
+//! placed in Cryolite3D's Z-up frame with Y negated: a board point `(x, y)` becomes `(x, -y)`.
 //! The board keeps the coordinates the file was drawn with; [`KicadImport::corner`] reports its
 //! lower-left outline corner so the caller can place the import with that corner at the origin
 //! (a board is usually drawn far from it).
@@ -329,7 +329,7 @@ pub struct KicadModel {
     pub at: [f64; 3],
     pub scale: [f64; 3],
     /// Model-local Euler rotation in degrees, applied about X, then Y, then Z. KiCad measures it
-    /// in the board's Y-down frame, so it turns the other way in SolidCraft's Y-up world.
+    /// in the board's Y-down frame, so it turns the other way in Cryolite3D's Y-up world.
     pub rotate: [f64; 3],
 }
 
@@ -1123,7 +1123,7 @@ fn reaches_an_outline(outlines: &[Vec<[f64; 2]>], drill: &KicadDrill) -> bool {
     solidcraft_feature_holes::ops::board_drill::hole_reaches_loops(drill.center, drill.size, drill.angle, outlines)
 }
 
-/// The matrix that maps a board point (KiCad's Y down) to SolidCraft's Y up.
+/// The matrix that maps a board point (KiCad's Y down) to Cryolite3D's Y up.
 fn board_to_world() -> Mat {
     let mut m = solidcraft_doc::IDENTITY;
     m[1][1] = -1.0;
@@ -1969,7 +1969,7 @@ fn board_solid(board: &KicadBoard, thickness: f64, plating: bool) -> Result<(Str
             color: Some(board.color),
         })
         .collect();
-    let header = solidcraft_kernel::StepHeader { file_name: "board.step".into(), organization: "SolidCraft".into(), ..Default::default() };
+    let header = solidcraft_kernel::StepHeader { file_name: "board.step".into(), organization: "Cryolite3D".into(), ..Default::default() };
     let step = solidcraft_kernel::step_export_bodies(&exports, &header)
         .map_err(|e| IoError::Invalid(format!("the board could not be written as a solid: {e}")))?;
     if step.len() > crate::MAX_STEP_BYTES {
@@ -2549,7 +2549,7 @@ fn place_model(
     }
 }
 
-/// Where a footprint's models sit in the world: the board position (KiCad's Y down to SolidCraft's
+/// Where a footprint's models sit in the world: the board position (KiCad's Y down to Cryolite3D's
 /// Y up), the footprint's rotation, and the board face the model stands on — the top, or the bottom
 /// for a back-side footprint, whose model is then turned over by [`model_local_matrix`].
 fn footprint_place(footprint: &KicadFootprint, back: bool, thickness: f64) -> Mat {
@@ -2559,7 +2559,7 @@ fn footprint_place(footprint: &KicadFootprint, back: bool, thickness: f64) -> Ma
 
 /// A model's transform in the footprint's 3D frame: a half turn about X on the back, the
 /// translation, the Euler rotation (X, then Y, then Z) and the scale. KiCad measures the rotation
-/// in the board's Y-down frame, so each angle turns the other way in SolidCraft's Y-up frame. The
+/// in the board's Y-down frame, so each angle turns the other way in Cryolite3D's Y-up frame. The
 /// offset is the model's own, so the back's half turn carries it too: a back-side model's offset
 /// points the other way in Y and Z (a positive Z offset moves it away from the board, which is
 /// down).
@@ -5034,7 +5034,7 @@ fn box_text(expr: &Expr<'_>, text_index: usize, frame: &BoxFrame, stroke: f64) -
 }
 
 /// A table (`table`): its cells' text and its lines. KiCad's documented format does not describe
-/// tables, so this is SolidCraft's reading of the files KiCad writes: each `table_cell` is a box
+/// tables, so this is Cryolite3D's reading of the files KiCad writes: each `table_cell` is a box
 /// like a text box's, `(start)`/`(end)` turned by its `(angle)`, whose text sits inside its
 /// `(margins left top right bottom)`; a cell a merged one covers has `(span 0 0)` and is skipped.
 /// A footprint's table is in the footprint's frame, as its text boxes are (`turn` is the
@@ -5105,7 +5105,7 @@ fn parse_table(expr: &Expr<'_>, turn: f64) -> (Vec<KicadText>, Vec<KicadStroke>)
 
 /// A dimension (`dimension`): its text and its lines. The text is the `gr_text` the file keeps in
 /// it, already written out and placed, and is drawn as board text. The documented format names
-/// the lines' sizes but not how they are laid out, so the lines are SolidCraft's own reading of
+/// the lines' sizes but not how they are laid out, so the lines are Cryolite3D's own reading of
 /// them, in the board frame: see [`dimension_lines`]. A dimension of a kind the format does not
 /// name (KiCad 5's, which has no `type`) brings its text only.
 /// The last value is true when the dimension is on a layer that is drawn but its lines are not

@@ -1,6 +1,6 @@
 //! Exact support extents, contact strips and the outline of a fabrication gusset.
 //!
-//! Not upstream: extracted from SolidCraft's attached gusset operation. Planar area
+//! Not upstream: extracted from Cryolite3D's attached gusset operation. Planar area
 //! uses the existing certified profile integral; curved extents retain the bounded
 //! positive-weight subdivision. The operation layer performs planar booleans.
 //!

@@ -1,7 +1,7 @@
 //! Design and part properties (#1015): the optional `metadata` object of the design and of each
 //! component.
 //!
-//! SolidCraft reads a few well-known, unprefixed text keys from it (project, part number,
+//! Cryolite3D reads a few well-known, unprefixed text keys from it (project, part number,
 //! revision, author, organization, description, licence), listed once in [`KEYS`] with where
 //! each may be set (the design, a component or both), how its value is checked and its label.
 //! It keeps every other key exactly as it was through open, edit and save. Other tools keep
@@ -15,7 +15,7 @@
 //! Reading never validates: a well-known key holding something other than text is kept as it
 //! is and reads as absent, so a file another tool wrote always opens. Writing through
 //! [`Metadata::set`] (the `document.metadata.set` and `component.metadata.set` commands) checks
-//! the key against where it is set, the value's kind and its size, so nothing SolidCraft writes
+//! the key against where it is set, the value's kind and its size, so nothing Cryolite3D writes
 //! is malformed.
 //!
 //! The map is stored as is: typed fields would refuse a design another tool had written
@@ -79,7 +79,7 @@ impl Owner {
     }
 }
 
-/// One of SolidCraft's own keys.
+/// One of Cryolite3D's own keys.
 pub struct Key {
     pub name: &'static str,
     /// Where it may be set.
@@ -91,8 +91,8 @@ pub struct Key {
     check: fn(&str, Value) -> Result<Option<Value>>,
 }
 
-/// SolidCraft's own keys, in the order the Design Properties dialog shows them; a new key is one
-/// row here. Every other unprefixed key is reserved for SolidCraft too.
+/// Cryolite3D's own keys, in the order the Design Properties dialog shows them; a new key is one
+/// row here. Every other unprefixed key is reserved for Cryolite3D too.
 pub static KEYS: &[Key] = &[
     Key { name: PROJECT, scope: Scope::Both, label: "ui.design_properties.project", check: text },
     Key { name: PART_NUMBER, scope: Scope::Both, label: "ui.design_properties.part_number", check: text },
@@ -182,7 +182,7 @@ impl<'de> Deserialize<'de> for Metadata {
     }
 }
 
-/// SolidCraft's keys that may be set in `owner`'s metadata, in [`KEYS`]' order.
+/// Cryolite3D's keys that may be set in `owner`'s metadata, in [`KEYS`]' order.
 pub fn keys(owner: Owner) -> impl Iterator<Item = &'static Key> {
     KEYS.iter().filter(move |k| k.scope.covers(owner))
 }
@@ -195,12 +195,12 @@ pub fn key_list(owner: Owner) -> String {
     keys(owner).map(|k| k.name).chain(part_only).chain(design_only).collect::<Vec<_>>().join(", ")
 }
 
-/// One of SolidCraft's keys, by name.
+/// One of Cryolite3D's keys, by name.
 pub fn key(name: &str) -> Option<&'static Key> {
     KEYS.iter().find(|k| k.name == name)
 }
 
-/// A key SolidCraft reads as a design or part property.
+/// A key Cryolite3D reads as a design or part property.
 pub fn is_well_known(name: &str) -> bool {
     key(name).is_some() || PART_ONLY.contains(&name) || DESIGN_ONLY.contains(&name) || name == PART_NUMBER_EXPRESSION
 }
@@ -213,7 +213,7 @@ pub fn is_namespaced(key: &str) -> bool {
         && key.split('.').all(|l| !l.is_empty() && l.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_'))
 }
 
-/// Text SolidCraft keeps as a property: at most [`MAX_TEXT_BYTES`], and no control characters
+/// Text Cryolite3D keeps as a property: at most [`MAX_TEXT_BYTES`], and no control characters
 /// but line breaks and tabs. `what` names it in the refusal.
 pub fn check_text(what: &str, text: &str) -> Result<()> {
     if text.len() > MAX_TEXT_BYTES {
@@ -345,7 +345,7 @@ impl Metadata {
         self.text(LICENSE)
     }
     /// The component's bill of materials type: normal when the key is missing, or holds a word
-    /// this build doesn't know (a newer SolidCraft's type reads as normal and is kept as it is).
+    /// this build doesn't know (a newer Cryolite3D's type reads as normal and is kept as it is).
     pub fn bom_type(&self) -> BomType {
         self.text(BOM_TYPE).and_then(BomType::parse).unwrap_or_default()
     }
@@ -381,7 +381,7 @@ impl Metadata {
         ALSO_EXPORT_FORMATS.iter().copied().filter(|f| asked.iter().any(|a| a == f)).collect()
     }
 
-    /// The keys SolidCraft doesn't read (other tools' data, or keys a newer SolidCraft added),
+    /// The keys Cryolite3D doesn't read (other tools' data, or keys a newer Cryolite3D added),
     /// kept as they are.
     pub fn others(&self) -> impl Iterator<Item = (&String, &Value)> {
         self.0.iter().filter(|(k, _)| !is_well_known(k))
@@ -461,7 +461,7 @@ fn check(owner: Owner, key: &str, value: Value) -> Result<Option<Value>> {
     }
     let shown: String = key.chars().take(64).collect();
     Err(invalid(format!(
-        "`{shown}` is not a {}: SolidCraft's are {}; another tool's data goes under a reverse-DNS key such as `com.example.tool`",
+        "`{shown}` is not a {}: Cryolite3D's are {}; another tool's data goes under a reverse-DNS key such as `com.example.tool`",
         owner.names().0,
         key_list(owner)
     )))
@@ -602,7 +602,7 @@ mod tests {
         }
         let kept: Metadata = serde_json::from_value(json!({"finish": 5, "material": ["x"]})).unwrap();
         assert_eq!((kept.text("finish"), kept.text("material")), (None, None), "not text: kept, read as absent");
-        assert_eq!(kept.others().count(), 0, "they are SolidCraft's keys, not another tool's data");
+        assert_eq!(kept.others().count(), 0, "they are Cryolite3D's keys, not another tool's data");
     }
 
     #[test]
@@ -620,7 +620,7 @@ mod tests {
         assert_eq!(m.bom_type(), BomType::Inseparable, "a refused value leaves the old one");
         assert!(m.set(Component, BOM_TYPE, json!("")).unwrap(), "empty text removes it");
         assert_eq!(m.bom_type(), BomType::Normal);
-        assert!(m.others().next().is_none(), "SolidCraft reads it, so it isn't another tool's key");
+        assert!(m.others().next().is_none(), "Cryolite3D reads it, so it isn't another tool's key");
         // A word a newer build wrote is kept as it is and reads as normal here.
         let newer: Metadata = serde_json::from_value(json!({"bom_type": "kit"})).unwrap();
         assert_eq!(newer.bom_type(), BomType::Normal);
@@ -649,7 +649,7 @@ mod tests {
         // Another tool's number is kept as it is and reads as no static material.
         let other: Metadata = serde_json::from_value(json!({"material": 42})).unwrap();
         assert_eq!((other.material(), other.get(MATERIAL)), (None, Some(&json!(42))));
-        assert!(other.others().next().is_none(), "SolidCraft reads it, so it isn't another tool's key");
+        assert!(other.others().next().is_none(), "Cryolite3D reads it, so it isn't another tool's key");
         assert!(keys(Design).any(|k| k.name == MATERIAL), "a design that is one part holds its own: the dialog lists it");
         assert!(Metadata::default().set(Design, MATERIAL, json!("Steel")).is_ok());
     }
@@ -676,7 +676,7 @@ mod tests {
         assert!(m.set(Component, BOM_QUANTITY, json!(2.5)).is_err(), "an expression is text");
         assert!(m.set(Component, BOM_QUANTITY, json!("")).unwrap());
         assert_eq!(m.bom_quantity(), None);
-        assert!(m.others().next().is_none(), "SolidCraft reads both");
+        assert!(m.others().next().is_none(), "Cryolite3D reads both");
         assert!(!keys(Design).any(|k| k.name == VIRTUAL || k.name == BOM_QUANTITY), "the Design Properties dialog lists neither");
     }
 
@@ -694,7 +694,7 @@ mod tests {
             assert_eq!(refusal, "`also_export` is a list of formats: stl, 3mf, step", "{bad}");
         }
         assert_eq!(m.also_export(), ["stl", "step"], "a refused value leaves the old one");
-        assert!(m.others().next().is_none() && is_well_known(ALSO_EXPORT), "SolidCraft reads it");
+        assert!(m.others().next().is_none() && is_well_known(ALSO_EXPORT), "Cryolite3D reads it");
         assert!(m.set(Design, ALSO_EXPORT, json!([])).unwrap(), "an empty list removes it");
         assert!(m.is_empty());
         assert!(Metadata::default().set(Component, ALSO_EXPORT, json!(["stl"])).is_err(), "a component has no file of its own");
@@ -723,7 +723,7 @@ mod tests {
             assert_eq!(refusal, "`cache_level` is a whole number from 1 to 9", "{bad}");
         }
         assert_eq!(m.cache_level(), Some(9), "a refused value leaves the old one");
-        assert!(m.others().next().is_none() && is_well_known(CACHE_LEVEL), "SolidCraft reads it");
+        assert!(m.others().next().is_none() && is_well_known(CACHE_LEVEL), "Cryolite3D reads it");
         assert!(!keys(Design).any(|k| k.name == CACHE_LEVEL), "not a text row of the dialog");
         assert!(m.set(Design, CACHE_LEVEL, Value::Null).unwrap(), "null removes it");
         assert!(m.is_empty() && !m.set(Design, CACHE_LEVEL, Value::Null).unwrap());
@@ -772,7 +772,7 @@ mod tests {
         for name in ["", "colour", "Author", "author ", "com.acme.tool"] {
             assert!(!is_well_known(name), "{name:?}");
         }
-        // Every key SolidCraft took on the design and on a component before the table still is.
+        // Every key Cryolite3D took on the design and on a component before the table still is.
         let rows = "project, part_number, revision, author, organization, description, material, finish, license";
         assert_eq!(
             key_list(Design),
@@ -808,14 +808,14 @@ mod tests {
         let refusal = |owner, key: &str| Metadata::default().set(owner, key, json!("x")).unwrap_err().to_string();
         assert_eq!(
             refusal(Design, "colour"),
-            "`colour` is not a design property: SolidCraft's are project, part_number, revision, author, organization, \
+            "`colour` is not a design property: Cryolite3D's are project, part_number, revision, author, organization, \
              description, material, finish, license, cache_level, also_export; another tool's data goes under a reverse-DNS key such as \
              `com.example.tool`",
             "the design's wording, with its saved model level and also-export formats"
         );
         assert_eq!(
             refusal(Component, "colour"),
-            "`colour` is not a part property: SolidCraft's are project, part_number, revision, author, organization, \
+            "`colour` is not a part property: Cryolite3D's are project, part_number, revision, author, organization, \
              description, material, finish, license, bom_type, bom_quantity, virtual; another tool's data goes under a reverse-DNS key \
              such as `com.example.tool`"
         );

@@ -287,7 +287,7 @@ fn item_json(index: u64, item: &Item) -> Value {
 }
 
 /// A question that still waits for the person: the Assistant's own (`permission`) or a request of
-/// its tools that SolidCraft holds (`approval`). Listed to be seen, never to be answered.
+/// its tools that Cryolite3D holds (`approval`). Listed to be seen, never to be answered.
 fn waiting_json(index: u64, item: &Item) -> Option<Value> {
     match item {
         Item::Approval { id, title, answer: None, .. } => Some(json!({"index": index, "kind": "approval", "id": id, "title": clip(title, 300)})),
@@ -500,12 +500,12 @@ fn plan(chat: &AgentChat) -> Result<Plan, String> {
         State::Busy if chat.pending.len() >= MAX_PENDING => Err(format!("the Assistant's queue is full ({MAX_PENDING} messages)")),
         State::Busy => Ok(Plan::Pending),
         State::Ready if !chat.pending.is_empty() => {
-            Err("the person using SolidCraft left messages waiting in this Assistant: they send or clear them first".into())
+            Err("the person using Cryolite3D left messages waiting in this Assistant: they send or clear them first".into())
         }
         State::Ready => Ok(Plan::Start),
         State::Starting | State::Off | State::Exited | State::Failed if chat.queued.is_some() => Err(waiting()),
         State::Starting => Ok(Plan::Hold),
-        State::NeedsAuth => Err("the Assistant needs the person using SolidCraft to sign in first".into()),
+        State::NeedsAuth => Err("the Assistant needs the person using Cryolite3D to sign in first".into()),
         State::Off | State::Exited | State::Failed => Ok(Plan::Connect),
     }
 }

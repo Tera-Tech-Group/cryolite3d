@@ -4,7 +4,7 @@
 //! a side of another member, and the range its section is extruded over before slanted ends are
 //! cut.
 //!
-//! Not upstream: SolidCraft's frame-member trim geometry (its document's `eval_frame.rs`), moved
+//! Not upstream: Cryolite3D's frame-member trim geometry (its document's `eval_frame.rs`), moved
 //! into the kernel so the layers above compute no geometry (docs/layers.md §1). The trim workflow
 //! that sequences these is `solidcore-ops`' (`frame_trim`).
 //!

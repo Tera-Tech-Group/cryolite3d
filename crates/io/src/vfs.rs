@@ -1171,7 +1171,7 @@ fn check_font_path(path: &str, dirs: Vec<std::path::PathBuf>) -> Result<()> {
 }
 
 /// The folders installed fonts are looked up in (#29975): the system's, the user's and the
-/// ones `SOLIDCRAFT_FONT_DIRS` names. Single files in that list are not granted.
+/// ones `CRYOLITE3D_FONT_DIRS` names. Single files in that list are not granted.
 fn installed_font_dirs() -> Vec<std::path::PathBuf> {
     solidcraft_doc::sketch::font_folders().into_iter().filter(|d| d.is_dir()).collect()
 }
@@ -1212,7 +1212,7 @@ pub(crate) fn invisible(c: char) -> bool {
     c.general_category() == GeneralCategory::Format
 }
 
-/// `path` spelled with long names, for the folders SolidCraft derives from the environment
+/// `path` spelled with long names, for the folders Cryolite3D derives from the environment
 /// itself (the temporary folder, the recovery folder). On Windows those may hold a short (8.3)
 /// name: the temporary folder is often `…\NAME~1.XYZ\AppData\Local\Temp`, with the user folder's
 /// short name, when that folder's name is long, and [`windows_refusal`] refuses short names in
@@ -1289,7 +1289,7 @@ pub fn same_file(a: &str, b: &str) -> bool {
 /// in memory, neither stored nor downloaded (#7192).
 pub const BROWSER_TEMP: &str = "/tmp";
 
-/// The temporary folder spelled with long names ([`long_names`]), for the folders SolidCraft
+/// The temporary folder spelled with long names ([`long_names`]), for the folders Cryolite3D
 /// makes in it; [`BROWSER_TEMP`] in the browser.
 pub fn temp_dir() -> std::path::PathBuf {
     if cfg!(target_arch = "wasm32") {
@@ -1882,7 +1882,7 @@ mod tests {
         Some(String::from_utf8_lossy(&out.stdout).trim().to_string()).filter(|s| s.split('\\').any(super::short_name)).map(Into::into)
     }
 
-    /// The folders SolidCraft derives from the environment are spelled with long names: on Windows
+    /// The folders Cryolite3D derives from the environment are spelled with long names: on Windows
     /// the temporary folder's path often has a short (8.3) name (the user folder's `NAME~1.XYZ`
     /// when its name is long), and the server's own folders in it were refused like an agent's
     /// short names. An agent's own short spelling of a folder it may use stays refused.
@@ -2319,7 +2319,7 @@ mod tests {
     /// named in a process of its own, so no other test sees the variable.
     #[test]
     fn an_agent_reads_a_font_from_a_font_folder() {
-        const CHILD: &str = "SOLIDCRAFT_TEST_FONT_FOLDER";
+        const CHILD: &str = "CRYOLITE3D_TEST_FONT_FOLDER";
         if let Some(folder) = std::env::var_os(CHILD) {
             let font = std::path::Path::new(&folder).join("Copy.ttf");
             super::install_checks();
@@ -2328,7 +2328,7 @@ mod tests {
                 assert!(read.is_ok(), "{font:?}: {:?}", read.err());
                 assert!(super::check(&font.to_string_lossy()).is_err());
                 // By family name, as a sketch text asks for it: a family only that folder has.
-                let named = solidcraft_doc::sketch::font_data(Some("SolidCraft Drawing Symbols"));
+                let named = solidcraft_doc::sketch::font_data(Some("Cryolite3D Drawing Symbols"));
                 let symbols = std::path::Path::new(&folder).join("Symbols.ttf");
                 assert_eq!(named.ok().and_then(|data| data.path().map(std::path::Path::to_path_buf)), Some(symbols));
             });
@@ -2340,7 +2340,7 @@ mod tests {
         std::fs::write(root.join("Symbols.ttf"), include_bytes!("../../sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf")).unwrap();
         let child = std::process::Command::new(std::env::current_exe().unwrap())
             .arg("an_agent_reads_a_font_from_a_font_folder")
-            .env("SOLIDCRAFT_FONT_DIRS", &root)
+            .env("CRYOLITE3D_FONT_DIRS", &root)
             .env(CHILD, &root)
             .output()
             .unwrap();

@@ -51,7 +51,7 @@ pub(crate) fn records_of(
     // The file's own figures for its parts, checked against the bodies (built once: the
     // design's evaluation finds them in the recent imports). A part that differs is a warning
     // about the file kept with its records, so the import's report (the History tooltip, the
-    // status line, Copy Warning Message) has it, as SolidCraft's reader reports the file.
+    // status line, Copy Warning Message) has it, as Cryolite3D's reader reports the file.
     if !ir.model.declared_measures.is_empty()
         && let Ok(imp) = solidcraft_kernel::records_import_shared(&records)
     {

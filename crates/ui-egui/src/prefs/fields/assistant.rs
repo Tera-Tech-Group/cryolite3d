@@ -22,12 +22,12 @@ macro_rules! assistant_preferences {
             agent_chat_window: Option<[f32; 4]> = None, PAGE_ASSISTANT;
             /// Saved per-agent harness configuration values (`option_id -> value`), applied when connecting.
             agent_config_values: std::collections::BTreeMap<String, std::collections::BTreeMap<String, String>> = Default::default(), PAGE_ASSISTANT;
-            /// When SolidCraft starts: connect the agent started last (`agent_last`, else the one a new
+            /// When Cryolite3D starts: connect the agent started last (`agent_last`, else the one a new
             /// conversation starts with), and open the panel (#7009). Off by default: an agent starts
             /// only when a message is sent or Connect is pressed, and the panel opens when asked for.
             agent_connect_at_start: bool = false, PAGE_ASSISTANT;
             /// Let AI agents connect: the localhost control channel (MCP) listens on
-            /// `agent_control_port`, unless `--control`/`SOLIDCRAFT_CONTROL_PORT` name one for the run.
+            /// `agent_control_port`, unless `--control`/`CRYOLITE3D_CONTROL_PORT` name one for the run.
             /// Turning it on or off, or changing the port, takes effect at once ([`crate::control_switch`]).
             /// Off until the user turns it on, so a new install listens on no port.
             agent_control: bool = false, PAGE_ASSISTANT;
@@ -62,7 +62,7 @@ macro_rules! assistant_preferences {
             ai_permissions: crate::agent_chat::agents::Mode = crate::agent_chat::agents::Mode::Edits, PAGE_ASSISTANT;
             /// The Assistant button in the application bar (the shortcut and View menu entry stay).
             ai_toolbar_button: bool = true, PAGE_ASSISTANT;
-            /// Add SolidCraft's MCP server to the AI apps installed on this computer at start-up
+            /// Add Cryolite3D's MCP server to the AI apps installed on this computer at start-up
             /// ([`crate::ai_connect`]); off takes the entries out again.
             connect_ai_apps: bool = true, PAGE_ASSISTANT;
             /// Compact output for agents connected through the MCP server (`solidcraft-cli mcp`, docs/mcp.md):

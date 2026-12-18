@@ -45,7 +45,7 @@ fn echoed(v: &Value) -> Option<ParamCheck> {
     v.get("param_check").and_then(Value::as_str).and_then(ParamCheck::parse)
 }
 
-/// A running SolidCraft app reached through its loopback control port
+/// A running Cryolite3D app reached through its loopback control port
 /// (`solidcraft --control PORT`): the shared control client ([`Connection`]), with the agent's
 /// folders on every request and the calls checked against their commands' contracts.
 pub struct Remote {
@@ -73,7 +73,7 @@ struct OptionalCapabilities {
 
 /// Whether `method` with `params` is a lightweight metadata/status read-only query that may run on
 /// the same connection without waiting behind an earlier pending request. Matches
-/// `SolidCraft::is_read_only` on the control server; design-content inspections (`document.inspect`,
+/// `Cryolite3D::is_read_only` on the control server; design-content inspections (`document.inspect`,
 /// `inspect.measure`, etc.) still wait for an earlier request on the same connection and only run
 /// concurrently when dispatched over a separate `server::side_call` connection.
 pub(crate) fn is_read_only_query(method: &str, params: &Value) -> bool {
@@ -96,7 +96,7 @@ fn note(message: &str) {
 
 impl Remote {
     /// Connect to the app at `addr`, with its control token found the usual way
-    /// (`SOLIDCRAFT_CONTROL_TOKEN`, else the app's token file for that port).
+    /// (`CRYOLITE3D_CONTROL_TOKEN`, else the app's token file for that port).
     pub fn connect(addr: &str) -> std::io::Result<Self> {
         Self::connect_with_token(addr, None)
     }
@@ -471,11 +471,11 @@ impl Backend for Remote {
     }
     fn describe(&self) -> String {
         if self.conn.is_connected() {
-            format!("connected to the SolidCraft app at {} (the user watches the viewport)", self.conn.addr())
+            format!("connected to the Cryolite3D app at {} (the user watches the viewport)", self.conn.addr())
         } else {
-            // Still "connected to the SolidCraft app": the skills tell bridged from headless by it.
+            // Still "connected to the Cryolite3D app": the skills tell bridged from headless by it.
             format!(
-                "connected to the SolidCraft app at {} once it runs (the user watches the viewport). It was not running \
+                "connected to the Cryolite3D app at {} once it runs (the user watches the viewport). It was not running \
                  when this server started; until it is (`solidcraft --control {}`), tool calls say so",
                 self.conn.addr(),
                 self.conn.port()
@@ -530,7 +530,7 @@ fn parse_subscription_event(msg: &Value) -> Option<ChangeEvent> {
 /// holding the current seats when the app reports them (#32652).
 fn format_too_many_connections(addr: &str, reply: &Value) -> String {
     let base = format!(
-        "the SolidCraft app at {addr} {}: it is serving as many connections as it takes (each \
+        "the Cryolite3D app at {addr} {}: it is serving as many connections as it takes (each \
          MCP server, CLI run or script connected to it holds one)",
         super::REFUSED_UNRUN
     );
@@ -675,8 +675,8 @@ impl Auto {
         if self.had_work || self.headless.as_ref().is_some_and(Self::headless_has_work) {
             "This session stays headless to keep the work started here. The user cannot see it in the app"
         } else {
-            "The user cannot see this headless session in the app. No SolidCraft control channel was found. \
-             To connect, ask the user to open SolidCraft if needed and enable Preferences > Assistant > Agents through MCP > Let AI agents connect. \
+            "The user cannot see this headless session in the app. No Cryolite3D control channel was found. \
+             To connect, ask the user to open Cryolite3D if needed and enable Preferences > Assistant > Agents through MCP > Let AI agents connect. \
              The next call can connect while no work has started here"
         }
     }
@@ -721,7 +721,7 @@ impl Auto {
             return;
         }
         if let Some(port) = (self.discover)() {
-            solidcraft_engine::note!("solidcraft mcp: the SolidCraft app is running now; bridged to 127.0.0.1:{port}");
+            solidcraft_engine::note!("solidcraft mcp: the Cryolite3D app is running now; bridged to 127.0.0.1:{port}");
             if self.render_gpu {
                 solidcraft_engine::note!("solidcraft mcp: --render-gpu is ignored while bridged to the running app");
             }
@@ -745,7 +745,7 @@ impl Auto {
         let Some(old) = self.remote.as_ref().map(Remote::port) else { return false };
         match (self.discover)() {
             Some(port) if port != old => {
-                solidcraft_engine::note!("solidcraft mcp: the SolidCraft app moved from port {old} to {port}; bridged there");
+                solidcraft_engine::note!("solidcraft mcp: the Cryolite3D app moved from port {old} to {port}; bridged there");
                 self.bridge(port);
                 true
             }

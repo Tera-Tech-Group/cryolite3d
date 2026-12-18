@@ -1,4 +1,4 @@
-//! True retained-triangle optics on a concave SolidCraft extrusion.
+//! True retained-triangle optics on a concave Cryolite3D extrusion.
 use serde_json::{Value, json};
 use solidcraft_engine::Session;
 use solidcraft_gpu::wavefront;

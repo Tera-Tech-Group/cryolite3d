@@ -619,7 +619,7 @@ mod tests {
         let mut b = Buf::new();
         json(&mut b, f, frames, |at, _| {
             (at >= 0x1_0000_0000).then_some(Module {
-                path: b"/Applications/SolidCraft.app/Contents/MacOS/solidcraft",
+                path: b"/Applications/Cryolite3D.app/Contents/MacOS/solidcraft",
                 base: 0x1_0000_0000,
                 symbol: Some((b"_ZN4main17h0123456789abcdefE", 0x1_0000_1200)),
             })
@@ -635,7 +635,7 @@ mod tests {
         assert_eq!(v["name"], "segmentation fault");
         assert_eq!(v["detail"], "read of 0x0000000000000010 (SEGV_MAPERR)");
         assert_eq!(v["address"], "0x0000000100001234");
-        assert_eq!(v["module"], "/Applications/SolidCraft.app/Contents/MacOS/solidcraft");
+        assert_eq!(v["module"], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft");
         assert_eq!(v["offset"], "0x1234");
         assert_eq!(v["thread"], 4242);
         assert_eq!(v["thread_name"], "main");
@@ -758,14 +758,14 @@ mod tests {
     }
 
     /// The child half: install crash reporting and the handler, then crash the way
-    /// `SOLIDCRAFT_NATIVE_CRASH_FAULT` says.
+    /// `CRYOLITE3D_NATIVE_CRASH_FAULT` says.
     #[test]
     fn child() {
-        let Some(dir) = std::env::var_os("SOLIDCRAFT_NATIVE_CRASH_CHILD") else { return };
+        let Some(dir) = std::env::var_os("CRYOLITE3D_NATIVE_CRASH_CHILD") else { return };
         let build = solidcraft_engine::crash::Build { version: "9.9.9", commit: "abc1234", built: "2026-10-25" };
         let fresh = solidcraft_engine::crash::install(PathBuf::from(dir), build);
         println!("FRESH {}", serde_json::to_string(&fresh).unwrap_or_default());
-        let Some(fault) = std::env::var_os("SOLIDCRAFT_NATIVE_CRASH_FAULT") else {
+        let Some(fault) = std::env::var_os("CRYOLITE3D_NATIVE_CRASH_FAULT") else {
             solidcraft_engine::crash::end_session();
             return;
         };
@@ -800,9 +800,9 @@ mod tests {
 
     fn run(dir: &Path, fault: Option<&str>) -> std::process::Output {
         let mut c = std::process::Command::new(std::env::current_exe().unwrap());
-        c.args(["--exact", "native_crash_macos::tests::child", "--test-threads=1", "--nocapture"]).env("SOLIDCRAFT_NATIVE_CRASH_CHILD", dir);
+        c.args(["--exact", "native_crash_macos::tests::child", "--test-threads=1", "--nocapture"]).env("CRYOLITE3D_NATIVE_CRASH_CHILD", dir);
         if let Some(f) = fault {
-            c.env("SOLIDCRAFT_NATIVE_CRASH_FAULT", f);
+            c.env("CRYOLITE3D_NATIVE_CRASH_FAULT", f);
         }
         c.output().unwrap()
     }

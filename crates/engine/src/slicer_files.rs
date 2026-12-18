@@ -15,7 +15,7 @@ const MAX_TEMP_NAMES: u32 = 32;
 /// Most version numbers tried when other sends took them first.
 const MAX_VERSION_TRIES: u32 = 64;
 
-/// The per-user folder: `%LOCALAPPDATA%\SolidCraft\slicer`, `~/Library/Caches/SolidCraft/slicer`
+/// The per-user folder: `%LOCALAPPDATA%\Cryolite3D\slicer`, `~/Library/Caches/Cryolite3D/slicer`
 /// or `$XDG_CACHE_HOME/solidcraft/slicer` (`~/.cache/solidcraft/slicer`).
 pub fn dir() -> Option<PathBuf> {
     // Tests never touch the user's real folder.

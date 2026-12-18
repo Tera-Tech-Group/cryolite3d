@@ -1,4 +1,4 @@
-# The apt repository at https://apt.solidcraft.io, so Debian and Ubuntu users update SolidCraft
+# The apt repository at https://apt.solidcraft.io, so Debian and Ubuntu users update Cryolite3D
 # with `sudo apt update && sudo apt upgrade` (docs/downloads.md, "apt repository").
 #
 #   stable   full releases

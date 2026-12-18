@@ -1,6 +1,6 @@
 //! Manual timestamp measurement: model-only AO versus the virtual-ground receiver.
-//! Run explicitly with --ignored, WGPU_BACKEND and SOLIDCRAFT_GPU=hardware|software.
-//! SOLIDCRAFT_BENCH_OUTPUT_DIR is the folder for JSON evidence. Not a CI speed threshold.
+//! Run explicitly with --ignored, WGPU_BACKEND and CRYOLITE3D_GPU=hardware|software.
+//! CRYOLITE3D_BENCH_OUTPUT_DIR is the folder for JSON evidence. Not a CI speed threshold.
 #![cfg(not(target_arch = "wasm32"))]
 use serde_json::json;
 use solidcraft_engine::geom::Aabb3;
@@ -174,7 +174,7 @@ fn ao_comparison(ground: u32) -> Result<(), Box<dyn std::error::Error>> {
         _ => "ao-baseline",
     };
     let output =
-        std::env::var_os("SOLIDCRAFT_BENCH_OUTPUT_DIR").map(std::path::PathBuf::from).ok_or("set SOLIDCRAFT_BENCH_OUTPUT_DIR to an output folder")?;
+        std::env::var_os("CRYOLITE3D_BENCH_OUTPUT_DIR").map(std::path::PathBuf::from).ok_or("set CRYOLITE3D_BENCH_OUTPUT_DIR to an output folder")?;
     std::fs::create_dir_all(&output)?;
     std::fs::write(output.join(format!("{label}-comparison.json")), serde_json::to_vec_pretty(&result)?)?;
     println!("{label} comparison completed: {} {:?}", info.name, info.backend);

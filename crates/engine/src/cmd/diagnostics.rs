@@ -34,7 +34,7 @@ pub static COMMANDS: &[CommandSpec] = &[
              the design goes when the person left the report dialog's model box ticked (their saved choice; design omitted \
              follows it, design: false leaves it out); otherwise asking for it, or for crash, shows the report dialog for the \
              person to tick them. Returns {report, status, message?, url?, ticket?, \
-             dropped?}; follow it with diagnostics.report_issue_status. Needs the SolidCraft app (not headless)",
+             dropped?}; follow it with diagnostics.report_issue_status. Needs the Cryolite3D app (not headless)",
         ),
     CommandSpec::new("diagnostics.report_issue_status", "Report Status", crate::checked!("diagnostics.report_issue_status", report_issue_status))
         .icon("bug_report")
@@ -88,7 +88,7 @@ pub static COMMANDS: &[CommandSpec] = &[
              self_ms, share}], rows: [{category, name, count, total_ms, self_ms, max_ms}], rows_total, trace?}, the rows the most \
              self time first. Categories: solidcore (the kernel's calls), kernel, feature (one per feature \
              computed, by its type), doc, command, import (STEP/IGES stages), io. Self time is a span's time less the spans \
-             inside it; total counts its outermost run only. Recording also starts with SOLIDCRAFT_PROFILE=1, the CLI's \
+             inside it; total counts its outermost run only. Recording also starts with CRYOLITE3D_PROFILE=1, the CLI's \
              --profile and the app's preference; off, it costs nothing measurable. Read-only",
         ),
     CommandSpec::new("diagnostics.validation", "Validation", crate::checked!("diagnostics.validation", validation))
@@ -116,7 +116,7 @@ pub static COMMANDS: &[CommandSpec] = &[
             "mode: panic | kernel | worker | worker_raw | abort. Checks that crash reports work: panic = an internal error in this \
              command (caught; the design is unchanged), kernel = one inside the geometry kernel (caught), worker / worker_raw = \
              one on a Rayon worker, caught inside / outside the kernel's guard, abort = the app ends at once (reported at the \
-             next start). Only when the SOLIDCRAFT_CRASH_TEST environment variable is set",
+             next start). Only when the CRYOLITE3D_CRASH_TEST environment variable is set",
         ),
 ];
 
@@ -155,11 +155,11 @@ fn clear(_: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn crash_test_enabled(_: &Session) -> std::result::Result<(), String> {
-    if solidcraft_geom::env::var_os("CRASH_TEST").is_some() { Ok(()) } else { Err("set SOLIDCRAFT_CRASH_TEST to use the crash test".into()) }
+    if solidcraft_geom::env::var_os("CRASH_TEST").is_some() { Ok(()) } else { Err("set CRYOLITE3D_CRASH_TEST to use the crash test".into()) }
 }
 
 /// `diagnostics.crash_test`: the one deliberate panic. It proves the crash reports work, and runs
-/// only when asked for with SOLIDCRAFT_CRASH_TEST. `mode` picks where the internal error happens
+/// only when asked for with CRYOLITE3D_CRASH_TEST. `mode` picks where the internal error happens
 /// ([`CrashTestMode`](crate::schema::diagnostics::CrashTestMode)); every mode but `abort` ends
 /// in a caught error.
 #[allow(clippy::panic)]
@@ -282,7 +282,7 @@ fn report_issue(s: &mut Session, p: &Value) -> Result<Value> {
     if !crate::report_issue::host_attached() {
         return Err(bad(
             cmd,
-            "not supported yet: reports are filed from the SolidCraft app; connect to it (solidcraft-cli mcp --connect) instead of a headless session",
+            "not supported yet: reports are filed from the Cryolite3D app; connect to it (solidcraft-cli mcp --connect) instead of a headless session",
         ));
     }
     let id = crate::report_issue::submit(s.uid, p.clone());
@@ -291,7 +291,7 @@ fn report_issue(s: &mut Session, p: &Value) -> Result<Value> {
         ReportIssueReply {
             report: id,
             status: "pending".into(),
-            message: Some("SolidCraft is gathering the report; call diagnostics.report_issue_status for where it is.".into()),
+            message: Some("Cryolite3D is gathering the report; call diagnostics.report_issue_status for where it is.".into()),
             url: None,
             ticket: None,
             dropped: Vec::new(),

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage a SolidCraft Linux tarball as a single-file Flatpak bundle:
+# Repackage a Cryolite3D Linux tarball as a single-file Flatpak bundle:
 #
 #   $DIST/solidcraft-<version>-linux-<arch>.flatpak
 #
@@ -12,7 +12,7 @@
 # installed per-user from Flathub. Unless --no-test, the bundle is installed per-user, the CLI
 # is checked, and the desktop creates/measures a box on headless X11 and Wayland. The desktop
 # check also needs python3, dbus-x11, xvfb, xauth and weston; no screenshots are produced.
-# Manifest: packaging/linux/flatpak/io.tangencylabs.solidcraft.bundle.yml.
+# Manifest: packaging/linux/flatpak/studio.norite.cryolite3d.bundle.yml.
 # Adapted from PhotoCraft's (storytold/photocraft, Apache-2.0; see ATTRIBUTION.md).
 set -euo pipefail
 # shellcheck source=../env.sh
@@ -44,7 +44,7 @@ for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> SolidCraft $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> Cryolite3D $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"

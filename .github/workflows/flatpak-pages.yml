@@ -11,8 +11,6 @@ on:
         type: string
   # A release's own Pages request is cancelled when a later one queues behind it, and that later one
   # can fail (#5287): until a Pages run succeeds, the feed keeps the previous release. Check hourly.
-  schedule:
-    - cron: '41 * * * *'
 
 permissions:
   contents: read

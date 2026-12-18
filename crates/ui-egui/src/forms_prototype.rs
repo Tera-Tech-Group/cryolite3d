@@ -1,4 +1,4 @@
-//! Opt-in local Forms editing experiment, inside SolidCraft's normal viewport shell.
+//! Opt-in local Forms editing experiment, inside Cryolite3D's normal viewport shell.
 use crate::gpu::{Frame, GpuScene, SceneSlot};
 use crate::{SolveApp, viewport::Proj};
 use egui::{Pos2, Sense, Stroke};

@@ -18,8 +18,8 @@ fn cube_written(codec: cadmpeg_registry::Format, target: &str) -> Vec<u8> {
     out
 }
 
-/// A 10 × 20 × 30 mm box called "Block" as SolidCraft's own IGES export writes it: its global
-/// section names the file `box.igs` (field 4) and the program `SolidCraft` (field 5).
+/// A 10 × 20 × 30 mm box called "Block" as Cryolite3D's own IGES export writes it: its global
+/// section names the file `box.igs` (field 4) and the program `Cryolite3D` (field 5).
 fn box_iges() -> Vec<u8> {
     use solidcraft_kernel::api::Vec3;
     let block = solidcraft_kernel::box_solid(Vec3::ZERO, Vec3::new(10.0, 20.0, 30.0)).unwrap();
@@ -153,7 +153,7 @@ fn an_iges_box_reads_as_one_solid() {
     let bytes = box_iges();
     let imported = import(&bytes, Format::Iges, &ImportOptions::new("box.igs")).unwrap();
     assert_one_box(&imported, 6000.0, "box.igs");
-    assert_eq!(imported.records.system, "SolidCraft");
+    assert_eq!(imported.records.system, "Cryolite3D");
     // A caller's own reading of the global section names the writer.
     let options = ImportOptions { iges_system: |_| "named by the caller".into(), ..ImportOptions::new("box.iges") };
     assert_eq!(import(&bytes, Format::Iges, &options).unwrap().records.system, "named by the caller");
@@ -168,7 +168,7 @@ fn an_iges_file_name_that_is_not_utf8_keeps_the_program() {
     bytes[start..start + 7].copy_from_slice(&[0xa5, 0x44, 0xb6, 0x62, b'.', b'i', b'g']);
     let imported = import(&bytes, Format::Iges, &ImportOptions::new("box.igs")).unwrap();
     assert_one_box(&imported, 6000.0, "box.igs");
-    assert_eq!(imported.records.system, "SolidCraft");
+    assert_eq!(imported.records.system, "Cryolite3D");
 }
 
 /// An OpenUSD layer's cube: one solid of 1000 mm³, up the way the layer says.
@@ -240,8 +240,8 @@ fn a_body_not_read_is_refused_with_why() {
 }
 
 // The reading of a decoded model into records, moved here from `crates/io` with the reader: the
-// records compared with the STEP route (cadmpeg's STEP writer, then SolidCraft's STEP reader) and
-// with SolidCraft's own STEP reader, assemblies, colours, hidden layers, parts given as triangles,
+// records compared with the STEP route (cadmpeg's STEP writer, then Cryolite3D's STEP reader) and
+// with Cryolite3D's own STEP reader, assemblies, colours, hidden layers, parts given as triangles,
 // and the check of the figures a file states. STEP files are decoded by cadmpeg's STEP codec, as
 // `staged::step_records` reads them.
 
@@ -258,7 +258,7 @@ const KNOB_FCSTD: &[u8] = include_bytes!("../../io/src/native_cad/fixtures/knob.
 const PLATE_FCSTD: &[u8] = include_bytes!("../../io/src/native_cad/fixtures/plate.FCStd");
 
 /// The route a FreeCAD or Rhino file takes by default (the STEP route), on the neutral model, to
-/// compare with the records: cadmpeg's STEP writer (AP214), then SolidCraft's STEP reader. Returns the
+/// compare with the records: cadmpeg's STEP writer (AP214), then Cryolite3D's STEP reader. Returns the
 /// import, or why there is none, and the writer's losses.
 fn by_step_text(ir: &cadmpeg_ir::document::CadIr) -> (Result<solidcraft_kernel::StepImport, String>, Vec<String>) {
     use cadmpeg_ir::codec::write::{EncodeInput, target::TargetRequest};
@@ -377,7 +377,7 @@ fn records_build_the_bodies_the_step_route_built() {
     assert!(differ.is_empty(), "parts whose bodies differ between the two routes: {differ:?}");
 }
 
-/// An assembly read through cadmpeg's STEP decoder has the product tree SolidCraft's own STEP
+/// An assembly read through cadmpeg's STEP decoder has the product tree Cryolite3D's own STEP
 /// reader gives it: the same products nested the same way, each placed in its parent, with its
 /// bodies, and each body under its products' names and its occurrence's. A part used twice is
 /// two bodies, one at each placement.
@@ -599,7 +599,7 @@ fn coloured_washer() -> String {
     format!("{}{styles}{}", &text[..at], &text[at..])
 }
 
-/// A STEP file's colours read through cadmpeg come in as SolidCraft's reader brings them in: the
+/// A STEP file's colours read through cadmpeg come in as Cryolite3D's reader brings them in: the
 /// body's colour and its name, and each face's own colour, opacity and name, a pre-defined
 /// colour's name being its own.
 #[test]
@@ -774,7 +774,7 @@ fn triangles_on_a_hidden_layer_come_in_hidden() {
     }
 }
 
-/// Names come in trimmed, as SolidCraft's STEP reader trims them: a product written with a
+/// Names come in trimmed, as Cryolite3D's STEP reader trims them: a product written with a
 /// trailing space ("Guma NR 60ShA černá ", as a real assembly writes one) is the same product to
 /// both readers.
 #[test]

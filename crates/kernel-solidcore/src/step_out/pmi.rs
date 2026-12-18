@@ -1,7 +1,7 @@
 //! AP242 semantic PMI (datum features, datums, geometric tolerances and dimensions) written after a
 //! flat export's DATA section, on the `ADVANCED_FACE`s and `EDGE_CURVE`s the export wrote.
 //!
-//! This is the entity writing only. Which SolidCraft annotation becomes which record is decided
+//! This is the entity writing only. Which Cryolite3D annotation becomes which record is decided
 //! above the kernel (`solidcraft-io`'s `step_pmi`); here every record is written as given or the
 //! whole export is refused, so a file never carries half an annotation.
 //!

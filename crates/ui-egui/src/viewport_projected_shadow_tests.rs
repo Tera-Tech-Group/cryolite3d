@@ -36,7 +36,7 @@ fn projected_ground_shadow_preserves_gaps_and_display_opacity() {
         let Some(ellipse) = render("ellipse") else { return };
         let projected = render("projected").unwrap();
         let disabled = render("off").unwrap();
-        if !tess && let Ok(dir) = std::env::var("SOLIDCRAFT_GROUND_SHADOW_EVIDENCE") {
+        if !tess && let Ok(dir) = std::env::var("CRYOLITE3D_GROUND_SHADOW_EVIDENCE") {
             std::fs::create_dir_all(&dir).unwrap();
             for (name, pixels) in [("ellipse", &ellipse), ("projected", &projected), ("off", &disabled)] {
                 image::save_buffer(std::path::Path::new(&dir).join(format!("{name}.png")), pixels, 256, 256, image::ColorType::Rgba8).unwrap();

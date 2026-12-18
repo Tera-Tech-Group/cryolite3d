@@ -1,4 +1,4 @@
-# SolidCraft development environment (pixi, https://pixi.sh).
+# Cryolite3D development environment (pixi, https://pixi.sh).
 #
 #   pixi install            # every tool the local loop needs
 #   pixi run setup          # once: the pinned Rust toolchain, rustfmt, clippy, wasm32

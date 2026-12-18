@@ -118,7 +118,7 @@ pub struct Lock {
     /// The computer's name.
     pub host: String,
     pub user: String,
-    /// The SolidCraft version that wrote it.
+    /// The Cryolite3D version that wrote it.
     pub app: String,
     pub pid: u32,
     /// When the design was opened, and when the lock was last written (Unix seconds).
@@ -129,7 +129,7 @@ pub struct Lock {
     /// the system does not tell: then the pid alone is judged, as before.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub process_started: Option<u64>,
-    /// The name of the program that wrote the lock (`solidcraft.exe`), for the same purpose.
+    /// The name of the program that wrote the lock (`cryolite3d.exe`), for the same purpose.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub process_exe: Option<String>,
 }

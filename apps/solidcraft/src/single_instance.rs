@@ -1,4 +1,4 @@
-//! Opening a design while SolidCraft already runs (#18055): the second launch hands the file to the
+//! Opening a design while Cryolite3D already runs (#18055): the second launch hands the file to the
 //! first and ends, and the first opens it as File > Open does.
 //!
 //! The channel is local to the user: a Unix domain socket in the settings folder (Linux, macOS) or a
@@ -23,7 +23,7 @@
 //! instance from before the request refuses it, and this launch starts normally.
 //!
 //! A launch that gets no answer within [`ANSWER_WITHIN`] (a stale socket, a window that hangs) starts
-//! normally, so the channel can never keep SolidCraft from opening. `--new-instance` skips the hand-off.
+//! normally, so the channel can never keep Cryolite3D from opening. `--new-instance` skips the hand-off.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
@@ -86,7 +86,7 @@ pub struct Endpoint {
 
 impl Endpoint {
     /// The endpoint of the instance that uses `settings`: two instances with different settings
-    /// folders (`SOLIDCRAFT_SETTINGS_DIR`) are separate apps. `None` where a socket path would be
+    /// folders (`CRYOLITE3D_SETTINGS_DIR`) are separate apps. `None` where a socket path would be
     /// too long for the system.
     pub fn in_settings(settings: &Path) -> Option<Self> {
         let socket = settings.join("open.sock");
@@ -110,7 +110,7 @@ impl Endpoint {
             // The pipe's name is flat: one per settings folder.
             let mut hasher = std::collections::hash_map::DefaultHasher::new();
             self.socket.hash(&mut hasher);
-            format!("solidcraft-open-{:016x}", hasher.finish()).to_ns_name::<GenericNamespaced>()
+            format!("cryolite3d-open-{:016x}", hasher.finish()).to_ns_name::<GenericNamespaced>()
         }
     }
 }
@@ -760,7 +760,7 @@ mod tests {
             Ok(Handed::Links(vec!["solidcraft://workshop/plugin/maker/gears".into()]))
         );
         assert_eq!(parse_request(r#"{"token":"t","links":["a"],"files":["/a.sc"]}"#, "t"), Err("files and links together"));
-        assert_eq!(valid_links(&[link.clone(), "https://workshop.solidcraft.io/model/a/b".into()]), vec![link]);
+        assert_eq!(valid_links(&[link.clone(), "https://norite.studio/model/a/b".into()]), vec![link]);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

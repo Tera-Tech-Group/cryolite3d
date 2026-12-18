@@ -399,7 +399,7 @@ fn merge_faces_keeping_edges_keeps_named_edges_and_exceeds_max_points() {
     assert_eq!(counts(&merged).unwrap(), [350 * 6, 350 * 12, 350 * 8]);
 }
 
-/// Parity: SolidCraft's merges are solidcore-ops' `merge_faces_with` under the capi's contract
+/// Parity: Cryolite3D's merges are solidcore-ops' `merge_faces_with` under the capi's contract
 /// (closed, tolerances grown), bit for bit. Each case runs through this crate's entry point and
 /// straight through ops on a copy of the same body: the results' native bytes are the same, and
 /// so is a pick that misses or a refused index.

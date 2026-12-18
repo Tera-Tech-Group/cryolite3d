@@ -825,7 +825,7 @@ fn a_threads_trims_come_back_unchanged_from_each_later_hole() {
 /// back from the arrays the same once it has been read. The reader works the cone back out of its
 /// written NURBS form and keeps it on that form, so the form is written again as it was; made
 /// anew, its net walked by a few ulps on every round trip (35 to 50 of its numbers changed each
-/// time), and SolidCraft, which reads the body back after every feature, met a new cone each time.
+/// time), and Cryolite3D, which reads the body back after every feature, met a new cone each time.
 /// The record after the first import is a fixed point, and the frustum keeps its volume,
 /// `pi h / 3 (R^2 + R r + r^2)`.
 #[test]

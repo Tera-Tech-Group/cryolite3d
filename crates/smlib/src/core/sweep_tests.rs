@@ -686,7 +686,7 @@ fn hostile_arguments_are_refused() {
     assert_eq!(face_section(&b, [0.5; 3], 0.01, [0.5; 3], [0.0; 3], 1e-6).err(), Some(Error::Argument), "no plane normal");
 }
 
-/// Parity: SolidCraft's sweep along a path none of its own exact sweeps takes (a closed path, a
+/// Parity: Cryolite3D's sweep along a path none of its own exact sweeps takes (a closed path, a
 /// corner, a curve) is solidcore-ops', bit for bit: the body's native bytes and the three
 /// placements, or a refusal from both. Turning with a closed loop of lines and arcs that is
 /// solidcore-ops' exact sweep round it, `sweep_round_closed_path` (tangency-labs/solidcraft#11224);

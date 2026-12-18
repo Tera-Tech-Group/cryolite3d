@@ -46,7 +46,7 @@ pub fn is_neutral(name: &str) -> bool {
     crate::layers::NEUTRAL_CRATES.contains(&name) || KEPT.contains(&name)
 }
 
-/// SolidCraft crates on solidcore's side of the seam: its adapter and the crates that only wrap
+/// Cryolite3D crates on solidcore's side of the seam: its adapter and the crates that only wrap
 /// solidcore (§1, "End state: the crates"). The router reaches them behind its solidcore build.
 pub const ADAPTERS: &[&str] = &["solidcraft-kernel-solidcore", "solidcraft-smlib", "solidcraft-kernel-services"];
 

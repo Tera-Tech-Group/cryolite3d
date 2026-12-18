@@ -121,7 +121,7 @@ Inherently drawn things (horizontal timeline strip, motion plot, material sphere
 #### Viewport controls and dimensions (proposal for D8 review)
 
 The [viewport inventory](viewport-controls.json) records the existing paths for
-[85 interactions](https://github.com/tangency-labs/solidcraft/issues/33761).
+[85 interactions](https://github.com/Tera-Tech-Group/cryolite3d/issues/33761).
 Run `cargo xtask viewport-controls` to check the case numbers and command IDs
 against the current registry. The report groups cases by route, calls out known
 gaps and lists commands outside the sample. Those commands include operations
@@ -170,8 +170,8 @@ their existing command and undo boundary. Verify live contact behavior
 separately from scratch previews (case 45).
 
 This proposal adds no wire variant. Before adoption, review the ownership,
-schema and fallback with the [interface owners](https://github.com/tangency-labs/solidcraft/issues/26803)
-and the [panel adapter](https://github.com/tangency-labs/solidcraft/pull/31874).
+schema and fallback with the [interface owners](https://github.com/Tera-Tech-Group/cryolite3d/issues/26803)
+and the [panel adapter](https://github.com/Tera-Tech-Group/cryolite3d/pull/31874).
 The introducing PR must update the inventory of canvas kinds and this document
 under D8, with the vocabulary label and owner review.
 

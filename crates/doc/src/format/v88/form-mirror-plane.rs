@@ -4,6 +4,6 @@
 //! largest component. It is saved only for such a plane; a mirror about the Form's own planes is
 //! saved as before, an offset one too. An older design has none, and its Forms keep their
 //! axis-plane symmetry. The last release opens a design with such a plane with a warning
-//! that a newer SolidCraft saved it: its symmetry reader refuses the unknown key, so that Form
+//! that a newer Cryolite3D saved it: its symmetry reader refuses the unknown key, so that Form
 //! feature keeps its place on the timeline as a placeholder that reports an error when evaluated,
 //! and saving writes it back unchanged.

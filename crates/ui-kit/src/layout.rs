@@ -69,7 +69,7 @@ fn scope_inner<R>(ui: &mut Ui, grow: Option<egui::Id>, add: impl FnOnce(&mut Ui)
 
 /// The colour egui draws selected text, a selected button's label and a focused field's outline
 /// in, on a form: the form's primary colour, unless it all but vanishes on `selected_bg` (below
-/// 1.5:1), as in SolidCraft 95 and CGA where they are the same colour; then the theme's ink for
+/// 1.5:1), as in Cryolite3D 95 and CGA where they are the same colour; then the theme's ink for
 /// selected elements (#11804). Every other theme keeps its look. Tokens: `form_primary,
 /// selected_bg, selected_ink`.
 pub fn selection_ink(t: &Tokens) -> egui::Color32 {
@@ -78,7 +78,7 @@ pub fn selection_ink(t: &Tokens) -> egui::Color32 {
 
 /// The ink to draw on `fill`: `preferred` where it reads there (at least `floor`:1, 3 for icons,
 /// bold labels and marks, 4.5 for body text), else whichever of the theme's selected and body
-/// inks reads better. Themes whose own ink reads keep it; SolidCraft 95, CGA and the 1-bit pair,
+/// inks reads better. Themes whose own ink reads keep it; Cryolite3D 95, CGA and the 1-bit pair,
 /// whose primary colour is their selection colour, and themes whose primary sits too close to
 /// it get an ink that reads. Tokens: `selected_ink, form_ink`.
 pub fn ink_on(t: &Tokens, fill: egui::Color32, preferred: egui::Color32, floor: f64) -> egui::Color32 {

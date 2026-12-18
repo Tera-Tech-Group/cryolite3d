@@ -2,18 +2,18 @@
 
 The desktop executable is `solidcraft`, the CLI is `solidcraft-cli`, and designs are saved as
 `.sc` (`.solidcraft` designs from earlier releases still open, and Save keeps their name). Designs, settings and setups from builds released under the previous product name keep
-working (see the [compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md)).
+working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
 ## Desktop
 
 Download the installer for your system from the
-[Download section of the README](https://github.com/tangency-labs/solidcraft#download) or the
-[releases page](https://github.com/tangency-labs/solidcraft/releases), or build it yourself with
+[Download section of the README](https://github.com/Tera-Tech-Group/cryolite3d#download) or the
+[releases page](https://github.com/Tera-Tech-Group/cryolite3d/releases), or build it yourself with
 [rustup](https://rustup.rs/), which installs the Rust version the repository pins
 (`rust-toolchain.toml`, 1.99.1) the first time you run `cargo` in it:
 
 ```sh
-git clone https://github.com/tangency-labs/solidcraft && cd solidcraft
+git clone https://github.com/Tera-Tech-Group/cryolite3d && cd solidcraft
 cargo run --release -p solidcraft -- --sample   # opens with a sample part
 ```
 
@@ -23,7 +23,7 @@ cargo run --release -p solidcraft -- --sample   # opens with a sample part
 
 ### The start page
 
-SolidCraft opens on the start page; the house at the top left brings it back.
+Cryolite3D opens on the start page; the house at the top left brings it back.
 
 <img class="dark-ui" src="../media/getting-started/start.png" alt="The start page, numbered 1 to 6">
 <img class="light-ui" src="../media/getting-started/start.light.png" alt="The start page, numbered 1 to 6">
@@ -41,17 +41,17 @@ From there, [A tour of the window](ui-tour.md) shows what's where, and
 
 ### Installing on Windows
 
-The installer (`solidcraft-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who SolidCraft
+The installer (`solidcraft-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who Cryolite3D
 is for:
 
-- **Install for all users (needs admin)**, the default: into `C:\Program Files\SolidCraft`, with
+- **Install for all users (needs admin)**, the default: into `C:\Program Files\Cryolite3D`, with
   the Start menu entry, `.sc` files and `solidcraft://` links set up for everyone on the computer.
   Windows asks for an administrator's permission.
-- **Install just for me**: into `%LocalAppData%\Programs\SolidCraft`, with the Start menu entry,
+- **Install just for me**: into `%LocalAppData%\Programs\Cryolite3D`, with the Start menu entry,
   `.sc` files, `solidcraft://` links and `solidcraft-cli` on the PATH set up for your account
   only. No administrator is needed.
 
-An update keeps the choice: the installer, and SolidCraft's own **Install** button, update an
+An update keeps the choice: the installer, and Cryolite3D's own **Install** button, update an
 install for all users for all users and an install just for you just for you. Both can be on one
 computer; each is updated and uninstalled on its own, and while both are there your own
 `.sc` files and `solidcraft://` links open the copy installed just for you.
@@ -76,51 +76,51 @@ Server lets only administrators run installers unless the `DisableMsi` policy al
 ### macOS
 
 Open the release `.dmg` for your Mac (`aarch64` for Apple silicon, `x86_64` for Intel) and drag
-`SolidCraft.app` onto Applications.
+`Cryolite3D.app` onto Applications.
 
 The release `.dmg` is signed with a Developer ID and notarized by Apple, and the app and the disk
-image carry the notarization ticket, so macOS opens SolidCraft normally, even offline.
+image carry the notarization ticket, so macOS opens Cryolite3D normally, even offline.
 
 A copy you build yourself, or one from a fork that has no signing keys, is signed ad hoc and not
-notarized, so macOS blocks its first launch with "SolidCraft can't be opened, because Apple can't
+notarized, so macOS blocks its first launch with "Cryolite3D can't be opened, because Apple can't
 verify if the app is vulnerable". Open **System Settings › Privacy & Security**, scroll down to the
-message about SolidCraft, click **Open Anyway** and confirm: the app opens normally from then on.
+message about Cryolite3D, click **Open Anyway** and confirm: the app opens normally from then on.
 From a terminal, remove the quarantine flag instead:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/SolidCraft.app
+xattr -dr com.apple.quarantine /Applications/Cryolite3D.app
 ```
 
 When updating from a build released under the previous product name, follow the
-[macOS upgrade notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md#macos) so you replace it rather than install a second copy.
+[macOS upgrade notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#macos) so you replace it rather than install a second copy.
 
 Tip: For command line convenience, symlink the executable to your `usr/local/bin`, or other location in your `PATH`.
 
 ```
-sudo ln -s /Applications/SolidCraft.app/Contents/MacOS/SolidCraft /usr/local/bin/SolidCraft
-sudo ln -s /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli /usr/local/bin/solidcraft-cli
+sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D /usr/local/bin/Cryolite3D
+sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/solidcraft-cli /usr/local/bin/solidcraft-cli
 ```
-`SolidCraft` and `solidcraft-cli` will now work natively in the terminal.
+`Cryolite3D` and `solidcraft-cli` will now work natively in the terminal.
 
 ### Linux AppImage
 
 The first time you open the AppImage it adds a menu entry and icons under `~/.local/share`
-(`applications/io.tangencylabs.solidcraft.desktop`, `icons/hicolor`), so the desktop shows the
+(`applications/studio.norite.cryolite3d.desktop`, `icons/hicolor`), so the desktop shows the
 right name and icon. It adds nothing if [appimaged](https://github.com/probonopd/go-appimage)
 already made an entry for the file, or if a launcher such as Gear Lever or AppImageLauncher
-started it (and removes the entry SolidCraft added before). To
+started it (and removes the entry Cryolite3D added before). To
 turn it off for good, create an empty file `~/.local/share/solidcraft/no-desktop-integration`, or
-start the AppImage with `SOLIDCRAFT_NO_DESKTOP_INTEGRATION=1`.
+start the AppImage with `CRYOLITE3D_NO_DESKTOP_INTEGRATION=1`.
 
 If the AppImage doesn't start and prints a FUSE message followed by `execv error: No such file
 or directory`, AppImageLauncher 2.x is intercepting it: it can't start AppImages built on the
-static runtime, as SolidCraft's is. Update AppImageLauncher to 3.0 (so far only published as
+static runtime, as Cryolite3D's is. Update AppImageLauncher to 3.0 (so far only published as
 betas; 3.0.0-beta-3 or newer works), or remove it.
 
 ### Linux apt repository
 
 On Debian, Ubuntu, Mint, Pop!_OS and other Debian-based distributions (x86-64 and ARM64, glibc
-2.35 or newer: Ubuntu 22.04, Debian 12 and later), add SolidCraft's apt repository once, and
+2.35 or newer: Ubuntu 22.04, Debian 12 and later), add Cryolite3D's apt repository once, and
 `sudo apt update && sudo apt upgrade` brings each new release like any other package:
 
 ```sh
@@ -145,40 +145,40 @@ The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 F
 ### Linux Flatpak
 
 Install Flatpak using your distribution's package manager. For an installation that receives
-updates, add Flathub for the required Freedesktop runtime and the SolidCraft application feed
+updates, add Flathub for the required Freedesktop runtime and the Cryolite3D application feed
 to the same user installation:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists solidcraft https://docs.solidcraft.io/flatpak/solidcraft.flatpakrepo
-flatpak install --user solidcraft io.tangencylabs.solidcraft
-flatpak run io.tangencylabs.solidcraft
+flatpak remote-add --user --if-not-exists solidcraft https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
+flatpak install --user solidcraft studio.norite.cryolite3d
+flatpak run studio.norite.cryolite3d
 ```
 
-A SolidCraft remote added before the project moved to `docs.solidcraft.io` (from
+A Cryolite3D remote added before the project moved to `docs.solidcraft.io` (from
 `bherbruck.github.io`) no longer finds updates. Point it at the new address, then update:
-`flatpak remote-modify --user --url=https://docs.solidcraft.io/flatpak/repo/ solidcraft` and
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft` and
 `flatpak update --user`.
 
-Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the SolidCraft remote,
+Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the Cryolite3D remote,
 `flatpak update --user` reports it as end-of-life and offers to replace it with
-`io.tangencylabs.solidcraft`; accept, and your settings and autosaves move with it. If you
+`studio.norite.cryolite3d`; accept, and your settings and autosaves move with it. If you
 installed a `.flatpak` bundle, install the new bundle, launch it once (it copies your settings),
 then run `flatpak uninstall --user ai.storyteller.solidcraft` (see the
-[compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md#linux-app-id)).
+[compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#linux-app-id)).
 
 Alternatively, download the release's `.flatpak` file for your architecture and run
 `flatpak install --user ./solidcraft-VERSION-linux-ARCH.flatpak`. The bundle supplies the
 Flathub runtime repository address; installation still needs internet access to fetch any
-missing runtime. Launch with `flatpak run io.tangencylabs.solidcraft`, rather than looking for
+missing runtime. Launch with `flatpak run studio.norite.cryolite3d`, rather than looking for
 a host `solidcraft` binary. Files chosen through Open/Save use the desktop file-chooser portal;
 command-line paths outside Documents may need a specific additional filesystem permission.
 
 ### Linux Snap
 
 On Ubuntu and other distributions with snapd, download the latest release's
-[Snap package for x86-64](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-linux-x86_64.snap)
-or [Snap package for ARM64](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-linux-aarch64.snap).
+[Snap package for x86-64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-x86_64.snap)
+or [Snap package for ARM64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-aarch64.snap).
 Open a terminal in the download folder and install the package for your computer.
 
 For x86-64:
@@ -194,13 +194,13 @@ sudo snap install --dangerous ./solidcraft-linux-aarch64.snap
 ```
 
 `--dangerous` is required for a local package without a Snap Store signature. These installs
-do not update automatically. Check the [releases page](https://github.com/tangency-labs/solidcraft/releases)
+do not update automatically. Check the [releases page](https://github.com/Tera-Tech-Group/cryolite3d/releases)
 for newer packages.
 
 After installation:
 
 ```sh
-solidcraft                # or open SolidCraft from the app menu
+solidcraft                # or open Cryolite3D from the app menu
 solidcraft.cli --version  # the CLI, for scripts and `solidcraft.cli mcp`
 ```
 
@@ -210,7 +210,7 @@ chooser, anywhere else. For USB drives and other mounted disks, run
 
 ## Web
 
-The same app runs in the browser: [open SolidCraft on the web](../app/) (`?sample` opens the sample
+The same app runs in the browser: [open Cryolite3D on the web](../app/) (`?sample` opens the sample
 part, `?webgl` forces WebGL2 where WebGPU is missing or misbehaves; the browser remembers it until
 `?webgpu`, and an app installed from Chrome or Edge starts with it too). Designs are saved in the
 browser's private file storage, which needs HTTPS or localhost.
@@ -228,9 +228,9 @@ launch gets the latest published build (the browser downloads it once when it ch
 when the network doesn't answer within a few seconds, or when a new build can't be downloaded
 whole, the kept copy starts (and the download carries on for the next launch).
 
-Browsers that can install web apps add **Install app…** to the File menu: it installs SolidCraft
+Browsers that can install web apps add **Install app…** to the File menu: it installs Cryolite3D
 as an app with its own window and launcher icon, working offline like the page. In Chrome, Edge
-and other Chromium browsers it shows the browser's install prompt, and once SolidCraft is
+and other Chromium browsers it shows the browser's install prompt, and once Cryolite3D is
 installed the item is gone. Safari has no such prompt, so the item shows its steps instead:
 Share › Add to Home Screen on iPhone and iPad, File › Add to Dock on a Mac (Safari 17 or later).
 
@@ -261,25 +261,25 @@ For example, expose a reverse-proxy service in Compose, routing `/` to
 `/?open=/dutchman/jobs/abc/part.sc` without a separate origin or CORS setup.
 Paths must start with one `/`; protocol-relative paths (`//`), backslashes, control
 characters, and decoded `..` segments are refused. Redirects must end at HTTPS or
-the page's own origin. Embed mode and **Open in SolidCraft** preserve the path.
+the page's own origin. Embed mode and **Open in Cryolite3D** preserve the path.
 
 Add `embed` to show the viewport, timeline, browser tree, and joint controls without
 the ribbon, file menus, or start page:
 
 ```html
-<iframe src="https://docs.solidcraft.io/app/?embed&open=https://example.org/arm.sc"
+<iframe src="https://norite.studio/docs/cryolite3d/app/?embed&open=https://example.org/arm.sc"
         width="960" height="540" title="Arm design"></iframe>
 ```
 
 Embedded designs do not save designs, preferences, or recovery copies to browser
-storage and do not ask before unloading. **Open in SolidCraft** opens the same link
+storage and do not ask before unloading. **Open in Cryolite3D** opens the same link
 in the full app in a new tab. `?embed` without `open` keeps the normal app layout.
 
 Use `embed=editor` instead for a page that keeps the designs itself and has people model in
 the frame. It needs no `open`:
 
 ```html
-<iframe src="https://docs.solidcraft.io/app/?embed=editor"
+<iframe src="https://norite.studio/docs/cryolite3d/app/?embed=editor"
         width="1280" height="800" title="Modelling"></iframe>
 ```
 
@@ -301,8 +301,8 @@ docker run -d --name solidcraft -p 8080:8080 --restart unless-stopped ghcr.io/ta
 ```
 
 Or with Docker Compose, using
-[`packaging/docker/compose.yaml`](https://github.com/tangency-labs/solidcraft/blob/main/packaging/docker/compose.yaml)
-(`SOLIDCRAFT_PORT` picks another port):
+[`packaging/docker/compose.yaml`](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/packaging/docker/compose.yaml)
+(`CRYOLITE3D_PORT` picks another port):
 
 ```sh
 docker compose -f packaging/docker/compose.yaml up -d      # start
@@ -368,8 +368,8 @@ joystick instead of the mouse wheel. Delete the file to undo it.
 ### Shift+right-click in Firefox
 
 In Firefox, holding Shift while you right-click opens Firefox's own menu (Save Image As…,
-Inspect and so on), and a web page can't stop it. SolidCraft opens no menu of its own under
-Firefox's, and says on the status line that the browser took the click. On Linux, SolidCraft
+Inspect and so on), and a web page can't stop it. Cryolite3D opens no menu of its own under
+Firefox's, and says on the status line that the browser took the click. On Linux, Cryolite3D
 doesn't see the click at all: the face isn't selected either. Chrome, Edge and the desktop app
 aren't affected.
 
@@ -414,7 +414,7 @@ A script is a list of commands:
 
 ![The bracket example, rendered by solidcraft-cli snapshot](../generated/bracket.png)
 
-`snapshot` looks at the model from the iso view. `--view NAME` takes another standard view (`front`, `back`, `top`, `bottom`, `left`, `right`) or the name of a view saved in the design with `view.save`. A standard view's name comes first, in any letter case, so a view saved as `Top` is not reached by `--view Top` (`view.save` warns about such a name). `--camera JSON` takes any camera, as the MCP `screenshot` tool does (its conventions are in [the MCP page](mcp.md#camera-and-close-up-recipe)). A script that applies a view itself with `view.apply` sets the camera too. The ground grid lies on Z 0, so it cuts through a part that straddles it: `--no-grid` leaves it out of the picture, and `--no-axes` the origin's axes. `--transparent` saves the picture on a transparent background instead of the gradient. Where nothing is drawn the picture is fully transparent; the model is fully opaque, and its anti-aliased edges and see-through bodies are partly transparent. The picture is drawn twice to recover the alpha, so it takes about twice as long. The grid and the axes stay unless `--no-grid` and `--no-axes` leave them out. The picture is drawn on the GPU with the viewport's own pipelines, so it shows what the window would (a surface analysis such as `inspect.zebra` included); a machine without a GPU uses a software one (Mesa's lavapipe on Linux, WARP on Windows), and with neither (a Mac without usable Metal, a Linux box without Mesa's Vulkan) the CPU rasterizer draws it, without surface analysis colours, and the reply's `renderer` says `cpu` with a warning. `SOLIDCRAFT_GPU=auto|hardware|software|cpu` chooses (`hardware` and `software` fail rather than fall to the CPU), and `solidcraft-cli gpu` lists the adapters and the tier a snapshot would use.
+`snapshot` looks at the model from the iso view. `--view NAME` takes another standard view (`front`, `back`, `top`, `bottom`, `left`, `right`) or the name of a view saved in the design with `view.save`. A standard view's name comes first, in any letter case, so a view saved as `Top` is not reached by `--view Top` (`view.save` warns about such a name). `--camera JSON` takes any camera, as the MCP `screenshot` tool does (its conventions are in [the MCP page](mcp.md#camera-and-close-up-recipe)). A script that applies a view itself with `view.apply` sets the camera too. The ground grid lies on Z 0, so it cuts through a part that straddles it: `--no-grid` leaves it out of the picture, and `--no-axes` the origin's axes. `--transparent` saves the picture on a transparent background instead of the gradient. Where nothing is drawn the picture is fully transparent; the model is fully opaque, and its anti-aliased edges and see-through bodies are partly transparent. The picture is drawn twice to recover the alpha, so it takes about twice as long. The grid and the axes stay unless `--no-grid` and `--no-axes` leave them out. The picture is drawn on the GPU with the viewport's own pipelines, so it shows what the window would (a surface analysis such as `inspect.zebra` included); a machine without a GPU uses a software one (Mesa's lavapipe on Linux, WARP on Windows), and with neither (a Mac without usable Metal, a Linux box without Mesa's Vulkan) the CPU rasterizer draws it, without surface analysis colours, and the reply's `renderer` says `cpu` with a warning. `CRYOLITE3D_GPU=auto|hardware|software|cpu` chooses (`hardware` and `software` fail rather than fall to the CPU), and `solidcraft-cli gpu` lists the adapters and the tier a snapshot would use.
 
 ```sh
 solidcraft-cli snapshot part.sc --out photo.png --view Photo
@@ -571,11 +571,11 @@ and Z is up.
 
 ## Name and compatibility
 
-SolidCraft was renamed from an earlier working name, and that name is gone: the `solidcraft`
-and `solidcraft-cli` programs, `.sc` designs, `SOLIDCRAFT_*` environment variables, settings
+Cryolite3D was renamed from an earlier working name, and that name is gone: the `solidcraft`
+and `solidcraft-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
 folders and the `solidcraft` MCP server all use the current name. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
-[compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md).
+[compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
 
-Use the SolidCraft documentation and web-app URLs. GitHub redirects links to the renamed
+Use the Cryolite3D documentation and web-app URLs. GitHub redirects links to the renamed
 repository; old-name Pages and Flatpak URLs are not maintained as permanent aliases.

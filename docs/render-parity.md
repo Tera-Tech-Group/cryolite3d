@@ -91,7 +91,7 @@ keeps those stable targets through CPU and GPU runtime capture; stable bindings
 cannot be mixed with ordinal optical overrides.
 
 These are current source behaviors in this change. See
-[PR #11087](https://github.com/tangency-labs/solidcraft/pull/11087) for follow-up
+[PR #11087](https://github.com/Tera-Tech-Group/cryolite3d/pull/11087) for follow-up
 qualification by exact source and executed scope. The historical 00ed/CI7 results
 and opaque native fixture above remain separate.
 

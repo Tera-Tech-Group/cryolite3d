@@ -344,7 +344,7 @@ pub fn records_import_shared_with_workers(records: &ImportRecords, workers: usiz
     Ok(imp)
 }
 
-/// Build [`SharedRecords`] and its ready [`StepImport`] directly from SolidCraft's own evaluated
+/// Build [`SharedRecords`] and its ready [`StepImport`] directly from Cryolite3D's own evaluated
 /// B-rep bodies (e.g. a linked design), registering the import in the recent-reads cache so the
 /// timeline evaluates it without re-parsing or re-importing through SMLib.
 ///
@@ -639,7 +639,7 @@ fn checked_record_brep(r: &RecordBody) -> std::result::Result<&Brep, String> {
     Ok(brep)
 }
 
-/// A native SolidCraft record restored directly without an SMLib round-trip, keeping exact face
+/// A native Cryolite3D record restored directly without an SMLib round-trip, keeping exact face
 /// numbering. Records from a file are still hostile input and pass structural and geometric checks.
 fn native_part_of(r: &RecordBody) -> std::result::Result<Part, String> {
     if let (None, Some(mesh)) = (&r.brep, &r.mesh) {

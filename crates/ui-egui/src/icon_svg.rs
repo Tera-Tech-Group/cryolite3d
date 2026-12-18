@@ -1,9 +1,9 @@
-//! SolidCraft's icon lookups over its set (`solidcraft_look::icons::SET`), drawn by the kit's
+//! Cryolite3D's icon lookups over its set (`solidcraft_look::icons::SET`), drawn by the kit's
 //! renderer ([`crate::ui_kit::icons`]).
 //!
 //! The masters, their colour roles, accents and aliases live in the look crate, which compiles
 //! them and installs the set at startup and in the test contexts (`solidcraft_look::install`).
-//! The lookups here ([`resolve`], [`doc_for`], …) read SolidCraft's set whether or not it is
+//! The lookups here ([`resolve`], [`doc_for`], …) read Cryolite3D's set whether or not it is
 //! installed; the look crate's tests hold that every master parses.
 
 pub use crate::ui_kit::icons::{
@@ -22,7 +22,7 @@ pub fn doc_for(master: &str, px: u32) -> Option<&'static Doc> {
     SET.doc_for(master, px)
 }
 
-/// [`IconSet::accent_index`](crate::ui_kit::icons::IconSet::accent_index) in SolidCraft's set.
+/// [`IconSet::accent_index`](crate::ui_kit::icons::IconSet::accent_index) in Cryolite3D's set.
 pub fn accent_index(name: &str) -> Option<usize> {
     SET.accent_index(name)
 }
@@ -32,7 +32,7 @@ pub fn primary(name: &str, dark: bool, vision: solidcraft_theme::ColorVision) ->
     SET.primary(name, dark, vision)
 }
 
-/// [`IconSet::role_colour`](crate::ui_kit::icons::IconSet::role_colour) in SolidCraft's set.
+/// [`IconSet::role_colour`](crate::ui_kit::icons::IconSet::role_colour) in Cryolite3D's set.
 pub fn role_colour(name: &str, look: Look) -> egui::Color32 {
     SET.role_colour(name, look)
 }

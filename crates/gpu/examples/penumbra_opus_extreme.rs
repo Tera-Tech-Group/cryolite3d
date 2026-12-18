@@ -1,5 +1,5 @@
 //! OPUS Extreme staged derivative, not a reconstruction of OPUS IV.
-//! Real SolidCraft CAD bodies, explicit plan, bounded render, native exports.
+//! Real Cryolite3D CAD bodies, explicit plan, bounded render, native exports.
 use serde_json::{Value, json};
 use solidcraft_engine::Session;
 use solidcraft_gpu::wavefront;

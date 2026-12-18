@@ -2,7 +2,7 @@
 //! on the boundary's own curves and the cell's own outline (a round cell is a circle, not a
 //! polygon round it), not on the chords the planner flattens a spline or a conic to.
 //!
-//! Lifted from h0witzer/solidcraft#8 by @alfonsotames (Apache-2.0, as SolidCraft is), the part
+//! Lifted from h0witzer/solidcraft#8 by @alfonsotames (Apache-2.0, as Cryolite3D is), the part
 //! of `crates/doc/src/sheet_surface_perforation_shapes.rs` that measures a hole against the
 //! edges of a sheet: [`Edge`] (a line, an arc, or a curve), its distance tests, `sweeps`,
 //! `to_segment` and `segment_distance`. What differs: the vector and curve types are the plain values',

@@ -1,4 +1,4 @@
-//! SolidCraft's shared maths on plain values.
+//! Cryolite3D's shared maths on plain values.
 //!
 //! A feature's maths is the feature crate's own, on the plain values of `cad-values` ([`Vec2`],
 //! [`Vec3`]). What several features need lives here once: dot and cross products, lengths,

@@ -125,7 +125,7 @@ fn read_folder(root: &Path) -> std::result::Result<Vec<safe_zip::File>, CheckPro
     Ok(files)
 }
 
-/// The capabilities this SolidCraft serves, as a manifest lists them.
+/// The capabilities this Cryolite3D serves, as a manifest lists them.
 fn served() -> String {
     craft_plugin::CAPABILITIES.iter().map(|(name, (major, minor))| format!("\"{name}@{major}.{minor}\"")).collect::<Vec<_>>().join(", ")
 }
@@ -137,7 +137,7 @@ fn fix_for(field: &str) -> String {
         "name" => "Give \"name\" 1 to 80 printable characters on one line.",
         "version" => "Use a version such as \"1.0.0\": at most 32 letters, digits, dots, dashes and plus signs.",
         "min_host_version" => {
-            "Set \"min_host_version\" to the oldest supported SolidCraft version, such as \"0.1.0\". Update SolidCraft when the plugin needs a newer host."
+            "Set \"min_host_version\" to the oldest supported Cryolite3D version, such as \"0.1.0\". Update Cryolite3D when the plugin needs a newer host."
         }
         "optional_capabilities" => {
             "List capabilities the plugin can do without as name@major.minor; query the granted capabilities before using one. Required capabilities belong in \"capabilities\"."
@@ -168,7 +168,7 @@ fn fix_for(field: &str) -> String {
         }
         "runtime.permissions.input_folder" => "Remove \"input_folder\": only an importer reads the folder of the file it opens.",
         "runtime.permissions.net" => {
-            "Remove \"net\": SolidCraft gives plugins no network access. Read and write files through named folder grants instead."
+            "Remove \"net\": Cryolite3D gives plugins no network access. Read and write files through named folder grants instead."
         }
         "runtime.limits.fuel" => {
             "Set \"fuel\" to a positive number up to 10000000000000. Above Max plugin fuel, Install asks the user to approve it."
@@ -192,7 +192,7 @@ fn fix_for(field: &str) -> String {
     };
     if field == "capabilities" {
         return format!(
-            "List the capabilities the plugin uses: \"commands@0.2\" for a command plugin, \"formats@0.2\" for an importer (with \"evaluate@0.2\" to check its result) or an exporter. This SolidCraft serves {}, and still runs plugins built for 0.1.",
+            "List the capabilities the plugin uses: \"commands@0.2\" for a command plugin, \"formats@0.2\" for an importer (with \"evaluate@0.2\" to check its result) or an exporter. This Cryolite3D serves {}, and still runs plugins built for 0.1.",
             served()
         );
     }
@@ -231,7 +231,7 @@ fn host_problem(e: &HostError) -> CheckProblem {
             "capabilities",
             reason.clone(),
             format!(
-                "Rebuild the plugin against this SolidCraft's {API} WIT (crates/craft-plugin/wit/plugin.wit) and list the capabilities it serves: {}.",
+                "Rebuild the plugin against this Cryolite3D's {API} WIT (crates/craft-plugin/wit/plugin.wit) and list the capabilities it serves: {}.",
                 served()
             ),
         ),
@@ -241,7 +241,7 @@ fn host_problem(e: &HostError) -> CheckProblem {
         HostError::PermissionDenied { permission } if permission.starts_with("network import") => error_problem(
             "component",
             permission.clone(),
-            "Remove the network import: SolidCraft gives plugins no network access, so build without HTTP or socket crates.",
+            "Remove the network import: Cryolite3D gives plugins no network access, so build without HTTP or socket crates.",
         ),
         HostError::LimitExceeded { limit } if limit.contains("manifest") => {
             error_problem("plugin.json", limit.clone(), "Keep plugin.json under 16 KiB: move long text into a README in the package.")
@@ -280,7 +280,7 @@ fn component_fix(reason: &str) -> String {
     }
     if reason.contains("import") {
         return format!(
-            "Import only the interfaces of the plugin's world, from {API}: world command-plugin for a command plugin, world importer-plugin for an importer, world exporter-plugin for an exporter. Generate the bindings from this SolidCraft's crates/craft-plugin/wit/plugin.wit."
+            "Import only the interfaces of the plugin's world, from {API}: world command-plugin for a command plugin, world importer-plugin for an importer, world exporter-plugin for an exporter. Generate the bindings from this Cryolite3D's crates/craft-plugin/wit/plugin.wit."
         );
     }
     "Export the world's interface: `entry` for a command plugin (world command-plugin), `importer` for an importer (world importer-plugin), `formats-provider` for an exporter (world exporter-plugin), generated from crates/craft-plugin/wit/plugin.wit.".into()
@@ -515,7 +515,7 @@ mod tests {
     /// #23498: the multi-memory refusal says what to build instead, not to export the world.
     #[test]
     fn a_multi_memory_refusal_has_its_own_fix() {
-        let fix = super::component_fix("this component needs WebAssembly multi-memory, which SolidCraft does not enable");
+        let fix = super::component_fix("this component needs WebAssembly multi-memory, which Cryolite3D does not enable");
         assert!(fix.contains("one linear memory"), "{fix}");
     }
 }

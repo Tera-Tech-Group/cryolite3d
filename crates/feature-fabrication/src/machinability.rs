@@ -35,7 +35,7 @@
 //! label, and the caller turns it so when the record's NURBS form runs against its label. A
 //! round kept as a blend definition has no label here and is not seen.
 //!
-//! Not upstream: SolidCraft's machinability check (tangency-labs/solidcraft#24119).
+//! Not upstream: Cryolite3D's machinability check (tangency-labs/solidcraft#24119).
 //!
 //! Deviations: none (no upstream counterpart). No recursion.
 

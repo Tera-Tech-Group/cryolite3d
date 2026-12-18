@@ -1,4 +1,4 @@
-# A Python API for SolidCraft
+# A Python API for Cryolite3D
 
 Status: the client, its generated bindings and the benchmark are built and measured. Every release
 builds the client's wheels from its own binaries, and `pypi.yml` uploads them once the maintainer
@@ -7,7 +7,7 @@ turns it on. The conda package is planned. The decisions this needs are in
 
 ## Findings in short
 
-- **Driving SolidCraft from Python costs less than the plain MCP tools,** at the same pass rate. On
+- **Driving Cryolite3D from Python costs less than the plain MCP tools,** at the same pass rate. On
   31 scx and numeric tasks, the generated full API cost 60-66% less than the plain MCP (Haiku,
   Sonnet and Opus 5.5, 1,395 runs, all passed). On four constrained real-world parts it cost 36-54%
   less ([Results](#results-2026-11-26)).
@@ -27,8 +27,8 @@ turns it on. The conda package is planned. The decisions this needs are in
 ## Why
 
 [scx](scx-hybrid/README.md) is a prototype MCP server: the model writes short Python scripts in
-SolidCraft's own words (`box`, `sketch`, `hole`, `fillet`, `part`, ...) instead of calling separate
-tools. Against the plain SolidCraft MCP, on its 23-task bench with Haiku 5.5, it had the same passes
+Cryolite3D's own words (`box`, `sketch`, `hole`, `fillet`, `part`, ...) instead of calling separate
+tools. Against the plain Cryolite3D MCP, on its 23-task bench with Haiku 5.5, it had the same passes
 with 54% fewer input tokens and 59% lower cost.
 
 The scx README credits its small, hand-tuned vocabulary for most of the gain. Its benchmark could not
@@ -66,14 +66,14 @@ arguments it prints the CLI's help. An MCP client takes it as command `uvx`, arg
 The package carries no binary. The client (the `solidcraft` command and `sc.session()` alike) runs,
 in this order:
 
-1. `SOLIDCRAFT_CLI`, when it is set;
+1. `CRYOLITE3D_CLI`, when it is set;
 2. the `solidcraft-cli` it downloaded earlier for its own version;
-3. a `solidcraft-cli` on `PATH` (an installed SolidCraft), when it is the same minor version or newer;
+3. a `solidcraft-cli` on `PATH` (an installed Cryolite3D), when it is the same minor version or newer;
 4. the installed app's `solidcraft-cli`, the launcher that runs the app itself as the CLI
-   (`SolidCraft --cli`), when it is the same minor version or newer: in `/Applications` or
+   (`Cryolite3D --cli`), when it is the same minor version or newer: in `/Applications` or
    `~/Applications` on macOS; `/usr/bin`, `/usr/local/bin`, `/snap/bin/solidcraft.cli`,
    `~/.local/bin` (the AppImage's wrapper) or `~/.nix-profile/bin` on Linux and FreeBSD;
-   `Program Files\SolidCraft` or `%LocalAppData%\Programs\SolidCraft` on Windows. An installed app
+   `Program Files\Cryolite3D` or `%LocalAppData%\Programs\Cryolite3D` on Windows. An installed app
    needs no second copy;
 5. otherwise it downloads its own version's `solidcraft-cli` once: this platform's CLI archive from
    the GitHub release `v<version>` (about 100 MB), checked
@@ -83,11 +83,11 @@ in this order:
    on macOS, `%LOCALAPPDATA%\solidcraft\cli\<version>\` on Windows.
 
 There are archives for Linux x86_64 and aarch64 (glibc), macOS Apple silicon and Intel
-(notarized as released), Windows x64, x86 and arm64, and FreeBSD x86_64. `SOLIDCRAFT_NO_DOWNLOAD=1` turns the download off;
-with nothing else found, the command says what to do instead. `SOLIDCRAFT_DOWNLOAD_URL` names
+(notarized as released), Windows x64, x86 and arm64, and FreeBSD x86_64. `CRYOLITE3D_NO_DOWNLOAD=1` turns the download off;
+with nothing else found, the command says what to do instead. `CRYOLITE3D_DOWNLOAD_URL` names
 another folder holding the release's files (a mirror, or `file://`).
 
-**Offline or behind a proxy:** set `SOLIDCRAFT_CLI` to an installed `solidcraft-cli`, or download the
+**Offline or behind a proxy:** set `CRYOLITE3D_CLI` to an installed `solidcraft-cli`, or download the
 archive (`solidcraft-cli-<version>-<platform>.tar.gz` or `.zip`, with `SHA256SUMS.txt` beside it to
 have it checked) and run `solidcraft install-cli --from <file>`: it puts the CLI in the cache, so
 later runs need no network.
@@ -103,7 +103,7 @@ when it is not on it, and it replaces a different file there only with `--force`
 import numpy as np
 import solidcraft as sc
 
-d = sc.session()       # the session daemon's design, else its own headless SolidCraft
+d = sc.session()       # the session daemon's design, else its own headless Cryolite3D
 d.cmd.solid.box(length=60, width=40, height=8, corner=[0, 0, 0], body_name="Plate")
 
 # Hole centres computed with NumPy: 6 on a 30 mm circle around the plate's centre.
@@ -151,7 +151,7 @@ python/
     _encode.py       array-likes to JSON; NaN and infinities refused
     _types.py        Length, Angle, Point3, Point2, Vec3, Names
     _generated/      written by `cargo xtask python`, not committed
-  tests/             pytest against a real headless SolidCraft
+  tests/             pytest against a real headless Cryolite3D
   bench/             the experiment below
 ```
 
@@ -223,7 +223,7 @@ the model does not change.
 
 On connect, the server reports its version. If it differs from the version the bindings were
 generated from, the client warns that a command that changed may refuse its arguments. If the
-server sends no structured replies (a SolidCraft from before `--structured`), the client says so
+server sends no structured replies (a Cryolite3D from before `--structured`), the client says so
 and stops.
 
 ### Generating the bindings
@@ -255,7 +255,7 @@ At 0.51.0 this gives 898 commands and 27 tools.
 
 ### Tests
 
-- `python/tests/`: seven pytest tests against a real headless SolidCraft (`SOLIDCRAFT_CLI` names the
+- `python/tests/`: seven pytest tests against a real headless Cryolite3D (`CRYOLITE3D_CLI` names the
   build):
   - every MCP tool in `tools/list` has a method, so a tool added without regenerating fails here;
   - a volume matching its closed form exactly;
@@ -287,7 +287,7 @@ Windows. Its `python` job ([releasing.md](releasing.md#python-packages)) makes:
   nightly. The bindings keep the release's own version (`RELEASE` in `_generated`), which names the
   tag to download from; a nightly's CLI says only `0.52.0`, so `wheels.sh` passes the nightly's full
   version with `cargo xtask python --release`.
-- **Checks:** the release job installs the wheel into a clean environment with no `SOLIDCRAFT_CLI`
+- **Checks:** the release job installs the wheel into a clean environment with no `CRYOLITE3D_CLI`
   and nothing on `PATH`, lets it download the Linux x86_64 archive from a `file://` copy of the
   release's files, checks that the cached binary is the released one, and runs the client's tests
   against it. `python/tests/test_download.py` covers a match, a mismatch, an offline server, the
@@ -326,7 +326,7 @@ still help, or does it cost?
 
 | Arm | Surface | Imports | Runs Python |
 |---|---|---|---|
-| A | Plain SolidCraft MCP | none | no |
+| A | Plain Cryolite3D MCP | none | no |
 | B | scx v15.1 as shipped | `math`, `itertools` | scx's `run` tool |
 | C | scx v15.1 with imports opened | the scientific stack | scx's `run` tool |
 | D | Generated full API with the change report, no vocabulary | the scientific stack | the agent's own Python |
@@ -491,7 +491,7 @@ Four platforms with design freedom and hard constraints from off-the-shelf parts
 shell and a 1/10 RC car chassis. Each task gives the parts' dimensions as a datasheet would: motor
 and flight controller hole patterns, servo cut-outs and tab patterns, battery spaces, a gear mesh
 to compute, and an airfoil given as coordinates with sweep and washout. Everything else is the
-model's choice. `python/bench/checker.py` scores 11-38 constraints per task on SolidCraft itself:
+model's choice. `python/bench/checker.py` scores 11-38 constraints per task on Cryolite3D itself:
 - **Holes** come from `body_topology`'s cylindrical faces: diameter within 0.1 mm, axis within
   0.1 mm.
 - **Empty and full regions** are the overlap between the design and a probe solid built for the
@@ -556,8 +556,8 @@ On Sonnet 5.5 (3 runs per setup, $9.07 in all):
 ## Decisions needed
 
 The maintainer closed #12642 (scx built into the MCP server with a sandboxed interpreter) with:
-"SolidCraft will never ship a Python interpreter, sandboxed or not ... Agents that want to script
-can run Python on their own machine and drive SolidCraft through the existing MCP tools and
+"Cryolite3D will never ship a Python interpreter, sandboxed or not ... Agents that want to script
+can run Python on their own machine and drive Cryolite3D through the existing MCP tools and
 commands." This client follows that: the app ships no interpreter, and agents run Python in their
 own environment. The same reason ("everyone's broken scripts become our bug reports") bears on
 whether the project hosts and publishes the client.

@@ -3,7 +3,7 @@
 //! record's own (`solidcore-record`'s `develop`, which `solidcore-convert` copies field by field),
 //! and the closed forms of a rip's lap and a bend's allowance and setback.
 //!
-//! Not upstream (SolidCraft's sheet development, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion.
 use crate::data::{Bend, Datum, Lap};

@@ -34,7 +34,7 @@ fn close(a: Vec3, b: Vec3) -> bool {
     (a - b).len() < EPS
 }
 
-/// SolidCraft's isometric view from the world's upper corner `(cx, cy, 1)` as geom's named views
+/// Cryolite3D's isometric view from the world's upper corner `(cx, cy, 1)` as geom's named views
 /// compute it (`iso` in `crates/geom/src/drawing_view.rs`), restated so the comparison is to the bit.
 fn iso_restated(cx: f64, cy: f64) -> Plane {
     let toward = Vec3::new(-cx, -cy, -1.0) * (1.0 / 3f64.sqrt());

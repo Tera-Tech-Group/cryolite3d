@@ -1,7 +1,7 @@
 # Where the time goes: the profiler
 
 Every app is built with the profiler (`crates/profile`, the apps' default `profile` feature).
-It records nothing until switched on: `SOLIDCRAFT_PROFILE=1`, the CLI's `--profile`, the
+It records nothing until switched on: `CRYOLITE3D_PROFILE=1`, the CLI's `--profile`, the
 **Profile operations** preference (Graphics page) or `diagnostics.profile {"enabled": true}`.
 Off, a span is one relaxed atomic load.
 
@@ -69,7 +69,7 @@ read a whole spline 32,514 times before and reads it at most 6 times now
 `a_spline_checked_once_encloses_each_cell_as_checking_it_per_cell_does` compares every box, rate
 and refusal of both paths, bit for bit, over more than 3,000 ranges.
 
-Cold imports with `solidcraft-cli bench-open` and `SOLIDCRAFT_NO_MODEL_CACHE=1`, main and the
+Cold imports with `solidcraft-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
 change alternating, on Linux, Intel Core i7-12800H, 20 threads, `profiling` build. The V0 files are
 one user's FreeCAD designs of a Voron V0 printer:
 
@@ -275,11 +275,11 @@ model cache took 9.6 s of CPU time against 9.0 s (wall 3.94–5.08 s against 3.7
 against 1.33–1.41 s): about 4–7% more CPU time.
 ## The stand-up offer waits beside the window (2026-11-12)
 
-After a STEP or IGES file opens, SolidCraft may offer to stand it up, after weighing how its
+After a STEP or IGES file opens, Cryolite3D may offer to stand it up, after weighing how its
 bodies rest. That meshes up to 64 of them. Just after an open, the same bodies are being meshed
 beside the window (`open_meshing`), and the window thread waited for that work: the frame that
 finished the open of a 561-body STEP printer assembly took 0.96–1.66 s, of which 0.79–1.51 s
-was the offer (`SOLIDCRAFT_PROFILE_FRAMES=1`, NVIDIA GB10, release build, three opens each,
+was the offer (`CRYOLITE3D_PROFILE_FRAMES=1`, NVIDIA GB10, release build, three opens each,
 alternating). Only about 0.2 s of that was work: `perf` found the window thread waiting on the
 meshes' `OnceLock`.
 
@@ -351,7 +351,7 @@ this way (anything else meshes itself), and anything that changes what a body sh
 lines; any operation, which makes a new body) drops the link. Measurements, booleans and export
 read the instance's own geometry as before, so `solidcraft-cli eval` of an assembly is unchanged.
 
-Two generated assemblies (SolidCraft designs with placed copies of components, exported as STEP
+Two generated assemblies (Cryolite3D designs with placed copies of components, exported as STEP
 AP214 assemblies), `solidcraft-cli bench-open`, release build, shared 16-core Linux box:
 
 | file | bodies | mesh phase before | after | CPU before | after | peak RSS before | after |
@@ -528,13 +528,13 @@ Reproduce after compiling, without other builds running:
 
 ```sh
 cargo test -p solidcraft-kernel-solidcore --profile ci benchmark_independent_step_solids --no-run
-SOLIDCRAFT_STEP_BENCH_COUNT=512 SOLIDCRAFT_STEP_BENCH_KIND=cylinder \
+CRYOLITE3D_STEP_BENCH_COUNT=512 CRYOLITE3D_STEP_BENCH_KIND=cylinder \
   cargo test -p solidcraft-kernel-solidcore --profile ci benchmark_independent_step_solids \
   -- --ignored --nocapture --test-threads=1
 ```
 
 Use `torus` or `box` for the other fixtures and repeat in three fresh processes.
-`SOLIDCRAFT_STEP_BENCH_FIXTURE` optionally writes the original STEP for native inspection.
+`CRYOLITE3D_STEP_BENCH_FIXTURE` optionally writes the original STEP for native inspection.
 No timing threshold runs in CI. Regressions compare serial and threaded imports with
 different worker counts: exact display meshes, measures, body/face source identities,
 names, colours/opacity, units, rotated assembly placements, duplicates and partial failures
@@ -635,7 +635,7 @@ An actual desktop sensor-enclosure opening on e8a8e0f prepared its saved picture
 24.320 ms; geometry reconstruction, display warmup and thumbnail preparation took
 8,913.212 ms. The same preview experiment is now explicitly opt-in; full geometry
 readiness still requires reconstruction.
-For actual desktop opening phases, launch with `SOLIDCRAFT_PROFILE_OPEN=1`: `ready_ms`
+For actual desktop opening phases, launch with `CRYOLITE3D_PROFILE_OPEN=1`: `ready_ms`
 reports saved-picture preparation, while the normal phase log reports reconstruction,
 display warmup and thumbnail completion. Neither log measures the exact GPU first frame.
 
@@ -661,10 +661,10 @@ cargo test -p solidcraft-engine --profile ci benchmark_native_cache_open -- --ig
 ```
 
 Use an absolute `CARGO_TARGET_DIR`. The save benchmark defaults to the generated
-512-box STEP document and accepts `SOLIDCRAFT_BENCH_FILE` for another public design.
+512-box STEP document and accepts `CRYOLITE3D_BENCH_FILE` for another public design.
 It alternates nine saves of each encoding, including flush/replacement/backup, and
 verifies document identity and native-cache presence. It never times initial fixture
-evaluation as save work. Open runs once per process; `SOLIDCRAFT_BENCH_ENCODING`
+evaluation as save work. Open runs once per process; `CRYOLITE3D_BENCH_ENCODING`
 selects 0=JSON, 1=container without cache, 2=native cache, 3=compact native cache.
 Changing only `cache/key.json`'s application version provides a cache-miss control.
 Fresh processes do not imply a cold operating-system file cache. The engine callback
@@ -684,7 +684,7 @@ forward/reverse order. Memory is each process's peak working set from Windows
 processes; it excludes a desktop window/GPU.
 
 The original STEP fixture is a 32 by 16 array of 10 mm cubes, 12 mm apart, exported
-by SolidCraft: 512 bodies and 6,144 final triangles. Its JSON embeds about 2 MB of
+by Cryolite3D: 512 bodies and 6,144 final triangles. Its JSON embeds about 2 MB of
 STEP. Every encoding reopens without feature errors and with those same counts.
 
 | STEP encoding | Bytes | Atomic save, ms |
@@ -765,8 +765,8 @@ analytic lines and 1,000 generated face segments, median time fell from **45.90 
 identity is compared. This measures certification only, not complete extrusion, file-open
 latency or Boolean operations; it does not establish an end-to-end loading speedup.
 Remaining cold geometry rebuild and import costs are tracked in
-[#255](https://github.com/bherbruck/solidcraft/issues/255); certification work is
-[#254](https://github.com/bherbruck/solidcraft/issues/254).
+[#255](https://github.com/Tera-Tech-Group/cryolite3d/issues/255); certification work is
+[#254](https://github.com/Tera-Tech-Group/cryolite3d/issues/254).
 
 ## Cold geometry rebuilds after 0.3.1
 
@@ -800,7 +800,7 @@ Both saved fixtures retain exactly the same body names, face/edge/vertex/shell c
 bounds, volumes, and surface areas. Focused tests compare cached and uncached refinement
 coordinates and normals bit for bit on periodic, singular and transformed surfaces.
 
-For desktop phase profiling, set `SOLIDCRAFT_PROFILE_OPEN=1` before launching the app.
+For desktop phase profiling, set `CRYOLITE3D_PROFILE_OPEN=1` before launching the app.
 Interactive Open reports geometry, placement, tessellation, thumbnail and total worker
 times to stderr without logging the source path. Thumbnails were about 0.1 seconds of
 the slow assembly's open and were not the main bottleneck. Further cold Boolean and
@@ -904,7 +904,7 @@ assembly that was about 70 ms of each model scene build, so every appearance or 
 cost a frame of over 100 ms. The listing now makes the index once, when a placement first needs
 it.
 
-Measured on that assembly (NVIDIA GB10, release build, `SOLIDCRAFT_PROFILE_FRAMES=1`, two runs
+Measured on that assembly (NVIDIA GB10, release build, `CRYOLITE3D_PROFILE_FRAMES=1`, two runs
 each, alternating): eight colour changes of 20 bodies, and the model scene of the frame that
 finishes the open.
 
@@ -960,7 +960,7 @@ Where the view draws no edges (Shaded), the highlight still copies them.
 
 Measured on a 561-body STEP printer assembly (194 parts, 2.8 million triangles, 600,000 edge
 segments), NVIDIA GB10, 3774 × 2094 viewport, release build, Shaded with edges: the pointer
-moved on and off the assembly's row 20 times through the control channel, `SOLIDCRAFT_PROFILE_FRAMES=1`
+moved on and off the assembly's row 20 times through the control channel, `CRYOLITE3D_PROFILE_FRAMES=1`
 reporting each highlight build.
 
 | | highlight build | edge bytes built and uploaded |
@@ -987,7 +987,7 @@ it shades. Without GPU evaluation the triangles are copied as before.
 
 Measured on the 561-body STEP printer assembly (2.8 million triangles), NVIDIA GB10, 3774 × 2094
 viewport, release build, Wireframe: the pointer moved on and off the assembly's Browser row 20
-times through the control channel, `SOLIDCRAFT_PROFILE_FRAMES=1` reporting each highlight build.
+times through the control channel, `CRYOLITE3D_PROFILE_FRAMES=1` reporting each highlight build.
 
 | | highlight build | triangle bytes built and uploaded |
 |---|---|---|
@@ -1063,7 +1063,7 @@ the body again at each frame while it was open, and now reads the joints' measur
 
 Measured on an assembly of 103 moved bodies (imported STEP parts, 671 faces, about 1.7 million
 triangles in the design), Ryzen 5 7600X, NVIDIA GeForce RTX 5070, Windows, release build, through
-the control channel with `SOLIDCRAFT_PROFILE_FRAMES=1`. Inside one build of the highlight on
+the control channel with `CRYOLITE3D_PROFILE_FRAMES=1`. Inside one build of the highlight on
 `main`: 1554 ms in `changed_faces`, of it 1552 ms in `Body::faces`; drawing the lit faces 16 ms.
 
 | | before (`main`) | after |
@@ -1381,7 +1381,7 @@ Pi case in 15.2 s and 10.5 s. During those jobs, median `ui.inspect` round trips
 and 8.3 ms; the slowest were 33.7 ms and 28.6 ms. This fixes the window freeze, not the
 remaining cost of cold geometry evaluation.
 
-Recent thumbnails are 240 × 150 PNG files in `SolidCraft/thumbnails` under the platform
+Recent thumbnails are 240 × 150 PNG files in `Cryolite3D/thumbnails` under the platform
 cache directory (`LOCALAPPDATA` on Windows). Their keys include the source path, file size
 and modification time. Open and Save render from the model already in memory. Cached
 recents decode the PNG without reading or rebuilding a document, and run before cold
@@ -1454,7 +1454,7 @@ browser downloads default to `cache: false`, so they incur none of the thumbnail
 work or added bytes measured below.
 
 Measured 2026-10-13 on the same Windows machine and `ci` profile as above, but
-with **SolidCraft 0.7.0** on both sides: `d3d215b` before the thumbnail change and
+with **Cryolite3D 0.7.0** on both sides: `d3d215b` before the thumbnail change and
 thumbnail revision `e180cdc` after it. These measurements precede the integration
 of upstream `9f88537`; later geometry changes are not included in these timings.
 A preserved executable of the baseline
@@ -1487,7 +1487,7 @@ its existing thumbnail-generation fallback for this case. A small triangle count
 alone does not guarantee eligibility, because large overlapping faces cost more.
 
 Actual desktop check: copy the STEP container to a new public temporary path,
-start SolidCraft 0.7.0 with that path in Recent and an empty local thumbnail cache,
+start Cryolite3D 0.7.0 with that path in Recent and an empty local thumbnail cache,
 and show Home without opening the design. The portable picture was ready in one
 observed 47.6 ms check; no local PNG was created and the active document remained
 empty. The screenshot shows the transferred file's picture while built-in sample
@@ -1710,7 +1710,7 @@ Nothing else in the key may have changed; a body drawn at another step draws oth
 so a new block, which still builds the scene, as any other change does.
 
 `scene_rebuild_cost` (in `crates/ui-egui/src/viewport.rs`, ignored: a manual measurement on
-`SOLIDCRAFT_SCALE_DESIGN`) times the build and the patch on the same design, `ci` profile,
+`CRYOLITE3D_SCALE_DESIGN`) times the build and the patch on the same design, `ci` profile,
 Apple M2 Max, a load average of 5–18 from other work on the machine (the whole rebuild is the
 number that matters; the patch is two orders below it):
 

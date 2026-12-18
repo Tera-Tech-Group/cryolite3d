@@ -1,8 +1,8 @@
 # W23a workshop plate: W13/W14 drawing update acceptance recipes
 
 **Scope:** Follow-up to the merged [workshop plate oracles](../../oracle/W23a-workshop-acceptance.md)
-from #4962; coordinated with [#4892](https://github.com/tangency-labs/solidcraft/issues/4892)
-and [CamWight's invitation](https://github.com/tangency-labs/solidcraft/issues/4892#issuecomment-6471076927).
+from #4962; coordinated with [#4892](https://github.com/Tera-Tech-Group/cryolite3d/issues/4892)
+and [CamWight's invitation](https://github.com/Tera-Tech-Group/cryolite3d/issues/4892#issuecomment-6471076927).
 
 These are four written end-to-end acceptance recipes in `cases.json`, plus **fifteen runnable native Rust tests** in the existing `crates/engine/src/cmd/drawing_dimension_tests.rs` file. They are Engine-level subsets, **not** complete U2/UI tests or new W13/W14 production code. Source model oracles 84, 86 and 87 (with 85 as a width cross-check) remain the analytic reference.
 
@@ -50,7 +50,7 @@ first-release user flow. Native engine session-level tests are a separate
 contract: they do not demonstrate a rendered UI refresh. The four complete UI
 scenarios remain **NOT RUN**.
 
-CamWight confirmed this workflow in [the PR #8288 review](https://github.com/tangency-labs/solidcraft/pull/8288#issuecomment-6599897742).
+CamWight confirmed this workflow in [the PR #8288 review](https://github.com/Tera-Tech-Group/cryolite3d/pull/8288#issuecomment-6599897742).
 
 ## Intended user-facing behaviour
 

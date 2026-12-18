@@ -1,7 +1,7 @@
 //! The parts library: a shared panel (docked at the view's left by default; it docks, floats and
 //! pops out as the Browser does) with the designs and parts in a folder on this computer or a
 //! server share, each shown by its picture and name. Drag one into the view to put it in the open
-//! design: a SolidCraft design becomes a linked component (an occurrence placed where it is
+//! design: a Cryolite3D design becomes a linked component (an occurrence placed where it is
 //! dropped, as Insert Design makes), a STEP or mesh file is imported (as Insert STEP or Insert
 //! Mesh). Folders open in place; double-click a part to open it on its own. The app bar's
 //! documents button (`|||`, left of File) shows and hides the panel in the left-hand place the

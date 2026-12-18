@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run physical-data checks and optional read-only native card admission.
 
-The optional --cli must point to a trusted existing SolidCraft CLI executable.
+The optional --cli must point to a trusted existing Cryolite3D CLI executable.
 It only runs material.properties.validate in fresh CLI processes; it never runs
 material.create, material.assign, opens a user's document or writes a native design.
 Evidence stays under ignored target/. This is not aggregate workspace CI.

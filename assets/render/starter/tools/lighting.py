@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original offline light-recipe calibration; not a SolidCraft runtime adapter.
+"""Original offline light-recipe calibration; not a Cryolite3D runtime adapter.
 
 The only rig geometry authority is docs/render-materials/studio-presets.json.
 This tool integrates its CAL-LIGHT-001 sphere directly, in linear relative units.
@@ -437,7 +437,7 @@ def review() -> dict[str, Any]:
     font = ImageFont.load_default(size=13)
     title_font = ImageFont.load_default(size=23)
     draw.text((24, 20), "LIGHTING / ANALYTIC REFERENCE", font=title_font, fill=(234, 240, 248))
-    draw.text((24, 55), "Lambertian sphere, fixed view and exposure. No passive cards, subject geometry or SolidCraft runtime.",
+    draw.text((24, 55), "Lambertian sphere, fixed view and exposure. No passive cards, subject geometry or Cryolite3D runtime.",
               font=font, fill=(163, 179, 198))
     size = 160
     axis = lighting_view = unit(np.array([1.0, -1.4, 0.8]), "review view")

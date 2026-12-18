@@ -2,6 +2,6 @@
 //! in the flat frame, what each joint trims, and the cuts. Plain data, beside the record's own
 //! (`solidcore-record`'s `develop`, which `solidcore-convert` copies field by field).
 //!
-//! Not upstream (SolidCraft's sheet development, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion.

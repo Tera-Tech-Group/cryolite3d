@@ -11,8 +11,8 @@
 //! traced operation's output was written as, or an operand some traced operation took, as its
 //! record. The entry is wholly expressible (`expressible`) when, besides, every value it grades is
 //! the kernel's: none of `continuity`, `watertight`, `files`, `results`, `construction` or
-//! `flat_pattern` (SolidCraft computes them), no face, edge or vertex count that the rig's merging
-//! across analytic surfaces (`merged_topology`) changes, and no refusal graded on SolidCraft's
+//! `flat_pattern` (Cryolite3D computes them), no face, edge or vertex count that the rig's merging
+//! across analytic surfaces (`merged_topology`) changes, and no refusal graded on Cryolite3D's
 //! wording of the kernel's error. Those are listed in `ungraded`.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -32,7 +32,7 @@ pub struct Capture {
     pub ran: Option<Result<Vec<(String, Brep)>, String>>,
 }
 
-/// The expected values SolidCraft computes, never the kernel.
+/// The expected values Cryolite3D computes, never the kernel.
 const GRADER_ONLY: [&str; 6] = ["continuity", "watertight", "files", "results", "construction", "flat_pattern"];
 
 /// The case directory's area (its path under `tests/kernel-cases/`, a ladder case's tier under
@@ -104,16 +104,16 @@ pub fn write(root: &Path, dir: &str, out: &Value, capture: Capture) -> Result<()
     let want = read_json(&format!("{dir}/expected.json"))?;
     let t = Trace::of(&capture.events);
     // Why the operation is not the kernel's alone, and what the entry cannot grade without
-    // SolidCraft.
+    // Cryolite3D.
     let mut why_not: Vec<String> = Vec::new();
     let mut ungraded: Vec<String> = Vec::new();
     let has = |k: &str| want.get(k).is_some_and(|v| !v.is_null());
 
     if let Some(missing) = want["missing"].as_str() {
-        why_not.push(format!("SolidCraft has no command for it yet: {missing}"));
+        why_not.push(format!("Cryolite3D has no command for it yet: {missing}"));
     }
     for k in GRADER_ONLY.iter().filter(|k| has(k)) {
-        ungraded.push(format!("{k}: SolidCraft computes it"));
+        ungraded.push(format!("{k}: Cryolite3D computes it"));
     }
 
     let mut result: Vec<Value> = Vec::new();
@@ -138,12 +138,12 @@ pub fn write(root: &Path, dir: &str, out: &Value, capture: Capture) -> Result<()
                     if let Err(k) = c.3 {
                         outcome["kernel_error"] = json!(k);
                         if let Some(why) = want["refusal"].as_str().filter(|w| !k.contains(*w)) {
-                            ungraded.push(format!("refusal {why:?}: SolidCraft's wording of the kernel's error"));
+                            ungraded.push(format!("refusal {why:?}: Cryolite3D's wording of the kernel's error"));
                         }
                     }
                 }
                 None if t.calls.is_empty() => why_not.push(format!("no kernel operation ran before the failure: {e}")),
-                None => why_not.push(format!("the failure is SolidCraft's, not a kernel operation's: {e}")),
+                None => why_not.push(format!("the failure is Cryolite3D's, not a kernel operation's: {e}")),
             }
         }
         (Some(Ok(world)), false) => {
@@ -163,7 +163,7 @@ pub fn write(root: &Path, dir: &str, out: &Value, capture: Capture) -> Result<()
                         result.push(json!({"body": name, "operand": format!("b{id}")}));
                     }
                     (None, None) => why_not.push(format!(
-                        "body {name:?} is no kernel operation's output nor an operand: SolidCraft built it or changed the kernel's record"
+                        "body {name:?} is no kernel operation's output nor an operand: Cryolite3D built it or changed the kernel's record"
                     )),
                 }
             }
@@ -172,7 +172,7 @@ pub fn write(root: &Path, dir: &str, out: &Value, capture: Capture) -> Result<()
             } else if made == 0 && why_not.is_empty() {
                 why_not.push("no kernel operation made a body the case ends with".into());
             }
-            // Counts graded as SolidCraft merges them, where that differs from the records'.
+            // Counts graded as Cryolite3D merges them, where that differs from the records'.
             let raw = |k: &str| -> u64 {
                 world
                     .iter()

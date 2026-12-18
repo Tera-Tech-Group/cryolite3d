@@ -24,7 +24,7 @@ fn gpu_form(plan: &GeomPlan) -> TessPlan {
 
 /// The GPU, or `None` with a note when the machine has no adapter (CI runners without a GPU).
 /// A device that cannot build the pipeline fails the test: that is a shader the device rejects
-/// (as D3D12's FXC once did), not a missing GPU. `SOLIDCRAFT_REQUIRE_GPU=1` (the Windows CI job,
+/// (as D3D12's FXC once did), not a missing GPU. `CRYOLITE3D_REQUIRE_GPU=1` (the Windows CI job,
 /// on the WARP software adapter) fails without an adapter too. The device is the one this
 /// module's tests share ([`shared_device`]).
 fn gpu() -> Option<TessGpu> {
@@ -45,7 +45,7 @@ fn usable(opened: Result<TessGpu, GpuError>) -> Option<TessGpu> {
             Some(g)
         }
         Err(e @ GpuError::Pipeline(_)) => panic!("{e}"),
-        Err(e) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_some() => panic!("a GPU is required here: {e}"),
+        Err(e) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_some() => panic!("a GPU is required here: {e}"),
         Err(e) => {
             eprintln!("skipping the GPU comparison: {e}");
             None
@@ -111,7 +111,7 @@ fn a_test_thread_gets_the_same_shared_device_each_time_it_asks() {
     let first = match shared() {
         Ok(opened) => opened,
         Err(e) => {
-            assert!(std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "a GPU is required here: {e}");
+            assert!(std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "a GPU is required here: {e}");
             eprintln!("skipping: {e}");
             return;
         }
@@ -123,7 +123,7 @@ fn a_test_thread_gets_the_same_shared_device_each_time_it_asks() {
 /// Native teardown can fail after the test body returns, so verify a fresh process's exit too.
 #[test]
 fn fresh_headless_devices_finish_and_their_process_exits() {
-    const CHILD: &str = "SOLIDCRAFT_GPU_LIFETIME_TEST_CHILD";
+    const CHILD: &str = "CRYOLITE3D_GPU_LIFETIME_TEST_CHILD";
     const COMPLETE: &str = "headless GPU lifetimes completed: 10";
     const UNAVAILABLE: &str = "headless GPU lifetimes unavailable";
     if std::env::var_os(CHILD).as_deref() == Some(std::ffi::OsStr::new("1")) {
@@ -163,7 +163,7 @@ fn fresh_headless_devices_finish_and_their_process_exits() {
             };
             [ok(first.join()), ok(second.join())]
         });
-        if made == [0, 0] && std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() {
+        if made == [0, 0] && std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() {
             println!("{UNAVAILABLE}");
             return;
         }
@@ -256,7 +256,7 @@ fn fresh_headless_devices_finish_and_their_process_exits() {
         "native GPU child timed_out={timed_out}, status={status:?}, poll={poll_error:?}, kill={kill_error:?}, stdout={stdout_read:?}, stderr={stderr_read:?}, truncated=({stdout_truncated},{stderr_truncated}):\n{stdout}\n{stderr}"
     );
     assert!(
-        stdout.contains(COMPLETE) || (std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() && stdout.contains(UNAVAILABLE)),
+        stdout.contains(COMPLETE) || (std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() && stdout.contains(UNAVAILABLE)),
         "the child must execute the scoped GPU lifetimes: {stdout}\n{stderr}"
     );
 }
@@ -280,7 +280,7 @@ fn a_pipeline_the_device_rejects_is_an_error_not_a_crash() {
     let (adapter, device, queue) = match shared_device() {
         Ok(d) => d,
         Err(e) => {
-            assert!(std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "a GPU is required here: {e}");
+            assert!(std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "a GPU is required here: {e}");
             eprintln!("skipping: {e}");
             return;
         }

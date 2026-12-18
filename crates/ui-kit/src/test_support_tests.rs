@@ -8,7 +8,7 @@ use std::collections::HashMap;
 
 /// The kit's own test catalogs: the messages its tests read, with the same English a host
 /// gives them, plus the German the first-letter test needs. Catalogs are host data; the kit's
-/// tests never rely on SolidCraft's.
+/// tests never rely on Cryolite3D's.
 static ENGLISH: solidcraft_ui_text::Catalog = solidcraft_ui_text::Catalog::new("en", "English", include_str!("test_support/catalog.json"));
 static GERMAN: solidcraft_ui_text::Catalog = solidcraft_ui_text::Catalog::new("de", "Deutsch", include_str!("test_support/catalog.de.json"));
 static CATALOGS: [&solidcraft_ui_text::Catalog; 2] = [&ENGLISH, &GERMAN];

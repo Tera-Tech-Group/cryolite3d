@@ -405,7 +405,7 @@ native menu and activate its footer. These specimens are not persistent engine
 results; actual production sources currently supply at most three Mode items.
 
 For tests of a lost graphics device, `ui.gpu_fixture {"action":"lose_device"}` reports the
-window's graphics device lost on the next frame, as a driver reset is reported. On SolidCraft's own
+window's graphics device lost on the next frame, as a driver reset is reported. On Cryolite3D's own
 window runner the app makes a new device and keeps the designs as they are; on eframe's runner it
 closes and starts again. `ui.gpu_fixture {"action":"state"}` replies with `replaced` (lost
 devices replaced this session), `software` (the session now draws on the software renderer),
@@ -425,7 +425,7 @@ agents can read the same structured settings and retained Continuity records wit
 per-record limits prevent mixed measurements from being mistaken for one global tolerance.
 
 The control channel is **off by default**: Preferences > Assistant > Agents through MCP > "Let AI
-agents connect" turns it on, and `--control PORT` opens it for one run. Once on, SolidCraft listens on
+agents connect" turns it on, and `--control PORT` opens it for one run. Once on, Cryolite3D listens on
 `127.0.0.1` only, for JSON lines, so agents can drive the app without a launch flag. Every connection
 still needs this launch's token (below); nothing else on the machine, and nothing off it, can send a
 command.
@@ -461,7 +461,7 @@ evidence description, and clear the fixture before checking real capabilities.
 
 | Launch | What listens |
 |---|---|
-| `solidcraft --control PORT`, or `SOLIDCRAFT_CONTROL_PORT=PORT` | exactly `127.0.0.1:PORT` (the flag wins over the variable), whatever the setting |
+| `solidcraft --control PORT`, or `CRYOLITE3D_CONTROL_PORT=PORT` | exactly `127.0.0.1:PORT` (the flag wins over the variable), whatever the setting |
 | neither, and Preferences > Assistant > Agents through MCP > "Let AI agents connect" on (the default) | the setting's port: the default **27878**, or the next free one up to 27893 when it is taken (a second window, another program); any other port exactly, or nothing when it is taken (the panel says so) |
 | neither, and the setting off | nothing |
 
@@ -497,14 +497,14 @@ launch and writes it, as one line of hex, to a file only the user can read:
 | System | Token file |
 |---|---|
 | Linux | `$XDG_DATA_HOME/solidcraft/control/PORT.token` (`~/.local/share/solidcraft/control/PORT.token`) |
-| macOS | `~/Library/Application Support/SolidCraft/control/PORT.token` |
-| Windows | `%LOCALAPPDATA%\SolidCraft\control\PORT.token` |
+| macOS | `~/Library/Application Support/Cryolite3D/control/PORT.token` |
+| Windows | `%LOCALAPPDATA%\Cryolite3D\control\PORT.token` |
 
 On Unix the folder is `0700` and the file `0600`; on Windows the file's inherited permissions are
-replaced by a single entry for the user. `SOLIDCRAFT_CONTROL_DIR` moves the folder. If Windows
+replaced by a single entry for the user. `CRYOLITE3D_CONTROL_DIR` moves the folder. If Windows
 doesn't finish restricting the file within five seconds, the default folder (private to the user)
 keeps it, but a custom folder gets no token file, and clients then need
-`SOLIDCRAFT_CONTROL_TOKEN`. The file is
+`CRYOLITE3D_CONTROL_TOKEN`. The file is
 removed when the app exits, unless another launch has written its own token there since, and the
 next launch writes a new token. The token file's path is
 printed to stderr at start-up. Beside it, `<port>.pid` holds the app's process id (and, on Linux,
@@ -513,9 +513,9 @@ its start time).
 An app that is force-quit can't remove its files, so a later client may send that launch's token.
 When the app refuses it, `solidcraft-cli mcp` names the token file it read and when it was
 written, and says the file is stale when the process in `<port>.pid` has exited. Delete the file
-or restart SolidCraft. On Windows, an app or client started from inside an MSIX-packaged app (and
+or restart Cryolite3D. On Windows, an app or client started from inside an MSIX-packaged app (and
 the tools it launches) has its AppData redirected: it writes and reads
-`%LOCALAPPDATA%\Packages\<package>\LocalCache\Local\SolidCraft\control\` before the folder above.
+`%LOCALAPPDATA%\Packages\<package>\LocalCache\Local\Cryolite3D\control\` before the folder above.
 
 The first request on a connection must carry the token as a top-level `"token"` member
 (`{"id": 1, "method": "ui.inspect", "params": {}, "token": "…"}`); later requests on the same
@@ -526,9 +526,9 @@ within five seconds is closed without a reply, and blank lines don't extend the 
 when you have something to send; once authenticated, a connection may stay idle.
 
 `solidcraft-cli mcp --connect 127.0.0.1:PORT` reads the token file for that port by itself
-(`--token T` or `SOLIDCRAFT_CONTROL_TOKEN` give one explicitly). For a test harness, or a
+(`--token T` or `CRYOLITE3D_CONTROL_TOKEN` give one explicitly). For a test harness, or a
 sandboxed package whose data folder the client can't see, start the app with
-`SOLIDCRAFT_CONTROL_TOKEN` set to at least 32 hex characters (for example
+`CRYOLITE3D_CONTROL_TOKEN` set to at least 32 hex characters (for example
 `openssl rand -hex 32`) and the app uses that token instead of making one; the file is still
 written. A one-line client in Python:
 
@@ -569,7 +569,7 @@ run, so nothing is queued to apply unseen behind it. `control.pending` belongs t
 connection: a new connection has nothing pending. The bridged MCP server does this itself
 ([mcp.md](mcp.md#long-running-requests)).
 
-When SolidCraft detects that a client has hung up, it releases the connection slot (#24359).
+When Cryolite3D detects that a client has hung up, it releases the connection slot (#24359).
 Input that is still waiting to be read can delay detection. Closing only the sending side
 counts as hanging up. Keep both sides of the connection open until you read the reply.
 An ordinary request still runs after the client hangs up, and a change still applies, as after
@@ -1273,7 +1273,7 @@ its length, handles `measure:gap:1`, `measure:gap:2`, … in order along the row
 | `engine.execute` → `browser.expand_all` | `path?`: occurrence ids; `component?`: id; `folder?`: `bodies`\|`sketches`\|`construction`; `group?`: id; omit all for the whole tree | Open every Browser row under that scope, including folders that start closed (Origin, Named Views, Features). Default shortcut: `Alt+Shift+E`. Display only: not saved in the design, not an undo step. |
 | `engine.execute` → `browser.collapse_all` | same | Close those rows. The row it starts from (the design row for the whole tree) stays open. Default shortcut: `Alt+Shift+C`. |
 | `engine.execute` → `view.history_layout` | `width?`, `dock?`: `bottom`, `left`, `under_browser`, `browser`, `collapsed?` | Update the History panel in the shared layout without changing the design. `browser` shows features in the Browser in place of a separate panel. |
-| `ui.agent_chat` | `features?`, `toolbar_button?`, `connect_at_start?` and `open_at_start?` (connect the agent started last, and open the panel, when SolidCraft starts; both off by default, never with `--control`), `instructions?` (the custom instructions every new chat's system note carries, Preferences → AI; at most 8000 characters are kept), `permissions?` (`ask`, `edits`, `all`), `add_agent?` ({`name`, `kind`: `acp`, `api` or `anthropic` (`api` is OpenAI-compatible, `anthropic` Anthropic-compatible), `command` or `base_url` + `model` + `request_timeout_s?` (seconds one model request may take, 300 by default, rounded and clamped to 30 to 3600), `allow_insecure_http?` (OpenAI-compatible endpoints only; false by default; explicitly permits sending the key over unencrypted HTTP to this endpoint, without opening a confirmation dialog), `openai_responses?` (defaults to false and selects Responses for kind `api`)}; no keys), `add_dialog?` (`installed`, `custom`, `api`, `anthropic`, or `false` to close), `edit_dialog?` (the id of an agent you added: the same dialog filled with what it holds, as its **Edit** button opens it; the key is never shown), `default_agent?`, `agent?` (the conversation's agent, by id), `mode?` (the agent's own mode), `provider?` (which provider's group the model picker opens first, when the models come from several), `model?` (one of its models, or see below), `open?`, `toggle?` (true: show or hide the panel as its button does, unfolding a folded one), `side?` (`left` or `right`), `minimized?`, `width?` (placement of the open shared Assistant), `popped?` (in its own window), `picker?`, `refresh?`, `connect?`, `stop?`, `attach?`: a file's path (a picture, a text file or a CAD file, for the next message; CAD files are imported at once; to a coding agent, any file or a folder, which goes by its path), `remove_file?` (index of a file on the next message), `send?`: text (files alone make a message too), `send_input?` (true: send what is in the message box, as Enter does), `attach_view?`, `attach_selection?`, `pick?` (true: open the context picker), `pick_at?` (with `pick`: the character of the message box its pill goes to; the end by default), `permission?`: an option id or `"cancel"` (the newest question of the agent's own), `approve?`: true, false or `"always"` (the oldest request held for Allow/Deny), `cancel?` (Stop: the queue stays), `send_now?` (stop the running step, then send the queued messages), `remove_pending?` (index), `new_chat?` (clear the chat, new session), `undo?` (the last message's changes) | the chat's state: `features`, `agents` (found and added), `currentAgent`, `state` (off, starting, ready, busy, auth, exited, failed: the agent never got ready, and Connect reads Retry), `connectAtStart`, `openAtStart`, `instructions`, `lastAgent` (the agent started last), `popped`, `window` (its place and size), `agent`, `modes`, `mode`, `models`, `model`, `modelWarning` (the model capability warning text, or `null` when unknown or tool support is reported; checked asynchronously and never blocks sending), `turnWarning` (the latest completed turn's no-tool notice, otherwise `null`; cleared on the next turn or new chat), `providers` (`name` and `count` of each, empty with one provider), `provider` (the one listed), `authMethods`, `toolsPort`, `pid`, `waiting`, `turn`, `pending` (queued messages, with their `files`), `input` (the message box's text, picks as `«n: …»` marks), `pills` (what the marks in the box stand for), `picked` (the same items as one list of `label` and `detail`, as before the pills), `attachments` (the files on the next message, by name), `loading` (pictures still being read for it, by name), `stopped`, `detection` and the conversation (`items`). With `features` off only the settings apply. Desktop only; see [Agent chat](agent-chat.md) |
+| `ui.agent_chat` | `features?`, `toolbar_button?`, `connect_at_start?` and `open_at_start?` (connect the agent started last, and open the panel, when Cryolite3D starts; both off by default, never with `--control`), `instructions?` (the custom instructions every new chat's system note carries, Preferences → AI; at most 8000 characters are kept), `permissions?` (`ask`, `edits`, `all`), `add_agent?` ({`name`, `kind`: `acp`, `api` or `anthropic` (`api` is OpenAI-compatible, `anthropic` Anthropic-compatible), `command` or `base_url` + `model` + `request_timeout_s?` (seconds one model request may take, 300 by default, rounded and clamped to 30 to 3600), `allow_insecure_http?` (OpenAI-compatible endpoints only; false by default; explicitly permits sending the key over unencrypted HTTP to this endpoint, without opening a confirmation dialog), `openai_responses?` (defaults to false and selects Responses for kind `api`)}; no keys), `add_dialog?` (`installed`, `custom`, `api`, `anthropic`, or `false` to close), `edit_dialog?` (the id of an agent you added: the same dialog filled with what it holds, as its **Edit** button opens it; the key is never shown), `default_agent?`, `agent?` (the conversation's agent, by id), `mode?` (the agent's own mode), `provider?` (which provider's group the model picker opens first, when the models come from several), `model?` (one of its models, or see below), `open?`, `toggle?` (true: show or hide the panel as its button does, unfolding a folded one), `side?` (`left` or `right`), `minimized?`, `width?` (placement of the open shared Assistant), `popped?` (in its own window), `picker?`, `refresh?`, `connect?`, `stop?`, `attach?`: a file's path (a picture, a text file or a CAD file, for the next message; CAD files are imported at once; to a coding agent, any file or a folder, which goes by its path), `remove_file?` (index of a file on the next message), `send?`: text (files alone make a message too), `send_input?` (true: send what is in the message box, as Enter does), `attach_view?`, `attach_selection?`, `pick?` (true: open the context picker), `pick_at?` (with `pick`: the character of the message box its pill goes to; the end by default), `permission?`: an option id or `"cancel"` (the newest question of the agent's own), `approve?`: true, false or `"always"` (the oldest request held for Allow/Deny), `cancel?` (Stop: the queue stays), `send_now?` (stop the running step, then send the queued messages), `remove_pending?` (index), `new_chat?` (clear the chat, new session), `undo?` (the last message's changes) | the chat's state: `features`, `agents` (found and added), `currentAgent`, `state` (off, starting, ready, busy, auth, exited, failed: the agent never got ready, and Connect reads Retry), `connectAtStart`, `openAtStart`, `instructions`, `lastAgent` (the agent started last), `popped`, `window` (its place and size), `agent`, `modes`, `mode`, `models`, `model`, `modelWarning` (the model capability warning text, or `null` when unknown or tool support is reported; checked asynchronously and never blocks sending), `turnWarning` (the latest completed turn's no-tool notice, otherwise `null`; cleared on the next turn or new chat), `providers` (`name` and `count` of each, empty with one provider), `provider` (the one listed), `authMethods`, `toolsPort`, `pid`, `waiting`, `turn`, `pending` (queued messages, with their `files`), `input` (the message box's text, picks as `«n: …»` marks), `pills` (what the marks in the box stand for), `picked` (the same items as one list of `label` and `detail`, as before the pills), `attachments` (the files on the next message, by name), `loading` (pictures still being read for it, by name), `stopped`, `detection` and the conversation (`items`). With `features` off only the settings apply. Desktop only; see [Agent chat](agent-chat.md) |
 | `ui.resize` | `width`, `height` | |
 | `ui.library` | `open?` (bool), `size?`: `small`, `medium`, `large` or `list`, `folder?` (a folder or share path), `subfolder?` (one inside it), `insert?` (a listed part's name, or its file name, which two parts of one name need), `at?`: `[x, y, z]` mm | the parts library panel (also `view.parts_library` and the app bar's documents button, `|||`): shows or hides it, sets the card size (three, two or one across; `list` is names only), sets its folder, browses into a subfolder (folder, subfolder and size are kept in the preferences), inserts a part (a design as a linked component placed at `at`, a STEP or mesh file imported); returns `open`, `size`, `folder`, `shown` and the shown folder's `entries` (`name`, `kind`: folder / design / step / mesh, `path`) |
 | `app.quit` | `force?` (quit without asking about unsaved designs); `ask?` (default true; `false` refuses unsaved designs by name without opening a prompt). `ask: false, force: true` explicitly discards unsaved designs and their recovery copies; legacy `force: true` alone keeps recovery copies | `quitting` (the window closes), `asking` (a "save changes?" prompt is open) |
@@ -1471,9 +1471,9 @@ One setting per line, sorted by name. A change that adds a setting adds its own 
 - `keep_hover_while_navigating` (default true: the face under the pointer keeps its highlight while the view moves under it; off: the highlight goes off while the view moves, as before, #2130)
 - `keep_unsaved_also_asks` (default true; web app, with `keep_unsaved_in_browser` on: the browser's "leave site?" box still appears when the tab closes with unsaved work; off, it appears only while a copy isn't current yet, #10220)
 - `keep_unsaved_in_browser` (default false; web app: each open design's unsaved changes are kept current in the browser's private storage, and the next visit offers them back in a "Restore unsaved design?" window with Restore, Open saved version and Discard; off, nothing is kept, #10220)
-- `kernel` (default empty: solidcore, or the kernel `--kernel` / `SOLIDCRAFT_KERNEL` chose at start; `solidcore` or the name of another kernel this build has, `solidcraft_kernel::held_kernel::offered`: the designs are built on it, the open ones rebuilt when it changes, and what it does not make runs on solidcore. Only a build with more than one kernel shows it, on the General page; the title names the kernel when it is not solidcore)
+- `kernel` (default empty: solidcore, or the kernel `--kernel` / `CRYOLITE3D_KERNEL` chose at start; `solidcore` or the name of another kernel this build has, `solidcraft_kernel::held_kernel::offered`: the designs are built on it, the open ones rebuilt when it changes, and what it does not make runs on solidcore. Only a build with more than one kernel shows it, on the General page; the title names the kernel when it is not solidcore)
 - `keep_work_on_tab_switch` (default false: each design tab keeps its open dialog or tool, with what was picked and typed in it, and its toolbar tab while another design is shown, and has them back when it is shown again; off, a switch cancels them and `remember_toolbar_tab` decides the toolbar tab, #9360)
-- `keyboard_profile` (`solidcraft` (default), `fusion`, `inventor`, `nx`, `onshape`, `solidworks`: the keys of another CAD tool under the user's own; a name this version doesn't know keeps SolidCraft's keys; [keyboard profiles](book/src/guide/shortcuts.md#keyboard-profiles), #15302)
+- `keyboard_profile` (`solidcraft` (default), `fusion`, `inventor`, `nx`, `onshape`, `solidworks`: the keys of another CAD tool under the user's own; a name this version doesn't know keeps Cryolite3D's keys; [keyboard profiles](book/src/guide/shortcuts.md#keyboard-profiles), #15302)
 - `language` (`en`, `ar`, `ja`, `de`, `fr`, `he`, `ko`, `ms`, `ru`, `uk`, `zh`; see [localization](localization.md))
 - `length_decimals`
 - `library_places` (default empty: the user's library places, used after the built-in library and My Library in this order, at most 64, each `{"place": {"kind": "library" | "folder", "path": "…"}, "read_only": bool}`; `library.places.*` changes them one at a time and checks each change, and `ui.prefs` refuses a list that breaks the same rule (a row that doesn't read, more than 64, a folder listed twice or as My Library, the built-in library); a folder outside the caller's allowed folders is refused; no page reset clears them, #12982)
@@ -1489,7 +1489,7 @@ One setting per line, sorted by name. A change that adds a setting adds its own 
 - `mcp_compact` (default false): compact tool output for agents bridged to this app through the MCP server (Preferences › AI › Agents through MCP; the server reads it with `mcp.options`; [MCP compact output](mcp.md#compact-output))
 - `middle_double_click` (`home` (default), `fit`, `off`)
 - `msaa`
-- `my_library_folder` (default the `libraries` folder in SolidCraft's data folder; empty in the web app, which has no My Library): the folder new libraries are saved to, used right after the built-in library; a folder outside the caller's allowed folders is refused, #12982
+- `my_library_folder` (default the `libraries` folder in Cryolite3D's data folder; empty in the web app, which has no My Library): the folder new libraries are saved to, used right after the built-in library; a folder outside the caller's allowed folders is refused, #12982
 - `nav` (`fusion`, `right-drag-orbit`, `solidworks`, `creo`, `catia`, `inventor`, `alias`, `maya`, `blender`, `tinkercad`, `openscad`, `touchpad`)
 - `nav_bridge_enabled` (default false) and `nav_bridge_port` (default 8765: a device's own app on this computer moves the view, [the navigation bridge](3d-mouse.md#device-apps-the-navigation-bridge))
 - `navigator_arrows` (default true: the custom view navigator has orbit and roll arrows around its body; also `view.navigator {arrows}`)
@@ -1524,7 +1524,7 @@ One setting per line, sorted by name. A change that adds a setting adds its own 
 - `remember_stand_up` (default true: reuse the stand-up or Leave it answer per SHA-256 of the original file bytes, at most 500 answers with oldest-first eviction; false restores asking on every open)
 - `remember_toolbar_tab` (default true: each design tab comes back on the toolbar tab it showed when it was left, with its contextual tab and the tab a sketch returns to, also when `keep_work_on_tab_switch` is off; a new design starts on MODEL, and a tab no longer shown falls back as usual; false: a switch shows MODEL unless `keep_work_on_tab_switch` keeps the tab, as before)
 - `render_legacy_memory_admission` (Graphics, default false): Use previous render memory checks. True skips native available-RAM/cgroup fit refusals for future CPU/GPU admissions; shared/host software limits, device limits, checked allocation and all held reservations remain enforced. It is a machine preference, not saved image quality. The CLI equivalent is `solidcraft-cli render --legacy-memory-admission`.
-- `reuse_imports` (default true: reopen unchanged STEP and IGES files using the local saved-model cache; false imports each time). `doc.open {reuse_import: false}` bypasses reading and writing this cache for one open; its reply includes `import_reused` and `content_sha256`. `file.import_cache_clear {}` removes cached imports and returns `{removed}`, keeping stand-up answers. `SOLIDCRAFT_IMPORT_CACHE_DIR` overrides the default `imports` folder under SolidCraft's per-user data folder; `SOLIDCRAFT_NO_MODEL_CACHE` also bypasses import reuse.
+- `reuse_imports` (default true: reopen unchanged STEP and IGES files using the local saved-model cache; false imports each time). `doc.open {reuse_import: false}` bypasses reading and writing this cache for one open; its reply includes `import_reused` and `content_sha256`. `file.import_cache_clear {}` removes cached imports and returns `{removed}`, keeping stand-up answers. `CRYOLITE3D_IMPORT_CACHE_DIR` overrides the default `imports` folder under Cryolite3D's per-user data folder; `CRYOLITE3D_NO_MODEL_CACHE` also bypasses import reuse.
 - `ribbon_menus_follow_hover` (default false). Click a ribbon panel label to open its menu. Hover another panel label to switch, or move outside the ribbon and open menu to close it.
 - `ribbon_reveal` (default false: hovering a result in Search commands switches the ribbon to the command's tab and marks its button, or opens the panel drop-down that holds it on its row, handle `ribbon:reveal`; leaving the results goes back to the tab before; a command started from the search blinks there, and a running command from a drop-down marks its panel label, `ribbon:running_section:<TAB>:<SECTION>`, #7287)
 - `legacy_surface_toolbar` (Layout, default false): restore the Surface tab's Convert section with Thicken and Convert Mesh. Off puts Thicken in Create and mesh commands in Mesh.
@@ -1589,7 +1589,7 @@ One setting per line, sorted by name. A change that adds a setting adds its own 
 - `view_confirm_corner` (default false: while a dialog or a sketch is open, a check and a cross at the view's top right, handles `view:confirm:ok` and `view:confirm:cancel`, do what the dialog's OK and Cancel do, or Finish Sketch and Cancel Sketch; the axis view or cube moves down below them, #6709)
 - `viewport_theme` (`theme` (default: the theme's own), `light`, `dark`: the 3D view in the Light or Dark theme's colours whatever the window uses, #4146)
 - `wheel_zoom_speed` (0.25 to 4, default 1: how far each wheel step zooms; the 3D mouse keeps its own speed)
-- `window_system` (Linux: `auto` (default: XWayland whenever there is an X display, native Wayland on niri and Hyprland), `wayland`, `x11`; saved in `graphics.json`, applies at the next start; `SOLIDCRAFT_WAYLAND` overrides it)
+- `window_system` (Linux: `auto` (default: XWayland whenever there is an X display, native Wayland on niri and Hyprland), `wayland`, `x11`; saved in `graphics.json`, applies at the next start; `CRYOLITE3D_WAYLAND` overrides it)
 - `windows_smooth_window_drag` (Windows only, default false: true draws nothing while the window is dragged by its title bar, so the window follows the pointer smoothly; animations and progress pause and the picture catches up when the drag ends; false keeps drawing during the drag, every move step rendering a frame, as the window moved before; applies at once; on other systems it is not listed and setting it is an error)
 - `zoom_reverse`
 - `zoom_stop_at_model` (default false: the 3D mouse and navigation bridge stop zoom at the surface in the middle of the view; drag-zoom holds its press point; independent of `zoom_to_cursor`)

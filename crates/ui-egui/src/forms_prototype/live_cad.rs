@@ -1296,7 +1296,7 @@ mod tests {
         // command/query calls must aggregate as the same audit signatures. Do
         // not mutate the process-wide audit environment from a parallel test.
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(dir) = std::env::var_os("SOLIDCRAFT_PARAM_AUDIT") {
+        if let Some(dir) = std::env::var_os("CRYOLITE3D_PARAM_AUDIT") {
             let path = std::path::PathBuf::from(dir).join(format!("audit-{}.jsonl", std::process::id()));
             if let Ok(text) = std::fs::read_to_string(path) {
                 let own = std::thread::current().name().unwrap_or("unnamed").to_owned();

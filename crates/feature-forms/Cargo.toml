@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-feature-forms"
-description = "SolidCraft Forms: editable Catmull-Clark control cages, their hierarchy, fitting, Match and pipe networks"
+description = "Cryolite3D Forms: editable Catmull-Clark control cages, their hierarchy, fitting, Match and pipe networks"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -5,7 +5,7 @@ The same check as tools/windows-startup-smoke.ps1: each case starts the app with
 settings folder and the control channel on, takes a screenshot through it (the first frame on
 screen), quits through it, and passes when the app exits cleanly with no crash report. It prints
 the time from start to the first frame, for comparing our own window runner (the default) with
-eframe's (`SOLIDCRAFT_WINDOW_RUNNER=eframe`).
+eframe's (`CRYOLITE3D_WINDOW_RUNNER=eframe`).
 
 Usage: startup-smoke.py APP [--runs N]
 On Linux without a display, run it under `xvfb-run -a`.
@@ -24,7 +24,7 @@ import time
 # Each case: its name, its environment, and whether the log must say our own runner ran it.
 CASES = [
     ("default (our own window runner)", {}, True),
-    ("eframe window runner", {"SOLIDCRAFT_WINDOW_RUNNER": "eframe"}, False),
+    ("eframe window runner", {"CRYOLITE3D_WINDOW_RUNNER": "eframe"}, False),
 ]
 OWN_RUNNER = "runs on its own runner"
 
@@ -51,12 +51,12 @@ def run_case(app: str, name: str, extra: dict, own: bool) -> tuple[bool, str, fl
             "HOME": str(home),
             "XDG_CONFIG_HOME": str(home / ".config"),
             "XDG_DATA_HOME": str(home / ".local" / "share"),
-            "SOLIDCRAFT_CRASH_DIR": str(crashes),
+            "CRYOLITE3D_CRASH_DIR": str(crashes),
             # Ahead of HOME and XDG: the caller's own settings folder is never used.
-            "SOLIDCRAFT_SETTINGS_DIR": str(settings),
-            "SOLIDCRAFT_CONTROL_TOKEN": token,
+            "CRYOLITE3D_SETTINGS_DIR": str(settings),
+            "CRYOLITE3D_CONTROL_TOKEN": token,
         })
-        for inherited in ("SOLIDCRAFT_WINDOW_RUNNER", "SOLIDCRAFT_SAFE_MODE", "SOLIDCRAFT_RENDERER"):
+        for inherited in ("CRYOLITE3D_WINDOW_RUNNER", "CRYOLITE3D_SAFE_MODE", "CRYOLITE3D_RENDERER"):
             env.pop(inherited, None)
         env.update(extra)
         start = time.monotonic()

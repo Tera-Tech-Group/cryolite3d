@@ -1,6 +1,6 @@
 {
   "schema": "w23a-drawing-update-acceptance/1",
-  "purpose": "Reviewable source-edit-to-Drawing acceptance contract; not an executable SolidCraft application document",
+  "purpose": "Reviewable source-edit-to-Drawing acceptance contract; not an executable Cryolite3D application document",
   "coordinates": "Model: millimetres in XY; labels: paper millimetres in an A3 1:2 view.",
   "status": "DRAFT_CONTRACT_ONLY",
   "ui_workflow_policy": {
@@ -14,7 +14,7 @@
         "verify_views_dimensions_references_and_positions"
       ],
     "runtime_status": "NOT_RUN",
-    "source": "https://github.com/tangency-labs/solidcraft/pull/8288#issuecomment-6599897742",
+    "source": "https://github.com/Tera-Tech-Group/cryolite3d/pull/8288#issuecomment-6599897742",
     "live_coediting": "future_only_not_current_acceptance"
   },
   "source_of_truth": "tests/oracle/W23a-workshop-acceptance.md",

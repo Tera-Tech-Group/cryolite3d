@@ -8,7 +8,7 @@ use crate::{Icon, settings_search};
 use solidcraft_theme::ColorVision;
 use solidcraft_ui_registry as registry;
 
-/// A host with no SolidCraft code: it keeps the settings and the window's state, counts its hooks,
+/// A host with no Cryolite3D code: it keeps the settings and the window's state, counts its hooks,
 /// and can change its theme from its own theme rows, as a host's theme browser does.
 #[derive(Default)]
 struct NoAppHost {
@@ -132,7 +132,7 @@ fn fields_are_the_keys_the_settings_are_stored_under() {
     assert_eq!(keys, fields, "every stored key is listed in FIELDS, and only those");
 }
 
-/// The defaults are SolidCraft's, so a host that starts from them starts where SolidCraft does.
+/// The defaults are Cryolite3D's, so a host that starts from them starts where Cryolite3D does.
 #[test]
 fn the_defaults_are_the_settings_a_fresh_install_starts_from() {
     let d = AppearanceSettings::default();

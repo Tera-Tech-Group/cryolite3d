@@ -81,7 +81,7 @@ fn params(form: &ExportForm, sheet: Option<u64>) -> Value {
 }
 
 /// `params` for `drawing.export` with the line colours you chose, when the file draws each kind of
-/// line in its colour and you chose any: yours, and SolidCraft's for the rest. A black file has none.
+/// line in its colour and you chose any: yours, and Cryolite3D's for the rest. A black file has none.
 pub(crate) fn add_line_colours(app: &SolveApp, params: &mut Value) {
     let chosen = crate::drawing_sheet_page::chosen_line_colours(&app.preferences);
     if params["lines"] == "kinds" && chosen != LineColours::default() {

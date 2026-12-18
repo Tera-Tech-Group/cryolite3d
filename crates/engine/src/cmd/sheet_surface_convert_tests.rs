@@ -1245,7 +1245,7 @@ fn a_plate_turned_up_on_its_edge_has_the_same_reference_surface_however_it_was_t
     assert!((up.0 - down.0).abs() < 1e-9 && (up.1 - down.1).abs() < 1e-9, "-90 deg: {up:?}, 270 deg: {down:?}");
 }
 
-/// `sheet-recognize-turned-plate-0.62.0.sc` was saved by SolidCraft 0.62.0: a 100 x 60 x 2 `Plate`
+/// `sheet-recognize-turned-plate-0.62.0.sc` was saved by Cryolite3D 0.62.0: a 100 x 60 x 2 `Plate`
 /// turned 270 degrees about x, recognized with the default 2.5 mm rule and flanged 20 mm on a long
 /// edge. 0.62.0 read it from its face at y = 0, so its sheet is y = 0 to 2.5. Now it is read as the
 /// same plate turned -90 degrees: y = -0.5 to 2. Opened, the design says the plate came out

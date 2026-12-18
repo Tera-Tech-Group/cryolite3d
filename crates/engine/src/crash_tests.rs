@@ -13,7 +13,7 @@ fn build() -> Build {
 }
 
 /// The child half of the process tests: does nothing unless a parent asks, then installs the
-/// hook and crashes the way `SOLIDCRAFT_CRASH_CHILD` says.
+/// hook and crashes the way `CRYOLITE3D_CRASH_CHILD` says.
 #[test]
 fn child() {
     let (Some(dir), Some(mode)) = (solidcraft_geom::env::var_os("CRASH_CHILD_DIR"), solidcraft_geom::env::var("CRASH_CHILD")) else {
@@ -369,9 +369,9 @@ fn child() {
 fn run_child(dir: &Path, mode: &str) -> (String, bool) {
     let out = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "crash::tests::child", "--test-threads=1", "--nocapture"])
-        .env("SOLIDCRAFT_CRASH_CHILD_DIR", dir)
-        .env("SOLIDCRAFT_CRASH_CHILD", mode)
-        .env("SOLIDCRAFT_CRASH_TEST", "1")
+        .env("CRYOLITE3D_CRASH_CHILD_DIR", dir)
+        .env("CRYOLITE3D_CRASH_CHILD", mode)
+        .env("CRYOLITE3D_CRASH_TEST", "1")
         .env("RUST_BACKTRACE", "0")
         .output()
         .unwrap();
@@ -648,9 +648,9 @@ fn an_idle_unclean_exit_of_another_version_is_not_reported() {
     let mut messages: Vec<String> = list(&d).into_iter().map(|s| s.message).collect();
     messages.sort();
     assert_eq!(messages.len(), 3, "{messages:?}");
-    assert!(messages.iter().any(|m| m.starts_with("SolidCraft 9.9.8") && m.contains("while running `solid.fillet`")), "{messages:?}");
-    assert!(messages.iter().any(|m| m.starts_with("SolidCraft 9.9.8") && m.contains("during startup (device creation")), "{messages:?}");
-    assert!(messages.iter().any(|m| m.starts_with("SolidCraft 9.9.9") && m.contains("between commands")), "{messages:?}");
+    assert!(messages.iter().any(|m| m.starts_with("Cryolite3D 9.9.8") && m.contains("while running `solid.fillet`")), "{messages:?}");
+    assert!(messages.iter().any(|m| m.starts_with("Cryolite3D 9.9.8") && m.contains("during startup (device creation")), "{messages:?}");
+    assert!(messages.iter().any(|m| m.starts_with("Cryolite3D 9.9.9") && m.contains("between commands")), "{messages:?}");
     let _ = fs::remove_dir_all(&d);
     // Each on its own, as they would share the report above (the signature leaves out numbers):
     // a run with no startup step recorded never got up, so it did not end idle; and a journal
@@ -665,7 +665,7 @@ fn an_idle_unclean_exit_of_another_version_is_not_reported() {
         fs::write(&p, lines.join("\n")).unwrap();
         unclean_exit(&d, &build(), &p);
         let messages: Vec<String> = list(&d).into_iter().map(|s| s.message).collect();
-        assert!(messages.len() == 1 && messages[0].starts_with("SolidCraft 9.9.8"), "{name}: {messages:?}");
+        assert!(messages.len() == 1 && messages[0].starts_with("Cryolite3D 9.9.8"), "{name}: {messages:?}");
         let _ = fs::remove_dir_all(&d);
     }
 }
@@ -994,7 +994,7 @@ fn graphics_failures_are_told_apart_from_other_crashes() {
     assert!(graphics_failure(&json!({"kind": "unclean_exit", "native": {"module": "C:\\Windows\\System32\\DriverStore\\igvk64.dll"}})));
     assert!(graphics_failure(&json!({"kind": "unclean_exit", "native": {"module": "C:\\Windows\\System32\\nvoglv64.dll"}})));
     assert!(!graphics_failure(&json!({"kind": "unclean_exit", "startup_phase": {"step": "design"}})));
-    assert!(!graphics_failure(&json!({"kind": "unclean_exit", "native": {"module": "C:\\Program Files\\SolidCraft\\solidcraft.exe"}})));
+    assert!(!graphics_failure(&json!({"kind": "unclean_exit", "native": {"module": "C:\\Program Files\\Cryolite3D\\cryolite3d.exe"}})));
     assert!(!graphics_failure(&json!({"kind": "unclean_exit"})));
     assert!(!graphics_failure(&json!({"kind": "command_panic", "startup_phase": {"step": "device creation"}})));
 }

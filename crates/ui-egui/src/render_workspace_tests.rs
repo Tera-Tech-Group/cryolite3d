@@ -1851,7 +1851,7 @@ fn progressive_image_controls_route_to_the_registered_host() {
         Ok(host) => host,
         Err(e) => {
             let expected = !solidcraft_viewport_gpu::select::path_backends().is_empty();
-            assert!(!expected || std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "required GPU unavailable: {e}");
+            assert!(!expected || std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "required GPU unavailable: {e}");
             eprintln!("skipping progressive UI device test: {e}");
             return;
         }
@@ -6983,7 +6983,7 @@ fn render_workspace_browser_compact_geometry_search_and_theme_evidence() {
                         assert!(card.x_range().contains(row.left()) && card.x_range().contains(row.right()));
                         assert!(crate::scenario::handle_at("eye:Boss").unwrap().x > row.right() - 24.0);
                     }
-                    if std::env::var_os("SOLIDCRAFT_BROWSER_EVIDENCE").is_some() {
+                    if std::env::var_os("CRYOLITE3D_BROWSER_EVIDENCE").is_some() {
                         let full = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                         image = Some(
                             image::imageops::crop_imm(&full, card.left() as u32, card.top() as u32, card.width() as u32, card.height() as u32)
@@ -6992,13 +6992,13 @@ fn render_workspace_browser_compact_geometry_search_and_theme_evidence() {
                     }
                 }
             }
-            if let (Some(image), Ok(dir)) = (image, std::env::var("SOLIDCRAFT_BROWSER_EVIDENCE")) {
+            if let (Some(image), Ok(dir)) = (image, std::env::var("CRYOLITE3D_BROWSER_EVIDENCE")) {
                 std::fs::create_dir_all(&dir).unwrap();
                 image.save(std::path::Path::new(&dir).join(format!("scene-{stage}-{}.png", if dark { "dark" } else { "light" }))).unwrap();
                 images.push(image);
             }
         }
-        if let (Some(look), Some(light), Ok(dir)) = (images.first(), images.get(1), std::env::var("SOLIDCRAFT_BROWSER_EVIDENCE")) {
+        if let (Some(look), Some(light), Ok(dir)) = (images.first(), images.get(1), std::env::var("CRYOLITE3D_BROWSER_EVIDENCE")) {
             let mut pair = image::RgbaImage::new(look.width() + light.width(), look.height().max(light.height()));
             image::imageops::overlay(&mut pair, look, 0, 0);
             image::imageops::overlay(&mut pair, light, 266, 0);
@@ -7019,7 +7019,7 @@ fn render_workspace_browser_compact_geometry_search_and_theme_evidence() {
             assert_eq!(h.app.session.visibility.hidden_bodies.iter().any(|name| name == "Boss"), hidden);
         }
     }
-    if let (Some(light), Some(dark), Ok(dir)) = (themes.first(), themes.get(1), std::env::var("SOLIDCRAFT_BROWSER_EVIDENCE")) {
+    if let (Some(light), Some(dark), Ok(dir)) = (themes.first(), themes.get(1), std::env::var("CRYOLITE3D_BROWSER_EVIDENCE")) {
         for (index, stage) in ["look", "light"].iter().enumerate() {
             let mut pair = image::RgbaImage::new(light[index].width() + dark[index].width(), light[index].height().max(dark[index].height()));
             image::imageops::overlay(&mut pair, &light[index], 0, 0);
@@ -7305,7 +7305,7 @@ fn render_workspace_shots_strip_geometry_and_theme_evidence() {
                     assert!(rect.left() >= last.right(), "{target} overlaps preceding control");
                     last = rect;
                 }
-                if let Ok(dir) = std::env::var("SOLIDCRAFT_SHOTS_EVIDENCE") {
+                if let Ok(dir) = std::env::var("CRYOLITE3D_SHOTS_EVIDENCE") {
                     std::fs::create_dir_all(&dir).unwrap();
                     let image = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                     image.save(std::path::Path::new(&dir).join(format!("shots-{}.png", if dark { "dark" } else { "light" }))).unwrap();
@@ -7796,7 +7796,7 @@ fn retained_results_capture_the_draft_shot_name_before_the_user_switches_shots()
 /// Actual app controls and retained pixels, rasterized from egui without a window.
 #[test]
 fn output_viewer_evidence() {
-    let Some(dir) = std::env::var_os("SOLIDCRAFT_OUTPUT_EVIDENCE") else { return };
+    let Some(dir) = std::env::var_os("CRYOLITE3D_OUTPUT_EVIDENCE") else { return };
     let dir = std::path::PathBuf::from(dir);
     std::fs::create_dir_all(&dir).unwrap();
     let previous = solidcraft_theme::is_dark();
@@ -8344,7 +8344,7 @@ fn render_assign_gestures_geometry_and_theme_evidence() {
                 for id in ["appearance.paint", "appearance.pick_up"] {
                     assert!(tools.contains_rect(crate::scenario::rect_of(&format!("render:stage:{id}")).unwrap()));
                 }
-                if let Ok(dir) = std::env::var("SOLIDCRAFT_GESTURES_EVIDENCE") {
+                if let Ok(dir) = std::env::var("CRYOLITE3D_GESTURES_EVIDENCE") {
                     std::fs::create_dir_all(&dir).unwrap();
                     let image = crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, bounds, &textures);
                     image.save(std::path::Path::new(&dir).join(format!("look-controls-{}.png", if dark { "dark" } else { "light" }))).unwrap();

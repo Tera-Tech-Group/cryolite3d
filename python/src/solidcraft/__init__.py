@@ -1,4 +1,4 @@
-"""Drive SolidCraft from Python: every engine command and MCP tool, typed, generated from the build.
+"""Drive Cryolite3D from Python: every engine command and MCP tool, typed, generated from the build.
 
     import solidcraft as sc
     d = sc.session()                     # the session daemon's design, or a headless one
@@ -7,7 +7,7 @@
     print(d.changes())
     print(sc.find("fillet"))             # command ids, labels and parameters
 
-Design notes: docs/python-api.md in the SolidCraft repository.
+Design notes: docs/python-api.md in the Cryolite3D repository.
 """
 
 from ._encode import EncodeError

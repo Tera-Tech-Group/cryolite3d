@@ -1,4 +1,4 @@
-# The documentation site on GitHub Pages: the book (docs/book) at https://docs.solidcraft.io/
+# The documentation site on GitHub Pages: the book (docs/book) at https://norite.studio/docs/cryolite3d/
 # the web app at /app/ (the latest release), /app-rc/ (the newest release candidate) and
 # /app-edge/ (this commit), and the UI kit's component gallery at /kit/ (this commit). Needs
 # Settings → Pages → Source = GitHub Actions; skipped while the repository is private.
@@ -64,7 +64,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
       - name: Build the book
         env:
-          SOLIDCRAFT_GPU: software
+          CRYOLITE3D_GPU: software
         run: cargo xtask book
       - name: Build the web app
         working-directory: apps/solidcraft-web
@@ -139,13 +139,13 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
       GH_TOKEN: ${{ github.token }}
-      APP_DEPLOY_KEY: ${{ secrets.SOLIDCRAFT_APP_DEPLOY_KEY }}
+      APP_DEPLOY_KEY: ${{ secrets.CRYOLITE3D_APP_DEPLOY_KEY }}
     steps:
       - name: Record the stable release in solidcraft-app
         run: |
           set -euo pipefail
           if [ -z "$APP_DEPLOY_KEY" ]; then
-            echo "::warning::SOLIDCRAFT_APP_DEPLOY_KEY is not set, so app.solidcraft.io waits for its own hourly check."
+            echo "::warning::CRYOLITE3D_APP_DEPLOY_KEY is not set, so app.solidcraft.io waits for its own hourly check."
             exit 0
           fi
           # The same choice as packaging/web-channels.sh: the latest release that is not a pre-release.

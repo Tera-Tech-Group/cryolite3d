@@ -190,7 +190,7 @@ fn lock_memory(dir: &Path) -> std::io::Result<std::fs::File> {
 
 /// How long quitting waits for queued view memories to reach disk before closing anyway.
 /// A transaction is a small read and an atomic write, done in well under a second even on a
-/// loaded machine; 10 s covers a slow disk or another SolidCraft process finishing its own
+/// loaded machine; 10 s covers a slow disk or another Cryolite3D process finishing its own
 /// transaction, yet a holder that never lets go (a stopped process) cannot keep the app open.
 #[cfg(not(target_arch = "wasm32"))]
 pub const QUIT_WAIT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -429,7 +429,7 @@ mod tests {
         seen
     }
 
-    /// #135: a transaction queued behind a slow holder (a loaded machine, another SolidCraft
+    /// #135: a transaction queued behind a slow holder (a loaded machine, another Cryolite3D
     /// process) waits for that holder's release, however long it takes, and loses no design.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]

@@ -310,7 +310,7 @@ fn issue_32354_shell_large_round_far_from_origin() {
     assert!(failures.is_empty(), "#32354 failures:\n{}", failures.join("\n"));
 }
 
-/// SolidCraft #32441: shelling a part with a rounded hole or boss after a STEP round-trip
+/// Cryolite3D #32441: shelling a part with a rounded hole or boss after a STEP round-trip
 /// (where the fillet face is a plain analytic torus) must build across walls from `0.71 * R`
 /// up to `R` with the exact closed-form volume matching the modelled part.
 #[test]

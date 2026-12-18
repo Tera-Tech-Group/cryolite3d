@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package SolidCraft for FreeBSD:
+# Build and package Cryolite3D for FreeBSD:
 #
 #   $DIST/solidcraft-<version>-freebsd-x86_64.tar.gz   a /usr/local-style tree:
 #       solidcraft-<version>-freebsd-x86_64/{bin, share/applications, share/icons, share/mime,
@@ -32,7 +32,7 @@ case "$(uname -m)" in
   *) echo "unsupported architecture $(uname -m)" >&2; exit 2 ;;
 esac
 BASENAME="solidcraft-$VERSION-freebsd-$ARCH"
-echo "==> SolidCraft $VERSION for FreeBSD $ARCH"
+echo "==> Cryolite3D $VERSION for FreeBSD $ARCH"
 
 # The package ships stripped, so the line tables the release profile keeps (for Windows' .pdb)
 # would be thrown away here: leave them out. Measured on a clean 16-vCPU build of the app and the
@@ -59,13 +59,13 @@ install -m 755 "$BIN/solidcraft-cli-bundle" "$STAGE/bin/solidcraft-cli"
 strip "$STAGE/bin/solidcraft" "$STAGE/bin/solidcraft-cli" 2>/dev/null || true
 # The crash symbol index: the app ships stripped, so its frame names live here
 # (docs/crash-reports.md). Written from the unstripped binary; strip does not move addresses.
-(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/SolidCraft.sym.gz")
-install -m 644 "$WORK/index/SolidCraft.sym.gz" "$STAGE/share/solidcraft/SolidCraft.sym.gz"
+(cd "$ROOT" && cargo xtask symbols "$BIN/solidcraft" --out "$WORK/index/Cryolite3D.sym.gz")
+install -m 644 "$WORK/index/Cryolite3D.sym.gz" "$STAGE/share/solidcraft/Cryolite3D.sym.gz"
 # The desktop entry, MIME type, metainfo and icons are the freedesktop files Linux ships.
 install -m 644 "$LINUX/$APP_ID.desktop" "$STAGE/share/applications/$APP_ID.desktop"
 install -m 644 "$LINUX/$APP_ID.workshop-links.desktop" "$STAGE/share/applications/$APP_ID.workshop-links.desktop"
 install -m 644 "$LINUX/$APP_ID.mime.xml" "$STAGE/share/mime/packages/$APP_ID.xml"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$SOLIDCRAFT_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRYOLITE3D_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 make_icons "$BIN/solidcraft-cli" "$WORK/icons"
 cp -R "$WORK/icons/hicolor" "$STAGE/share/icons/"
@@ -80,7 +80,7 @@ copy_docs "$CLI_DIR"
 tar -C "$WORK/cli" -czf "$DIST/solidcraft-cli-$VERSION-freebsd-$ARCH.tar.gz" "solidcraft-cli-$VERSION-freebsd-$ARCH"
 echo "wrote $DIST/solidcraft-cli-$VERSION-freebsd-$ARCH.tar.gz"
 
-for f in bin/solidcraft bin/solidcraft-cli share/solidcraft/SolidCraft.sym.gz "share/applications/$APP_ID.desktop" "share/applications/$APP_ID.workshop-links.desktop" \
+for f in bin/solidcraft bin/solidcraft-cli share/solidcraft/Cryolite3D.sym.gz "share/applications/$APP_ID.desktop" "share/applications/$APP_ID.workshop-links.desktop" \
   "share/icons/hicolor/256x256/apps/$APP_ID.png" "share/icons/hicolor/256x256/mimetypes/$APP_ID.part.png" share/doc/solidcraft/LICENSE-MIT \
   share/doc/solidcraft/LICENSE-APACHE share/doc/solidcraft/THIRD-PARTY-LICENSES.txt; do
   if [ ! -e "$STAGE/$f" ]; then echo "error: $f is missing from the package" >&2; exit 1; fi

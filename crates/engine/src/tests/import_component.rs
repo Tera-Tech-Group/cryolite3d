@@ -540,7 +540,7 @@ fn body_names(s: &Session) -> Vec<String> {
     names
 }
 
-/// A placement the file names as SolidCraft names placements (`resistor:1`, which its export
+/// A placement the file names as Cryolite3D names placements (`resistor:1`, which its export
 /// writes for a design whose placements keep their usual names) comes back with that name, not
 /// `resistor:1 (2)`: the name the import gave it first is its own, not another placement's. A name
 /// a placement gave up for the file's is free for a later placement.
@@ -809,7 +809,7 @@ fn a_nested_reimport_keeps_earlier_component_envelopes_unchanged() {
 
 /// `flatten` with `reader: "cadmpeg"`: the records route's product tree is flattened the same
 /// way, every placement a body of the import's one component where the file places it, named
-/// after its part as with SolidCraft's reader, and it rebuilds to the same bodies.
+/// after its part as with Cryolite3D's reader, and it rebuilds to the same bodies.
 #[test]
 fn a_flattened_step_assembly_read_by_cadmpeg_is_the_same_bodies() {
     let dir = temp_dir("flatten-cadmpeg");

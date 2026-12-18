@@ -1,5 +1,5 @@
 //! Table-driven layout/paint references in both themes. No window or GPU required. Every
-//! specimen here is drawn from plain data; a host's own gallery (SolidCraft's
+//! specimen here is drawn from plain data; a host's own gallery (Cryolite3D's
 //! `kit_gallery_tests`) adds the specimens drawn from its data and checks them with
 //! [`check_elements`].
 use super::preferences_figures::{ThemeSample, paint_theme_thumbnail};
@@ -915,7 +915,7 @@ pub const ELEMENTS: &[Element] = &[
     element!("help_icon", |ui, _| {
         ui.horizontal(|ui| {
             text(ui, "Anti-aliasing", Text::Hint("gallery_help"));
-            help_icon(ui, "Applies when SolidCraft restarts.");
+            help_icon(ui, "Applies when Cryolite3D restarts.");
         });
     }),
     element!("preference_theme_thumbnails", |ui, _| {
@@ -1154,7 +1154,7 @@ pub const ELEMENTS: &[Element] = &[
             "gallery:recovery",
             super::file_view::RecoveryMessage {
                 title: "1 design was recovered",
-                before_filename: " after SolidCraft closed unexpectedly: ",
+                before_filename: " after Cryolite3D closed unexpectedly: ",
                 filename: "enclosure-lid.sc",
                 after_filename: ", 2 minutes ago.",
             },
@@ -2835,7 +2835,7 @@ fn material_widgets_board_in_both_themes() {
         }
         let image = image.unwrap();
         assert!(image.pixels().any(|p| p.0[3] != 0));
-        if let Some(dir) = std::env::var_os("SOLIDCRAFT_MATERIAL_WIDGET_EVIDENCE") {
+        if let Some(dir) = std::env::var_os("CRYOLITE3D_MATERIAL_WIDGET_EVIDENCE") {
             std::fs::create_dir_all(&dir).unwrap();
             image.save(std::path::Path::new(&dir).join(if dark { "material-widgets-dark.png" } else { "material-widgets-light.png" })).unwrap();
         }
@@ -3024,7 +3024,7 @@ fn help_icon_opens_its_text_on_a_click_or_a_key() {
 }
 
 /// Light and dark boards of the shared Preferences widgets and of every figure, rendered on the CPU.
-/// Set `SOLIDCRAFT_PREFERENCE_WIDGET_EVIDENCE` to a directory to keep the PNGs.
+/// Set `CRYOLITE3D_PREFERENCE_WIDGET_EVIDENCE` to a directory to keep the PNGs.
 #[test]
 fn preference_widgets_and_figures_board_in_both_themes() {
     use super::test_support::{raster, textures_update};
@@ -3063,7 +3063,7 @@ fn preference_widgets_and_figures_board_in_both_themes() {
                 }
                 let image = image.unwrap();
                 assert!(image.pixels().any(|p| p.0[3] != 0));
-                if let Some(dir) = std::env::var_os("SOLIDCRAFT_PREFERENCE_WIDGET_EVIDENCE") {
+                if let Some(dir) = std::env::var_os("CRYOLITE3D_PREFERENCE_WIDGET_EVIDENCE") {
                     std::fs::create_dir_all(&dir).unwrap();
                     let suffix = if scale > 1.0 { "@2x" } else { "" };
                     image
@@ -3205,7 +3205,7 @@ fn shortcuts_bare_actions_never_paint_a_background_or_border() {
 
 /// Side-by-side regular vs compact `Grid` boards (text, editors, choice dropdowns, checks, add row)
 /// in both themes and at 100 % and 200 % UI scale, rendered on the CPU.
-/// Set `SOLIDCRAFT_COMPACT_TABLE_EVIDENCE` to a directory to keep the PNGs.
+/// Set `CRYOLITE3D_COMPACT_TABLE_EVIDENCE` to a directory to keep the PNGs.
 #[test]
 fn compact_table_comparison_board_in_both_themes() {
     use super::test_support::{raster, textures_update};
@@ -3277,7 +3277,7 @@ fn compact_table_comparison_board_in_both_themes() {
             }
             let image = image.unwrap();
             assert!(image.pixels().any(|p| p.0[3] != 0));
-            if let Some(dir) = std::env::var_os("SOLIDCRAFT_COMPACT_TABLE_EVIDENCE") {
+            if let Some(dir) = std::env::var_os("CRYOLITE3D_COMPACT_TABLE_EVIDENCE") {
                 std::fs::create_dir_all(&dir).unwrap();
                 let suffix = if scale > 1.0 { "@2x" } else { "" };
                 image.save(std::path::Path::new(&dir).join(format!("compact-table-{}{suffix}.png", if dark { "dark" } else { "light" }))).unwrap();
@@ -3291,7 +3291,7 @@ fn compact_table_comparison_board_in_both_themes() {
 /// that fits gets no tooltip.
 #[test]
 fn steps_cut_label_shows_in_full_on_hover() {
-    const LONG: &str = "Dutchman: Checking the history in SolidCraft (8)";
+    const LONG: &str = "Dutchman: Checking the history in Cryolite3D (8)";
     let tooltip_open = |ctx: &egui::Context| ctx.memory(|m| m.layer_ids().any(|l| l.order == egui::Order::Tooltip));
     for (label, width, cut) in [(LONG, 160.0, true), ("Read", 160.0, false)] {
         let ctx = super::test_support::context();

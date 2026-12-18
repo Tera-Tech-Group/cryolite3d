@@ -1,6 +1,6 @@
 //! Laying a sheet's panels out flat through its bends and seams.
 //!
-//! Not upstream (SolidCraft's sheet development, moved into the kernel, docs/layers.md §1).
+//! Not upstream (Cryolite3D's sheet development, moved into the kernel, docs/layers.md §1).
 //!
 //! Deviations: none (no upstream counterpart). No recursion: the pieces are laid out by a
 //! breadth-first walk over the joints, each joint followed once, and every subdivision

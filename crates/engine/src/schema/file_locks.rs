@@ -131,11 +131,11 @@ pub struct LockOwner {
     pub host: String,
     /// The user's name.
     pub user: String,
-    /// The SolidCraft version.
+    /// The Cryolite3D version.
     pub app: String,
     /// The process id.
     pub pid: u32,
-    /// The program's name (`solidcraft.exe`); absent in a lock an older version wrote.
+    /// The program's name (`cryolite3d.exe`); absent in a lock an older version wrote.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exe: Option<String>,
     /// When the process started (Unix seconds); absent in a lock an older version wrote, or where

@@ -452,7 +452,7 @@ prototype were also byte-identical with mixed-rig support enabled.
 This is the single-transmitted path in a strict planar diagnostic, not a
 general connector for arbitrary curved or multiple glass shells. It omits
 internal reflection series, caustic MIS and opaque crossings. The original
-Opus rig is **not** admitted by this lane, and SolidCraft's saved-job
+Opus rig is **not** admitted by this lane, and Cryolite3D's saved-job
 registration and complete original scene are unchanged. A separate
 read-only check of the untouched `OPUS Master` with the **installed release**
 refused the experimental executor override because the saved job already
@@ -641,7 +641,7 @@ setup and verified **511 bodies and 729,874 triangles** before calling
 saved-job preflight with the explicit Penumbra executor. The interactive
 baseline and the separate tiled-final registration were checked on the
 RX 9070 XT and software Vulkan. No source geometry, appearance, setting,
-or installed SolidCraft executable was changed. The saved pilot is a
+or installed Cryolite3D executable was changed. The saved pilot is a
 separate archived low-resolution shot, not a substitute for the master.
 
 - Master, standard: invalid parameters for `render.preflight`: render width exceeds limit: 3840 > 1024.
@@ -818,8 +818,8 @@ Staged mesh payloads and private stable targets are not part of this PR.
 
 ```sh
 python3 tools/penumbra/audit_opus_contract.py INVENTORY.json SAVED_SHOT.json --full-opus
-SOLIDCRAFT_GPU=hardware cargo run -p solidcraft-gpu --example penumbra_opus_punctual_lighting -- SAVED_SHOT.json ./opus-light-radeon all
-SOLIDCRAFT_GPU=software cargo run -p solidcraft-gpu --example penumbra_opus_punctual_lighting -- SAVED_SHOT.json ./opus-light-software quick
+CRYOLITE3D_GPU=hardware cargo run -p solidcraft-gpu --example penumbra_opus_punctual_lighting -- SAVED_SHOT.json ./opus-light-radeon all
+CRYOLITE3D_GPU=software cargo run -p solidcraft-gpu --example penumbra_opus_punctual_lighting -- SAVED_SHOT.json ./opus-light-software quick
 python3 tools/penumbra/checks/check_opus_punctual.py ./opus-light-radeon ./opus-light-software
 ```
 

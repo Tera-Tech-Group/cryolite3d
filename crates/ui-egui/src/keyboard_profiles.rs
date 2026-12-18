@@ -1,4 +1,4 @@
-//! Keyboard profiles (#15302): the keys of another CAD tool, mapped onto SolidCraft's own commands,
+//! Keyboard profiles (#15302): the keys of another CAD tool, mapped onto Cryolite3D's own commands,
 //! for people who already know that tool's keys. Each profile is a JSON file in
 //! `crates/ui-egui/keyboard-profiles/`, embedded at build time (`build.rs`), so a profile is
 //! added or fixed without touching any code:
@@ -13,7 +13,7 @@
 //!
 //! A profile is a layer between a command's registered keys and the user's own keys
 //! (`keymap::keys`). It puts its key first on each command it names, and takes that key off any
-//! other command that could not share it; every other key stays SolidCraft's. A key the app keeps
+//! other command that could not share it; every other key stays Cryolite3D's. A key the app keeps
 //! for itself (`keymap::RESERVED`) is never applied, and is listed instead (`LeftOut`).
 
 use std::collections::BTreeMap;
@@ -26,7 +26,7 @@ use crate::keymap;
 // `BUILTIN`, `(id, JSON text)` sorted by id.
 include!(concat!(env!("OUT_DIR"), "/keyboard_profiles.rs"));
 
-/// The `keyboard_profile` preference for SolidCraft's own keys, with no profile applied.
+/// The `keyboard_profile` preference for Cryolite3D's own keys, with no profile applied.
 pub const DEFAULT: &str = "solidcraft";
 
 /// A profile file's largest key list for one command, as for the user's own keys.
@@ -73,7 +73,7 @@ pub fn all() -> &'static [Profile] {
     &PROFILES
 }
 
-/// The profile with this id; `None` for SolidCraft's own keys and an id this version doesn't know
+/// The profile with this id; `None` for Cryolite3D's own keys and an id this version doesn't know
 /// (a newer version's profile), which keep the standard keys.
 pub fn find(id: &str) -> Option<&'static Profile> {
     all().iter().find(|p| p.id == id)

@@ -1,4 +1,4 @@
-//! meshbake FILE.nb [--mode display|export] [--no-dev] : mesh one body with SolidCraft's mesher (`Body::mesh_plan`) and
+//! meshbake FILE.nb [--mode display|export] [--no-dev] : mesh one body with Cryolite3D's mesher (`Body::mesh_plan`) and
 //! solidcore-tess's (`solidcraft_kernel::services::tess::plan`), grade each, print JSON lines. `MB_ONLY=solidcraft|solidcore-tess` runs one.
 use solidcraft_kernel::api::record::brep::Brep;
 use solidcraft_kernel::query::FaceSurface;
@@ -274,7 +274,7 @@ fn main() {
     surf_kinds.dedup();
     println!("{}", serde_json::json!({"kind": "kinds", "body": name, "kinds": surf_kinds}));
 
-    // --- mesher: SolidCraft kernel
+    // --- mesher: Cryolite3D kernel
     let only = std::env::var("MB_ONLY").ok().filter(|o| !o.is_empty());
     for which in ["solidcraft", "solidcore-tess"] {
         if only.as_deref().is_some_and(|o| o != which) {
@@ -285,7 +285,7 @@ fn main() {
                 if which == "solidcraft" {
                     let b = &body;
                     let plan = b.mesh_plan(&sc_tol).map_err(|e| e.to_string())?;
-                    // Before the one mesher, SolidCraft's plan evaluates to a mesh; after, it is
+                    // Before the one mesher, Cryolite3D's plan evaluates to a mesh; after, it is
                     // solidcore-tess's plan and evaluates to a mesh and its refused faces.
                     #[cfg(old_geom_tess)]
                     let mesh = plan.evaluate();

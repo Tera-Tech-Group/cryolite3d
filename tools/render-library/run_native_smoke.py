@@ -108,9 +108,9 @@ def main() -> int:
         if result.returncode:
             raise RuntimeError("Native probe build failed; inspect probe-build.log")
         for key in list(env):
-            if key.startswith(("SOLIDCRAFT_", "SOLVECRAFT_", "WGPU_")):
+            if key.startswith(("CRYOLITE3D_", "SOLVECRAFT_", "WGPU_")):
                 env.pop(key)
-        env.update(SOLIDCRAFT_GPU="hardware", SOLIDCRAFT_REQUIRE_GPU="1", WGPU_BACKEND="vulkan")
+        env.update(CRYOLITE3D_GPU="hardware", CRYOLITE3D_REQUIRE_GPU="1", WGPU_BACKEND="vulkan")
         command = [str(binary), str(ROOT), str(out)]
         with (out / "render.log").open("w", encoding="utf-8") as stdout, (out / "adapter.log").open("w", encoding="utf-8") as stderr:
             result = subprocess.run(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr, stdin=subprocess.DEVNULL)

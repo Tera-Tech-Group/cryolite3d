@@ -4,7 +4,7 @@
 //! ([`crate::weld_seam`]). Where they sit is a spot site ([`crate::weld_spot::spot_site`]) of the
 //! weld's width, or a fusion seam site ([`fusion_seam_site`]).
 //!
-//! SolidCraft's own, as the spot and the seam are: every body comes from the kernel interface; this module adds the
+//! Cryolite3D's own, as the spot and the seam are: every body comes from the kernel interface; this module adds the
 //! weld's rules and sizes. The commands and their storage come with #15131.
 //!
 //! # The geometry

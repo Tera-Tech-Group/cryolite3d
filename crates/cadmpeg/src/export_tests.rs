@@ -443,7 +443,7 @@ fn a_box_exports_to_rhino_named_after_the_body() {
     assert_eq!(names, vec!["Body1".to_string()]);
 }
 
-/// A body's look is its colour in the Rhino file, sRGB as SolidCraft keeps it (a Rhino colour is
+/// A body's look is its colour in the Rhino file, sRGB as Cryolite3D keeps it (a Rhino colour is
 /// the bytes themselves). A cylinder is written exactly (cadmpeg 0.7.1 writes cylinder faces to
 /// Rhino), with its colour; a sphere, whose round faces cadmpeg's Rhino writer cannot write
 /// exactly yet, is written as its mesh, and that mesh spans the sphere: radius 6 mm, at x = 80 mm.

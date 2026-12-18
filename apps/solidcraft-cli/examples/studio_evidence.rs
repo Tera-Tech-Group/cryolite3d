@@ -136,7 +136,7 @@ fn run() -> Result<(), String> {
     let exported = session.execute("render.export", &json!({"job":id,"path":output_path,"overwrite":true})).map_err(|e| e.to_string())?;
     let report = json!({
         "recipe":recipe_path,"render_params":params,"executor":executor,"adapter":adapter_report,
-        "environment":{"SOLIDCRAFT_GPU":std::env::var("SOLIDCRAFT_GPU").ok(),"WGPU_BACKEND":std::env::var("WGPU_BACKEND").ok()},
+        "environment":{"CRYOLITE3D_GPU":std::env::var("CRYOLITE3D_GPU").ok(),"WGPU_BACKEND":std::env::var("WGPU_BACKEND").ok()},
         "cad_generation_seconds":generation_seconds,"cpu_host_setup_seconds":cpu_host_seconds,"gpu_host_setup_seconds":gpu_host_seconds,
         "render_and_encode_seconds":render_and_encode_seconds,
         "timing_scope":"wall time from render.start through completed PNG encoding; includes job preparation and readback, excludes CAD generation, preflight and initial CPU/GPU host setup; GPU setup timing includes adapter selection and pipelines when requested",

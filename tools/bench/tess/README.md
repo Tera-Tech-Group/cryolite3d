@@ -1,12 +1,12 @@
 # Mesher bake-off harness
 
-Meshes one corpus of bodies with one or more SolidCraft commits and grades every mesh: bodies
+Meshes one corpus of bodies with one or more Cryolite3D commits and grades every mesh: bodies
 meshed, failures, faces left without triangles, triangles, deviation from the surface against the
 chord tolerance, open edges on closed bodies (true gaps and T-junctions), non-manifold edges,
 sliver angles and time. The corpus is never committed: `fetch.sh` builds it at run time from where
 each input lives (see its header).
 
-The first run of it (2026-11-07) compared SolidCraft's mesher with solidcore's; it is repeated on
+The first run of it (2026-11-07) compared Cryolite3D's mesher with solidcore's; it is repeated on
 the combined mesher (#14003, #14029, #14033); the results are kept outside the repository.
 
 ## Steps

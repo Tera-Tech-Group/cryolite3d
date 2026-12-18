@@ -1,6 +1,6 @@
 """The ``solidcraft-cli`` of this package's own release, downloaded once and kept in the user cache.
 
-The package carries no binary. When neither ``$SOLIDCRAFT_CLI`` nor a recent enough ``solidcraft-cli``
+The package carries no binary. When neither ``$CRYOLITE3D_CLI`` nor a recent enough ``solidcraft-cli``
 on ``PATH`` is there, the client fetches this platform's CLI archive from the GitHub release of its
 exact version, checks it against that release's ``SHA256SUMS.txt`` (a mismatch is refused and
 nothing is run), and keeps the binary under the user cache folder for the next run:
@@ -9,7 +9,7 @@ nothing is run), and keeps the binary under the user cache folder for the next r
     macOS            ~/Library/Caches/solidcraft/cli/<version>/
     Windows          %LOCALAPPDATA%\\solidcraft\\cli\\<version>\\
 
-``SOLIDCRAFT_NO_DOWNLOAD=1`` turns the download off. ``SOLIDCRAFT_DOWNLOAD_URL`` names another
+``CRYOLITE3D_NO_DOWNLOAD=1`` turns the download off. ``CRYOLITE3D_DOWNLOAD_URL`` names another
 folder holding the release's files (a mirror, or ``file://`` for tests and offline installs).
 Standard library only.
 """
@@ -29,9 +29,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-REPO = "tangency-labs/solidcraft"
+REPO = "Tera-Tech-Group/cryolite3d"
 EXE = "solidcraft-cli.exe" if os.name == "nt" else "solidcraft-cli"
-HINT = "install SolidCraft from solidcraft.io or set SOLIDCRAFT_CLI to the path of solidcraft-cli"
+HINT = "install Cryolite3D from solidcraft.io or set CRYOLITE3D_CLI to the path of solidcraft-cli"
 
 
 class DownloadError(RuntimeError):
@@ -39,7 +39,7 @@ class DownloadError(RuntimeError):
 
 
 def package_version() -> str:
-    """The SolidCraft release this package belongs to (``0.52.0``, or a nightly's
+    """The Cryolite3D release this package belongs to (``0.52.0``, or a nightly's
     ``0.53.0-nightly.20261130.180.1``), whose files hold its CLI; ``""`` without generated bindings.
     Bindings generated before ``RELEASE`` existed have only ``VERSION``, the same for a release."""
     try:
@@ -51,7 +51,7 @@ def package_version() -> str:
 
 
 def disabled() -> bool:
-    return os.environ.get("SOLIDCRAFT_NO_DOWNLOAD", "").strip().lower() in ("1", "true", "yes")
+    return os.environ.get("CRYOLITE3D_NO_DOWNLOAD", "").strip().lower() in ("1", "true", "yes")
 
 
 def asset_names(version: str) -> list[str]:
@@ -100,7 +100,7 @@ def cached(version: str) -> str | None:
 
 
 def release_url(version: str) -> str:
-    override = os.environ.get("SOLIDCRAFT_DOWNLOAD_URL", "").strip()
+    override = os.environ.get("CRYOLITE3D_DOWNLOAD_URL", "").strip()
     return override.rstrip("/") if override else f"https://github.com/{REPO}/releases/download/v{version}"
 
 
@@ -174,7 +174,7 @@ def download(version: str) -> str:
     """Downloads, checks and caches this platform's CLI of ``version``; returns its path."""
     names = asset_names(version)
     if not names:
-        raise DownloadError(f"the SolidCraft {version} release has no solidcraft-cli for this platform ({sys.platform} {platform.machine()})")
+        raise DownloadError(f"the Cryolite3D {version} release has no solidcraft-cli for this platform ({sys.platform} {platform.machine()})")
     base = release_url(version)
     try:
         with _open(f"{base}/SHA256SUMS.txt") as r:
@@ -183,7 +183,7 @@ def download(version: str) -> str:
         raise DownloadError(f"cannot download solidcraft-cli {version}: {base}/SHA256SUMS.txt: {getattr(e, 'reason', e)}") from e
     name = next((n for n in names if n in sums), None)
     if name is None:
-        raise DownloadError(f"the SolidCraft {version} release lists none of {', '.join(names)} in SHA256SUMS.txt")
+        raise DownloadError(f"the Cryolite3D {version} release lists none of {', '.join(names)} in SHA256SUMS.txt")
     expected = sums[name]
     folder = cache_dir(version)
     folder.mkdir(parents=True, exist_ok=True)

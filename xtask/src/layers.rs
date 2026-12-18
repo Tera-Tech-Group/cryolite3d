@@ -41,7 +41,7 @@ impl Class {
 /// The layering table. Names are package names without the `solidcraft-`
 /// prefix.
 pub const TABLE: &[(&str, Class)] = &[
-    // SolidCraft's shared maths on plain values: every feature crate's, and no kernel's (cad-values only)
+    // Cryolite3D's shared maths on plain values: every feature crate's, and no kernel's (cad-values only)
     ("math", Class::Layer(0)),
     ("geom", Class::Layer(0)),
     ("kernel-services", Class::Layer(0)),
@@ -65,7 +65,7 @@ pub const TABLE: &[(&str, Class)] = &[
     // a picture file's header and EXIF orientation, for doc and render alike (no workspace dependencies)
     ("image-orientation", Class::Standalone),
     ("sketch", Class::Layer(1)),
-    // one crate a feature area: SolidCraft's own code on plain values and the shared maths, reaching the
+    // one crate a feature area: Cryolite3D's own code on plain values and the shared maths, reaching the
     // kernel only through the adapter's router (above it in the same layer, INTRA_LAYER_ORDER)
     ("feature-sheet-metal", Class::Layer(1)),
     ("feature-cam", Class::Layer(1)),
@@ -140,7 +140,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("panel-layout", Class::Shared),
     // Semantic UI snapshots and intents shared by all hosts (D1).
     ("ui-intent", Class::Shared),
-    // SolidCraft's look, ready to install into the kit: icon masters and roles, code-drawn glyphs, IBM Plex faces, built-in themes
+    // Cryolite3D's look, ready to install into the kit: icon masters and roles, code-drawn glyphs, IBM Plex faces, built-in themes
     ("look", Class::Shared),
     // the control channel: the per-launch token and its files, what a request still running does (#12946)
     ("control", Class::Shared),
@@ -152,7 +152,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("viewport-gpu", Class::Shared),
     // the viewport in an egui window: egui-wgpu paint callbacks and install (#12943)
     ("viewport-egui", Class::Shared),
-    // SolidCraft's own window painter and runner on a stock egui-wgpu and egui-winit (no eframe)
+    // Cryolite3D's own window painter and runner on a stock egui-wgpu and egui-winit (no eframe)
     ("window-gpu", Class::Shared),
     // the views of a design as plain data: kinds, the set a design keeps open, the saved form (no UI toolkit)
     ("views", Class::Shared),
@@ -372,7 +372,7 @@ impl std::fmt::Display for Violation {
             Violation::PluginDependsOnSolidCraft { krate, via, dep } => {
                 write!(
                     f,
-                    "{krate}: reaches SolidCraft crate `{dep}` through {via}; plugin and script crates must be app-agnostic (RFC 0002 §6b, docs/design/scripting.md)"
+                    "{krate}: reaches Cryolite3D crate `{dep}` through {via}; plugin and script crates must be app-agnostic (RFC 0002 §6b, docs/design/scripting.md)"
                 )
             }
             Violation::ScriptEngineOutsideScript { krate, dep } => {
@@ -557,7 +557,7 @@ fn check_with(crates: &[Crate], classify: impl Fn(&str) -> Option<Class>) -> Vec
     out
 }
 
-/// Plugin contracts and runtimes must remain independent of every SolidCraft crate, including
+/// Plugin contracts and runtimes must remain independent of every Cryolite3D crate, including
 /// shared crates and test dependencies. Follow workspace dependencies to catch indirect uses too.
 fn plugin_reaches_solidcraft(crates: &[Crate]) -> Vec<Violation> {
     let by_name: std::collections::HashMap<&str, &Crate> = crates.iter().map(|c| (c.name.as_str(), c)).collect();
@@ -749,7 +749,7 @@ pub fn is_solidcore_name(name: &str) -> bool {
     (name == "solidcore" || name.starts_with("solidcore-") || name.starts_with("step-")) && !NEUTRAL_CRATES.contains(&name)
 }
 
-/// The seam rule: SolidCraft crosses into solidcore only through the public crates ([`SEAM_PUBLIC`]),
+/// The seam rule: Cryolite3D crosses into solidcore only through the public crates ([`SEAM_PUBLIC`]),
 /// except the kernel adapter ([`ADAPTER_CRATES`]), which may use any solidcore crate. Every other
 /// solidcore crate, in any dependency kind, must be named in `allow` (lines
 /// `crate-path -> solidcore-crate  reason`; `#` comments). The list only shrinks: a listed use
@@ -816,7 +816,7 @@ pub fn seam_check(crates: &[Crate], allow: &str, public: &str) -> Vec<String> {
 /// the record's data types, each with the reason and the step that removes it.
 pub const ADAPTER_LIST: &str = "xtask/kernel-adapter.txt";
 
-/// The SolidCraft crates that are solidcore's adapter to the kernel interface
+/// The Cryolite3D crates that are solidcore's adapter to the kernel interface
 /// (docs/design/kernel-layer.md): only they may depend on solidcore crates beyond
 /// `solidcore-record`.
 pub const ADAPTER_CRATES: &[&str] = &["crates/kernel-solidcore", "crates/smlib"];
@@ -832,10 +832,10 @@ pub fn is_cadir_boundary(crate_path: &str, dep: &str) -> bool {
     (crate_path, dep) == CADIR_BOUNDARY
 }
 
-/// The solidcore crate every SolidCraft crate may use: the record's data types, the body format.
+/// The solidcore crate every Cryolite3D crate may use: the record's data types, the body format.
 const RECORD: &str = "solidcore-record";
 
-/// The adapter rule: a SolidCraft crate reaches solidcore through the kernel adapter
+/// The adapter rule: a Cryolite3D crate reaches solidcore through the kernel adapter
 /// ([`ADAPTER_CRATES`]), taking solidcore's services from `solidcraft_kernel::services`. Any other
 /// crate's dependency, of any kind, on a solidcore crate other than [`RECORD`] must be named in
 /// `allow` (lines `crate-path -> solidcore-crate  reason`; `#` comments). The list only shrinks: a
@@ -946,7 +946,7 @@ fn manifest_dep_entries(doc: &toml::Table) -> Vec<(String, String, toml::Value)>
 
 /// The standalone rule: every manifest under `solidcore/` (`manifests`: repo-relative path, text) builds from
 /// solidcore's own tree. No dependency, `[workspace.dependencies]` entry or `[patch]` may point with `path` outside
-/// `solidcore/`, and none may be a SolidCraft crate (`solidcraft-*`, also behind `package = ...`).
+/// `solidcore/`, and none may be a Cryolite3D crate (`solidcraft-*`, also behind `package = ...`).
 pub fn standalone_check(manifests: &[(String, String)]) -> Vec<String> {
     let mut errors = Vec::new();
     for (file, text) in manifests {
@@ -961,7 +961,7 @@ pub fn standalone_check(manifests: &[(String, String)]) -> Vec<String> {
         for (what, key, spec) in manifest_dep_entries(&doc) {
             let real = spec.get("package").and_then(toml::Value::as_str).unwrap_or(&key);
             if real.starts_with("solidcraft-") || key.starts_with("solidcraft-") {
-                errors.push(format!("{file}: {what} dependency `{key}` is a SolidCraft crate; {STANDALONE_RULE}"));
+                errors.push(format!("{file}: {what} dependency `{key}` is a Cryolite3D crate; {STANDALONE_RULE}"));
             }
             if let Some(path) = spec.get("path").and_then(toml::Value::as_str) {
                 let joined = normalize_rel(&format!("{}/{path}", dir.join("/")));
@@ -1069,7 +1069,7 @@ pub fn cadmpeg_check(manifests: &[(String, String)], allow: &str) -> Vec<String>
             used.push(k.clone());
             if !listed.contains(&k) {
                 errors.push(format!(
-                    "{} depends on cadmpeg crate `{}`: only crates/cadmpeg and solidcore-cadir may; call crates/cadmpeg's API in SolidCraft's own types (docs/layers.md, RFC 0021)",
+                    "{} depends on cadmpeg crate `{}`: only crates/cadmpeg and solidcore-cadir may; call crates/cadmpeg's API in Cryolite3D's own types (docs/layers.md, RFC 0021)",
                     k.0, k.1
                 ));
             }
@@ -1320,7 +1320,7 @@ mod tests {
     fn plugin_crates_must_not_use_any_solidcraft_crate() {
         for plugin in ["craft-plugin", "craft-plugin-wasm"] {
             for kind in [Normal, Dev, Build] {
-                // Even shared SolidCraft crates and dependencies outside the workspace are forbidden.
+                // Even shared Cryolite3D crates and dependencies outside the workspace are forbidden.
                 for dep in ["solidcraft-ui-text", "solidcraft-engine", "solidcraft-testkit", "solidcraft"] {
                     for workspace in [true, false] {
                         let v = check(&[c(plugin, &[(dep, kind, workspace)])]);

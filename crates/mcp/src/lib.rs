@@ -1,6 +1,6 @@
-//! SolidCraft MCP server.
+//! Cryolite3D MCP server.
 //!
-//! SolidCraft's tools, instructions and resources, served over JSON-RPC 2.0 on stdio by the
+//! Cryolite3D's tools, instructions and resources, served over JSON-RPC 2.0 on stdio by the
 //! shared MCP server (`solidcraft-mcp-server`: the lifecycle, tool schemas and argument checks).
 //! Tools map onto the control-channel methods (`engine.execute`, `document.inspect`,
 //! `ui.render`…, see `docs/control-protocol.md`), served either by an in-process headless

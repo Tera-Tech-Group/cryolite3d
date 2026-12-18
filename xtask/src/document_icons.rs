@@ -1,20 +1,20 @@
 //! Regenerate the document icons' exports from their SVG masters (`assets/icons/documents/source`):
-//! the icon a file manager shows for a SolidCraft Part, Assembly, Drawing or Drawing Template file.
+//! the icon a file manager shows for a Cryolite3D Part, Assembly, Drawing or Drawing Template file.
 //! Packaging copies these files; nothing renders them at run time.
 //!
 //! Each master is drawn at every size the platforms ask for:
 //! - Linux, FreeBSD, Nix and the Flatpak: hicolor `mimetypes` PNGs named after the type's icon
-//!   (`io.tangencylabs.solidcraft.part`), which the shared-mime-info file names.
+//!   (`studio.norite.cryolite3d.part`), which the shared-mime-info file names.
 //! - Windows: one `.ico` per type with PNG images, the sizes the installer icon has.
 //! - macOS: one `.icns` per type with PNG images, the bundle's document type icon.
 use std::path::Path;
 
 /// The document types: the master's and the exports' name, and the hicolor icon name.
 pub const KINDS: [(&str, &str); 4] = [
-    ("part", "io.tangencylabs.solidcraft.part"),
-    ("assembly", "io.tangencylabs.solidcraft.assembly"),
-    ("drawing", "io.tangencylabs.solidcraft.drawing"),
-    ("drawing-template", "io.tangencylabs.solidcraft.drawing-template"),
+    ("part", "studio.norite.cryolite3d.part"),
+    ("assembly", "studio.norite.cryolite3d.assembly"),
+    ("drawing", "studio.norite.cryolite3d.drawing"),
+    ("drawing-template", "studio.norite.cryolite3d.drawing-template"),
 ];
 /// The hicolor sizes, as the app icon's (`app_icons`).
 const LINUX: [u32; 8] = [16, 24, 32, 48, 64, 128, 256, 512];

@@ -952,7 +952,7 @@ pub(crate) fn page_in_dir(app: &mut SolveApp, ui: &mut egui::Ui, dir: Option<&Pa
             let intro = crate::ui_kit::text(ui, tr!("prefs.plugins_get_started"), crate::ui_kit::Text::Hint("plugins_get_started"));
             crate::scenario::publish_rect("prefs:plugins:get_started", intro.rect);
             let guide =
-                ui.hyperlink_to(RichText::new(tr!("prefs.plugins_guide")), "https://github.com/tangency-labs/solidcraft/blob/main/docs/plugins.md");
+                ui.hyperlink_to(RichText::new(tr!("prefs.plugins_guide")), "https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/plugins.md");
             crate::scenario::publish_target("prefs:plugins:guide", guide.rect);
             ui.add_space(8.0);
         }
@@ -1377,7 +1377,7 @@ mod tests {
     }
 
     fn capture_page_sized(app: &mut SolveApp, dir: &Path, name: &str, size: egui::Vec2) {
-        let Ok(output_dir) = std::env::var("SOLIDCRAFT_PLUGINS_EVIDENCE") else { return };
+        let Ok(output_dir) = std::env::var("CRYOLITE3D_PLUGINS_EVIDENCE") else { return };
         let ctx = crate::fonts::test_context();
         let mut textures = std::collections::HashMap::new();
         for frame in 0..6 {

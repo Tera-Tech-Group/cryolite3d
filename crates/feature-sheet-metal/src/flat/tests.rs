@@ -1,7 +1,7 @@
 //! The development's cases, graded against closed forms: bend deductions, neutral lengths,
-//! sectors, folds and their inverses (moved with the module from SolidCraft's `crates/feature-sheet-metal`).
+//! sectors, folds and their inverses (moved with the module from Cryolite3D's `crates/feature-sheet-metal`).
 
-// The cases are kept as they were written in SolidCraft.
+// The cases are kept as they were written in Cryolite3D.
 #![allow(clippy::cast_lossless, clippy::doc_markdown)]
 use cad_geom::det::DetMath;
 use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI};

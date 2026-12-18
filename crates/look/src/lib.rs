@@ -1,11 +1,11 @@
-//! SolidCraft's look, ready to install into the UI kit (`solidcraft_ui_kit`): its icon masters and
+//! Cryolite3D's look, ready to install into the UI kit (`solidcraft_ui_kit`): its icon masters and
 //! colour roles ([`icons`]), its code-drawn glyphs ([`glyphs`]), its IBM Plex interface faces
 //! ([`fonts`]) and its built-in themes ([`themes`]). The kit ships none of these; a host that wants
-//! SolidCraft's look installs them from here, so there is one copy of each.
+//! Cryolite3D's look installs them from here, so there is one copy of each.
 //!
-//! [`install`] installs all of it. A host that wants only some, or SolidCraft's icons with a few
+//! [`install`] installs all of it. A host that wants only some, or Cryolite3D's icons with a few
 //! masters of its own ([`icons::DATA`] in a `solidcraft_ui_kit::icons::IconSet::extended`),
-//! installs the parts instead. SolidCraft's workspace tabs are the app's, not the look's.
+//! installs the parts instead. Cryolite3D's workspace tabs are the app's, not the look's.
 // Display only: drawing, colour and interaction maths that never reaches a design, so the
 // platform's libm is fine here (the workspace bans it elsewhere, #13866).
 #![allow(clippy::disallowed_methods)]
@@ -17,7 +17,7 @@ pub mod icons;
 pub mod pointer;
 pub mod themes;
 
-/// Install SolidCraft's look: [`install_tables`] and its fonts into `ctx`. Call it before the
+/// Install Cryolite3D's look: [`install_tables`] and its fonts into `ctx`. Call it before the
 /// first frame and in every test context.
 pub fn install(ctx: &egui::Context) {
     install_tables();

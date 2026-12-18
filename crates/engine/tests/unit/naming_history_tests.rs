@@ -3124,7 +3124,7 @@ fn a_round_stays_on_its_named_edges_when_two_edits_leave_the_bodys_box_as_it_was
     }
 }
 
-/// `pocket-corner-rounds-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI: the part of
+/// `pocket-corner-rounds-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI: the part of
 /// the test above after T 8 → 10 and H 15 → 13, when two of the pocket's four rounds had gone to
 /// floor edges (#32693): 102871.55 mm³. Opened now, the rebuild says the part came out
 /// differently and keeps it as saved; Undo shows it rebuilt, the four corner edges rounded.
@@ -3155,7 +3155,7 @@ fn a_pocket_round_saved_on_floor_edges_by_0_64_0_says_it_came_out_differently() 
 /// #32693, a dogbone: its edges are found as a round's are, so reliefs on the pocket's four
 /// upright corners stay there after T 8 → 10 and H 15 → 13 in either order, the part that built
 /// at those sizes from the start. Two of the four went to floor edges before.
-/// `pocket-corner-dogbones-0.64.0.sc` is that part saved by the SolidCraft 0.64.0 release CLI
+/// `pocket-corner-dogbones-0.64.0.sc` is that part saved by the Cryolite3D 0.64.0 release CLI
 /// after the two edits (102572.47 mm³): a dogbone runs no blend, so its own fingerprint salt
 /// rebuilds it on open; it says the part came out differently, and Undo shows it rebuilt.
 #[test]

@@ -32,7 +32,7 @@ const SCREENSHOTS: &[&str] = &[
     "timeline-2d-view-modeling-full.png",
 ];
 
-/// Builds the SolidCraft mdBook documentation and verifies or captures UI screenshots.
+/// Builds the Cryolite3D mdBook documentation and verifies or captures UI screenshots.
 pub fn run(root: &Path, build: bool) -> Result<(), String> {
     let book = root.join("docs/book");
     std::fs::copy(root.join("assets/branding/web/source/og.png"), book.join("src/og.png")).map_err(|e| format!("book preview card: {e}"))?;

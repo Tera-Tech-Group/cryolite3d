@@ -71,7 +71,7 @@ impl Control {
         let token = solidcraft_engine::control_auth::APP
             .client_token(addr.port(), token)
             .map(|t| t.token)
-            .ok_or("no control token: pass --token, set SOLIDCRAFT_CONTROL_TOKEN, or run on the app's computer (its token file)")?;
+            .ok_or("no control token: pass --token, set CRYOLITE3D_CONTROL_TOKEN, or run on the app's computer (its token file)")?;
         if token.len() > 4096 {
             return Err("the control token is longer than 4096 bytes".into());
         }
@@ -461,7 +461,7 @@ fn run_tasks(control: &mut Control, o: &Options, tasks: &[Value], version: &str)
     let mut kept = 0;
     let mut stdout = std::io::stdout().lock();
     let mut say = |line: String| writeln!(stdout, "{line}").map_err(|e| format!("stdout: {e}"));
-    say(format!("bench-assistant v1: {} on SolidCraft {version}", o.model))?;
+    say(format!("bench-assistant v1: {} on Cryolite3D {version}", o.model))?;
     say("| run | # | task | pass/fail | how it failed | seconds |\n|---|---|---|---|---|---|".into())?;
     for run in 1..=o.repeat {
         for &n in &o.tasks {

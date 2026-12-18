@@ -15,7 +15,7 @@
 //! passes. A single number enters an interval only through [`exact`], and an interval is negated
 //! only through [`neg`].
 //!
-//! Not upstream: SolidCraft's tooth outlines (see [`crate`]). No recursion.
+//! Not upstream: Cryolite3D's tooth outlines (see [`crate`]). No recursion.
 
 use crate::outline::Point;
 use cad_geom::interval::next_up;

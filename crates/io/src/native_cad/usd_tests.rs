@@ -1,6 +1,6 @@
 //! OpenUSD export and import, checked against analytically known boxes and placements, the
 //! OpenUSD file headers, and the sRGB transfer function. No expected value is taken from
-//! SolidCraft's own output.
+//! Cryolite3D's own output.
 
 use super::*;
 use cad_values::Vec3;
@@ -416,7 +416,7 @@ fn assert_close(got: &[[f64; 3]; 2], want: [f64; 6], tol: f64) {
     }
 }
 
-/// Read for its exact geometry, SolidCraft's box comes back from each encoding as one B-rep body
+/// Read for its exact geometry, Cryolite3D's box comes back from each encoding as one B-rep body
 /// (not its mesh, which only shows the B-rep and is not read a second time), with the box's
 /// volume, 10 × 20 × 30 = 6000 mm³, its corners, and its name.
 #[test]
@@ -500,7 +500,7 @@ const TET_PRIM: &str = "def Mesh \"Tet\"\n{\n    int[] faceVertexCounts = [3, 3,
     int[] faceVertexIndices = [0, 2, 1, 0, 1, 3, 1, 2, 3, 2, 0, 3]\n    \
     point3f[] points = [(100, 0, 0), (102, 0, 0), (100, 2, 0), (100, 0, 2)]\n    uniform token subdivisionScheme = \"none\"\n}\n";
 
-/// A layer holding SolidCraft's box (a B-rep with its mesh) and a mesh prim with no B-rep: the
+/// A layer holding Cryolite3D's box (a B-rep with its mesh) and a mesh prim with no B-rep: the
 /// box comes in as its B-rep, and the mesh as a mesh body, each once. A layer of meshes alone
 /// comes in as mesh bodies.
 #[test]
@@ -548,7 +548,7 @@ fn exact_reads_a_nurbs_patch_as_a_sheet() {
     assert_eq!(sf.import.bodies.len(), 1, "{:?}", sf.warnings);
 }
 
-/// A material's linear colour comes in as the sRGB colour it shows: SolidCraft's orange box
+/// A material's linear colour comes in as the sRGB colour it shows: Cryolite3D's orange box
 /// (sRGB 255, 128, 0) reads back orange through the exact route too.
 #[test]
 fn exact_reads_colours_as_srgb() {

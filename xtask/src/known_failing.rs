@@ -221,7 +221,7 @@ fn parse_quarantine(text: &str) -> Result<Vec<Quarantined<'_>>, String> {
     for (test, rest) in crate::kernel_cases::known_failing(text)? {
         let mut words = rest.split_whitespace();
         let issue = words.next().unwrap_or("");
-        let number = issue.strip_prefix('#').or_else(|| issue.strip_prefix("https://github.com/tangency-labs/solidcraft/issues/"));
+        let number = issue.strip_prefix('#').or_else(|| issue.strip_prefix("https://github.com/Tera-Tech-Group/cryolite3d/issues/"));
         if !number.is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())) {
             return Err(format!("{test}: needs its issue first, `#N` or an issue URL, then the date added (`<test> #N YYYY-MM-DD [why]`)"));
         }
@@ -655,7 +655,7 @@ Caused by:
         assert_eq!(parse_date("2026-13-01"), None);
         let list = "# flaky\n\
             solidcraft-kernel::tests::fails #12 2026-11-01 times out under load\n\
-            solidcraft-kernel::tests::passes https://github.com/tangency-labs/solidcraft/issues/13 2026-11-10\n";
+            solidcraft-kernel::tests::passes https://github.com/Tera-Tech-Group/cryolite3d/issues/13 2026-11-10\n";
         let q = parse_quarantine(list).unwrap();
         let report = quarantine_report(&q, &outcomes(REPORT));
         assert_eq!(report.len(), 2, "{report:?}");

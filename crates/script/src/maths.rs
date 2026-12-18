@@ -6,7 +6,7 @@
 
 use rhai::{Array, Dynamic, Engine, EvalAltResult, FLOAT, INT, Position};
 
-/// The transcendental functions, from the host (SolidCraft passes solidcore's `math::det`).
+/// The transcendental functions, from the host (Cryolite3D passes solidcore's `math::det`).
 #[derive(Clone, Copy, Debug)]
 pub struct Maths {
     pub sin: fn(f64) -> f64,

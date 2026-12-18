@@ -276,7 +276,7 @@ fn smoke_three_synthetic_files() {
     let Some(cli_bin) = find_prebuilt_cli(&root) else {
         eprintln!(
             "SKIP drawing_corpus::tests::smoke_three_synthetic_files: solidcraft-cli binary is not built \
-             (run `cargo build --profile ci -p solidcraft-cli` or set SOLIDCRAFT_CLI to enable)"
+             (run `cargo build --profile ci -p solidcraft-cli` or set CRYOLITE3D_CLI to enable)"
         );
         return;
     };

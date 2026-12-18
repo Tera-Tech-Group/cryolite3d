@@ -3,7 +3,7 @@
 //! it supports, so the device emulates no mouse and the pointer stays the user's.
 //!
 //! The device app listens on `127.0.0.1:<port>`; with Preferences › Navigation › "Navigate with a
-//! device app" on (off by default), SolidCraft connects to it, says hello and reads one JSON
+//! device app" on (off by default), Cryolite3D connects to it, says hello and reads one JSON
 //! object per line (docs/3d-mouse.md). A device the app says it reads is left to it by the 3D
 //! mouse reader ([`Claim`]), so the view doesn't move twice.
 //!
@@ -239,7 +239,7 @@ impl Lines {
     }
 }
 
-/// What SolidCraft says first, so the device app knows which program it is driving.
+/// What Cryolite3D says first, so the device app knows which program it is driving.
 fn hello() -> Value {
     json!({"t": "hello", "app": "solidcraft", "version": env!("CARGO_PKG_VERSION")})
 }

@@ -131,7 +131,7 @@ pub struct Request {
     /// The Verify preference added `verify` to the options; unlike a caller's own option it must
     /// not stop an already-open design from being reused. Its check then runs separately.
     pub(crate) auto_verify: bool,
-    /// Open the file with an importer plugin (`file.import`) even when SolidCraft reads it too.
+    /// Open the file with an importer plugin (`file.import`) even when Cryolite3D reads it too.
     pub plugin_import: bool,
     /// The person started this Open from Home. A plugin importer's refusal then leaves Home
     /// showing, as the dialog says nothing was opened (the command's start closed it).
@@ -397,7 +397,7 @@ struct Running {
     sketch: Option<u64>,
 }
 
-/// A design opened from a file whose model cache another build of SolidCraft computed (an earlier
+/// A design opened from a file whose model cache another build of Cryolite3D computed (an earlier
 /// version, or another platform): its saved model is shown, view only, the moment the file is
 /// read, and the design this build rebuilds takes its tab when it is ready.
 #[derive(Default)]
@@ -473,7 +473,7 @@ fn staged_kind(request: &Request) -> bool {
 }
 
 /// The request reads its STEP file with cadmpeg (`reader: cadmpeg`), which has no STEP text for
-/// SolidCraft's reader to read a piece per frame: staged, its command reads the file in one
+/// Cryolite3D's reader to read a piece per frame: staged, its command reads the file in one
 /// frame, after the overlay is shown and while Cancel can still stop it, and its bodies are
 /// meshed over frames after, as any staged import's are.
 fn cadmpeg_reads(request: &Request) -> bool {
@@ -1125,7 +1125,7 @@ pub fn begin_request(app: &mut SolveApp, mut request: Request) -> Result<(), Str
             // Like Insert Design, only read the source file, even if another app has it open.
             return queue(app, request);
         }
-        // A design open in another SolidCraft asks first (#5467).
+        // A design open in another Cryolite3D asks first (#5467).
         let Some(request) = crate::open_elsewhere::check_open(app, request) else { return Ok(()) };
         queue(app, request)
     }
@@ -1671,7 +1671,7 @@ fn start(app: &mut SolveApp) {
                 let picture = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| partial_picture(&partial.world, &stop))).ok().flatten();
                 if solidcraft_engine::geom::env::var_os("PROFILE_OPEN").is_some() {
                     solidcraft_engine::note!(
-                        "SolidCraft partial picture: features={} bodies={} drawn={} ms={:.1}",
+                        "Cryolite3D partial picture: features={} bodies={} drawn={} ms={:.1}",
                         partial.features,
                         partial.world.bodies.len(),
                         picture.is_some(),
@@ -1715,7 +1715,7 @@ fn start(app: &mut SolveApp) {
                     if let Some(picture) = picture.filter(|_| !progress.is_cancelled()) {
                         let _ = preview_tx.send(picture);
                         if solidcraft_engine::geom::env::var_os("PROFILE_OPEN").is_some() {
-                            solidcraft_engine::note!("SolidCraft saved preview: ready_ms={:.3}", preview_began.elapsed().as_secs_f64() * 1000.0);
+                            solidcraft_engine::note!("Cryolite3D saved preview: ready_ms={:.3}", preview_began.elapsed().as_secs_f64() * 1000.0);
                         }
                     }
                 }
@@ -2254,7 +2254,7 @@ fn compute_file(
     let view_ms = view_began.elapsed().as_secs_f64() * 1000.0;
     if profile {
         solidcraft_engine::note!(
-            "SolidCraft open phases: geometry_ms={geometry_ms:.3} placement_ms={placement_ms:.3} tessellation_ms={tessellation_ms:.3} display_warmup_ms={view_ms:.3} total_ms={:.3}",
+            "Cryolite3D open phases: geometry_ms={geometry_ms:.3} placement_ms={placement_ms:.3} tessellation_ms={tessellation_ms:.3} display_warmup_ms={view_ms:.3} total_ms={:.3}",
             began.elapsed().as_secs_f64() * 1000.0
         );
     }
@@ -4033,7 +4033,7 @@ M30
         }
     }
 
-    /// A FreeCAD or Rhino file's solids come in through cadmpeg's STEP writer and SolidCraft's STEP
+    /// A FreeCAD or Rhino file's solids come in through cadmpeg's STEP writer and Cryolite3D's STEP
     /// reader, the Import feature keeping that STEP text, as before; with "Import with cadmpeg" on,
     /// read from cadmpeg's model straight into records, with no STEP text kept. Both bring the
     /// same block.
@@ -4061,7 +4061,7 @@ M30
         }
     }
 
-    /// A STEP or IGES file is read by SolidCraft's own reader, which keeps the STEP text (an IGES
+    /// A STEP or IGES file is read by Cryolite3D's own reader, which keeps the STEP text (an IGES
     /// file restated as STEP); with "Import with cadmpeg" on, by cadmpeg's STEP or IGES decoder
     /// into records, with no STEP text kept. Both bring the same washer, and the same
     /// 10 × 20 × 30 mm box (6000 mm³) written as an IGES manifold solid.
@@ -4102,7 +4102,7 @@ M30
 
     /// File › Export of a STEP or IGES file asks for cadmpeg's writer only while "Export STEP and
     /// IGES with cadmpeg" is on (off by default); other formats never carry a writer. The file
-    /// written then names cadmpeg in its header, and SolidCraft's own writer's does not.
+    /// written then names cadmpeg in its header, and Cryolite3D's own writer's does not.
     #[test]
     fn cadmpeg_export_preference_chooses_the_step_and_iges_writer() {
         assert!(!crate::prefs::Prefs::default().cadmpeg_export, "off by default");
@@ -5351,7 +5351,7 @@ M30
     /// The web app stages a STEP file by the reader its request names: one cadmpeg reads
     /// (`reader: cadmpeg`, what "Import with cadmpeg" adds) is staged too, behind the same overlay
     /// and Cancel, its command run in one frame after the overlay shows, not on the window's
-    /// event at once; it comes in as records with no STEP text kept, and SolidCraft's reader
+    /// event at once; it comes in as records with no STEP text kept, and Cryolite3D's reader
     /// never reads the file first. Cancelled before that frame, nothing comes in; a file that
     /// is not STEP fails with its name in the status, as the other reader's does.
     #[test]
@@ -5374,7 +5374,7 @@ M30
         tick(&mut app, &ctx);
         assert!(app.file_load.busy() && bodies(&app) == 0, "the first frame only shows the overlay");
         let reading = app.file_load.running.as_ref().and_then(|r| r.staged.as_ref()).is_some_and(|s| s.reading.is_some());
-        assert!(!reading, "SolidCraft's reader does not read the file");
+        assert!(!reading, "Cryolite3D's reader does not read the file");
         let mut frames = 1;
         while app.file_load.running.is_some() && frames < 1000 {
             tick(&mut app, &ctx);

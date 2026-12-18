@@ -1339,7 +1339,7 @@ mod tests {
         use solidcraft_geom::paper::{NoPictures, Scene};
         use solidcraft_io::paper::{PngColour, PngOptions, paper_png, paper_svg};
 
-        let evidence = std::env::var_os("SOLIDCRAFT_DRAWING_REVIEW_DIR").map(std::path::PathBuf::from);
+        let evidence = std::env::var_os("CRYOLITE3D_DRAWING_REVIEW_DIR").map(std::path::PathBuf::from);
         if let Some(dir) = &evidence {
             std::fs::create_dir_all(dir).unwrap();
         }

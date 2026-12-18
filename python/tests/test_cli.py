@@ -39,7 +39,7 @@ def run(args: list[str], env: dict[str, str], stdin: str = "") -> subprocess.Com
 
 
 def env_with(**extra: str) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if k != "SOLIDCRAFT_CLI"}
+    env = {k: v for k, v in os.environ.items() if k != "CRYOLITE3D_CLI"}
     env["PYTHONPATH"] = SRC + os.pathsep + env.get("PYTHONPATH", "")
     env.update(extra)
     return env
@@ -48,7 +48,7 @@ def env_with(**extra: str) -> dict[str, str]:
 def test_arguments_stdio_and_exit_code_pass_through(tmp_path):
     cli = fake_cli(tmp_path)
     args = ["run", "replay.json", "--in", "my part.sc", "--flag=x y", ""]
-    r = run(args, env_with(SOLIDCRAFT_CLI=str(cli), FAKE_EXIT="3"), stdin="hello\n")
+    r = run(args, env_with(CRYOLITE3D_CLI=str(cli), FAKE_EXIT="3"), stdin="hello\n")
     assert r.returncode == 3, r.stderr
     lines = r.stdout.splitlines()
     assert lines[0] == '["run", "replay.json", "--in", "my part.sc", "--flag=x y", ""]'
@@ -58,18 +58,18 @@ def test_arguments_stdio_and_exit_code_pass_through(tmp_path):
 
 def test_no_arguments_prints_the_cli_help(tmp_path):
     cli = fake_cli(tmp_path)
-    r = run([], env_with(SOLIDCRAFT_CLI=str(cli)))
+    r = run([], env_with(CRYOLITE3D_CLI=str(cli)))
     assert r.returncode == 0, r.stderr
     assert r.stdout.splitlines()[0] == '["--help"]'
 
 
 def test_no_binary_is_a_clear_error_not_a_traceback(tmp_path):
-    env = env_with(SOLIDCRAFT_NO_DOWNLOAD="1", HOME=str(tmp_path), XDG_CACHE_HOME=str(tmp_path / "cache"))
-    env["PATH"] = str(tmp_path)  # nothing on PATH, no SOLIDCRAFT_CLI, no download
+    env = env_with(CRYOLITE3D_NO_DOWNLOAD="1", HOME=str(tmp_path), XDG_CACHE_HOME=str(tmp_path / "cache"))
+    env["PATH"] = str(tmp_path)  # nothing on PATH, no CRYOLITE3D_CLI, no download
     r = run(["--version"], env)
     assert r.returncode == 1
     assert "Traceback" not in r.stderr
-    assert "SOLIDCRAFT_CLI" in r.stderr and "install SolidCraft from solidcraft.io" in r.stderr
+    assert "CRYOLITE3D_CLI" in r.stderr and "install Cryolite3D from solidcraft.io" in r.stderr
 
 
 def test_a_path_cli_that_cannot_start_names_the_file(tmp_path):
@@ -77,7 +77,7 @@ def test_a_path_cli_that_cannot_start_names_the_file(tmp_path):
     cli = tmp_path / "solidcraft-cli"
     cli.write_text("#!/nonexistent/interpreter\n")
     cli.chmod(0o755)
-    env = env_with(SOLIDCRAFT_NO_DOWNLOAD="1", HOME=str(tmp_path), XDG_CACHE_HOME=str(tmp_path / "cache"))
+    env = env_with(CRYOLITE3D_NO_DOWNLOAD="1", HOME=str(tmp_path), XDG_CACHE_HOME=str(tmp_path / "cache"))
     env["PATH"] = str(tmp_path)
     r = run(["--version"], env)
     assert r.returncode == 1, r.stderr
@@ -86,14 +86,14 @@ def test_a_path_cli_that_cannot_start_names_the_file(tmp_path):
 
 
 def test_a_missing_solidcraft_cli_path_is_a_clear_error(tmp_path):
-    r = run(["--version"], env_with(SOLIDCRAFT_CLI=str(tmp_path / "nope")))
+    r = run(["--version"], env_with(CRYOLITE3D_CLI=str(tmp_path / "nope")))
     assert r.returncode == 127
     assert "Traceback" not in r.stderr and "nope" in r.stderr
 
 
 def test_a_bare_solidcraft_cli_name_is_found_on_path(tmp_path):
     cli = fake_cli(tmp_path)
-    env = env_with(SOLIDCRAFT_CLI=cli.name)
+    env = env_with(CRYOLITE3D_CLI=cli.name)
     env["PATH"] = str(tmp_path) + os.pathsep + env.get("PATH", "")
     r = run(["--version"], env)
     assert r.returncode == 0, r.stderr

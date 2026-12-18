@@ -62,7 +62,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if argv[4] != "all" {
         return Err("motion ledger requires the five-frame closure".into());
     }
-    let engine = ["SOLIDCRAFT_GPU", "WGPU_BACKEND", "WGPU_BACKEND_TYPE", "DRI_PRIME", "VK_DRIVER_FILES", "LP_NUM_THREADS"]
+    let engine = ["CRYOLITE3D_GPU", "WGPU_BACKEND", "WGPU_BACKEND_TYPE", "DRI_PRIME", "VK_DRIVER_FILES", "LP_NUM_THREADS"]
         .map(|name| (name, std::env::var(name).unwrap_or_default()));
     let mut timeline = vec![];
     let mut captures = vec![];

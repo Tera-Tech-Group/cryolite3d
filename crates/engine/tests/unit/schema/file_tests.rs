@@ -247,7 +247,7 @@ fn replies_match_the_output_schema() {
         drawing_file: None,
     };
     matches(output_schema_for::<OpenResult>(), "doc.open", &serde_json::to_value(OpenResult::Design(busy)).unwrap_or_default());
-    // A design a newer SolidCraft saved: the notice and what wasn't read.
+    // A design a newer Cryolite3D saved: the notice and what wasn't read.
     let newer = OpenedDesign {
         path: "a.sc".into(),
         features: 0,
@@ -260,9 +260,9 @@ fn replies_match_the_output_schema() {
             reads_up_to: 50,
             unknown_changes: vec!["gyroid_lattice".into()],
             not_understood: vec!["feature 3".into()],
-            notice: "Saved by a newer SolidCraft".into(),
+            notice: "Saved by a newer Cryolite3D".into(),
         }),
-        warnings: Some(vec!["Saved by a newer SolidCraft".into(), "Not read: feature 3. Saving keeps it.".into()]),
+        warnings: Some(vec!["Saved by a newer Cryolite3D".into(), "Not read: feature 3. Saving keeps it.".into()]),
         link_warning: None,
         print_faces_left_out: Vec::new(),
         param_warnings: Vec::new(),

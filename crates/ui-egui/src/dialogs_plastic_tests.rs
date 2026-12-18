@@ -116,7 +116,7 @@ fn boss_panel_shows_its_fields_and_shared_actions() {
     }
     let frame = output.unwrap();
     let panel = app.viewport.dialog_rect.expect("open desktop panel");
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_BOSS_PANEL_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_BOSS_PANEL_EVIDENCE") {
         crate::ui_kit::test_raster(&ctx, frame.shapes.clone(), frame.pixels_per_point, panel.expand(5.0), &textures).save(path).unwrap();
     }
     let labels: Vec<_> = crate::test_support::text_shapes(&frame).map(|shape| shape.galley.text()).collect();

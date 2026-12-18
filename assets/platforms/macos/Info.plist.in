@@ -7,13 +7,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>SolidCraft</string>
+  <string>Cryolite3D</string>
   <key>CFBundleName</key>
-  <string>SolidCraft</string>
+  <string>Cryolite3D</string>
   <key>CFBundleExecutable</key>
-  <string>SolidCraft</string>
+  <string>Cryolite3D</string>
   <key>CFBundleIdentifier</key>
-  <string>io.tangencylabs.solidcraft</string>
+  <string>studio.norite.cryolite3d</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -27,9 +27,9 @@
   <key>SolidCraftVersion</key>
   <string>@VERSION@</string>
   <key>CFBundleIconFile</key>
-  <string>SolidCraft</string>
+  <string>Cryolite3D</string>
   <key>CFBundleIconName</key>
-  <string>SolidCraft</string>
+  <string>Cryolite3D</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.graphics-design</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. -->
@@ -39,13 +39,13 @@
   <true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key>
   <true/>
-  <!-- solidcraft:// links (a Workshop page's Open in SolidCraft button, docs/workshop-links.md):
+  <!-- solidcraft:// links (a Workshop page's Open in Cryolite3D button, docs/workshop-links.md):
        AppKit hands them to application:openURLs: (apps/solidcraft/src/open_documents.rs). -->
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>io.tangencylabs.solidcraft.workshop</string>
+      <string>studio.norite.cryolite3d.workshop</string>
       <key>CFBundleURLSchemes</key>
       <array>
         <string>solidcraft</string>
@@ -58,12 +58,12 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SolidCraft design</string>
+      <string>Cryolite3D design</string>
       <key>CFBundleTypeExtensions</key>
       <!-- solidcraft: designs saved before .sc (compatibility shim, docs/compatibility.md). -->
       <array><string>sc</string><string>solidcraft</string></array>
       <key>LSItemContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.design</string></array>
+      <array><string>studio.norite.cryolite3d.design</string></array>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
@@ -73,13 +73,13 @@
          own document icon (assets/icons/documents). -->
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SolidCraft Part</string>
+      <string>Cryolite3D Part</string>
       <key>CFBundleTypeExtensions</key>
       <array><string>scprt</string></array>
       <key>CFBundleTypeIconFile</key>
       <string>Part</string>
       <key>LSItemContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.part</string></array>
+      <array><string>studio.norite.cryolite3d.part</string></array>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
@@ -87,13 +87,13 @@
     </dict>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SolidCraft Assembly</string>
+      <string>Cryolite3D Assembly</string>
       <key>CFBundleTypeExtensions</key>
       <array><string>scasm</string></array>
       <key>CFBundleTypeIconFile</key>
       <string>Assembly</string>
       <key>LSItemContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.assembly</string></array>
+      <array><string>studio.norite.cryolite3d.assembly</string></array>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
@@ -101,13 +101,13 @@
     </dict>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SolidCraft Drawing</string>
+      <string>Cryolite3D Drawing</string>
       <key>CFBundleTypeExtensions</key>
       <array><string>scdwg</string></array>
       <key>CFBundleTypeIconFile</key>
       <string>Drawing</string>
       <key>LSItemContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.drawing</string></array>
+      <array><string>studio.norite.cryolite3d.drawing</string></array>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
@@ -115,13 +115,13 @@
     </dict>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SolidCraft Drawing Template</string>
+      <string>Cryolite3D Drawing Template</string>
       <key>CFBundleTypeExtensions</key>
       <array><string>scdwgt</string></array>
       <key>CFBundleTypeIconFile</key>
       <string>DrawingTemplate</string>
       <key>LSItemContentTypes</key>
-      <array><string>io.tangencylabs.solidcraft.drawing-template</string></array>
+      <array><string>studio.norite.cryolite3d.drawing-template</string></array>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
@@ -145,9 +145,9 @@
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>io.tangencylabs.solidcraft.design</string>
+      <string>studio.norite.cryolite3d.design</string>
       <key>UTTypeDescription</key>
-      <string>SolidCraft design</string>
+      <string>Cryolite3D design</string>
       <key>UTTypeConformsTo</key>
       <array><string>public.data</string><string>public.content</string></array>
       <key>UTTypeTagSpecification</key>
@@ -160,13 +160,13 @@
     </dict>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>io.tangencylabs.solidcraft.part</string>
+      <string>studio.norite.cryolite3d.part</string>
       <key>UTTypeDescription</key>
-      <string>SolidCraft Part</string>
+      <string>Cryolite3D Part</string>
       <key>UTTypeIconFile</key>
       <string>Part</string>
       <key>UTTypeConformsTo</key>
-      <array><string>io.tangencylabs.solidcraft.design</string></array>
+      <array><string>studio.norite.cryolite3d.design</string></array>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
@@ -177,13 +177,13 @@
     </dict>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>io.tangencylabs.solidcraft.assembly</string>
+      <string>studio.norite.cryolite3d.assembly</string>
       <key>UTTypeDescription</key>
-      <string>SolidCraft Assembly</string>
+      <string>Cryolite3D Assembly</string>
       <key>UTTypeIconFile</key>
       <string>Assembly</string>
       <key>UTTypeConformsTo</key>
-      <array><string>io.tangencylabs.solidcraft.design</string></array>
+      <array><string>studio.norite.cryolite3d.design</string></array>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
@@ -194,9 +194,9 @@
     </dict>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>io.tangencylabs.solidcraft.drawing</string>
+      <string>studio.norite.cryolite3d.drawing</string>
       <key>UTTypeDescription</key>
-      <string>SolidCraft Drawing</string>
+      <string>Cryolite3D Drawing</string>
       <key>UTTypeIconFile</key>
       <string>Drawing</string>
       <key>UTTypeConformsTo</key>
@@ -211,9 +211,9 @@
     </dict>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>io.tangencylabs.solidcraft.drawing-template</string>
+      <string>studio.norite.cryolite3d.drawing-template</string>
       <key>UTTypeDescription</key>
-      <string>SolidCraft Drawing Template</string>
+      <string>Cryolite3D Drawing Template</string>
       <key>UTTypeIconFile</key>
       <string>DrawingTemplate</string>
       <key>UTTypeConformsTo</key>

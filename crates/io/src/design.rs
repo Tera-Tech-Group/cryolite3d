@@ -1382,7 +1382,7 @@ fn hash_plain_json_content(bytes: &[u8]) -> Result<String> {
     // Plain designs have no cache entries. Ignore layout of JSON text and object order.
     let doc: Value = serde_json::from_slice(bytes).map_err(invalid)?;
     if !doc.get("format").and_then(Value::as_str).is_some_and(|f| solidcraft_doc::format::version_of(f).is_some()) {
-        return Err(invalid("this JSON is not a SolidCraft design"));
+        return Err(invalid("this JSON is not a Cryolite3D design"));
     }
     let mut hash = Sha256::new();
     hash.update(b"json\0");
@@ -1398,7 +1398,7 @@ pub fn design_content_sha256(bytes: &[u8]) -> Result<String> {
     if is_design_container(bytes) {
         let mut reader = PackageReader::new(Cursor::new(bytes))?;
         if drawing::container_kind(&mut reader)? == FileKind::Drawing {
-            return Err(invalid("this file is a SolidCraft drawing, not a design"));
+            return Err(invalid("this file is a Cryolite3D drawing, not a design"));
         }
         let document = reader.document(max_design())?;
         hash_container_content(&mut reader, &document)
@@ -1429,7 +1429,7 @@ impl ComponentLinks {
     fn paths(self) -> Result<Vec<String>> {
         // The design reader also accepts untagged format 1 documents.
         if self.format.as_deref().is_some_and(|tag| solidcraft_doc::format::version_of(tag).is_none_or(|n| n == 0)) {
-            return Err(invalid("this file is not a SolidCraft design"));
+            return Err(invalid("this file is not a Cryolite3D design"));
         }
         Ok(self.links.into_values().map(|link| link.path).collect())
     }
@@ -1477,7 +1477,7 @@ pub fn inspect_design_links_and_content_sha256(bytes: &[u8]) -> (Result<Vec<Stri
         };
         let content_sha256 = (|| -> Result<String> {
             if drawing::container_kind(&mut reader)? == FileKind::Drawing {
-                return Err(invalid("this file is a SolidCraft drawing, not a design"));
+                return Err(invalid("this file is a Cryolite3D drawing, not a design"));
             }
             let doc = document?;
             hash_container_content(&mut reader, &doc)
@@ -2096,7 +2096,7 @@ fn read_document<R: Read + Seek>(reader: &mut PackageReader<R>) -> Result<Docume
 /// (tests read with fewer than [`MAX_RECORD_BODIES`]).
 fn read_document_within<R: Read + Seek>(reader: &mut PackageReader<R>, record_bodies: usize) -> Result<Document> {
     if drawing::container_kind(reader)? == FileKind::Drawing {
-        return Err(IoError::Invalid("this file is a SolidCraft drawing, not a design: open it as a drawing".into()));
+        return Err(IoError::Invalid("this file is a Cryolite3D drawing, not a design: open it as a drawing".into()));
     }
     let bytes = reader.document(max_design())?;
     let container: Value = serde_json::from_slice(&reader.limited_part("container.json", 4096)?).map_err(invalid)?;
@@ -3520,7 +3520,7 @@ mod tests {
             let prefix = format!("{name} = {{ path = \"crates/");
             workspace.lines().find_map(|l| l.strip_prefix(prefix.as_str())?.split('"').next().map(str::to_string))
         };
-        let keyed: Vec<&str> = env!("SOLIDCRAFT_EVALUATION_CRATES").split(',').collect();
+        let keyed: Vec<&str> = env!("CRYOLITE3D_EVALUATION_CRATES").split(',').collect();
         // The display crates are deliberately not keyed (see `EVALUATION_CRATES`): the cache holds
         // the kernel-encoded bodies and the placement shares, and the display plans are derived on
         // open from those, so a change to either cannot change a cached model.
@@ -5254,7 +5254,7 @@ mod tests {
         assert_eq!(crate::read_design(&bytes).unwrap().to_json(), doc.to_json());
     }
 
-    /// #7168: a design saved by another version of SolidCraft (another version number and commit)
+    /// #7168: a design saved by another version of Cryolite3D (another version number and commit)
     /// whose model was computed by the same evaluation source opens from its model cache, so an
     /// update that changed only the interface or the commands does not evaluate every design again.
     /// One computed by other evaluation source (a kernel or codec change) is evaluated again.
@@ -7469,7 +7469,7 @@ mod tests {
         }
         let texture = solidcraft_doc::SURF_027_BASE_COLOR.to_vec();
         let provenance = TextureProvenance {
-            author: "Original SolidCraft test".into(),
+            author: "Original Cryolite3D test".into(),
             source: "original bundled diagnostic".into(),
             license: "MIT OR Apache-2.0".into(),
         };
@@ -7509,7 +7509,7 @@ mod tests {
         let resource = TextureResource::new(
             source.clone(),
             TextureProvenance {
-                author: "Original SolidCraft test".into(),
+                author: "Original Cryolite3D test".into(),
                 source: "original bundled diagnostic".into(),
                 license: "MIT OR Apache-2.0".into(),
             },
@@ -7555,7 +7555,7 @@ mod tests {
         let entry = &metadata["render"]["texture_resources"][id.to_string()];
         assert_eq!(entry["data"], "");
         assert_eq!(entry["texture_blob"], blob);
-        assert_eq!(entry["provenance"]["author"], "Original SolidCraft test");
+        assert_eq!(entry["provenance"]["author"], "Original Cryolite3D test");
         assert!(Document::from_json(&metadata.to_string()).is_err());
         let mut missing = original.clone();
         missing.remove(&blob);
@@ -7642,7 +7642,7 @@ mod tests {
                 solidcraft_kernel::box_solid(corner, corner + Vec3::new(10.0, 10.0, 10.0)).unwrap()
             })
             .collect();
-        let step = solidcraft_kernel::step_export(&bodies.iter().collect::<Vec<_>>(), "SolidCraft storage benchmark").unwrap();
+        let step = solidcraft_kernel::step_export(&bodies.iter().collect::<Vec<_>>(), "Cryolite3D storage benchmark").unwrap();
         let mut doc = Document::new("Generated STEP benchmark");
         doc.add_feature(
             FeatureKind::Import {

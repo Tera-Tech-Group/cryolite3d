@@ -1,4 +1,4 @@
-//! The host part of the interface type: SolidCraft's bundled IBM Plex faces (from its look,
+//! The host part of the interface type: Cryolite3D's bundled IBM Plex faces (from its look,
 //! `solidcraft_look::fonts`), user overrides, and language-specific system fallbacks (CJK, Hangul,
 //! Thai, Hebrew, Arabic, Georgian), installed under the names the kit's type API gives (see [`crate::ui_kit::type_face`]).
 //! The same definitions are used on desktop and web; the web shell adds Japanese and Chinese
@@ -424,7 +424,7 @@ fn first_candidate(candidates: fallback::Candidates) -> Option<Vec<u8>> {
     fallback::candidate_files(candidates).find_map(|path| try_read_font(std::path::Path::new(path)))
 }
 
-/// Find a CJK fallback font on the local system or in SOLIDCRAFT_FONT_DIRS / CRAFT_FONTS_DIR.
+/// Find a CJK fallback font on the local system or in CRYOLITE3D_FONT_DIRS / CRAFT_FONTS_DIR.
 #[cfg(not(target_arch = "wasm32"))]
 fn find_system_cjk_font() -> Option<Vec<u8>> {
     // 1. Check the font folders the user named.
@@ -731,7 +731,7 @@ fn draws_arabic(bytes: &[u8]) -> bool {
     covers(bytes, 'ب')
 }
 
-/// The first Arabic font in `CRAFT_FONTS_DIR`, `SOLIDCRAFT_FONT_DIRS`, the fixed candidate paths,
+/// The first Arabic font in `CRAFT_FONTS_DIR`, `CRYOLITE3D_FONT_DIRS`, the fixed candidate paths,
 /// or a scan of [`system_font_dirs`] that draws Arabic (#12670).
 #[cfg(not(target_arch = "wasm32"))]
 fn arabic_font() -> Option<Vec<u8>> {
@@ -756,7 +756,7 @@ fn draws_hebrew(bytes: &[u8]) -> bool {
     covers(bytes, 'א')
 }
 
-/// The first Hebrew font in `CRAFT_FONTS_DIR`, `SOLIDCRAFT_FONT_DIRS`, the fixed candidate paths,
+/// The first Hebrew font in `CRAFT_FONTS_DIR`, `CRYOLITE3D_FONT_DIRS`, the fixed candidate paths,
 /// or a scan of [`system_font_dirs`] that draws Hebrew (#12670).
 #[cfg(not(target_arch = "wasm32"))]
 fn hebrew_font() -> Option<Vec<u8>> {
@@ -807,7 +807,7 @@ fn find_devanagari_font_in(dirs: &[std::path::PathBuf]) -> Option<Vec<u8>> {
     dirs.iter().find_map(|dir| scan_dir_for_font_where(dir, 3, is_devanagari_font_name, draws_devanagari))
 }
 
-/// The first Devanagari font in `CRAFT_FONTS_DIR`, `SOLIDCRAFT_FONT_DIRS`, Windows per-user fonts,
+/// The first Devanagari font in `CRAFT_FONTS_DIR`, `CRYOLITE3D_FONT_DIRS`, Windows per-user fonts,
 /// the candidate paths, or a scan of [`system_font_dirs`] that draws Devanagari.
 #[cfg(not(target_arch = "wasm32"))]
 fn devanagari_font() -> Option<Vec<u8>> {
@@ -1764,7 +1764,7 @@ mod tests {
     }
 }
 
-/// The kit's CJK font loader over SolidCraft's languages (the catalogs decide which are CJK).
+/// The kit's CJK font loader over Cryolite3D's languages (the catalogs decide which are CJK).
 #[cfg(test)]
 mod cjk_loader_tests {
     use crate::ui_kit::type_face::*;

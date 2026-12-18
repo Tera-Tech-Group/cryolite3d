@@ -8,13 +8,13 @@ KERNEL `solidcore` or a kernel the router builds in (`loopback`). This is the br
 of the kernel layer's comparison table (docs/design/kernel-layer.md section 8, "One comparison
 table"; section 12 step 13).
 
-The bench's own SolidCraft runner (BENCH/kernels/solidcraft) builds each case through the
+The bench's own Cryolite3D runner (BENCH/kernels/solidcraft) builds each case through the
 `solidcraft-kernel` crate (and, for some cases, through solidcore-ops beneath it) and writes the
 solid as STEP with solidcore's writer; the bench measures the file against its closed-form
-answers. The runner pins a SolidCraft release; this script copies the bench to
-target/brep-bench/KERNEL/, points the runner's SolidCraft dependencies at this checkout (with
+answers. The runner pins a Cryolite3D release; this script copies the bench to
+target/brep-bench/KERNEL/, points the runner's Cryolite3D dependencies at this checkout (with
 `backend-loopback` on for the loopback), builds it without LTO, and runs the bench's harness on
-it with SOLIDCRAFT_KERNEL=KERNEL, so every case built through the kernel crate goes through the
+it with CRYOLITE3D_KERNEL=KERNEL, so every case built through the kernel crate goes through the
 router and the kernel it asks first, conversions included. Results:
 target/brep-bench/KERNEL/results/solidcraft.json, as the bench writes them.
 
@@ -23,13 +23,13 @@ KERNEL is. Compare two runs case by case (`--compare A.json B.json`) to see what
 changed.
 
 --loopback-operations (loopback only) also registers the loopback's operations as the kernel the
-router asks first (SOLIDCRAFT_LOOPBACK_OPERATIONS=1), so the cases take a registered kernel's
+router asks first (CRYOLITE3D_LOOPBACK_OPERATIONS=1), so the cases take a registered kernel's
 whole path, as the naming corpus's `cargo xtask naming-corpus --loopback-operations` does.
 
 --check only checks that the runner builds against this checkout.
 
 --skip CASE (`fill/coons-patch-of-four-lines`, repeatable) leaves that case's implementation out
-of the runner: for a case written to an older SolidCraft API that no longer builds here (the
+of the runner: for a case written to an older Cryolite3D API that no longer builds here (the
 runner pins a release). The bench then reports it as not run.
 """
 
@@ -42,7 +42,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# The runner's SolidCraft dependencies, by this workspace's path for each.
+# The runner's Cryolite3D dependencies, by this workspace's path for each.
 PATHS = {
     "solidcraft-kernel": "crates/kernel",
     "solidcraft-geom": "crates/geom",
@@ -68,7 +68,7 @@ def usage(why):
 
 
 def rewrite_manifest(path, kernel):
-    """The runner's Cargo.toml with its SolidCraft dependencies on this checkout."""
+    """The runner's Cargo.toml with its Cryolite3D dependencies on this checkout."""
     text = open(path, encoding="utf-8").read()
     for name, rel in PATHS.items():
         features = FEATURES[kernel] if name == "solidcraft-kernel" else []
@@ -85,7 +85,7 @@ def rewrite_manifest(path, kernel):
 
 
 def prepare(bench, kernel, skip=()):
-    """A copy of the bench whose SolidCraft runner builds against this checkout."""
+    """A copy of the bench whose Cryolite3D runner builds against this checkout."""
     out = os.path.join(ROOT, "target", "brep-bench", kernel)
     if os.path.isdir(out):
         # Keep the runner's build (its target dir) between runs; refresh everything else.
@@ -136,13 +136,13 @@ def build(runner, out):
 
 
 def run(out, kernel, case, timeout, operations):
-    env = dict(os.environ, SOLIDCRAFT_KERNEL=kernel)
+    env = dict(os.environ, CRYOLITE3D_KERNEL=kernel)
     if operations:
-        env["SOLIDCRAFT_LOOPBACK_OPERATIONS"] = "1"
+        env["CRYOLITE3D_LOOPBACK_OPERATIONS"] = "1"
     cmd = [sys.executable, "-I", os.path.join("harness", "run.py"), "--kernel", "solidcraft", "--timeout", str(timeout)]
     if case:
         cmd += ["--case", case]
-    print(f"brep-bench: SOLIDCRAFT_KERNEL={kernel}", " ".join(cmd), flush=True)
+    print(f"brep-bench: CRYOLITE3D_KERNEL={kernel}", " ".join(cmd), flush=True)
     return subprocess.run(cmd, cwd=out, env=env).returncode
 
 
@@ -180,7 +180,7 @@ def main(argv):
     if kernel not in FEATURES:
         usage(f"no kernel {kernel!r} built into the router (have {', '.join(FEATURES)})")
     if not os.path.isfile(os.path.join(bench, "kernels", "solidcraft", "Cargo.toml")):
-        usage(f"{bench} is not a brep-bench checkout with a SolidCraft runner")
+        usage(f"{bench} is not a brep-bench checkout with a Cryolite3D runner")
     case, timeout, check, skip, operations = "", 60.0, False, [], False
     it = iter(opts)
     for o in it:

@@ -1,5 +1,5 @@
 //! The window on our own runner (`solidcraft_window_gpu::runner`) instead of eframe's. It is the
-//! default; `SOLIDCRAFT_WINDOW_RUNNER=eframe` runs eframe's instead, and so does safe graphics
+//! default; `CRYOLITE3D_WINDOW_RUNNER=eframe` runs eframe's instead, and so does safe graphics
 //! mode (asked for, or entered after a failed start), so a start that fails on our runner has
 //! eframe's to fall back to ([`chosen`]).
 //!
@@ -17,11 +17,11 @@ use std::path::PathBuf;
 use eframe::App as _;
 use solidcraft_window_gpu::runner::{self, Created, Frame, RunOptions};
 
-/// The variable that chooses the runner (after the `SOLIDCRAFT_` prefix): `eframe` runs eframe's,
+/// The variable that chooses the runner (after the `CRYOLITE3D_` prefix): `eframe` runs eframe's,
 /// `own` ours.
 pub const ENV: &str = "WINDOW_RUNNER";
 
-/// Whether the window runs on our own runner: `SOLIDCRAFT_WINDOW_RUNNER` decides when it says
+/// Whether the window runs on our own runner: `CRYOLITE3D_WINDOW_RUNNER` decides when it says
 /// `eframe` or `own`; otherwise our runner, except in safe graphics mode (`safe_graphics`: asked
 /// for, or entered after a failed start), which runs eframe's, so a start our runner can't make
 /// still has a way in.
@@ -166,7 +166,7 @@ pub fn run(
     surface_host: Option<std::sync::Arc<dyn solidcraft_window_gpu::SurfaceHost>>,
     kept: &mut Option<Box<crate::App>>,
 ) -> eframe::Result {
-    solidcraft_engine::note!("SolidCraft: the window runs on its own runner (SOLIDCRAFT_{ENV}=eframe runs eframe's)");
+    solidcraft_engine::note!("Cryolite3D: the window runs on its own runner (CRYOLITE3D_{ENV}=eframe runs eframe's)");
     let renderer = eframe::egui_wgpu::RendererOptions {
         msaa_samples: u32::from(options.multisampling.max(1)),
         depth_stencil_format: eframe::egui_wgpu::depth_format_from_bits(options.depth_buffer, options.stencil_buffer),

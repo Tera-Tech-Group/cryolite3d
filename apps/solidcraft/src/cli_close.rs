@@ -1,7 +1,7 @@
 //! Lets Windows ask this window program to close while it runs as the CLI (Windows, #21067).
 //!
 //! An installer that replaces a program in use has Restart Manager close it first. Restart Manager
-//! asks a window program through its windows and a console program with Ctrl+C. `solidcraft.exe --cli`
+//! asks a window program through its windows and a console program with Ctrl+C. `cryolite3d.exe --cli`
 //! (an MCP server, for one) is a window program that shows no window, so there was nothing to ask:
 //! Restart Manager then closed none of the programs in use, and the update failed or needed a restart.
 //!
@@ -42,7 +42,7 @@ fn serve() {
         // A top-level window, never shown: Restart Manager doesn't see message-only windows.
         let style = WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
         let none = std::ptr::null_mut();
-        if CreateWindowExW(style, CLASS, w!("SolidCraft"), WS_OVERLAPPED, 0, 0, 0, 0, none, none, instance, std::ptr::null()).is_null() {
+        if CreateWindowExW(style, CLASS, w!("Cryolite3D"), WS_OVERLAPPED, 0, 0, 0, 0, none, none, instance, std::ptr::null()).is_null() {
             return;
         }
         let mut message: MSG = std::mem::zeroed();
@@ -74,7 +74,7 @@ mod tests {
 
     use super::*;
 
-    const CHILD: &str = "SOLIDCRAFT_CLI_CLOSE_CHILD";
+    const CHILD: &str = "CRYOLITE3D_CLI_CLOSE_CHILD";
 
     /// The child half: a program that would run on for a minute.
     #[test]
@@ -114,7 +114,7 @@ mod tests {
         }
     }
 
-    /// The close window of process `id`; other SolidCraft programs may have theirs open too.
+    /// The close window of process `id`; other Cryolite3D programs may have theirs open too.
     fn window_of(id: u32) -> Option<HWND> {
         let mut window = std::ptr::null_mut();
         loop {

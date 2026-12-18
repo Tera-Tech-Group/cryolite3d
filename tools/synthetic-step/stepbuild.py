@@ -13,7 +13,7 @@ HEADER = {
     "description": "synthetic test geometry generated from formulas",
     "timestamp": "2000-01-01T00:00:00",
     "author": "synthetic",
-    "organization": "SolidCraft test corpus",
+    "organization": "Cryolite3D test corpus",
     "preprocessor": "synthetic-step generator",
     "originating_system": "synthetic-step generator",
 }

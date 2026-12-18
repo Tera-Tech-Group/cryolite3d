@@ -52,7 +52,7 @@ pub struct LeftOut {
 }
 
 /// Product metadata read from a STEP file: the product definition's own fields and its
-/// `PROPERTY_DEFINITION`s, already checked and mapped to SolidCraft's names.
+/// `PROPERTY_DEFINITION`s, already checked and mapped to Cryolite3D's names.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StepMetadata {
     #[serde(default, skip_serializing_if = "String::is_empty")]

@@ -11634,7 +11634,7 @@ fn build_highlight_with_projection(app: &SolveApp, routes: &[(String, Vec<Vec3>)
         let lines = sc.lines.len() + in_blocks(|b| b.bytes.lines.len());
         let hidden = sc.hidden.len() + in_blocks(|b| b.bytes.hidden.len());
         solidcraft_engine::note!(
-            "SolidCraft highlight: {:.0} ms, hovered {} bodies, planned {} hover + {} selected, blocks {} hover + {} selected, instanced {} hover + {} selected, CPU triangles {tris} B, lines {lines} B, hidden {hidden} B",
+            "Cryolite3D highlight: {:.0} ms, hovered {} bodies, planned {} hover + {} selected, blocks {} hover + {} selected, instanced {} hover + {} selected, CPU triangles {tris} B, lines {lines} B, hidden {hidden} B",
             crate::now_ms() - began,
             hovered.len(),
             sc.hover_planned.len(),
@@ -18346,7 +18346,7 @@ mod tests {
     /// against the sides and four against the top face. The tool lit the face under the pointer,
     /// though its click takes only edges, and the face's outline covered the colours of its
     /// edges. Rendered offscreen with bodies built on the CPU and evaluated on the GPU (skipped
-    /// without a GPU adapter); with `SOLIDCRAFT_CONTINUITY_TOP_SHOT` set, the pictures are
+    /// without a GPU adapter); with `CRYOLITE3D_CONTINUITY_TOP_SHOT` set, the pictures are
     /// written there (`-cpu.png`, `-gpu.png`).
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
@@ -18407,7 +18407,7 @@ mod tests {
                 eprintln!("skipping: no GPU adapter");
                 return;
             };
-            if let Ok(path) = std::env::var("SOLIDCRAFT_CONTINUITY_TOP_SHOT")
+            if let Ok(path) = std::env::var("CRYOLITE3D_CONTINUITY_TOP_SHOT")
                 && let Some(png) = image::RgbaImage::from_raw(SIZE, SIZE, img.clone())
             {
                 png.save(path.replace(".png", if tess { "-gpu.png" } else { "-cpu.png" })).unwrap();
@@ -18677,7 +18677,7 @@ mod tests {
                     [0.0; 8],
                     crate::gpu::analysis_colors(&Tokens::get().analysis),
                 )?;
-                if let Some(dir) = std::env::var_os("SOLIDCRAFT_POLE_EVIDENCE") {
+                if let Some(dir) = std::env::var_os("CRYOLITE3D_POLE_EVIDENCE") {
                     let image = image::RgbaImage::from_raw(SIZE, SIZE, pixels.clone()).unwrap();
                     image.save(std::path::PathBuf::from(dir).join(format!("style-{style}-tess-{tess}.png"))).unwrap();
                 }
@@ -20767,16 +20767,16 @@ mod tests {
         assert!(crate::open_meshing::session_world(&app.session).bodies[0].mesh().display_only_edges);
     }
 
-    /// Manual GPU benchmark: 25 placements of the mesh `SOLIDCRAFT_BENCH_MESH` (an STL, OBJ or
-    /// 3MF) drawn offscreen at 3600 × 2190 px (divided by `SOLIDCRAFT_BENCH_DIV`) with 4× MSAA
+    /// Manual GPU benchmark: 25 placements of the mesh `CRYOLITE3D_BENCH_MESH` (an STL, OBJ or
+    /// 3MF) drawn offscreen at 3600 × 2190 px (divided by `CRYOLITE3D_BENCH_DIV`) with 4× MSAA
     /// while the camera turns, each frame waited for: the placements' own triangles (`merged`, as
     /// before instancing) and as instances. Prints the median frame time of each.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
-    #[ignore = "manual: SOLIDCRAFT_BENCH_MESH=part.stl cargo test --release -p solidcraft-ui-egui --lib -- --ignored instanced_scene_gpu_benchmark --nocapture"]
+    #[ignore = "manual: CRYOLITE3D_BENCH_MESH=part.stl cargo test --release -p solidcraft-ui-egui --lib -- --ignored instanced_scene_gpu_benchmark --nocapture"]
     fn instanced_scene_gpu_benchmark() {
         use egui_wgpu::wgpu;
-        let Some(path) = std::env::var_os("SOLIDCRAFT_BENCH_MESH") else { return };
+        let Some(path) = std::env::var_os("CRYOLITE3D_BENCH_MESH") else { return };
         let mut app = SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
         app.ui.ground_shadow = false;
         app.set_origin_shown(false);
@@ -20787,15 +20787,15 @@ mod tests {
         for k in 1..25 {
             app.run("occurrence.copy", json!({"component":component,"translate":[f64::from(k % 5) * step, f64::from(k / 5) * step, 0.0]})).unwrap();
         }
-        // `SOLIDCRAFT_BENCH_OPACITY=0.5`: every placement see-through.
-        if let Some(opacity) = std::env::var("SOLIDCRAFT_BENCH_OPACITY").ok().and_then(|v| v.parse::<f64>().ok()) {
+        // `CRYOLITE3D_BENCH_OPACITY=0.5`: every placement see-through.
+        if let Some(opacity) = std::env::var("CRYOLITE3D_BENCH_OPACITY").ok().and_then(|v| v.parse::<f64>().ok()) {
             app.run("appearance.assign", json!({"components": [component.to_string()], "color": "#b4b8bc", "opacity": opacity})).unwrap();
         }
         let Some((_, device, queue)) = crate::gpu::offscreen_device() else {
             eprintln!("skipping: no GPU adapter");
             return;
         };
-        let scale: u32 = std::env::var("SOLIDCRAFT_BENCH_DIV").ok().and_then(|v| v.parse().ok()).unwrap_or(1).max(1);
+        let scale: u32 = std::env::var("CRYOLITE3D_BENCH_DIV").ok().and_then(|v| v.parse().ok()).unwrap_or(1).max(1);
         let (w, h, samples) = (3600u32 / scale, 2190u32 / scale, 4u32);
         let depth = solidcraft_viewport_gpu::depth_format(&device, true);
         let format = wgpu::TextureFormat::Rgba8Unorm;
@@ -20826,8 +20826,8 @@ mod tests {
         let st = crate::open_meshing::session_world(&app.session);
         let seen = st.bodies.iter().filter(|b| proj.to_screen(b.mesh_bounds().center()).is_some_and(|p| rect.contains(p))).count();
         eprintln!("{w} x {h} px: {seen} of {} placements in view", st.bodies.len());
-        // `SOLIDCRAFT_BENCH_CLOSE=1`: close up on the middle placement, most of the others out of view.
-        if std::env::var("SOLIDCRAFT_BENCH_CLOSE").is_ok_and(|v| v == "1") {
+        // `CRYOLITE3D_BENCH_CLOSE=1`: close up on the middle placement, most of the others out of view.
+        if std::env::var("CRYOLITE3D_BENCH_CLOSE").is_ok_and(|v| v == "1") {
             let middle = st.bodies.iter().map(|b| b.mesh_bounds()).nth(12).unwrap_or_default();
             app.cam.target = middle.center();
             app.cam.distance = middle.diagonal() * 1.5;
@@ -20847,9 +20847,9 @@ mod tests {
             t.elapsed().as_secs_f64(),
             lod.instanced.iter().map(|m| m.levels.iter().map(|(t, e)| (t.indices.len() / 3, *e)).collect::<Vec<_>>()).collect::<Vec<_>>()
         );
-        // `SOLIDCRAFT_BENCH_PNG=dir`: the view drawn from each placement's own triangles, in full
-        // as instances, and from the levels (`SOLIDCRAFT_BENCH_PNG_ONLY=1`: then stop).
-        if let Some(dir) = std::env::var_os("SOLIDCRAFT_BENCH_PNG") {
+        // `CRYOLITE3D_BENCH_PNG=dir`: the view drawn from each placement's own triangles, in full
+        // as instances, and from the levels (`CRYOLITE3D_BENCH_PNG_ONLY=1`: then stop).
+        if let Some(dir) = std::env::var_os("CRYOLITE3D_BENCH_PNG") {
             const SIDE: u32 = 1024;
             let rect = Rect::from_min_size(Pos2::ZERO, vec2(SIDE as f32, SIDE as f32));
             let proj = projection(&app, rect);
@@ -20872,7 +20872,7 @@ mod tests {
                 }
             }
         }
-        if std::env::var_os("SOLIDCRAFT_BENCH_PNG_ONLY").is_some() {
+        if std::env::var_os("CRYOLITE3D_BENCH_PNG_ONLY").is_some() {
             return;
         }
         for (label, scene) in [("own triangles", scene.clone().merged()), ("instanced", scene), ("instanced, levels of detail", lod)] {
@@ -23287,17 +23287,17 @@ mod tests {
     }
 
     /// Measurement (manual): a whole model scene's build against patching it, on the design in
-    /// `SOLIDCRAFT_SCALE_DESIGN`: what a camera move costs the window thread either way. On
+    /// `CRYOLITE3D_SCALE_DESIGN`: what a camera move costs the window thread either way. On
     /// grid100 (56,100 bodies, ~3,600 blocks) it printed a cold build of 2,784 ms, a warm one of
     /// 136 ms (the one a camera move did before the patch), 1.1 ms for a patch of one body in one
     /// block and 658 ms when all 56,099 bodies' steps changed at once. Run with
-    /// `SOLIDCRAFT_SCALE_DESIGN=... cargo nextest run -p solidcraft-ui-egui --cargo-profile ci
+    /// `CRYOLITE3D_SCALE_DESIGN=... cargo nextest run -p solidcraft-ui-egui --cargo-profile ci
     /// --profile ci scene_rebuild_cost --run-ignored ignored-only --no-capture`.
     #[test]
     #[ignore = "manual timing on a design file"]
     fn scene_rebuild_cost() {
         use solidcraft_engine::doc::display_quality::current;
-        let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_DESIGN") else { return };
+        let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_DESIGN") else { return };
         let mut h = crate::scenario::Harness::new();
         h.app.run("doc.open", json!({"path": path.to_string_lossy()})).unwrap();
         let st = h.app.session.world_state().unwrap();

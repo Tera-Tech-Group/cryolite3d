@@ -2340,7 +2340,7 @@ mod tests {
         assert!(values.iter().all(|v| [-20.0, -30.0, -40.0].iter().any(|t| (v - t).abs() < 1e-4)), "{values:?}");
     }
 
-    /// The CPU rasterizer (the last tier of headless pictures, `SOLIDCRAFT_GPU=cpu` or no adapter
+    /// The CPU rasterizer (the last tier of headless pictures, `CRYOLITE3D_GPU=cpu` or no adapter
     /// under `auto`): curved surfaces get a dark silhouette line where they turn away.
     #[test]
     fn cpu_pictures_draw_silhouettes_on_curved_surfaces() {

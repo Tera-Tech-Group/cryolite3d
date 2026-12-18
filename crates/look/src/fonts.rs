@@ -1,4 +1,4 @@
-//! SolidCraft's interface faces: IBM Plex Sans (one variable face at 400, 500, 600 and 700) and
+//! Cryolite3D's interface faces: IBM Plex Sans (one variable face at 400, 500, 600 and 700) and
 //! Plex Mono, bound to the kit's weight families (`solidcraft_ui_kit::type_face`) ahead of egui's
 //! own faces, with egui's Hack last for the symbols the others lack.
 //!

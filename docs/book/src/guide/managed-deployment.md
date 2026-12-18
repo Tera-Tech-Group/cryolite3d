@@ -1,12 +1,12 @@
-# Managing SolidCraft in an organization
+# Managing Cryolite3D in an organization
 
-An administrator can set some SolidCraft settings for everyone who uses a computer: with Group
+An administrator can set some Cryolite3D settings for everyone who uses a computer: with Group
 Policy or Microsoft Intune on Windows, a configuration profile or MDM on macOS, and a file in
 `/etc` on Linux and FreeBSD. A setting under policy shows in Preferences as **Set by your
-organization**, and people cannot change it. While any policy is set, SolidCraft says it is
+organization**, and people cannot change it. While any policy is set, Cryolite3D says it is
 **Managed by** the organization.
 
-A computer without a policy behaves exactly as before. SolidCraft only reads the policy: it
+A computer without a policy behaves exactly as before. Cryolite3D only reads the policy: it
 writes nothing, and it sends nothing about the policy anywhere.
 
 ## Install
@@ -15,48 +15,48 @@ The Windows installer (`solidcraft-windows-x64.msi`, also arm64 and x86) install
 `msiexec /i solidcraft-windows-x64.msi /qn` installs it without questions, so a deployment tool
 can run it. People without administrator rights can install it just for themselves instead
 ([Getting started](getting-started.md#installing-on-windows)); policies under
-`HKLM\Software\Policies\SolidCraft` apply to that copy too.
+`HKLM\Software\Policies\Cryolite3D` apply to that copy too.
 
 ## The policies
 
 | Policy | Registry value | Type | Values |
 |---|---|---|---|
-| Check for updates | `CheckForUpdates` | `REG_DWORD` | `1`: checks at start and once a day, and people cannot turn them off. `0`: no checks at all, as with `SOLIDCRAFT_UPDATE_CHECK=0` ([Updates and privacy](updates.md)). |
-| Hours between update checks | `UpdateCheckInterval` | `REG_DWORD` | `1` to `168`: how many hours an open SolidCraft waits between automatic update checks (an hour to a week). The check at start stays. Not set, or a number outside that range: every 24 hours. After a failed check it still retries after an hour, and after a GitHub rate limit it still waits as long as GitHub says. GitHub allows 60 anonymous requests an hour per IP address, shared by every computer behind it. SolidCraft 0.54 or later. |
-| Anonymous usage statistics | `UsageStatistics` | `REG_DWORD` | `0`: SolidCraft sends no usage statistics, keeps none to send later and shows no notice about them, and people cannot turn them on. `1`: each person chooses. SolidCraft 0.46 or later; what is sent is in [Privacy](https://github.com/tangency-labs/solidcraft/blob/main/docs/privacy.md). |
+| Check for updates | `CheckForUpdates` | `REG_DWORD` | `1`: checks at start and once a day, and people cannot turn them off. `0`: no checks at all, as with `CRYOLITE3D_UPDATE_CHECK=0` ([Updates and privacy](updates.md)). |
+| Hours between update checks | `UpdateCheckInterval` | `REG_DWORD` | `1` to `168`: how many hours an open Cryolite3D waits between automatic update checks (an hour to a week). The check at start stays. Not set, or a number outside that range: every 24 hours. After a failed check it still retries after an hour, and after a GitHub rate limit it still waits as long as GitHub says. GitHub allows 60 anonymous requests an hour per IP address, shared by every computer behind it. Cryolite3D 0.54 or later. |
+| Anonymous usage statistics | `UsageStatistics` | `REG_DWORD` | `0`: Cryolite3D sends no usage statistics, keeps none to send later and shows no notice about them, and people cannot turn them on. `1`: each person chooses. Cryolite3D 0.46 or later; what is sent is in [Privacy](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/privacy.md). |
 | Organization name | `OrganizationName` | `REG_SZ` | The name shown as **Managed by** and the name, up to 64 characters on one line. It changes no setting. |
-| Update feed | `UpdateFeedUrl` | `REG_SZ` | An `https://` address, up to 2048 characters on one line, that SolidCraft asks for the latest release instead of GitHub. See [Your own update feed](#your-own-update-feed). An address that is not https, has a user name or password, or is too long counts as not configured. SolidCraft 0.54 or later. |
-| Units of new designs | `DefaultUnits` | `REG_SZ` | `mm`, `cm`, `m`, `in` or `ft` (Preferences, Design). Designs that already exist keep their units. SolidCraft 0.46 or later. |
-| Interface font | `InterfaceFont` | `REG_SZ` | the name of a font family installed on the computer, such as `Segoe UI`: the interface font, which people cannot change or replace with a font file; a family the computer does not have leaves the built-in font showing, and a file path counts as not configured. SolidCraft 0.51 or later. |
-| Interface language | `Language` | `REG_SZ` | `system` to follow the operating system, or the code of a language SolidCraft has, such as `en`, `de`, `fr`, `pt-BR` or `zh-TW` (Preferences, General, Language lists them). SolidCraft 0.46 or later. |
-| Reopen designs at start | `ReopenDesigns` | `REG_DWORD` | `1`: reopens the designs that were open when SolidCraft closed. `0`: does not, for example on shared computers. SolidCraft 0.46 or later. |
-| Show the Discord button | `ShowDiscordButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden. The Help menu keeps the link. SolidCraft 0.46 or later. |
-| Show the Donate button | `ShowDonateButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden. The Help menu keeps the link. SolidCraft 0.46 or later. |
-| Show AI features | `AiFeatures` | `REG_DWORD` | `1`: the Assistant button, shortcut, menu entry and chat panel show. `0`: no AI features, and SolidCraft looks for or starts no AI agent. SolidCraft 0.46 or later. |
-| Show the Assistant button | `AiToolbarButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden; the shortcut and View menu stay. SolidCraft 0.46 or later. |
-| AI agent permissions | `AiPermissions` | `REG_SZ` | `ask` (every change asks first), `edits` (modelling runs, files and destructive actions ask) or `all` (nothing asks). An agent's own permissions and the **Always allowed** answers don't apply while it is set. SolidCraft 0.46 or later. |
-| Changes per message | `AgentTurnLimit` | `REG_DWORD` | `1` to `200`: the most changes an agent in the chat makes for one message. `0`: no limit. SolidCraft 0.46 or later. |
-| Let AI agents connect | `AgentControl` | `REG_DWORD` | `1`: the control channel (MCP, this computer only) is on. `0`: SolidCraft opens no port for agents, not even one named with `--control` or `SOLIDCRAFT_CONTROL_PORT`. SolidCraft 0.46 or later. |
-| Allow crash reports | `AllowCrashReports` | `REG_DWORD` | `0`: SolidCraft writes no [crash report](https://github.com/tangency-labs/solidcraft/blob/main/docs/crash-reports.md), so it keeps no copy of a design for one. Reports written before stay until deleted. `1` or not set: it writes them. SolidCraft 0.54 or later. |
-| Allow Open with EasyPrint | `AllowEasyPrint` | `REG_DWORD` | `0`: SolidCraft offers no EasyPrint and sends no model to Printables, whoever asks. `1` or not set: people can use it after agreeing once. SolidCraft 0.46 or later. |
-| Allow problem reports | `AllowProblemReports` | `REG_DWORD` | `0`: no problem report opens or is sent, to SolidCraft's ticket server or GitHub. Help, About SolidCraft, **Copy diagnostic information** still copies the details. `1` or not set: people can send reports. SolidCraft 0.46 or later. |
-| Add SolidCraft to AI apps | `ConnectAiApps` | `REG_DWORD` | `1`: SolidCraft adds its MCP server to the AI apps on the computer at start. `0`: it adds none and takes out the entries it added. SolidCraft 0.46 or later. |
-| Show labels on the toolbar | `RibbonLabels` | `REG_DWORD` | `1`: the toolbar shows a label under each button. `0`: icons only (Preferences, Layout, Window, Toolbar). SolidCraft 0.51 or later. |
-| Show the status bar | `StatusBar` | `REG_DWORD` | `1`: the status bar shows and people cannot hide it. `0`: hidden (Preferences, Layout, Window, Status bar). SolidCraft 0.51 or later. |
-| Workspace layout | `Layout` | `REG_SZ` | `floating` (panels float over the model) or `compact` (panels docked around it): the workspace layout, which people cannot change (Preferences, Layout, Window, Panel style). SolidCraft 0.51 or later. |
-| Export hidden edges as dashed lines | `DxfDashedHiddenLines` | `REG_DWORD` | `1`: File, Export Current View as DXF writes hidden edges as dashed lines. `0`: it leaves them out. The export dialog shows the choice as set by the organization. SolidCraft 0.51 or later. |
-| Zero point of DXF view exports | `DxfOrigin` | `REG_SZ` | `target` (the point the camera looks at) or `origin` (the model's origin): where File, Export Current View as DXF puts the drawing's 0,0. SolidCraft 0.51 or later. |
-| Curve tolerance of DXF view exports | `DxfTolerance` | `REG_SZ` | a number of millimetres from `0.001` to `1`, such as `0.01`: how far the segments File, Export Current View as DXF writes for a curve may stray from it, which people cannot change. A macOS profile or the JSON file may give it as a number. SolidCraft 0.51 or later. |
-| Mesh export format | `MeshExportFormat` | `REG_SZ` | `stl`, `3mf` or `3mf-tagged` (3MF with face tags): the format File, Save As Mesh and Send to Slicer write; Export STL and Export 3MF open the dialog with it too. SolidCraft 0.51 or later. |
-| Mesh export quality | `MeshExportQuality` | `REG_SZ` | `standard`, `fine` or `finest`: how closely a saved mesh follows curved faces. SolidCraft 0.51 or later. |
-| Saved model compression | `SavedModelCompression` | `REG_SZ` | `fastest`, `balanced` or `smallest`: how hard a save from the window compresses the saved model, which people cannot change in Preferences (General, Files). A design that has a level of its own, and a save that names a `cache_level`, keep theirs. SolidCraft 0.54 or later. |
-| Slicer | `Slicer` | `REG_SZ` | `prusa`, `bambu`, `orca`, `cura`, `superslicer`, `creality`, `elegoo`, `anycubic`, `ideamaker`, `lychee`, `qidi`, `chitubox`, `creatware`, `slic3r` or `easyprint` (EasyPrint, in the browser): the slicer File, Send to Slicer uses, which people cannot change; when it is not installed, Send to Slicer says no slicer was found. Open in EasyPrint uses it too. SolidCraft 0.51 or later. |
-| Theme | `Theme` | `REG_SZ` | `dark`, `light` or the id of a built-in theme, such as `nord`, `high-contrast` or `solarized-light` (the file names in [`crates/look/themes`](https://github.com/tangency-labs/solidcraft/tree/main/crates/look/themes)): the interface theme, which people cannot change, import over or follow from a file; it does not switch between day and night. SolidCraft 0.51 or later. |
-| Theme file | `ThemeFile` | `REG_SZ` | The full path of a SolidCraft theme file (`.json`) everyone follows, up to 4096 characters on one line. See [A theme for everyone](#a-theme-for-everyone). SolidCraft 0.51 or later. |
-| Log folder | `LogFolder` | `REG_EXPAND_SZ` (or `REG_SZ`) | The full path of a folder on the computer SolidCraft writes its log (`solidcraft.log`, and the run before's `solidcraft.previous.log`) in, in place of the `logs` folder of its data folder; up to 4096 characters on one line. Each `%NAME%` is filled in from the environment of the person running SolidCraft, for example `%LOCALAPPDATA%\ACME\SolidCraft logs` or `C:\ProgramData\ACME\SolidCraft logs\%USERNAME%`; a variable that is not set leaves the policy unset. Use a local folder everyone can write to; two people running SolidCraft at once with the same folder share the one log, so use `%USERNAME%` to give each their own. If the folder can't be written, the log stays in the data folder and says why. SolidCraft 0.54 or later. |
-| Settings profile | `SettingsProfile` | `REG_SZ` | The full path of a settings profile file (`solidcraft-profile/1`, written by `settings.profile.export`), up to 4096 characters on one line, that gives each new person your preferred settings. See [A settings profile for new people](#a-settings-profile-for-new-people). SolidCraft 0.54 or later. |
+| Update feed | `UpdateFeedUrl` | `REG_SZ` | An `https://` address, up to 2048 characters on one line, that Cryolite3D asks for the latest release instead of GitHub. See [Your own update feed](#your-own-update-feed). An address that is not https, has a user name or password, or is too long counts as not configured. Cryolite3D 0.54 or later. |
+| Units of new designs | `DefaultUnits` | `REG_SZ` | `mm`, `cm`, `m`, `in` or `ft` (Preferences, Design). Designs that already exist keep their units. Cryolite3D 0.46 or later. |
+| Interface font | `InterfaceFont` | `REG_SZ` | the name of a font family installed on the computer, such as `Segoe UI`: the interface font, which people cannot change or replace with a font file; a family the computer does not have leaves the built-in font showing, and a file path counts as not configured. Cryolite3D 0.51 or later. |
+| Interface language | `Language` | `REG_SZ` | `system` to follow the operating system, or the code of a language Cryolite3D has, such as `en`, `de`, `fr`, `pt-BR` or `zh-TW` (Preferences, General, Language lists them). Cryolite3D 0.46 or later. |
+| Reopen designs at start | `ReopenDesigns` | `REG_DWORD` | `1`: reopens the designs that were open when Cryolite3D closed. `0`: does not, for example on shared computers. Cryolite3D 0.46 or later. |
+| Show the Discord button | `ShowDiscordButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden. The Help menu keeps the link. Cryolite3D 0.46 or later. |
+| Show the Donate button | `ShowDonateButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden. The Help menu keeps the link. Cryolite3D 0.46 or later. |
+| Show AI features | `AiFeatures` | `REG_DWORD` | `1`: the Assistant button, shortcut, menu entry and chat panel show. `0`: no AI features, and Cryolite3D looks for or starts no AI agent. Cryolite3D 0.46 or later. |
+| Show the Assistant button | `AiToolbarButton` | `REG_DWORD` | `1`: the application bar shows it and people cannot hide it. `0`: hidden; the shortcut and View menu stay. Cryolite3D 0.46 or later. |
+| AI agent permissions | `AiPermissions` | `REG_SZ` | `ask` (every change asks first), `edits` (modelling runs, files and destructive actions ask) or `all` (nothing asks). An agent's own permissions and the **Always allowed** answers don't apply while it is set. Cryolite3D 0.46 or later. |
+| Changes per message | `AgentTurnLimit` | `REG_DWORD` | `1` to `200`: the most changes an agent in the chat makes for one message. `0`: no limit. Cryolite3D 0.46 or later. |
+| Let AI agents connect | `AgentControl` | `REG_DWORD` | `1`: the control channel (MCP, this computer only) is on. `0`: Cryolite3D opens no port for agents, not even one named with `--control` or `CRYOLITE3D_CONTROL_PORT`. Cryolite3D 0.46 or later. |
+| Allow crash reports | `AllowCrashReports` | `REG_DWORD` | `0`: Cryolite3D writes no [crash report](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/crash-reports.md), so it keeps no copy of a design for one. Reports written before stay until deleted. `1` or not set: it writes them. Cryolite3D 0.54 or later. |
+| Allow Open with EasyPrint | `AllowEasyPrint` | `REG_DWORD` | `0`: Cryolite3D offers no EasyPrint and sends no model to Printables, whoever asks. `1` or not set: people can use it after agreeing once. Cryolite3D 0.46 or later. |
+| Allow problem reports | `AllowProblemReports` | `REG_DWORD` | `0`: no problem report opens or is sent, to Cryolite3D's ticket server or GitHub. Help, About Cryolite3D, **Copy diagnostic information** still copies the details. `1` or not set: people can send reports. Cryolite3D 0.46 or later. |
+| Add Cryolite3D to AI apps | `ConnectAiApps` | `REG_DWORD` | `1`: Cryolite3D adds its MCP server to the AI apps on the computer at start. `0`: it adds none and takes out the entries it added. Cryolite3D 0.46 or later. |
+| Show labels on the toolbar | `RibbonLabels` | `REG_DWORD` | `1`: the toolbar shows a label under each button. `0`: icons only (Preferences, Layout, Window, Toolbar). Cryolite3D 0.51 or later. |
+| Show the status bar | `StatusBar` | `REG_DWORD` | `1`: the status bar shows and people cannot hide it. `0`: hidden (Preferences, Layout, Window, Status bar). Cryolite3D 0.51 or later. |
+| Workspace layout | `Layout` | `REG_SZ` | `floating` (panels float over the model) or `compact` (panels docked around it): the workspace layout, which people cannot change (Preferences, Layout, Window, Panel style). Cryolite3D 0.51 or later. |
+| Export hidden edges as dashed lines | `DxfDashedHiddenLines` | `REG_DWORD` | `1`: File, Export Current View as DXF writes hidden edges as dashed lines. `0`: it leaves them out. The export dialog shows the choice as set by the organization. Cryolite3D 0.51 or later. |
+| Zero point of DXF view exports | `DxfOrigin` | `REG_SZ` | `target` (the point the camera looks at) or `origin` (the model's origin): where File, Export Current View as DXF puts the drawing's 0,0. Cryolite3D 0.51 or later. |
+| Curve tolerance of DXF view exports | `DxfTolerance` | `REG_SZ` | a number of millimetres from `0.001` to `1`, such as `0.01`: how far the segments File, Export Current View as DXF writes for a curve may stray from it, which people cannot change. A macOS profile or the JSON file may give it as a number. Cryolite3D 0.51 or later. |
+| Mesh export format | `MeshExportFormat` | `REG_SZ` | `stl`, `3mf` or `3mf-tagged` (3MF with face tags): the format File, Save As Mesh and Send to Slicer write; Export STL and Export 3MF open the dialog with it too. Cryolite3D 0.51 or later. |
+| Mesh export quality | `MeshExportQuality` | `REG_SZ` | `standard`, `fine` or `finest`: how closely a saved mesh follows curved faces. Cryolite3D 0.51 or later. |
+| Saved model compression | `SavedModelCompression` | `REG_SZ` | `fastest`, `balanced` or `smallest`: how hard a save from the window compresses the saved model, which people cannot change in Preferences (General, Files). A design that has a level of its own, and a save that names a `cache_level`, keep theirs. Cryolite3D 0.54 or later. |
+| Slicer | `Slicer` | `REG_SZ` | `prusa`, `bambu`, `orca`, `cura`, `superslicer`, `creality`, `elegoo`, `anycubic`, `ideamaker`, `lychee`, `qidi`, `chitubox`, `creatware`, `slic3r` or `easyprint` (EasyPrint, in the browser): the slicer File, Send to Slicer uses, which people cannot change; when it is not installed, Send to Slicer says no slicer was found. Open in EasyPrint uses it too. Cryolite3D 0.51 or later. |
+| Theme | `Theme` | `REG_SZ` | `dark`, `light` or the id of a built-in theme, such as `nord`, `high-contrast` or `solarized-light` (the file names in [`crates/look/themes`](https://github.com/Tera-Tech-Group/cryolite3d/tree/main/crates/look/themes)): the interface theme, which people cannot change, import over or follow from a file; it does not switch between day and night. Cryolite3D 0.51 or later. |
+| Theme file | `ThemeFile` | `REG_SZ` | The full path of a Cryolite3D theme file (`.json`) everyone follows, up to 4096 characters on one line. See [A theme for everyone](#a-theme-for-everyone). Cryolite3D 0.51 or later. |
+| Log folder | `LogFolder` | `REG_EXPAND_SZ` (or `REG_SZ`) | The full path of a folder on the computer Cryolite3D writes its log (`solidcraft.log`, and the run before's `solidcraft.previous.log`) in, in place of the `logs` folder of its data folder; up to 4096 characters on one line. Each `%NAME%` is filled in from the environment of the person running Cryolite3D, for example `%LOCALAPPDATA%\ACME\Cryolite3D logs` or `C:\ProgramData\ACME\Cryolite3D logs\%USERNAME%`; a variable that is not set leaves the policy unset. Use a local folder everyone can write to; two people running Cryolite3D at once with the same folder share the one log, so use `%USERNAME%` to give each their own. If the folder can't be written, the log stays in the data folder and says why. Cryolite3D 0.54 or later. |
+| Settings profile | `SettingsProfile` | `REG_SZ` | The full path of a settings profile file (`solidcraft-profile/1`, written by `settings.profile.export`), up to 4096 characters on one line, that gives each new person your preferred settings. See [A settings profile for new people](#a-settings-profile-for-new-people). Cryolite3D 0.54 or later. |
 
-On Windows the values live in the key `Software\Policies\SolidCraft`:
+On Windows the values live in the key `Software\Policies\Cryolite3D`:
 
 - under `HKEY_LOCAL_MACHINE` for everyone on the computer, or
 - under `HKEY_CURRENT_USER` for one person.
@@ -65,11 +65,11 @@ When both hold a value, the computer's value wins. A value of another type, a nu
 other than the ones listed, or an empty name counts as not set. Letter case and spaces around a
 text value do not matter.
 
-SolidCraft reads the policy when it starts. A change applies the next time SolidCraft starts.
-SolidCraft keeps each person's own choice for a setting under policy, and saves it: when the
+Cryolite3D reads the policy when it starts. A change applies the next time Cryolite3D starts.
+Cryolite3D keeps each person's own choice for a setting under policy, and saves it: when the
 policy is removed, that choice is back.
 
-The same value names and types under `Software\Policies\SolidCraft\Recommended` set defaults
+The same value names and types under `Software\Policies\Cryolite3D\Recommended` set defaults
 that people may change. Precedence is mandatory policy, the person's own choice, Recommended,
 then the built-in default. Existing saved preference keys count as personal choices, including
 choices equal to the built-in default. Untouched defaults are omitted when saving so later
@@ -86,12 +86,12 @@ Each release has `solidcraft-<version>-windows-policy-templates.zip`, listed in
 `SHA256SUMS.txt`. It holds the administrative template, `solidcraft.admx`, and its English text,
 `en-US/solidcraft.adml` (they are also in `packaging/windows/policies/` in the source). Take the
 zip from the release you deploy: it holds the policies that version reads. The policies appear in
-the **SolidCraft** folder.
+the **Cryolite3D** folder.
 
 **Group Policy.** Copy `solidcraft.admx` into `PolicyDefinitions` and `solidcraft.adml` into
 `PolicyDefinitions\en-US`, on one computer (`%SystemRoot%\PolicyDefinitions`) or in the domain's
 central store. The policies are under both Computer Configuration and User Configuration,
-Administrative Templates, SolidCraft.
+Administrative Templates, Cryolite3D.
 
 **Intune.** In the Intune admin center choose Devices, Manage devices, Configuration, the
 Import ADMX tab, Import, and upload the two files. Then choose Create, New policy, the platform
@@ -105,26 +105,26 @@ the profiles that use the imported template and the template itself, then import
 result, for example:
 
 ```
-reg add HKLM\Software\Policies\SolidCraft /v CheckForUpdates /t REG_DWORD /d 0 /f
-reg add HKLM\Software\Policies\SolidCraft /v OrganizationName /t REG_SZ /d "Example Corp" /f
-reg add HKLM\Software\Policies\SolidCraft /v DefaultUnits /t REG_SZ /d in /f
-reg add HKLM\Software\Policies\SolidCraft /v ShowDonateButton /t REG_DWORD /d 0 /f
-reg add HKLM\Software\Policies\SolidCraft /v AiPermissions /t REG_SZ /d ask /f
+reg add HKLM\Software\Policies\Cryolite3D /v CheckForUpdates /t REG_DWORD /d 0 /f
+reg add HKLM\Software\Policies\Cryolite3D /v OrganizationName /t REG_SZ /d "Example Corp" /f
+reg add HKLM\Software\Policies\Cryolite3D /v DefaultUnits /t REG_SZ /d in /f
+reg add HKLM\Software\Policies\Cryolite3D /v ShowDonateButton /t REG_DWORD /d 0 /f
+reg add HKLM\Software\Policies\Cryolite3D /v AiPermissions /t REG_SZ /d ask /f
 ```
 
 ## macOS
 
-SolidCraft 0.46 and later read the same value names as managed preferences of the domain
-`io.tangencylabs.solidcraft`, which a configuration profile installs: numbers as `integer`, the
+Cryolite3D 0.46 and later read the same value names as managed preferences of the domain
+`studio.norite.cryolite3d`, which a configuration profile installs: numbers as `integer`, the
 name as `string`. `packaging/macos/policies/solidcraft.mobileconfig` in the source is a sample
 profile; remove the keys you don't set and give it your own identifiers before you deploy it with
 your MDM (or install it by opening it). A profile for the computer (`/Library/Managed
-Preferences/io.tangencylabs.solidcraft.plist`) wins over one for the user, value by value.
+Preferences/studio.norite.cryolite3d.plist`) wins over one for the user, value by value.
 Values under a `Recommended` dictionary set changeable defaults, as on Windows.
 
 ## Linux and FreeBSD
 
-SolidCraft 0.46 and later read `/etc/solidcraft/policy.json`, a JSON object of the same value
+Cryolite3D 0.46 and later read `/etc/solidcraft/policy.json`, a JSON object of the same value
 names (`packaging/linux/policies/policy.json` in the source is a sample):
 
 ```json
@@ -140,19 +140,19 @@ package (deb, rpm, AppImage or the FreeBSD package) where you need the policy to
 
 ## Keeping data inside the organization
 
-These are the features that send something from SolidCraft to a server outside your
+These are the features that send something from Cryolite3D to a server outside your
 organization, and the policy that turns each off:
 
 | What leaves the computer | Where it goes | Policy |
 |---|---|---|
 | Update checks | GitHub's `api.github.com`, or your own update feed | `CheckForUpdates` = `0`, or `UpdateFeedUrl` to ask your own server |
-| Anonymous usage statistics | SolidCraft's metrics server (`metrics.solidcraft.io`, [Privacy](https://github.com/tangency-labs/solidcraft/blob/main/docs/privacy.md)) | `UsageStatistics` = `0` |
+| Anonymous usage statistics | Cryolite3D's metrics server (`metrics.solidcraft.io`, [Privacy](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/privacy.md)) | `UsageStatistics` = `0` |
 | What a person asks an AI agent, and what the agent sees | The AI provider the agent uses | `AiFeatures` = `0`, `AgentControl` = `0`, `ConnectAiApps` = `0` |
-| Problem reports, with what the person ticks | SolidCraft's ticket server, or GitHub | `AllowProblemReports` = `0` |
+| Problem reports, with what the person ticks | Cryolite3D's ticket server, or GitHub | `AllowProblemReports` = `0` |
 | A model sent to Open with EasyPrint | Printables | `AllowEasyPrint` = `0` |
 
 Crash reports never leave the computer on their own, but a report often holds the design it
-crashed on. `AllowCrashReports` = `0` stops SolidCraft writing them.
+crashed on. `AllowCrashReports` = `0` stops Cryolite3D writing them.
 
 Linked designs and fonts on network locations are read from your own file servers
 (Preferences, General, Network locations).
@@ -175,7 +175,7 @@ unavailable too. A Donate or Discord button the policy shows has no way to hide 
 An agent or a script sees the same through the control channel: the reply of `ui.prefs` has a
 `policy` object that lists the locked settings, their values in force (`settings`), the
 features turned off (`off`: `crash_reports`, `easyprint`, `problem_reports`) and the organization's name. The settings themselves report each person's own stored choice, and a
-request that changes a locked setting is refused ([control protocol](https://github.com/tangency-labs/solidcraft/blob/main/docs/control-protocol.md)).
+request that changes a locked setting is refused ([control protocol](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/control-protocol.md)).
 
 ## Your own update feed
 
@@ -202,7 +202,7 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
 - `tag_name` is a version, with or without the `v`. A release marked `prerelease` or `draft` is
   not offered. `name`, `body` (the release notes, Markdown) and `html_url` are used when
   present, and are optional.
-- Each asset has the file name SolidCraft's releases use (`solidcraft-windows-x64.msi`,
+- Each asset has the file name Cryolite3D's releases use (`solidcraft-windows-x64.msi`,
   `solidcraft-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
   packages may be on any https server, the feed's or another. Assets that are not https are
   ignored.
@@ -214,10 +214,10 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
   match is deleted and nothing changes.
 
 If the feed cannot be reached, answers with anything but `200`, is not JSON of this shape, or
-lacks assets, that check fails, the same as any other failed check, and SolidCraft's log has one
+lacks assets, that check fails, the same as any other failed check, and Cryolite3D's log has one
 line saying the feed failed. GitHub is never asked while `UpdateFeedUrl` is set. The next check
 tries the feed again. With `UpdateFeedUrl`
-not set, SolidCraft asks GitHub as before. `CheckForUpdates` = `0` still turns every check off,
+not set, Cryolite3D asks GitHub as before. `CheckForUpdates` = `0` still turns every check off,
 the feed's included.
 
 **Update now** asks the feed again. If the feed answers, its release is what gets installed (a
@@ -226,41 +226,41 @@ with a plain message and nothing changes; GitHub is never asked.
 
 ## A theme for everyone
 
-`ThemeFile` gives everyone your organization's colours. Make the theme in SolidCraft
+`ThemeFile` gives everyone your organization's colours. Make the theme in Cryolite3D
 (Preferences, Interface, Theme: change a theme's colours and export it), then put the file where
 every computer can read it and people cannot change it, for example
 `C:\ProgramData\ACME\solidcraft-theme.json`, `/etc/solidcraft/acme-theme.json` or a read-only
 network share, and set `ThemeFile` to its full path.
 
-SolidCraft then follows that file, as **Follow a theme file** in Preferences does: its colours
-replace the chosen theme, and when you replace the file, every running SolidCraft shows the new
+Cryolite3D then follows that file, as **Follow a theme file** in Preferences does: its colours
+replace the chosen theme, and when you replace the file, every running Cryolite3D shows the new
 colours within a second. People cannot stop following it or follow another file, and the
 `--theme-file` option doesn't apply. The theme picker still records a person's choice, which
 comes back when the policy is removed.
 
-If the file is missing, cannot be read or is not a theme file, SolidCraft keeps the last theme
+If the file is missing, cannot be read or is not a theme file, Cryolite3D keeps the last theme
 that loaded (the person's own at start) and Preferences, Interface says why the file was not
 applied. A path that is empty, longer than 4096 characters or has a line break counts as not set.
-The browser version of SolidCraft reads no policy.
+The browser version of Cryolite3D reads no policy.
 
 ## A settings profile for new people
 
 `SettingsProfile` deploys personal preferences that have no policy of their own, such as the
 toolbar buttons, the Donate and Discord buttons, shortcuts and the theme. Set them up in
-SolidCraft, save them as a settings profile (Preferences, General, Settings profiles) and export
+Cryolite3D, save them as a settings profile (Preferences, General, Settings profiles) and export
 it with `settings.profile.export` (or its Export button). Put the file where every computer can
 read it, for example `C:\ProgramData\ACME\solidcraft-profile.json`,
 `/etc/solidcraft/profile.json` or a network share, and set `SettingsProfile` to its full path.
 
-- **It applies once.** SolidCraft applies the profile the first time a person starts it with no
+- **It applies once.** Cryolite3D applies the profile the first time a person starts it with no
   saved settings. It locks nothing: people can change every setting afterwards, and what they
   changed is never overwritten. A changed profile file is not applied again to people who have
-  already started SolidCraft; it reaches new people only.
+  already started Cryolite3D; it reaches new people only.
 - **Mandatory policies win.** A setting that another policy sets (for example `ShowDonateButton`
   or `Layout`) keeps the policy's value, whatever the profile says.
 - **Not usable means not set.** A path that is empty, relative, longer than 4096 characters or has
   a line break, a file that is missing or cannot be read, and a file that is not a settings
-  profile each count as not set. SolidCraft writes one line to its log and starts with the usual
+  profile each count as not set. Cryolite3D writes one line to its log and starts with the usual
   defaults.
 - A profile carries the Donate and Discord buttons as ordinary preferences, but not the usage
   statistics choice: use the `UsageStatistics` policy for that.
@@ -268,5 +268,5 @@ read it, for example `C:\ProgramData\ACME\solidcraft-profile.json`,
 ## A policy is not a launcher
 
 [Managed by a launcher](updates.md#managed-by-a-launcher) is about a program that installs and
-updates SolidCraft for one person. A policy is an organization's setting. The two do not affect
+updates Cryolite3D for one person. A policy is an organization's setting. The two do not affect
 each other.

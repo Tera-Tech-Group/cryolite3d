@@ -299,7 +299,7 @@ fn measured_ids(device: &str) -> Option<(u16, u16)> {
 /// from 0, not by 3Dconnexion's ids as the table does. Keys with no job here (Roll, the rotation
 /// lock, which a driver that keeps one handles itself) start empty, and so does an Enterprise read
 /// without smed (`measured_ids`).
-/// The SpaceMouse Enterprise read through smed also starts with SolidCraft's commands on its keys
+/// The SpaceMouse Enterprise read through smed also starts with Cryolite3D's commands on its keys
 /// 1–12 (`ENTERPRISE_COMMANDS`).
 pub fn default_button_jobs(device: &str) -> std::collections::BTreeMap<u8, ButtonJob> {
     let table = measured_ids(device).and_then(|(vendor, product)| solidcraft_space_mouse::buttons::defaults(vendor, product));
@@ -314,9 +314,9 @@ pub fn default_button_jobs(device: &str) -> std::collections::BTreeMap<u8, Butto
 /// The SpaceMouse Enterprise's vendor and product ids.
 const ENTERPRISE: (u16, u16) = (0x256f, 0xc633);
 
-/// SolidCraft's commands on the SpaceMouse Enterprise's keys 1–12 read through smed, by button
+/// Cryolite3D's commands on the SpaceMouse Enterprise's keys 1–12 read through smed, by button
 /// number (13 to 22 are printed "1" to "10", 77 and 78 "11" and "12"). 3Dconnexion's driver gives
-/// these keys a job per application, so they are SolidCraft's choice rather than a measurement
+/// these keys a job per application, so they are Cryolite3D's choice rather than a measurement
 /// (`solidcraft_space_mouse::buttons` holds those): the display's top row sketches, its bottom row
 /// models, and 11 and 12 undo and redo. The views have keys of their own (T, R, F, ISO, Fit).
 const ENTERPRISE_COMMANDS: &[(u8, &str)] = &[
@@ -526,7 +526,7 @@ fn is_modifier_job(job: &ButtonJob) -> bool {
 
 /// 3DxWare turns a 3D mouse's side buttons into mouse-button clicks or menus for programs it has
 /// no profile for (its keyboard and mouse emulation, as it does for the wheel; #1380, #25764).
-/// While a SpaceMouse button with a non-modifier SolidCraft job is active and for [`WHEEL_QUIET_S`]
+/// While a SpaceMouse button with a non-modifier Cryolite3D job is active and for [`WHEEL_QUIET_S`]
 /// after, drop emulated secondary, middle, and extra pointer-button events so the button runs its
 /// mapped job only without also opening a context or radial menu. Held modifier buttons
 /// (`Shift`, `Ctrl`, `Alt`) and real mouse buttons already held down keep their pointer events.
@@ -1423,7 +1423,7 @@ mod tests {
         raw.events.iter().filter(|e| matches!(e, egui::Event::Key { key: k, pressed: true, .. } if *k == key)).count()
     }
 
-    /// The Enterprise read through smed starts with SolidCraft's commands on its keys 1–12, each a
+    /// The Enterprise read through smed starts with Cryolite3D's commands on its keys 1–12, each a
     /// command the app has, by the key printed on it; no other device or reader gets them.
     #[test]
     fn an_enterprise_through_smed_starts_with_commands_on_keys_1_to_12() {

@@ -150,7 +150,7 @@ fn indexes_follow_the_model_state() {
 }
 
 /// Timing, not a check (`cargo test --release -p solidcraft-ui-egui --lib pick_timing -- --ignored
-/// --nocapture`; `SOLIDCRAFT_BENCH_MESH=part.stl` adds 25 placements of that mesh): picks over a
+/// --nocapture`; `CRYOLITE3D_BENCH_MESH=part.stl` adds 25 placements of that mesh): picks over a
 /// grid of a 1400 × 900 view, scanning every triangle and edge versus through the indexes, on many
 /// curved bodies, on one body with many curved faces, and on eight layers of bodies seen from
 /// above (rays passing near many hidden edges). Release, Apple M2 Max: tens of microseconds a
@@ -188,7 +188,7 @@ fn pick_timing_on_curved_models() {
         ("one body", SolveApp::new(one, crate::Services::default()), 0.6),
     ];
     scenes.push(("eight layers", SolveApp::new(deep, crate::Services::default()), 1.2));
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_BENCH_MESH") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_BENCH_MESH") {
         let mut app = SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
         let component = app.run("file.insert_mesh", json!({"path": path.to_string_lossy()})).unwrap()["component"].clone();
         app.run("component.activate", json!({"component":"root"})).unwrap();
@@ -239,7 +239,7 @@ fn pick_timing_on_curved_models() {
 }
 
 /// Timing, not a check: mouse moves over a large sketch being edited, with no tool, with Trim and
-/// with Extend (`SOLIDCRAFT_BENCH_SKETCH=out/testdaten/hover-circles.json cargo test --release -p
+/// with Extend (`CRYOLITE3D_BENCH_SKETCH=out/testdaten/hover-circles.json cargo test --release -p
 /// solidcraft-ui-egui --lib sketch_hover_timing -- --ignored --nocapture`; the scripts and how
 /// they are made are in `out/testdaten/README.md`). Each move is one whole UI frame, as the window
 /// runs it; the profile lookup under the cursor and the Trim piece are also timed on their own.
@@ -247,7 +247,7 @@ fn pick_timing_on_curved_models() {
 #[ignore]
 fn sketch_hover_timing() {
     use std::time::Instant;
-    let Some(path) = std::env::var_os("SOLIDCRAFT_BENCH_SKETCH") else { return };
+    let Some(path) = std::env::var_os("CRYOLITE3D_BENCH_SKETCH") else { return };
     let script: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let mut h = crate::scenario::Harness::new();
     let began = Instant::now();

@@ -1,6 +1,6 @@
 [package]
 name = "solidcraft-bookmarks"
-description = "SolidCraft: security-scoped bookmarks for the Mac App Store build; does nothing elsewhere"
+description = "Cryolite3D: security-scoped bookmarks for the Mac App Store build; does nothing elsewhere"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

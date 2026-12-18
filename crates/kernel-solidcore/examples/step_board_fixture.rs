@@ -2,7 +2,7 @@
 //! component is its own product with a package body and its own pins (nothing shared).
 //!
 //! ```sh
-//! SOLIDCRAFT_STEP_PCB_COMPONENTS=600 SOLIDCRAFT_STEP_PCB_PINS=15 \
+//! CRYOLITE3D_STEP_PCB_COMPONENTS=600 CRYOLITE3D_STEP_PCB_PINS=15 \
 //!     cargo run --release -p solidcraft-kernel-solidcore --example step_board_fixture -- board.step
 //! ```
 //!
@@ -25,9 +25,9 @@ mod run {
     use solidcore_record::Vec3;
     use solidcraft_kernel::{Body, ExportBody, ExportProduct, StepHeader, box_solid, cylinder, fillet, step_export_products};
 
-    /// A count from `SOLIDCRAFT_<name>`, or `default` when it is unset.
+    /// A count from `CRYOLITE3D_<name>`, or `default` when it is unset.
     fn count(name: &str, default: usize) -> Result<usize, String> {
-        solidcraft_geom::env::var(name).map_or(Ok(default), |s| s.parse().map_err(|e| format!("SOLIDCRAFT_{name}: {e}")))
+        solidcraft_geom::env::var(name).map_or(Ok(default), |s| s.parse().map_err(|e| format!("CRYOLITE3D_{name}: {e}")))
     }
 
     /// A package: a box with its vertical edges and then its top edges rounded (left sharp where

@@ -72,7 +72,7 @@ fn a_line_end_within_the_pointer_reach_still_turns_to_the_axis() {
 /// the line's end goes (the band). The evidence for the pull request.
 #[test]
 fn evidence_the_line_end_lands_away_from_the_pointer() {
-    let Ok(dir) = std::env::var("SOLIDCRAFT_16994_EVIDENCE") else { return };
+    let Ok(dir) = std::env::var("CRYOLITE3D_16994_EVIDENCE") else { return };
     let mut h = Harness::new();
     h.app.home.open = false;
     h.app.run("sketch.create", json!({"plane": "XY"})).unwrap();

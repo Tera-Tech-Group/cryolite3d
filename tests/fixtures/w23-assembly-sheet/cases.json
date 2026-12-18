@@ -1,14 +1,14 @@
 {
  "schema": "w23-assembly-sheet-acceptance/1",
  "purpose": "Recipes 3 to 6 of #11773: what the assembly sheet must show with its parts list, balloon item numbers and revision table. A written contract, checked by validate.py; no command here is run. The engine part of each recipe runs as the native tests named in `native`; the recipes themselves stay NOT RUN until what they show is drawn on paper.",
- "issue": "https://github.com/tangency-labs/solidcraft/issues/11773",
+ "issue": "https://github.com/Tera-Tech-Group/cryolite3d/issues/11773",
  "assembly": "assembly.json",
  "recipe_bindings": "Run assembly.json in a fresh session for each recipe; keep the occurrence from every named assembly step. A recipe step with as and capture binds that name to the named field in its reply. Before a command, replace each {ref: name} object with the captured value, preserving its JSON type. An export as name labels its output file. A from step expands the named recipe through the unique do or as selector until (inclusive), optionally starting after the unique after selector (exclusive); end means its last step. Reused steps keep their bindings and checks.",
  "no_runtime_pass_claimed": true,
  "ui_workflow_policy": {
   "model_commands_while_drawing_open": "allowed since #19179; the four existing recipes retain their closed-drawing sequence",
   "model_edit_sequence": ["drawing.close", "the model edit, undo or redo", "drawing.open"],
-  "source": "https://github.com/tangency-labs/solidcraft/pull/8288#issuecomment-6599897742"
+  "source": "https://github.com/Tera-Tech-Group/cryolite3d/pull/8288#issuecomment-6599897742"
  },
  "sheet": {"size": "ISO A2 landscape", "paper_mm": [594, 420], "template": "iso-a2-assembly, what drawing.create starts an assembly's drawing on (#12000)", "view": "top", "scale": "1:2", "position_mm": [150, 150]},
  "hand_counts": {
@@ -97,7 +97,7 @@
    "runtime_status": "NOT_RUN",
    "waits_for": ["Full on-sheet acceptance recipe not yet executed; verify the rendered output against the written expectations."],
    "native": ["balloons_on_the_assembly_sheet_read_their_holders_row", "balloons_on_the_assembly_sheet_follow_the_model_and_its_revision_rows_stay"],
-   "confirmed": "https://github.com/tangency-labs/solidcraft/pull/11881#issuecomment-6626379382",
+   "confirmed": "https://github.com/Tera-Tech-Group/cryolite3d/pull/11881#issuecomment-6626379382",
    "steps": [
     {"from": "W23-AS-03", "until": "drawing.table.add"},
     {"do": "drawing.balloon.add", "params": {"edge": {"point": [50, 10, 40], "path": [{"ref": "first_holder"},{"ref": "block"}]}, "at": [0, 60], "view": {"ref": "top_view"}, "parts_list": {"ref": "parts_list"}}, "drawing": "open", "as": "first_balloon", "capture": "balloon"},

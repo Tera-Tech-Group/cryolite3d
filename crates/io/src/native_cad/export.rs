@@ -1,7 +1,7 @@
 //! Export through cadmpeg: the design is resolved into an [`solidcraft_cadmpeg::ExportModel`]
 //! ([`super::cadir_out`]) and `crates/cadmpeg` writes the file; what it could not carry is the
 //! export's warnings. `solidcraft_cadmpeg::export` says what each format leaves out: OpenUSD, Rhino
-//! and IGES are written, STEP when asked for (`file.export`'s `writer: cadmpeg`; SolidCraft's own
+//! and IGES are written, STEP when asked for (`file.export`'s `writer: cadmpeg`; Cryolite3D's own
 //! writers are the default), and FreeCAD is refused.
 
 use super::cadir_out::{add_meshes, export_model};

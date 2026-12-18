@@ -1,5 +1,5 @@
 //! A window runner of our own: winit's event loop, egui-winit's input and [`Painter`], with no
-//! eframe. SolidCraft runs on it only when asked to.
+//! eframe. Cryolite3D runs on it only when asked to.
 //!
 //! The loop does what eframe's wgpu integration does: input goes to each window's egui-winit
 //! state, `RedrawRequested` runs that window's pass and paints it, egui's repaint requests (also

@@ -2,7 +2,7 @@
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
 name = "solidcraft-feature-weld"
-description = "SolidCraft welds: the saved weld settings and their record-to-bodies entry point, the bead builders of every weld type, weld joints and tolerances, and weld symbol marks and their drawing"
+description = "Cryolite3D welds: the saved weld settings and their record-to-bodies entry point, the bead builders of every weld type, weld joints and tolerances, and weld symbol marks and their drawing"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -9,7 +9,7 @@
 pub const STUB_BACKEND: &str = "stub";
 
 /// The selected geometry backend for this process, including the opt-in measurement backend and
-/// the loopback (`SOLIDCRAFT_KERNEL=loopback`): its bodies are stored in its own form, so the
+/// the loopback (`CRYOLITE3D_KERNEL=loopback`): its bodies are stored in its own form, so the
 /// caches it writes are its own, never solidcore's. In the stub build, `"stub"`.
 pub fn active_backend() -> &'static str {
     #[cfg(not(feature = "solidcore"))]

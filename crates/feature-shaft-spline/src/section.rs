@@ -10,7 +10,7 @@
 //! tolerance, never refused), and where two pieces of one curve meet is given with the profile
 //! ("joints"), so that a caller can sweep a run of them into one face.
 //!
-//! Not upstream: SolidCraft's shaft spline, a kernel primitive because it computes geometry any
+//! Not upstream: Cryolite3D's shaft spline, a kernel primitive because it computes geometry any
 //! client could use (docs/layers.md §1). No recursion. Inputs are hostile: a count of teeth no
 //! outline has, a curve that is not a spline, numbers that are not finite give a refusal or a
 //! plain answer, never a panic.

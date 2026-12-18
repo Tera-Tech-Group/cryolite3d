@@ -330,7 +330,7 @@ fn save_prompt_frames_dont_save_and_clicking_it_discards_for_close_and_quit() {
             });
         }
         assert!(framed, "Don't Save needs a visible secondary button frame before hover or selection");
-        if let Ok(dir) = std::env::var("SOLIDCRAFT_SAVE_PROMPT_EVIDENCE") {
+        if let Ok(dir) = std::env::var("CRYOLITE3D_SAVE_PROMPT_EVIDENCE") {
             let bounds = scenario::rect_of("dialog:header").unwrap().union(scenario::rect_of("dialog:footer").unwrap()).expand(t.space_24);
             let image = crate::ui_kit::test_raster(&h.ctx, output.shapes, output.pixels_per_point, bounds, &textures);
             std::fs::create_dir_all(&dir).unwrap();

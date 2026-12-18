@@ -348,7 +348,7 @@ fn read_drawing(p: &Value, cmd: &str, svg: bool) -> Result<Drawing> {
     }
     .map_err(|e| drawing_error(p, svg, e.to_string()))?;
     let Some(bounds) = bounds_of(&geom) else {
-        let why = if svg { solidcraft_io::svg_nothing_to_import(&text) } else { "the DXF has no entities SolidCraft reads".to_string() };
+        let why = if svg { solidcraft_io::svg_nothing_to_import(&text) } else { "the DXF has no entities Cryolite3D reads".to_string() };
         return Err(drawing_error(p, svg, why));
     };
     Ok((geom, bounds, text, warnings))
@@ -2132,7 +2132,7 @@ EOF
         assert_eq!(kept, &points[..2], "a two-point run keeps both ends");
     }
 
-    /// #9641: an SVG with nothing SolidCraft can draw (here only an embedded picture) is refused
+    /// #9641: an SVG with nothing Cryolite3D can draw (here only an embedded picture) is refused
     /// with a message naming the file and saying why, not "invalid parameters … no geometry"; a
     /// UTF-16 SVG file inserts.
     #[test]

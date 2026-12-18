@@ -7,7 +7,7 @@ control channel. No separate engine or server is started.
 | Call | Result |
 |---|---|
 | `solidcraft.request(method, params?)` | Any [control method](control-protocol.md), such as `ui.inspect`, `document.inspect` or `engine.batch` |
-| `solidcraft.execute(command, params?)` | Run an engine command without opening its interactive dialog |
+| `cryolite3d.execute(command, params?)` | Run an engine command without opening its interactive dialog |
 | `solidcraft.commands()` | Discover commands, their parameters and current enablement |
 | `solidcraft.inspect(params?)` | Inspect the active document, optionally with `{measure: true}` |
 | `solidcraft.buttons()` | The mouse buttons the app holds now, as a pointer event's `buttons` bitmask (1 primary, 2 secondary, 4 middle); returns at once, not a promise |
@@ -23,12 +23,12 @@ In the browser's developer console, on an empty design:
 ```js
 await solidcraft.commands();
 await solidcraft.request("ui.home", {open: false});
-await solidcraft.execute("solid.box", {
+await cryolite3d.execute("solid.box", {
   length: 30, width: 20, height: 10, body_name: "Browser API box"
 });
 await solidcraft.inspect({measure: true});
-await solidcraft.execute("edit.undo");
-await solidcraft.execute("edit.redo");
+await cryolite3d.execute("edit.undo");
+await cryolite3d.execute("edit.redo");
 await solidcraft.request("ui.inspect");
 ```
 
@@ -38,7 +38,7 @@ the API with the page's browser permissions. File paths refer to the browser's v
 system, not arbitrary files on the user's computer. Native-only operations remain subject to
 the browser host's limitations; this API does not grant desktop filesystem or window access.
 
-Call `file.save` and `file.save_as` with standalone `solidcraft.execute` requests. For a file in
+Call `file.save` and `file.save_as` with standalone `cryolite3d.execute` requests. For a file in
 browser storage or on the computer, the promise settles after the host finishes writing.
 Explicit virtual paths such as `/upload/` stay in memory for the current page.
 

@@ -1,6 +1,6 @@
 //! The B-rep kernel boundary.
 //!
-//! Everything SolidCraft does with solids goes through this crate: building bodies from planar
+//! Everything Cryolite3D does with solids goes through this crate: building bodies from planar
 //! regions (extrude, revolve) and primitives, booleans, fillets and chamfers, tessellation,
 //! measurement and STEP export and import. The implementation uses the vendored `solidcore`
 //! kernel (Apache-2.0, `solidcore`) plus our own local operations (edge fillets and
@@ -623,7 +623,7 @@ pub use solidcore_ops::measure::rigid_pose_delta;
 pub use solidcore_tess::DisplayGuide;
 pub use solidcore_tess::DisplayGuidePoint;
 pub use solidcore_tess::GuidedMesh;
-/// SolidCraft's kernel interface: the trait each kernel's adapter implements, its operations,
+/// Cryolite3D's kernel interface: the trait each kernel's adapter implements, its operations,
 /// inputs and errors.
 pub use solidcraft_kernel_api as api;
 pub use solidcraft_kernel_api::EdgeExact;

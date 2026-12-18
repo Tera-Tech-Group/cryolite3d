@@ -837,7 +837,7 @@ fn page_defaults<const PAGE: usize>(app: &mut SolveApp) {
     defaults(app, PAGE);
 }
 
-pub const THEMES: &[(&str, &str)] = &[("dark", "Dark"), ("light", "Light"), ("system", "System")];
+pub const THEMES: &[(&str, &str)] = &[("dark", "Norite Cryolite3D"), ("light", "Norite Cryolite3D Light"), ("system", "System")];
 pub const MSAA: [u32; 4] = [1, 2, 4, 8];
 /// Supersampling factors (#1288): off, 1.5× and 2× the viewport's pixels each way.
 pub const SUPERSAMPLING: [f32; 3] = [1.0, 1.5, 2.0];
@@ -1214,7 +1214,7 @@ fn same_orientation(a: Camera, b: Camera) -> bool {
 
 /// How the offer to stand a file up is made when its header names no program known to save Y up
 /// (Preferences: "For files from unknown programs", #7717). A file from SolidWorks is asked in the
-/// dialog (only the note when it already stands on Z, unless this is Ask); SolidCraft's own files
+/// dialog (only the note when it already stands on Z, unless this is Ask); Cryolite3D's own files
 /// are never offered.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -1836,7 +1836,7 @@ pub struct PrefsWindow {
     /// The up axis preference the view follows now (applied when it changes, and at startup).
     applied_up: Option<String>,
     /// The Profile operations preference the profiler last followed: applied when it changes,
-    /// so `diagnostics.profile` (an agent) and SOLIDCRAFT_PROFILE can switch it in between.
+    /// so `diagnostics.profile` (an agent) and CRYOLITE3D_PROFILE can switch it in between.
     applied_profile: Option<bool>,
     /// The Kernel preference the router last switched to ([`apply_kernel`]).
     applied_kernel: Option<String>,
@@ -2531,7 +2531,7 @@ pub fn apply(app: &mut SolveApp, ctx: &egui::Context) {
     app.session.set_validation(app.preferences.validation);
     crate::print_face_ui::sync(&mut app.session, &app.preferences);
     // The profiler records while the preference is on (switched when it changes; at start-up only
-    // when on, so SOLIDCRAFT_PROFILE=1 is not undone by the default).
+    // when on, so CRYOLITE3D_PROFILE=1 is not undone by the default).
     let profile = app.preferences.profile_operations;
     if app.prefs_window.applied_profile != Some(profile) {
         if profile || app.prefs_window.applied_profile.is_some() {
@@ -2598,7 +2598,7 @@ pub(crate) fn kernel_named<'a>(pref: &str, offered: &[&'a str]) -> Option<&'a st
 
 /// The kernel the General page shows as the one the designs are built on: the one the Kernel
 /// preference names, else the one the router asks first now (chosen at start by `--kernel` or
-/// `SOLIDCRAFT_KERNEL` while the preference names none), else solidcore (`None`).
+/// `CRYOLITE3D_KERNEL` while the preference names none), else solidcore (`None`).
 pub(crate) fn kernel_shown<'a>(pref: &str, offered: &[&'a str]) -> Option<&'a str> {
     if pref.trim() == solidcraft_engine::kernel::api::route::SOLIDCORE {
         return None;
@@ -2612,7 +2612,7 @@ pub(crate) fn kernel_shown<'a>(pref: &str, offered: &[&'a str]) -> Option<&'a st
 /// The router asks the kernel the Kernel preference names first, switched when the preference
 /// changes, and every open design is built again on it: its results reused would stay the other
 /// kernel's. An empty preference (the default) switches nothing, so the kernel `--kernel` or
-/// `SOLIDCRAFT_KERNEL` chose at start stands; `solidcore` switches to solidcore alone. A build
+/// `CRYOLITE3D_KERNEL` chose at start stands; `solidcore` switches to solidcore alone. A build
 /// that offers no other kernel (the builds we ship) never switches.
 pub(crate) fn apply_kernel(app: &mut SolveApp) {
     let pref = app.preferences.kernel.trim().to_owned();
@@ -3203,7 +3203,7 @@ pub fn check_msaa(app: &mut SolveApp, requested: u32) {
     app.settings_reset.push(SettingReset::Msaa { requested, reset, supported });
 }
 
-/// A setting put back at start because it would keep SolidCraft from starting.
+/// A setting put back at start because it would keep Cryolite3D from starting.
 #[derive(Clone, Debug, PartialEq)]
 pub enum SettingReset {
     /// Anti-aliasing samples the graphics device can't render with.
@@ -4224,7 +4224,7 @@ fn button_jobs_that_read<'de, D: serde::Deserializer<'de>>(
 
 /// Every theme the Theme list offers, as (id, name): Light and Dark first, then the built-in,
 /// imported and plugin theme files together by name, ignoring case (#8637). The kit's list
-/// ([`ui_kit::prefs_appearance_themes::theme_choices`]) with SolidCraft's imported themes.
+/// ([`ui_kit::prefs_appearance_themes::theme_choices`]) with Cryolite3D's imported themes.
 fn theme_choices(app: &SolveApp) -> Vec<(String, String)> {
     ui_kit::prefs_appearance_themes::theme_choices(&app.preferences.custom_themes)
 }
@@ -4528,7 +4528,7 @@ fn theme_option_text(text: &crate::theme_files::OptionText, language: &str, fall
     text.get(language).or_else(|| text.get("en")).map(String::as_str).unwrap_or(fallback).to_owned()
 }
 
-/// SolidCraft's name and help (message ids) for the theme system's standard option `id`.
+/// Cryolite3D's name and help (message ids) for the theme system's standard option `id`.
 fn standard_option_text(id: &str) -> Option<(&'static str, &'static str)> {
     match id {
         "blur" => Some(("prefs.theme_option_blur", "prefs.theme_option_blur_help")),
@@ -4628,7 +4628,7 @@ fn theme_option_rows<'a>(
         .collect()
 }
 
-/// What the theme options list says, from SolidCraft's catalogs.
+/// What the theme options list says, from Cryolite3D's catalogs.
 fn theme_options_text() -> ui_kit::ThemeOptionsText<'static> {
     ui_kit::ThemeOptionsText {
         count: |count| {
@@ -9268,7 +9268,7 @@ mod tests {
         super::set(&mut app, &json!({"length_decimals": 3})).unwrap();
     }
 
-    /// My Library is the `libraries` folder in SolidCraft's data folder, or none without one.
+    /// My Library is the `libraries` folder in Cryolite3D's data folder, or none without one.
     #[test]
     fn my_library_is_in_the_data_folder() {
         let folder = super::Prefs::default().my_library_folder;
@@ -14865,7 +14865,7 @@ mod tests {
             assert!(crate::test_support::text_shapes(&output).any(|text| text.galley.text().contains(label)), "missing binding label: {label}");
         }
         assert_ne!(nav_preset("creo").translated_help(), nav_preset("creo").help);
-        if let Ok(dir) = std::env::var("SOLIDCRAFT_CREO_EVIDENCE") {
+        if let Ok(dir) = std::env::var("CRYOLITE3D_CREO_EVIDENCE") {
             std::fs::create_dir_all(&dir).unwrap();
             crate::ui_kit::test_raster(&ctx, output.shapes, output.pixels_per_point, screen, &textures)
                 .save(std::path::Path::new(&dir).join("creo-navigation-de.png"))
@@ -15385,11 +15385,11 @@ mod tests {
 
         let mut app = SolveApp::new(solidcraft_engine::Session::default(), Default::default());
         app.open_path(&path);
-        assert!(app.stand_up.is_none(), "SolidCraft's own exports already have Z up");
+        assert!(app.stand_up.is_none(), "Cryolite3D's own exports already have Z up");
         // Another originating system is offered (asked in the dialog, without looking at how the
         // flat box rests).
         let text = std::fs::read_to_string(&path).unwrap();
-        std::fs::write(&path, text.replace("'SolidCraft','SolidCraft'", "'SolidCraft','Example CAD'")).unwrap();
+        std::fs::write(&path, text.replace("'Cryolite3D','Cryolite3D'", "'Cryolite3D','Example CAD'")).unwrap();
         app.preferences.stand_up_unknown = StandUpUnknown::Ask;
         app.open_path(&path);
         let offered = app.stand_up.clone().unwrap_or_default();
@@ -15424,7 +15424,7 @@ mod tests {
         let mut src = SolveApp::new(solidcraft_engine::Session::default(), Default::default());
         src.run("solid.box", json!({"length": 10, "width": 40, "height": 5})).unwrap();
         src.run("file.export", json!({"path": path})).unwrap();
-        let text = std::fs::read_to_string(&path).unwrap().replace("'SolidCraft','SolidCraft'", "'SolidCraft','Example CAD'");
+        let text = std::fs::read_to_string(&path).unwrap().replace("'Cryolite3D','Cryolite3D'", "'Cryolite3D','Example CAD'");
         std::fs::write(&path, &text).unwrap();
         let mut app = SolveApp::new(solidcraft_engine::Session::default(), Default::default());
         app.preferences.stand_up_unknown = StandUpUnknown::Ask;
@@ -16590,7 +16590,7 @@ mod perspective_fov_tests {
     }
 }
 
-// SolidCraft's Preferences window drives the kit's settings search; these run the whole app.
+// Cryolite3D's Preferences window drives the kit's settings search; these run the whole app.
 #[cfg(test)]
 mod settings_search_tests {
     use crate::ui_kit::settings_search::*;
@@ -17525,7 +17525,7 @@ mod settings_search_tests {
     }
 }
 
-// SolidCraft's Preferences window on the kit's window, footer and colour components.
+// Cryolite3D's Preferences window on the kit's window, footer and colour components.
 #[cfg(test)]
 mod kit_use_tests {
     use crate::scenario;
@@ -17669,7 +17669,7 @@ mod appearance_kit_tests {
     use solidcraft_theme::ColorVision;
 
     /// The kit's Appearance settings are fields of the preferences' table on the Appearance page,
-    /// with SolidCraft's defaults, stored the same way: what the kit's page writes is what the saved
+    /// with Cryolite3D's defaults, stored the same way: what the kit's page writes is what the saved
     /// file and `ui.prefs` held before the page moved into the kit.
     #[test]
     fn the_kits_appearance_settings_are_stored_as_the_preferences_always_were() {
@@ -17678,12 +17678,12 @@ mod appearance_kit_tests {
         for key in FIELDS {
             let page = FIELD_PAGES.iter().find(|(field, _)| field == key).map(|(_, page)| *page);
             assert_eq!(page, Some(Some(PAGE_APPEARANCE)), "{key} is a preference of the Appearance page");
-            assert_eq!(saved.get(*key), kit.get(*key), "{key}: the kit's default is SolidCraft's, stored the same way");
+            assert_eq!(saved.get(*key), kit.get(*key), "{key}: the kit's default is Cryolite3D's, stored the same way");
         }
         assert!(!saved.as_object().is_some_and(|o| o.contains_key("appearance")), "no nested key: the fields stay at the top level");
     }
 
-    /// The page reads and writes exactly the shared fields; SolidCraft's own Appearance settings
+    /// The page reads and writes exactly the shared fields; Cryolite3D's own Appearance settings
     /// are left as they were.
     #[test]
     fn the_host_reads_and_writes_the_shared_fields_only() {
@@ -17703,7 +17703,7 @@ mod appearance_kit_tests {
         let p = &app.preferences;
         assert_eq!((p.theme.as_str(), p.theme_night.as_str(), p.ui_font.as_str()), ("system", "gruvbox-dark", "Test Sans"));
         assert_eq!((p.color_vision, p.ui_scale), (ColorVision::Tritan, 1.25));
-        assert!(p.logo_accent && p.viewport_background == Some([1, 2, 3]), "SolidCraft's own settings are kept");
+        assert!(p.logo_accent && p.viewport_background == Some([1, 2, 3]), "Cryolite3D's own settings are kept");
     }
 
     /// One appearance value this version cannot read costs only that value: the other appearance
@@ -17727,7 +17727,7 @@ mod appearance_kit_tests {
         assert_eq!((p.theme.as_str(), p.theme_day.as_str(), p.theme_night.as_str()), ("light", "light", "gruvbox-dark"));
         // The retired global accent is folded into the theme's own accent option on load.
         assert_eq!((p.ui_font.as_str(), p.color_vision), ("Test Sans", ColorVision::Deutan));
-        assert!(p.logo_accent, "SolidCraft's own Appearance setting loads");
+        assert!(p.logo_accent, "Cryolite3D's own Appearance setting loads");
         assert_eq!(p.default_units, "in", "a preference of another page loads");
     }
 }

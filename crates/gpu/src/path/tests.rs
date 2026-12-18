@@ -11,7 +11,7 @@ fn executor() -> Option<Executor> {
             // The path tracer runs on Vulkan or Metal only: where the backends in use leave both out
             // (`WGPU_BACKEND=dx12`), it is unavailable by design, not missing.
             let available = !solidcraft_viewport_gpu::select::path_backends().is_empty();
-            assert!(!available || std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "required GPU unavailable: {e}");
+            assert!(!available || std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "required GPU unavailable: {e}");
             eprintln!("gpu-path device test skipped: {e}");
             return None;
         }
@@ -2221,10 +2221,10 @@ fn gpu_zero_aperture_is_bit_identical_and_lens_admission_is_explicit() {
 }
 
 #[test]
-#[ignore = "manual glass transport evidence; set SOLIDCRAFT_GLASS_EVIDENCE to a PNG path"]
+#[ignore = "manual glass transport evidence; set CRYOLITE3D_GLASS_EVIDENCE to a PNG path"]
 fn glass_transport_evidence() {
     let Some(executor) = executor() else { return };
-    let output = std::env::var("SOLIDCRAFT_GLASS_EVIDENCE").unwrap();
+    let output = std::env::var("CRYOLITE3D_GLASS_EVIDENCE").unwrap();
     let mut meshes = Vec::new();
     for (centre, radius, color) in
         [(Vec3::new(-1.3, 0.0, 1.5), 1.5, Vec3::new(0.75, 0.94, 1.0)), (Vec3::new(2.0, 1.0, 1.0), 1.0, Vec3::new(1.0, 0.7, 0.35))]
@@ -2281,7 +2281,7 @@ fn glass_transport_evidence() {
         transparent_background: false,
     };
     let lens =
-        std::env::var_os("SOLIDCRAFT_GLASS_DOF").map(|_| solidcraft_render::job::ThinLens { aperture_radius_mm: 0.5, focus_distance_mm: 12.0 });
+        std::env::var_os("CRYOLITE3D_GLASS_DOF").map(|_| solidcraft_render::job::ThinLens { aperture_radius_mm: 0.5, focus_distance_mm: 12.0 });
     let options = JobOptions { samples: 256, max_depth: 16, seed: 1948, lens, ..Default::default() };
     let mut task = Task::new(executor.context.clone(), ProductScene { meshes, bounds }, request, options, CancelToken::default()).unwrap();
     task.environment = 1.0;
@@ -2970,7 +2970,7 @@ fn native_host_cancel_never_publishes_a_frame() {
 #[ignore = "manual 1M-triangle 1920x1080 GPU performance measurement"]
 fn path_performance() {
     let executor = executor().expect("benchmark requires an adapter");
-    let samples = std::env::var("SOLIDCRAFT_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
+    let samples = std::env::var("CRYOLITE3D_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
     let options = JobOptions { samples, ..Default::default() };
     options.validate().unwrap();
     let surface = OpaqueSurface::new(Vec3::new(0.8, 0.4, 0.2), 0.25, 0.4, 1.5).unwrap();
@@ -6378,7 +6378,7 @@ fn gpu_raw_master_keeps_hdr_samples_before_denoise_gain_tone_and_camera_backdrop
     }
     assert!(maximum > 2.0, "raw highlight radiance must not be clipped or reconstructed from PNG: {maximum}");
     // Optional fresh external evidence folder for an independent OpenEXR reader.
-    if let Some(out) = std::env::var_os("SOLIDCRAFT_FINISHING_EVIDENCE_DIR") {
+    if let Some(out) = std::env::var_os("CRYOLITE3D_FINISHING_EVIDENCE_DIR") {
         let out = std::path::PathBuf::from(out);
         assert!(out.is_absolute() && !out.exists());
         std::fs::create_dir_all(&out).unwrap();
@@ -6569,7 +6569,7 @@ fn cancelled_environment_preparation_unwinds_gpu_error_scopes() {
     use solidcraft_render::lighting::environment::EnvironmentSource;
     let Ok((_, device, _queue)) = open_headless() else {
         let available = !solidcraft_viewport_gpu::select::path_backends().is_empty();
-        assert!(!available || std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "required Vulkan device unavailable");
+        assert!(!available || std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "required Vulkan device unavailable");
         return;
     };
     let mut image = request(1);
@@ -6595,7 +6595,7 @@ fn cancelled_environment_preparation_unwinds_gpu_error_scopes() {
 fn failed_resource_creation_unwinds_gpu_error_scopes() {
     let Ok((_, device, _queue)) = open_headless() else {
         let available = !solidcraft_viewport_gpu::select::path_backends().is_empty();
-        assert!(!available || std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none(), "required Vulkan device unavailable");
+        assert!(!available || std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none(), "required Vulkan device unavailable");
         return;
     };
     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -8593,7 +8593,7 @@ fn batched_samples_render_the_same_film_bit_for_bit_as_one_submission_per_sample
 #[ignore = "manual GPU measurement of multi-sample submissions"]
 fn sample_batching_benchmark() {
     let executor = executor().expect("benchmark requires an adapter");
-    let samples = std::env::var("SOLIDCRAFT_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(64);
+    let samples = std::env::var("CRYOLITE3D_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(64);
     let options = JobOptions { samples, max_depth: 3, seed: 3, ..Default::default() };
     for (width, height) in [(512, 512), (1440, 810)] {
         let mut image = request(width);

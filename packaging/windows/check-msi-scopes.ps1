@@ -3,7 +3,7 @@
   Build the MSI around stand-in binaries and install it both ways: for all users and just for me.
 
 .DESCRIPTION
-  A check of solidcraft.wxs on a Windows machine where the caller is an administrator (the
+  A check of cryolite3d.wxs on a Windows machine where the caller is an administrator (the
   packaging-lint workflow's Windows job). It needs no Rust build: the two executables are copies
   of a system program, which is enough for Windows Installer.
 
@@ -29,7 +29,7 @@ param(
   [string] $Out = 'target/msi-scopes',
   [switch] $FromRelease,
   [switch] $Ui,
-  # solidcraft.wxs as main has it: its ICE findings are the baseline.
+  # cryolite3d.wxs as main has it: its ICE findings are the baseline.
   [string] $BaselineWxs,
   [ValidateSet('x64', 'x86', 'arm64')] [string] $Arch = 'x64'
 )
@@ -47,25 +47,25 @@ function Check([bool] $Ok, [string] $What) {
 $Stage = Join-Path $Out 'stage'
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
 # Stand-ins: any PE file will do for the installer; the wizard's Launch box is left unticked.
-Copy-Item "$env:SystemRoot\System32\where.exe" (Join-Path $Stage 'solidcraft.exe')
-Copy-Item "$env:SystemRoot\System32\where.exe" (Join-Path $Stage 'solidcraft-cli.exe')
+Copy-Item "$env:SystemRoot\System32\where.exe" (Join-Path $Stage 'cryolite3d.exe')
+Copy-Item "$env:SystemRoot\System32\where.exe" (Join-Path $Stage 'cryolite3d-cli.exe')
 foreach ($f in 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE', 'THIRD-PARTY-LICENSES.txt') { Copy-Item (Join-Path $Root $f) $Stage }
 New-Item -ItemType Directory -Force -Path (Join-Path $Stage 'icons') | Out-Null
 foreach ($kind in 'part', 'assembly', 'drawing', 'drawing-template') {
   Copy-Item (Join-Path $Root "assets/icons/documents/windows/exports/$kind.ico") (Join-Path $Stage 'icons')
 }
-$Icon = Join-Path $Root 'assets/icons/app/windows/exports/solidcraft.ico'
+$Icon = Join-Path $Root 'assets/icons/app/windows/exports/cryolite3d.ico'
 
 function Build-Msi([string] $Version, [string] $Wxs, [string] $Name) {
   $msi = Join-Path $Out $Name
   $sortable = (($Version -split '\.') | ForEach-Object { $_.PadLeft(5, '0') }) -join '.'
   & wix build $Wxs -arch $Arch -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
-    -culture en-US -loc (Join-Path $Root 'assets/platforms/windows/solidcraft.en-us.wxl') `
+    -culture en-US -loc (Join-Path $Root 'assets/platforms/windows/cryolite3d.en-us.wxl') `
     -d "Version=$Version" -d "DisplayVersion=$Version" -d "SortableVersion=$sortable" -d "BinDir=$Stage" -d "IconPath=$Icon" -o $msi 2>&1 | Out-Host
   if ($LASTEXITCODE -ne 0) { throw "wix build $Name failed ($LASTEXITCODE)" }
   return $msi
 }
-$Wxs = Join-Path $Root 'assets/platforms/windows/solidcraft.wxs'
+$Wxs = Join-Path $Root 'assets/platforms/windows/cryolite3d.wxs'
 $V1 = Build-Msi '99.0.1' $Wxs 'v1.msi'
 $V2 = Build-Msi '99.0.2' $Wxs 'v2.msi'
 $V3 = Build-Msi '99.0.3' $Wxs 'v3.msi'
@@ -149,11 +149,11 @@ function Invoke-Msi([string[]] $Arguments, [string] $What) {
   Write-Host "==> msiexec $($Arguments -join ' ')  ->  $($p.ExitCode)  ($What)"
   return $p.ExitCode
 }
-$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\SolidCraft" } else { "$env:ProgramFiles\SolidCraft" }
-$UserDir = "$env:LOCALAPPDATA\Programs\SolidCraft"
-$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
-$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
-# The installed SolidCraft versions in one Windows Installer context: 4 all users, 2 this user
+$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\Cryolite3D" } else { "$env:ProgramFiles\Cryolite3D" }
+$UserDir = "$env:LOCALAPPDATA\Programs\Cryolite3D"
+$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Cryolite3D.lnk"
+$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Cryolite3D.lnk"
+# The installed Cryolite3D versions in one Windows Installer context: 4 all users, 2 this user
 # (unmanaged). Windows lists both in Programs and Features, and keeps a per-user product's
 # uninstall entry under HKLM too, so the context is what tells them apart.
 function Get-Installed([int] $Context) {
@@ -161,7 +161,7 @@ function Get-Installed([int] $Context) {
   $found = @()
   foreach ($product in @(Invoke-Com $Installer 'ProductsEx' 'GetProperty' @('', '', $Context))) {
     if ($null -eq $product) { continue }
-    if ((Invoke-Com $product 'InstallProperty' 'GetProperty' @('ProductName')) -eq 'SolidCraft') {
+    if ((Invoke-Com $product 'InstallProperty' 'GetProperty' @('ProductName')) -eq 'Cryolite3D') {
       $found += Invoke-Com $product 'InstallProperty' 'GetProperty' @('VersionString')
     }
   }
@@ -175,8 +175,8 @@ function Get-Command-Value([string] $Key) {
   return (Get-ItemProperty -LiteralPath $Key -ErrorAction SilentlyContinue).'(default)'
 }
 function Assert-Machine([string] $Version) {
-  Check (Test-Path "$MachineDir\solidcraft.exe") "all users: $MachineDir\solidcraft.exe"
-  Check (Test-Path "$MachineDir\solidcraft-cli.exe") 'all users: solidcraft-cli.exe'
+  Check (Test-Path "$MachineDir\cryolite3d.exe") "all users: $MachineDir\cryolite3d.exe"
+  Check (Test-Path "$MachineDir\cryolite3d-cli.exe") 'all users: cryolite3d-cli.exe'
   Check (Test-Path $MachineMenu) 'all users: Start menu shortcut in ProgramData'
   Check ((Get-Command-Value 'HKLM:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'all users: solidcraft:// under HKLM\Software\Classes'
   Check ((Get-Command-Value 'HKLM:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'all users: .sc under HKLM\Software\Classes'
@@ -184,21 +184,21 @@ function Assert-Machine([string] $Version) {
     Check ((Get-Command-Value "HKLM:\Software\Classes\$($type[0])") -eq $type[1]) "all users: $($type[0]) under HKLM\Software\Classes"
     Check ((Get-Command-Value "HKLM:\Software\Classes\$($type[1])\DefaultIcon") -like "*\icons\$($type[2]).ico*") "all users: $($type[1]) shows its own icon"
   }
-  Check ((Get-ItemProperty 'HKLM:\Software\SolidCraft' -ErrorAction SilentlyContinue).InstallDir.TrimEnd('\') -ieq $MachineDir) 'all users: HKLM\Software\SolidCraft InstallDir'
+  Check ((Get-ItemProperty 'HKLM:\Software\Cryolite3D' -ErrorAction SilentlyContinue).InstallDir.TrimEnd('\') -ieq $MachineDir) 'all users: HKLM\Software\Cryolite3D InstallDir'
   Check ((Get-PathEntries 'Machine' $MachineDir) -eq 1) 'all users: install folder once on the system PATH'
   $v = Get-Installed 4
   Check ($v.Count -eq 1 -and $v[0] -eq $Version) "all users: one installed product, version $Version (found $($v -join ', '))"
 }
 function Assert-NoMachine {
-  Check (-not (Test-Path "$MachineDir\solidcraft.exe")) 'no all-users files'
+  Check (-not (Test-Path "$MachineDir\cryolite3d.exe")) 'no all-users files'
   Check (-not (Test-Path 'HKLM:\Software\Classes\solidcraft')) 'no solidcraft:// under HKLM'
-  Check (-not (Test-Path 'HKLM:\Software\SolidCraft')) 'no HKLM\Software\SolidCraft'
+  Check (-not (Test-Path 'HKLM:\Software\Cryolite3D')) 'no HKLM\Software\Cryolite3D'
   Check ((Get-PathEntries 'Machine' $MachineDir) -eq 0) 'not on the system PATH'
   Check ((Get-Installed 4).Count -eq 0) 'no all-users product'
 }
 function Assert-User([string] $Version) {
-  Check (Test-Path "$UserDir\solidcraft.exe") "just for me: $UserDir\solidcraft.exe"
-  Check (Test-Path "$UserDir\solidcraft-cli.exe") 'just for me: solidcraft-cli.exe'
+  Check (Test-Path "$UserDir\cryolite3d.exe") "just for me: $UserDir\cryolite3d.exe"
+  Check (Test-Path "$UserDir\cryolite3d-cli.exe") 'just for me: cryolite3d-cli.exe'
   Check (Test-Path $UserMenu) "just for me: Start menu shortcut in the user's profile"
   Check ((Get-Command-Value 'HKCU:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'just for me: solidcraft:// under HKCU\Software\Classes'
   Check ((Get-Command-Value 'HKCU:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'just for me: .sc under HKCU\Software\Classes'
@@ -206,20 +206,20 @@ function Assert-User([string] $Version) {
     Check ((Get-Command-Value "HKCU:\Software\Classes\$($type[0])") -eq $type[1]) "just for me: $($type[0]) under HKCU\Software\Classes"
     Check ((Get-Command-Value "HKCU:\Software\Classes\$($type[1])\DefaultIcon") -like "*\icons\$($type[2]).ico*") "just for me: $($type[1]) shows its own icon"
   }
-  Check ((Get-ItemProperty 'HKCU:\Software\SolidCraft' -ErrorAction SilentlyContinue).InstallDir.TrimEnd('\') -ieq $UserDir) 'just for me: HKCU\Software\SolidCraft InstallDir'
-  Check ((Get-Command-Value 'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\solidcraft.exe') -like "$UserDir*") 'just for me: App Paths under HKCU'
+  Check ((Get-ItemProperty 'HKCU:\Software\Cryolite3D' -ErrorAction SilentlyContinue).InstallDir.TrimEnd('\') -ieq $UserDir) 'just for me: HKCU\Software\Cryolite3D InstallDir'
+  Check ((Get-Command-Value 'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\cryolite3d.exe') -like "$UserDir*") 'just for me: App Paths under HKCU'
   Check ((Get-PathEntries 'User' $UserDir) -eq 1) "just for me: install folder once on the user's PATH"
   $v = Get-Installed 2
   Check ($v.Count -eq 1 -and $v[0] -eq $Version) "just for me: one installed product, version $Version (found $($v -join ', '))"
 }
 function Assert-NoUser {
-  Check (-not (Test-Path "$UserDir\solidcraft.exe")) 'no per-user files'
+  Check (-not (Test-Path "$UserDir\cryolite3d.exe")) 'no per-user files'
   Check (-not (Test-Path 'HKCU:\Software\Classes\solidcraft')) 'no solidcraft:// under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\.sc')) 'no .sc under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\Solidcraft.Design')) 'no Solidcraft.Design under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\.scprt')) 'no .scprt under HKCU'
   Check (-not (Test-Path $UserMenu)) "no Start menu shortcut in the user's profile"
-  Check (-not (Test-Path 'HKCU:\Software\SolidCraft')) 'no HKCU\Software\SolidCraft'
+  Check (-not (Test-Path 'HKCU:\Software\Cryolite3D')) 'no HKCU\Software\Cryolite3D'
   Check ((Get-PathEntries 'User' $UserDir) -eq 0) "not on the user's PATH"
   Check ((Get-Installed 2).Count -eq 0) 'no per-user product'
 }
@@ -284,7 +284,7 @@ $r = [ordered]@{ user = [Security.Principal.WindowsIdentity]::GetCurrent().Name 
 $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 $p = Start-Process msiexec -ArgumentList '/i', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1', '/l*v', 'C:\sc-scope-test\user-install.log' -Wait -PassThru
 $r.perUserExit = $p.ExitCode
-$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\SolidCraft\solidcraft.exe"
+$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\Cryolite3D\cryolite3d.exe"
 $r.perUserHandler = Test-Path 'HKCU:\Software\Classes\solidcraft\shell\open\command'
 $r.machineHandler = Test-Path 'HKLM:\Software\Classes\solidcraft'
 $p = Start-Process msiexec -ArgumentList '/x', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1' -Wait -PassThru
@@ -327,7 +327,7 @@ foreach ($f in 'user-install.log', 'user-machine.log') { Copy-Item (Join-Path $S
 # ---- the latest release, then this MSI over it ------------------------------------------------
 if ($FromRelease) {
   $released = Join-Path $Out 'released.msi'
-  Invoke-WebRequest "https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-windows-$Arch.msi" -OutFile $released
+  Invoke-WebRequest "https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-windows-$Arch.msi" -OutFile $released
   Check ((Invoke-Msi @('/i', "`"$released`"", '/qn') 'released install') -eq 0) 'the latest release installs'
   Check ((Invoke-Msi @('/i', "`"$V1`"", '/qn') 'upgrade from release') -eq 0) 'this MSI upgrades it by default'
   Assert-Machine '99.0.1'
@@ -362,7 +362,7 @@ public static class Win {
   function Save-Window([string] $Name) {
     Start-Sleep -Milliseconds 1500
     $h = Wait-Window
-    if ($h -eq [IntPtr]::Zero) { throw 'no "SolidCraft Setup" window' }
+    if ($h -eq [IntPtr]::Zero) { throw 'no "Cryolite3D Setup" window' }
     [Win]::SetForegroundWindow($h) | Out-Null
     $r = New-Object Win+RECT
     [Win]::GetWindowRect($h, [ref] $r) | Out-Null
@@ -374,7 +374,7 @@ public static class Win {
     $g.Dispose(); $bmp.Dispose()
     Write-Output "  saved $Name.png ($w x $hgt)"
   }
-  function Send([string] $Keys) { $h = Wait-Window; if ($h -eq [IntPtr]::Zero) { throw 'no "SolidCraft Setup" window' }; [Win]::SetForegroundWindow($h) | Out-Null; $shell.SendKeys($Keys) }
+  function Send([string] $Keys) { $h = Wait-Window; if ($h -eq [IntPtr]::Zero) { throw 'no "Cryolite3D Setup" window' }; [Win]::SetForegroundWindow($h) | Out-Null; $shell.SendKeys($Keys) }
 
   # A first install through the wizard, choosing "just for me".
   $p = Start-Process msiexec -ArgumentList '/i', "`"$V1`"", 'WIXUI_EXITDIALOGOPTIONALCHECKBOX=0', '/l*v', "`"$(Join-Path $Out 'ui-install.log')`"" -PassThru
@@ -396,7 +396,7 @@ if ($Ui) {
   Send '{ENTER}'
   Save-Window 'wizard-5-ready'
   Send '{ENTER}'
-  for ($i = 0; $i -lt 120 -and -not ((Test-Path "$UserDir\solidcraft.exe") -and (Get-Installed 2).Count); $i++) { Start-Sleep -Milliseconds 500 }
+  for ($i = 0; $i -lt 120 -and -not ((Test-Path "$UserDir\cryolite3d.exe") -and (Get-Installed 2).Count); $i++) { Start-Sleep -Milliseconds 500 }
   Save-Window 'wizard-6-finish'
   Send '{ENTER}'
   $p.WaitForExit(60000) | Out-Null

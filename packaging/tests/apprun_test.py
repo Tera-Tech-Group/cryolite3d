@@ -18,13 +18,13 @@ class AppRunCli(unittest.TestCase):
         (self.appdir / "usr/bin").mkdir(parents=True)
         (self.appdir / "usr/share/applications").mkdir(parents=True)
         shutil.copy(ROOT / "packaging/linux/AppRun", self.appdir / "AppRun")
-        (self.appdir / "usr/share/applications/io.tangencylabs.solidcraft.desktop").write_text("[Desktop Entry]\nExec=solidcraft\n")
+        (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text("[Desktop Entry]\nExec=solidcraft\n")
         for name in ("solidcraft", "solidcraft-cli"):
             p = self.appdir / "usr/bin" / name
             p.write_text(f"#!/bin/sh\necho {name} \"$@\"\n")
             p.chmod(0o755)
         # The AppImage file: running it runs AppRun, as the runtime does.
-        self.image = self.tmp / "My App" / "SolidCraft.AppImage"
+        self.image = self.tmp / "My App" / "Cryolite3D.AppImage"
         self.image.parent.mkdir()
         self.image.write_text(f'#!/bin/sh\nexec "{self.appdir}/AppRun" "$@"\n')
         self.image.chmod(0o755)
@@ -62,7 +62,7 @@ class AppRunCli(unittest.TestCase):
         lines = r.stderr.strip().splitlines()
         self.assertEqual(len(lines), 1, r.stderr)
         self.assertIn(f"no longer at {self.image}", lines[0])
-        self.assertIn("open SolidCraft once from where it is now", lines[0])
+        self.assertIn("open Cryolite3D once from where it is now", lines[0])
 
     def test_a_file_that_is_not_ours_is_left_alone(self):
         self.wrapper.parent.mkdir(parents=True)
@@ -81,79 +81,79 @@ class AppRunCli(unittest.TestCase):
         icons = self.home / ".local/share/icons/hicolor/256x256/apps"
         icons.mkdir(parents=True)
         for old in ("ai.storyteller.solidcraft",):
-            (apps / f"{old}.desktop").write_text(f'[Desktop Entry]\nExec="/old/SolidCraft.AppImage" %F\nIcon={old}\n')
+            (apps / f"{old}.desktop").write_text(f'[Desktop Entry]\nExec="/old/Cryolite3D.AppImage" %F\nIcon={old}\n')
             (icons / f"{old}.png").write_text("png")
         # An entry this script did not write (a package's, Exec on PATH) is left alone.
         (apps / "ai.storyteller.other.desktop").write_text("[Desktop Entry]\nExec=other\nIcon=ai.storyteller.other\n")
         self.run_apprun()
-        self.assertTrue((apps / "io.tangencylabs.solidcraft.desktop").is_file())
+        self.assertTrue((apps / "studio.norite.cryolite3d.desktop").is_file())
         for old in ("ai.storyteller.solidcraft",):
             self.assertFalse((apps / f"{old}.desktop").exists())
             self.assertFalse((icons / f"{old}.png").exists())
         self.assertTrue((apps / "ai.storyteller.other.desktop").is_file())
 
     def test_opt_out_installs_nothing(self):
-        self.run_apprun(SOLIDCRAFT_NO_DESKTOP_INTEGRATION="1")
+        self.run_apprun(CRYOLITE3D_NO_DESKTOP_INTEGRATION="1")
         self.assertFalse(self.wrapper.exists())
 
     def test_desktop_entry_icon_is_an_absolute_png_path(self):
         # Ship a hicolor mark so AppRun can copy it and point Icon= at the install (#10673).
         src = self.appdir / "usr/share/icons/hicolor/256x256/apps"
         src.mkdir(parents=True)
-        (src / "io.tangencylabs.solidcraft.png").write_bytes(b"\x89PNG\r\n\x1a\n")
-        (self.appdir / "usr/share/applications/io.tangencylabs.solidcraft.desktop").write_text(
-            "[Desktop Entry]\nExec=solidcraft\nIcon=io.tangencylabs.solidcraft\n"
+        (src / "studio.norite.cryolite3d.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text(
+            "[Desktop Entry]\nExec=solidcraft\nIcon=studio.norite.cryolite3d\n"
         )
         self.run_apprun()
-        desk = (self.home / ".local/share/applications/io.tangencylabs.solidcraft.desktop").read_text()
-        installed = self.home / ".local/share/icons/hicolor/256x256/apps/io.tangencylabs.solidcraft.png"
+        desk = (self.home / ".local/share/applications/studio.norite.cryolite3d.desktop").read_text()
+        installed = self.home / ".local/share/icons/hicolor/256x256/apps/studio.norite.cryolite3d.png"
         self.assertTrue(installed.is_file())
         self.assertIn(f"Icon={installed}", desk)
-        self.assertNotIn("Icon=io.tangencylabs.solidcraft\n", desk)
+        self.assertNotIn("Icon=studio.norite.cryolite3d\n", desk)
 
     def test_generated_entry_carries_the_marker(self):
         self.run_apprun()
-        entry = (self.home / ".local/share/applications/io.tangencylabs.solidcraft.desktop").read_text()
-        self.assertIn("X-SolidCraft-Generated=true", entry)
+        entry = (self.home / ".local/share/applications/studio.norite.cryolite3d.desktop").read_text()
+        self.assertIn("X-Cryolite3D-Generated=true", entry)
         self.assertIn(f'Exec="{self.image}" %F', entry)
 
     def test_workshop_links_get_a_hidden_entry_of_their_own(self):
         # The shipped entries: the visible one opens files as it always has (%f, no scheme), and
         # solidcraft:// links have a hidden entry that passes the link after --open-url.
         linux = ROOT / "assets/platforms/linux"
-        shipped = (linux / "io.tangencylabs.solidcraft.desktop").read_text()
-        handler = (linux / "io.tangencylabs.solidcraft.workshop-links.desktop").read_text()
+        shipped = (linux / "studio.norite.cryolite3d.desktop").read_text()
+        handler = (linux / "studio.norite.cryolite3d.workshop-links.desktop").read_text()
         self.assertIn("Exec=solidcraft %f\n", shipped)
         self.assertNotIn("x-scheme-handler", shipped)
         self.assertIn("Exec=solidcraft --open-url %u\n", handler)
         self.assertIn("NoDisplay=true\n", handler)
-        self.assertIn("StartupWMClass=io.tangencylabs.solidcraft\n", shipped)
+        self.assertIn("StartupWMClass=studio.norite.cryolite3d\n", shipped)
         self.assertNotIn("StartupWMClass=", handler)
         self.assertIn("MimeType=x-scheme-handler/solidcraft;\n", handler)
         apps = self.appdir / "usr/share/applications"
-        (apps / "io.tangencylabs.solidcraft.desktop").write_text(shipped)
-        (apps / "io.tangencylabs.solidcraft.workshop-links.desktop").write_text(handler)
+        (apps / "studio.norite.cryolite3d.desktop").write_text(shipped)
+        (apps / "studio.norite.cryolite3d.workshop-links.desktop").write_text(handler)
         self.run_apprun()
         installed = self.home / ".local/share/applications"
-        entry = (installed / "io.tangencylabs.solidcraft.desktop").read_text()
+        entry = (installed / "studio.norite.cryolite3d.desktop").read_text()
         self.assertIn(f'Exec="{self.image}" %F\n', entry)
         self.assertNotIn("x-scheme-handler", entry)
-        links = (installed / "io.tangencylabs.solidcraft.workshop-links.desktop").read_text()
+        links = (installed / "studio.norite.cryolite3d.workshop-links.desktop").read_text()
         self.assertIn(f'Exec="{self.image}" --open-url %u\n', links)
         self.assertIn("x-scheme-handler/solidcraft;", links)
-        self.assertIn("X-SolidCraft-Generated=true", links)
+        self.assertIn("X-Cryolite3D-Generated=true", links)
         self.assertNotIn("TryExec", links)
-        self.assertIn("StartupWMClass=io.tangencylabs.solidcraft\n", entry)
+        self.assertIn("StartupWMClass=studio.norite.cryolite3d\n", entry)
         self.assertNotIn("StartupWMClass=", links)
         # A launcher that manages AppImages owns the integration: both entries this script wrote go.
         self.run_apprun(DESKTOPINTEGRATION="1")
-        self.assertFalse((installed / "io.tangencylabs.solidcraft.desktop").exists())
-        self.assertFalse((installed / "io.tangencylabs.solidcraft.workshop-links.desktop").exists())
+        self.assertFalse((installed / "studio.norite.cryolite3d.desktop").exists())
+        self.assertFalse((installed / "studio.norite.cryolite3d.workshop-links.desktop").exists())
 
     def test_unmarked_entry_is_never_rewritten(self):
         # A user-edited entry (no marker) survives untouched, even when the AppImage
         # moves: rewriting it mid-launch makes GNOME lose the window (#9679).
-        entry = self.home / ".local/share/applications/io.tangencylabs.solidcraft.desktop"
+        entry = self.home / ".local/share/applications/studio.norite.cryolite3d.desktop"
         entry.parent.mkdir(parents=True)
         edited = '[Desktop Entry]\nExec="/home/you/Applications/solidcraft.AppImage" %F\nStartupNotify=false\n'
         entry.write_text(edited)
@@ -166,7 +166,7 @@ class AppRunCli(unittest.TestCase):
         self.assertEqual(entry.read_text(), edited)
 
     def test_marked_entry_follows_a_moved_appimage(self):
-        entry = self.home / ".local/share/applications/io.tangencylabs.solidcraft.desktop"
+        entry = self.home / ".local/share/applications/studio.norite.cryolite3d.desktop"
         self.run_apprun()
         moved = self.tmp / "moved.AppImage"
         shutil.move(self.image, moved)
@@ -175,7 +175,7 @@ class AppRunCli(unittest.TestCase):
         after = entry.read_text()
         self.assertIn(str(moved), after)
         self.assertNotIn(str(self.image), after)
-        self.assertIn("X-SolidCraft-Generated=true", after)
+        self.assertIn("X-Cryolite3D-Generated=true", after)
 
 
 if __name__ == "__main__":

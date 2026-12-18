@@ -1,6 +1,6 @@
 //! Fonts for sketch text: the embedded default (Liberation Sans), a TrueType/OpenType file
 //! named by its path, or an installed font named by its family or full name, looked up in the
-//! system's and the user's font folders (plus `SOLIDCRAFT_FONT_DIRS`).
+//! system's and the user's font folders (plus `CRYOLITE3D_FONT_DIRS`).
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -744,10 +744,10 @@ fn home() -> Option<PathBuf> {
     std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(PathBuf::from)
 }
 
-/// The font folders named by `SOLIDCRAFT_FONT_DIRS` (a path list), or else by the single folder
+/// The font folders named by `CRYOLITE3D_FONT_DIRS` (a path list), or else by the single folder
 /// in `CRAFT_FONTS_DIR` (the craft-fonts pack).
 pub fn font_override_dirs() -> Vec<PathBuf> {
-    override_dirs(std::env::var_os("SOLIDCRAFT_FONT_DIRS"), std::env::var_os("CRAFT_FONTS_DIR"))
+    override_dirs(std::env::var_os("CRYOLITE3D_FONT_DIRS"), std::env::var_os("CRAFT_FONTS_DIR"))
 }
 
 fn override_dirs(dirs: Option<std::ffi::OsString>, pack: Option<std::ffi::OsString>) -> Vec<PathBuf> {
@@ -1132,7 +1132,7 @@ mod tests {
         }
     }
 
-    /// `SOLIDCRAFT_FONT_DIRS` wins and may list several folders; `CRAFT_FONTS_DIR` is the fallback.
+    /// `CRYOLITE3D_FONT_DIRS` wins and may list several folders; `CRAFT_FONTS_DIR` is the fallback.
     #[test]
     fn font_folders_from_the_environment() -> std::result::Result<(), std::env::JoinPathsError> {
         let list = std::env::join_paths(["/a", "/b"])?;

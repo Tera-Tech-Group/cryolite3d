@@ -339,7 +339,7 @@ pub fn morph_surface(target: &Body, base: &Body, base_face: usize, control: &Bod
     base.require_brep("Morph base surface")?;
     control.require_brep("Morph target surface")?;
     let record = crate::guard("Morph", || {
-        // Closed: the result becomes a record here and SolidCraft checks the feature's body itself
+        // Closed: the result becomes a record here and Cryolite3D checks the feature's body itself
         let closed = solidcore_ops::Contract::Closed;
         solidcore_ops::morph::morph_by_surface_with(
             target.record(),
@@ -4839,7 +4839,7 @@ mod tests {
     /// line at polar angle 0.25, in the seam's plane (two faces, across the seam) and turned 1
     /// rad about Z (one face, off it). The same case thickened out is a kernel case
     /// (`shell/23077-thicken-sphere-patch-across-its-seam*`); this one goes through
-    /// SolidCraft's export, where the refusal was met.
+    /// Cryolite3D's export, where the refusal was met.
     ///
     /// Thicken offsets the face along its normals, radially, and closes its sides along them:
     /// thickened from radius R0 to R1 the slab is the cone of half angle α (sin α = a/R, the

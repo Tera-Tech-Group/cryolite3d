@@ -233,7 +233,7 @@ fn seam_only_sphere_void_is_turned_inside_out() {
     assert!(rel(m.area, area) < 1e-3, "area {} vs {area}", m.area);
 }
 
-/// A block with a closed cavity, written as BREP_WITH_VOIDS. SolidCraft writes the void's
+/// A block with a closed cavity, written as BREP_WITH_VOIDS. Cryolite3D writes the void's
 /// shell facing into the cavity with ORIENTED_CLOSED_SHELL `.T.`; some exporters write the
 /// same faces with `.F.` (#3730), which turned the void inside out and added its volume. Either
 /// way the cavity is taken out.
@@ -379,7 +379,7 @@ fn a_torus_bounded_by_seam_edges_imports_as_a_whole_ring() {
     }
 }
 
-/// A torus (R 12, r 2) as SolidCraft 0.30.1 wrote it (#17930): two faces sharing one loop, a
+/// A torus (R 12, r 2) as Cryolite3D 0.30.1 wrote it (#17930): two faces sharing one loop, a
 /// patch a third of the way round and half way round the tube, and the rest of the torus round
 /// it, each on its own TOROIDAL_SURFACE, both as written. The rest runs clockwise round the
 /// patch: it is the outside of its loop, and was read as the patch turned over, both faces on
@@ -411,7 +411,7 @@ fn a_torus_written_as_a_patch_and_the_rest_round_it_imports_whole() {
 
 /// A 5 mm ball written as two faces on its sphere that share one loop off the sphere's axis
 /// (#15046): a cap beyond the circle x = 3 (radius 4 about +x) and the rest of the sphere round
-/// it, as some exporters write a ball (SolidCraft 0.30.1 re-exporting an inserted one among
+/// it, as some exporters write a ball (Cryolite3D 0.30.1 re-exporting an inserted one among
 /// them). The rest runs clockwise round the cap: it is the outside of its loop, and was read as
 /// the cap turned over, both faces on the cap, no mass, and the cap drawn twice. Also with the
 /// loop's senses the other way round (the face named Cap is then the outside), and with the rest
@@ -1301,7 +1301,7 @@ fn a_ball_with_holes_clear_of_its_seam_written_with_a_pole_vertex_loop_imports_w
     assert!(failed.is_empty(), "{failed:#?}");
 }
 
-/// A 30 × 30 × 10 block with a Ø14 hole through it, its top edge rounded at 1 mm, as SolidCraft
+/// A 30 × 30 × 10 block with a Ø14 hole through it, its top edge rounded at 1 mm, as Cryolite3D
 /// 0.30.1 wrote it after reading its own file (#17929): the round on a SURFACE_OF_REVOLUTION of
 /// a rational circle, which got no pcurves, so the block came in open. The round reads as a
 /// torus and the block is closed: the box less the hole, 9000 − 490π, less the round's corner,
@@ -1320,7 +1320,7 @@ fn a_round_on_a_revolved_rational_circle_imports_as_a_torus() {
     assert!(rel(m.volume, volume) < 1e-6, "volume {} vs {volume}", m.volume);
 }
 
-/// SolidCraft's export of a valid bent strip whose cuts leave edges 6.955e-5 mm long (#22579). The
+/// Cryolite3D's export of a valid bent strip whose cuts leave edges 6.955e-5 mm long (#22579). The
 /// file states the strip's largest tolerance, 9.17e-5 mm, so the part is read again at a quarter
 /// of its shortest edge, 1.739e-5 mm. One vertex lies 1.427e-5 mm off its line edge's end. The
 /// kernel keeps half of a record's tolerance as the vertex's zone, and SMLib's check passes a
@@ -6002,7 +6002,7 @@ fn a_tube_with_a_fitted_edge_across_its_closed_splines_start_reads_closed() {
     }
 }
 
-/// The last wall of a circle of radius 5 swept along a 3D spline, as SolidCraft exports it, with its
+/// The last wall of a circle of radius 5 swept along a 3D spline, as Cryolite3D exports it, with its
 /// two caps (#21379; `tests/step-regressions/swept_tube_last_wall.step`). The wall is a spline closed
 /// round u whose seam edge is its first control column, on the knots' start. The seam, a nearly
 /// straight rational cubic, was read as a circle 8.6 km in radius lying about 4 µm off the wall, so
@@ -6468,7 +6468,7 @@ fn a_file_whose_only_face_cannot_be_made_names_it_and_how_far_off() {
 }
 
 /// solidcore's step-brep read this Discord fillet operand (a reported part, its fillet the
-/// subject of #2595) as one closed solid; SolidCraft's reader does too, its spline faces trimmed
+/// subject of #2595) as one closed solid; Cryolite3D's reader does too, its spline faces trimmed
 /// by SMLib. Ported from step-brep's `tests/discord_fillet.rs`, with its fixture, now
 /// solidcore-step's.
 #[test]
@@ -7797,7 +7797,7 @@ fn an_unknown_ap242_edition_is_read_with_a_warning() {
     let body = box_solid(Vec3::ZERO, Vec3::new(10.0, 20.0, 30.0)).unwrap();
     let ours = step_export(&[&body], "edition").unwrap();
     let edition_1 = "{ 1 0 10303 442 1 1 4 }";
-    assert!(ours.contains(edition_1), "SolidCraft writes an AP242 identifier");
+    assert!(ours.contains(edition_1), "Cryolite3D writes an AP242 identifier");
     for (id, warned) in [(edition_1, false), ("{ 1 0 10303 442 7 1 4 }", false), ("{ 1 0 10303 442 9 1 4 }", true)] {
         let imp = step_import(&ours.replace(edition_1, id)).unwrap();
         assert_eq!(imp.bodies.len(), 1, "{id}: {:?}", imp.warnings);
@@ -8278,7 +8278,7 @@ fn hair_step_with_a_lifted_corner() -> Body {
 #[test]
 fn the_heal_of_an_imported_part_reuses_the_imports_check_of_it() {
     const TEST: &str = "step_in::tests::the_heal_of_an_imported_part_reuses_the_imports_check_of_it";
-    const CHILD: &str = "SOLIDCRAFT_KERNEL_HEAL_REUSE_CHILD";
+    const CHILD: &str = "CRYOLITE3D_KERNEL_HEAL_REUSE_CHILD";
     if std::env::var_os("NEXTEST_EXECUTION_MODE").is_none() && std::env::var_os(CHILD).is_none() {
         let output = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", TEST, "--nocapture", "--test-threads=1"])
@@ -10733,7 +10733,7 @@ fn rational_bspline_revolution_halves_merge_as_one_surface() {
 /// A whole torus of major radius 30 and minor radius 8 stretched twice along its axis, as one
 /// closed rational B-spline face (9 × 9 net, u round the axis and v round the tube, both
 /// starting on the outer equator at angle 0) with its two seam edges, every point turned by
-/// `turn` (rows), as SolidCraft writes it.
+/// `turn` (rows), as Cryolite3D writes it.
 fn stretched_torus_file(turn: [[f64; 3]; 3]) -> String {
     let s2 = std::f64::consts::FRAC_1_SQRT_2;
     let square = [
@@ -10867,7 +10867,7 @@ fn a_stretched_torus_turned_off_its_seam_keeps_its_volume_and_area() {
 }
 
 /// A ball of radius `r` stretched 1.25 times along z, turned by `turn` (rows) and moved by
-/// `shift`, as SolidCraft writes it: one closed rational B-spline face (9 × 5 net, u round
+/// `shift`, as Cryolite3D writes it: one closed rational B-spline face (9 × 5 net, u round
 /// the axis from the meridian through +x, v from the south pole to the north), one vertex at
 /// each pole and one seam edge between them along the u = 0 meridian.
 fn moved_ball_file(r: f64, turn: [[f64; 3]; 3], shift: [f64; 3]) -> String {
@@ -12091,17 +12091,17 @@ fn step_import_header_metadata() {
     let text = product_with_metadata()
         .replace(
             "FILE_NAME('t','',(''),(''),'','hand','')",
-            "FILE_NAME('bracket.step','2026-12-03T10:00:00',('Jane Doe','Jan Kowalski'),('ACME','SolidCraft'),'2;1','hand','ACME-1')",
+            "FILE_NAME('bracket.step','2026-12-03T10:00:00',('Jane Doe','Jan Kowalski'),('ACME','Cryolite3D'),'2;1','hand','ACME-1')",
         )
         .replace("FILE_DESCRIPTION((''),'2;1')", "FILE_DESCRIPTION(('A bracket','for a rig'),'2;1')");
     let imp = step_import(&text).unwrap();
     assert_eq!(imp.file_name, "bracket.step");
     assert_eq!(imp.time_stamp, "2026-12-03T10:00:00");
     assert_eq!(imp.authors, ["Jane Doe", "Jan Kowalski"]);
-    assert_eq!(imp.organizations, ["ACME", "SolidCraft"]);
+    assert_eq!(imp.organizations, ["ACME", "Cryolite3D"]);
     assert_eq!(imp.authorization, "ACME-1");
     assert_eq!(imp.author, "Jane Doe; Jan Kowalski");
-    assert_eq!(imp.organization, "ACME; SolidCraft");
+    assert_eq!(imp.organization, "ACME; Cryolite3D");
     assert_eq!(imp.description, "A bracket for a rig");
 }
 

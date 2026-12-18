@@ -1,6 +1,6 @@
-//! solidcore's adapter to SolidCraft's kernel interface ([`solidcraft_kernel_api::Backend`]).
+//! solidcore's adapter to Cryolite3D's kernel interface ([`solidcraft_kernel_api::Backend`]).
 //!
-//! The one adapter SolidCraft maintains, and the default. Each operation is the call this crate
+//! The one adapter Cryolite3D maintains, and the default. Each operation is the call this crate
 //! made before the interface existed, unchanged: the router (`crates/kernel`) sends every
 //! operation here, so results are the same bytes as calling those functions directly.
 //!

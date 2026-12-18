@@ -1,4 +1,4 @@
-//! SolidCraft's window title bar: the shared window chrome ([`crate::window_chrome`]) with the
+//! Cryolite3D's window title bar: the shared window chrome ([`crate::window_chrome`]) with the
 //! app's own answers. Closing asks about unsaved designs first ([`window_action`]); on Windows and
 //! Linux without OS decorations ([`SolveApp::custom_titlebar`]) the application bar is the title
 //! bar, and on macOS it runs under the traffic lights ([`SolveApp::integrated_titlebar`]).
@@ -15,7 +15,7 @@ pub fn window_action(app: &mut SolveApp, ctx: &egui::Context, action: &str) -> R
     Ok(())
 }
 
-/// Runs a title-bar action as SolidCraft does.
+/// Runs a title-bar action as Cryolite3D does.
 pub(crate) fn run(app: &mut SolveApp, ctx: &egui::Context, action: WindowAction) {
     if action == WindowAction::Close {
         // Unsaved designs are asked about first; the window closes once they are answered.
@@ -160,7 +160,7 @@ mod tests {
         w.app.home.open = false;
         w.frame(vec![]);
         let out = w.frame(vec![]);
-        let name = texts(&out).into_iter().find(|(text, _)| text == "SolidCraft").map(|(_, rect)| rect).expect("the name is drawn");
+        let name = texts(&out).into_iter().find(|(text, _)| text == "Cryolite3D").map(|(_, rect)| rect).expect("the name is drawn");
         let home = crate::scenario::rect_of("titlebar:home").expect("Home is drawn");
         let previous = crate::scenario::rect_of("library:toggle").unwrap_or(name);
         assert!((home.left() - previous.right() - solidcraft_ui_kit::app_bar_layout::application::GAP).abs() <= 0.5);

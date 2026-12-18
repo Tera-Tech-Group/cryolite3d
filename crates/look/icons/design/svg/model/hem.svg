@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Hem</title>
-  <path d="M9.25 40.5L46.25 40.5A8.5 8.5 0 0 0 46.25 23.5L29.25 23.5" fill="none" stroke="#34465b" stroke-width="11.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M9.25 40.5L46.25 40.5" fill="none" stroke="#b8c3cf" stroke-width="6.3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M46.25 40.5A8.5 8.5 0 0 0 46.25 23.5L29.25 23.5" fill="none" stroke="#328bd3" stroke-width="6.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="23" cy="39" r="15" fill="#826700"/>
+  <path d="M21 34L52 34L52 58L21 58Z" fill="none" stroke="#236ead" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="41" cy="25" r="7" fill="none" stroke="#236ead" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

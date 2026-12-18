@@ -39,7 +39,7 @@ fn walk(dir: &Path, root: &Path, out: &mut Vec<String>) -> Result<(), String> {
         let e = e.map_err(|e| e.to_string())?;
         let name = e.file_name().to_string_lossy().into_owned();
         // vendored code keeps its own licences: the patched crates (vendor/README.md) and the
-        // kernel (solidcore/); their images, STEP files and fonts are not SolidCraft's assets.
+        // kernel (solidcore/); their images, STEP files and fonts are not Cryolite3D's assets.
         if name.starts_with('.')
             || name.starts_with("target")
             || matches!(name.as_str(), "plan" | "dist" | "node_modules" | "corpus" | "solidcore" | "vendor")
@@ -62,7 +62,7 @@ fn walk(dir: &Path, root: &Path, out: &mut Vec<String>) -> Result<(), String> {
 }
 
 /// Collected files kept beside the code that ships them, held to the same rows as `assets/`:
-/// SolidCraft's look (its icon masters and tools, fonts, theme files and glyph drawing code) and
+/// Cryolite3D's look (its icon masters and tools, fonts, theme files and glyph drawing code) and
 /// the app's own marker and navigator drawing code.
 const COLLECTED_OUTSIDE_ASSETS: &[&str] = &[
     "crates/color/inputs/palette.toml",

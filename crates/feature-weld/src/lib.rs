@@ -1,4 +1,4 @@
-//! SolidCraft welds: the saved weld settings and their record-to-bodies entry point
+//! Cryolite3D welds: the saved weld settings and their record-to-bodies entry point
 //! ([`weld_build::build_weld`]), the bead builders of every weld type, weld joints and tolerances,
 //! and weld symbol marks and their drawing.
 

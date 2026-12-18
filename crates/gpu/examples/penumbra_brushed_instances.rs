@@ -1,4 +1,4 @@
-//! Native material qualification from a portable SolidCraft saved surface frame.
+//! Native material qualification from a portable Cryolite3D saved surface frame.
 use serde_json::{Value, json};
 use solidcraft_engine::{Session, product_scene};
 use solidcraft_gpu::wavefront;

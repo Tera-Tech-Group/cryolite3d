@@ -14,7 +14,7 @@ use serde_json::{Map, Value, json};
 /// The command-line flag that names the step log file.
 pub const STEP_LOG_FLAG: &str = "--step-log";
 /// The environment variable that does what [`STEP_LOG_FLAG`] does.
-pub const STEP_LOG_ENV: &str = "SOLIDCRAFT_MCP_STEP_LOG";
+pub const STEP_LOG_ENV: &str = "CRYOLITE3D_MCP_STEP_LOG";
 
 /// An open step log. Clones write to the same file, one whole line at a time.
 #[derive(Clone)]

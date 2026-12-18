@@ -246,7 +246,7 @@ pub(crate) fn search_in_header(app: &SolveApp) -> bool {
     app.header.search == SearchPlace::Header && !app.embedded && !app.embed_editor
 }
 
-/// Where SolidCraft's application bar publishes its parts (scripts and scenarios use these names;
+/// Where Cryolite3D's application bar publishes its parts (scripts and scenarios use these names;
 /// `appbar:folder` and `tab:home` are kept for scripts written against the former folder button
 /// and Home tab).
 const APP_BAR_HANDLES: app_bar::Handles<'static> = app_bar::Handles {
@@ -313,7 +313,7 @@ pub fn app_bar(app: &mut SolveApp, ui: &mut egui::Ui) {
                 items: Some(&preview_layout),
                 quick_ids: &quick_ids,
                 mark: &|painter, at| solidcraft_look::glyphs::brand_mark(painter, at),
-                name: "SolidCraft",
+                name: "Cryolite3D",
                 leading: crate::parts_library::available(app).then_some(vec2(app_bar::ITEM_HEIGHT, app_bar::ITEM_HEIGHT)),
                 home: app_bar::BarButton { id: "home", icon: "home", tip: tr!(app, "ui.start_page"), enabled: idle, narrow: false, wide_only: false },
                 file: tr!(app, "ui.file"),
@@ -1273,7 +1273,7 @@ pub(crate) fn start_export(app: &mut SolveApp, id: &str) -> bool {
 
 /// `file.export`'s `writer` for a file `name` (a path or a format): cadmpeg's for a STEP or IGES
 /// file while Preferences › General › Export STEP and IGES with cadmpeg is on; else left out, so
-/// SolidCraft's own writer writes it. The command never reads the preference itself.
+/// Cryolite3D's own writer writes it. The command never reads the preference itself.
 pub(crate) fn with_export_writer(app: &SolveApp, name: &str, params: &mut Value) {
     let step_or_iges =
         matches!(solidcraft_engine::io::Format::from_name(name), Ok(solidcraft_engine::io::Format::Step | solidcraft_engine::io::Format::Iges));
@@ -1462,7 +1462,7 @@ fn tab_aliases(tab: &str) -> &'static [&'static str] {
     }
 }
 
-/// Where SolidCraft's tab row publishes its parts (scripts and scenarios use these names).
+/// Where Cryolite3D's tab row publishes its parts (scripts and scenarios use these names).
 const TAB_HANDLES: ribbon::TabHandles<'static> =
     ribbon::TabHandles { tab: "tab:", tab_rect: "toolbar_tab:", add: "ribbon:add_tab", action: "ribbon:" };
 
@@ -1745,7 +1745,7 @@ fn open_ribbon(app: &mut SolveApp, ui: &mut egui::Ui, available: Rect, folded: R
     }
 }
 
-/// One ribbon button as SolidCraft sees it: the command pinned there, the one a click runs (a
+/// One ribbon button as Cryolite3D sees it: the command pinned there, the one a click runs (a
 /// family's chosen variant), and the component's data for it.
 struct PanelButton<'a> {
     node: &'a Node,
@@ -2124,7 +2124,7 @@ impl<'n> RibbonPanels<'n> {
     }
 }
 
-/// Where SolidCraft's ribbon publishes its parts (scripts and scenarios use these names).
+/// Where Cryolite3D's ribbon publishes its parts (scripts and scenarios use these names).
 pub(crate) const RIBBON_HANDLES: ribbon::Handles<'static> = ribbon::Handles {
     button: &["toolbar:", "button:"],
     button_rect: "button:",
@@ -5415,7 +5415,7 @@ mod header_report_tests {
         h.step(&json!({"click":{"handle":"appbar:help"}})).unwrap();
         assert!(h.app.help.menu);
         let version = tr!("help.version", version = crate::update::current_version());
-        assert!(h.widget("About SolidCraft").is_some());
+        assert!(h.widget("About Cryolite3D").is_some());
         assert!(h.widget(&version).is_none(), "the Help menu has no version row");
     }
 
@@ -5458,7 +5458,7 @@ mod header_report_tests {
         h.step(&json!({"click":{"handle":"appbar:help"}})).unwrap();
         assert!(h.app.help.menu);
         let version = tr!("help.version", version = crate::update::current_version());
-        let [_, about] = h.widget("About SolidCraft").unwrap();
+        let [_, about] = h.widget("About Cryolite3D").unwrap();
         let [_, row] = h.widget(&version).expect("the Help menu lists the version");
         let [_, shortcuts] = h.widget("Keyboard Shortcuts").unwrap();
         assert!(about < row && row < shortcuts, "between About and Keyboard Shortcuts");
@@ -5745,7 +5745,7 @@ mod header_report_tests {
     /// the perf-big robot holds the window, main's path (`file.export` run on the window: the whole
     /// export) against this one (the longest frame from the menu's pick until the file is said),
     /// alternated, with the time until the file is said. Both files are compared byte for byte.
-    /// `SOLIDCRAFT_EXPORT_BENCH_SCALE` (1.0: about 2,160 bodies) and `SOLIDCRAFT_EXPORT_BENCH_ROUNDS` (3).
+    /// `CRYOLITE3D_EXPORT_BENCH_SCALE` (1.0: about 2,160 bodies) and `CRYOLITE3D_EXPORT_BENCH_ROUNDS` (3).
     #[test]
     #[ignore = "a benchmark: the window held by File › Export STEP, main against head"]
     fn bench_file_menu_export_holds_the_window() {
@@ -6356,7 +6356,7 @@ mod dropdown_tests {
                 output = Some(drawn);
             }
             let output = output.unwrap();
-            if let Ok(dir) = std::env::var("SOLIDCRAFT_CONSTRUCT_EVIDENCE") {
+            if let Ok(dir) = std::env::var("CRYOLITE3D_CONSTRUCT_EVIDENCE") {
                 let bounds = crate::scenario::rect_of("toolbar_dropdown").unwrap().expand(8.);
                 let image = crate::ui_kit::test_raster(&h.ctx, output.shapes.clone(), output.pixels_per_point, bounds, &textures);
                 std::fs::create_dir_all(&dir).unwrap();
@@ -7326,15 +7326,15 @@ mod app_bar_tests {
             h.call("ui.prefs", json!({"theme": theme}));
             h.frames(3);
             let t = Tokens::get();
-            if let Some(dir) = std::env::var_os("SOLIDCRAFT_UPDATE_CHIP_EVIDENCE") {
+            if let Some(dir) = std::env::var_os("CRYOLITE3D_UPDATE_CHIP_EVIDENCE") {
                 h.app.home.open = false;
                 h.app.custom_titlebar = true;
                 h.app.updater.kind = Some(crate::update::InstallKind::WindowsExe);
                 h.app.updater.release = Some(
                     crate::update::Release::parse(
                         &serde_json::to_vec(&json!({
-                            "tag_name": "v99.0.0", "name": "SolidCraft 99.0.0", "body": "", "assets": [],
-                            "html_url": "https://github.com/tangency-labs/solidcraft/releases/tag/v99.0.0"
+                            "tag_name": "v99.0.0", "name": "Cryolite3D 99.0.0", "body": "", "assets": [],
+                            "html_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/tag/v99.0.0"
                         }))
                         .unwrap(),
                     )
@@ -7389,7 +7389,7 @@ mod app_bar_tests {
                             let glyph_x = if labeled { chip.left() + CONTENT_PADDING + app_bar::PILL_ICON_SIZE / 2.0 } else { chip.center().x };
                             let glyph =
                                 Rect::from_center_size(pos2(glyph_x, chip.center().y), vec2(app_bar::PILL_ICON_SIZE, app_bar::PILL_ICON_SIZE));
-                            if let Some(dir) = std::env::var_os("SOLIDCRAFT_UPDATE_CHIP_EVIDENCE") {
+                            if let Some(dir) = std::env::var_os("CRYOLITE3D_UPDATE_CHIP_EVIDENCE") {
                                 std::fs::create_dir_all(&dir).unwrap();
                                 image.save(std::path::Path::new(&dir).join(format!("{theme}-{state}-{labeled}.png"))).unwrap();
                             }
@@ -8301,7 +8301,7 @@ mod app_bar_tests {
         h.frames(2);
         assert!(h.app.plugin_menu.dialogs.is_empty() && h.app.home.open);
         h.app.home.open = false;
-        if let Ok(dir) = std::env::var("SOLIDCRAFT_PLUGINS_EVIDENCE") {
+        if let Ok(dir) = std::env::var("CRYOLITE3D_PLUGINS_EVIDENCE") {
             let dir = std::path::PathBuf::from(dir);
             let dir = if dir.is_absolute() { dir } else { std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(dir) };
             h.ctx = egui::Context::default();

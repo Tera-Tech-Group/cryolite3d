@@ -83,7 +83,7 @@ class IconGuard(unittest.TestCase):
 class InstallerShortcutIcons(unittest.TestCase):
     def check_shortcuts(self, change=None):
         root = pathlib.Path(__file__).resolve().parents[2]
-        document = ET.parse(root / "assets/platforms/windows/solidcraft.wxs")
+        document = ET.parse(root / "assets/platforms/windows/cryolite3d.wxs")
         if change:
             shortcut = document.find(".//{http://wixtoolset.org/schemas/v4/wxs}Shortcut")
             change(shortcut)

@@ -1,6 +1,6 @@
 {
   "label": "Onshape",
-  "provenance": "Written for SolidCraft. The keys are the defaults in the keyboard shortcuts list of Onshape's public help.",
+  "provenance": "Written for Cryolite3D. The keys are the defaults in the keyboard shortcuts list of Onshape's public help.",
   "keys": {
     "browser.isolate": "Shift+I",
     "browser.toggle_planes": "P",

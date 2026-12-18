@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export chosen reference materials through a trusted card-capable SolidCraft CLI.
+"""Export chosen reference materials through a trusted card-capable Cryolite3D CLI.
 
 A fresh command-line session creates no geometry or body assignments. The native
 application owns library-v2 serialization and content revisions. All output stays

@@ -2,7 +2,7 @@
 //!
 //! The crate-level seam list (xtask/solidcore-seam.txt) lets a crate use the `solidcore` crate
 //! at all; it says nothing about how much of the kernel's inside that crate names. This check
-//! counts, per SolidCraft crate, every path into a solidcore crate that is not public
+//! counts, per Cryolite3D crate, every path into a solidcore crate that is not public
 //! (xtask/solidcore-public.txt, or solidcore/public-crates.txt once solidcore owns it): each
 //! `solidcore::a::b` in code, each leaf of a `use solidcore::a::{b, c::d}` tree, inside macro
 //! calls too. Comments and strings are not code and do not count. solidcore's own tree
@@ -22,7 +22,7 @@ use proc_macro2::{Delimiter, TokenStream, TokenTree};
 /// The committed per-crate counts.
 pub const BASELINE: &str = "xtask/solidcore-paths.txt";
 
-/// Top-level directories that are not SolidCraft's code: solidcore's own tree and third-party code.
+/// Top-level directories that are not Cryolite3D's code: solidcore's own tree and third-party code.
 const SKIPPED_TOP: &[&str] = &["solidcore", "vendor"];
 
 /// One counted path: where it is and what it names.
@@ -221,7 +221,7 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<std::path::PathBuf>) -> Result<()
     Ok(())
 }
 
-/// Every non-public solidcore path SolidCraft's code names, by crate path.
+/// Every non-public solidcore path Cryolite3D's code names, by crate path.
 pub fn scan(root: &Path, idents: &[String], public: &[String]) -> Result<BTreeMap<String, Vec<Site>>, String> {
     let mut files = Vec::new();
     walk(root, root, &mut files)?;

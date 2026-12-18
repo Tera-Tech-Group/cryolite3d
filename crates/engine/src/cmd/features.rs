@@ -10403,7 +10403,7 @@ mod corner_tests {
         assert_eq!(mitres(&mut s, "T", 100.0, 60.0, 30.0), 4);
     }
 
-    /// T-4834's design, saved by SolidCraft 0.56.0: a 100 x 100 x 50 square tube (walls 10), its
+    /// T-4834's design, saved by Cryolite3D 0.56.0: a 100 x 100 x 50 square tube (walls 10), its
     /// top face's edges rounded r 5 with that release's `turn: auto` and its bottom face's with
     /// the mitre. It opens with the top fillet's turn as `swept`, the turn `auto` was, and so
     /// rebuilds as it did: 4 tori at the top's inside corners, its outside corners and the bottom

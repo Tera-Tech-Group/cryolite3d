@@ -1,7 +1,7 @@
 //! "Let AI agents connect" turned on and off while the app runs: the app's control channel (MCP)
 //! opens on the port in Preferences > AI > Agents through MCP, moves when the port changes, and
 //! closes when the setting is turned off. A port named at launch (`--control PORT`,
-//! `SOLIDCRAFT_CONTROL_PORT`) wins for that run; the settings then wait for the next launch.
+//! `CRYOLITE3D_CONTROL_PORT`) wins for that run; the settings then wait for the next launch.
 //!
 //! The app (`apps/solidcraft`) owns the listener and its token file; this module only decides
 //! when to start or stop it, through the [`Starter`] the app installs.
@@ -30,7 +30,7 @@ pub struct Started {
 /// Why the channel did not start.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum StartError {
-    /// Another program (or another SolidCraft) listens on the port.
+    /// Another program (or another Cryolite3D) listens on the port.
     PortTaken(u16),
     /// Anything else, as the system said it.
     Failed(String),
@@ -97,7 +97,7 @@ fn listen_on(port: u16) -> Listen {
 }
 
 /// At launch: install `starter` and open the channel the launch or the settings ask for.
-/// `launch_port`: the port `--control`/`SOLIDCRAFT_CONTROL_PORT` named, which wins.
+/// `launch_port`: the port `--control`/`CRYOLITE3D_CONTROL_PORT` named, which wins.
 pub fn launch(app: &mut SolveApp, starter: Starter, launch_port: Option<u16>) {
     // An organization that turned agent connections off (policy `AgentControl` = 0) leaves no
     // port open, not even one the launch names.

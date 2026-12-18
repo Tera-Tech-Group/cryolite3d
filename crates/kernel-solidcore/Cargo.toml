@@ -1,7 +1,7 @@
 [package]
 include = ["**"]
 name = "solidcraft-kernel-solidcore"
-description = "solidcore's adapter to the SolidCraft kernel interface: solids, extrude/revolve/booleans/fillets, meshes, measures and STEP on solidcore (docs/design/kernel-layer.md, §12 step 10)"
+description = "solidcore's adapter to the Cryolite3D kernel interface: solids, extrude/revolve/booleans/fillets, meshes, measures and STEP on solidcore (docs/design/kernel-layer.md, §12 step 10)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -65,7 +65,7 @@ solidcore-attempts = ["solidcraft-smlib/solidcore-attempts"]
 # Off by default; no build we ship, no release and no CI job turns it on.
 backend-occt = ["dep:occt-capi"]
 # solidcore held as if it were another kernel, for measurement only (docs/design/kernel-layer.md
-# §12): with SOLIDCRAFT_KERNEL=loopback every solid body solidcore makes is held behind the
+# §12): with CRYOLITE3D_KERNEL=loopback every solid body solidcore makes is held behind the
 # held-body handle, its record made only when read, and every read counted. Without the
 # variable it changes nothing. Off by default; no build we ship turns it on.
 backend-loopback = []

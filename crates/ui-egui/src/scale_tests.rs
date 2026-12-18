@@ -452,12 +452,12 @@ fn assembly_tree_hover_frame_cost() {
     }
 }
 
-/// A design from a file (`SOLIDCRAFT_SCALE_DESIGN`), every browser folder open: the time of an
+/// A design from a file (`CRYOLITE3D_SCALE_DESIGN`), every browser folder open: the time of an
 /// idle frame and of the cheap commands, as [`frame_and_cheap_command_cost_by_body_count`].
 #[test]
 #[ignore = "manual measurement on a design file"]
 fn frame_cost_of_a_design_file() {
-    let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_DESIGN") else { return };
+    let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_DESIGN") else { return };
     let bytes = std::fs::read(&path).unwrap();
     let doc = solidcraft_engine::io::read_design(&bytes).unwrap();
     let mut h = Harness::new();
@@ -482,19 +482,19 @@ fn frame_cost_of_a_design_file() {
         "DESIGN bodies={bodies} idle_frame_ms={idle:.2} expanded_frame_ms={expanded:.2} scene_ms={scene:.2} scene_again_ms={scene_again:.2} rename_ms={rename:.2} scene_renamed_ms={scene_renamed:.2}"
     );
     let t = std::time::Instant::now();
-    while t.elapsed().as_secs() < std::env::var("SOLIDCRAFT_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(0) {
+    while t.elapsed().as_secs() < std::env::var("CRYOLITE3D_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(0) {
         h.frame();
     }
 }
 
-/// A design from a file (`SOLIDCRAFT_SCALE_DESIGN`) open in two tabs, both with an unsaved change
+/// A design from a file (`CRYOLITE3D_SCALE_DESIGN`) open in two tabs, both with an unsaved change
 /// the comparison with the saved design finds only at its end (a favourite, as a changed
 /// appearance is): the time of an idle frame, and of one unsaved-changes check
 /// (`Session::is_dirty`, which the tab strip and the autosave ask every frame).
 #[test]
 #[ignore = "manual measurement on a design file"]
 fn idle_frame_cost_of_two_unsaved_tabs() {
-    let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_DESIGN") else { return };
+    let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_DESIGN") else { return };
     let path = path.to_string_lossy().to_string();
     let open = || {
         let (doc, saved) = solidcraft_engine::io::read_design_file(&path, None::<fn(solidcraft_engine::io::DesignPreview)>).unwrap();
@@ -554,7 +554,7 @@ fn whole_body_highlight_cost_from_the_models_own_triangles() {
     println!("HIGHLIGHT bodies={bodies} triangles={triangles} cpu_copy_ms={copied:.2} model_triangles_ms={planned:.2}");
 }
 
-/// A STEP file (`SOLIDCRAFT_SCALE_STEP`), opened as the app opens one (a new design and
+/// A STEP file (`CRYOLITE3D_SCALE_STEP`), opened as the app opens one (a new design and
 /// `file.insert_step`): the time of each phase of opening it, of an idle frame with its tree, of
 /// the model scene and of appearance edits on it, and of hovering its bodies on an offscreen GPU
 /// (skipped without an adapter). Run with `--ignored --nocapture`.
@@ -562,7 +562,7 @@ fn whole_body_highlight_cost_from_the_models_own_triangles() {
 #[test]
 #[ignore = "manual measurement on a STEP file"]
 fn step_file_cost() {
-    let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_STEP") else { return };
+    let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_STEP") else { return };
     let mut h = Harness::new();
     let mut line = String::from("STEP");
     let phase = |line: &mut String, name: &str, ms: f64| {
@@ -695,7 +695,7 @@ fn zoomed_view_frame_cost() {
     );
 }
 
-/// Every body of a design selected (`SOLIDCRAFT_SCALE_DESIGN`, or a generated grid of 1,440
+/// Every body of a design selected (`CRYOLITE3D_SCALE_DESIGN`, or a generated grid of 1,440
 /// boxes), the pointer moving from face to face: the time of each hover
 /// change's highlight build, headless and as the app builds it on a GPU (bodies drawn from their
 /// plans, and from the model's own blocks). Run with `--ignored --nocapture`.
@@ -703,7 +703,7 @@ fn zoomed_view_frame_cost() {
 #[ignore = "manual highlight measurement"]
 fn many_selected_bodies_hover_cost() {
     use cad_values::Vec3;
-    let mut h = match std::env::var_os("SOLIDCRAFT_SCALE_DESIGN") {
+    let mut h = match std::env::var_os("CRYOLITE3D_SCALE_DESIGN") {
         Some(path) => {
             let mut h = Harness::new();
             h.app.run("doc.open", json!({"path": path.to_string_lossy()})).unwrap();
@@ -744,7 +744,7 @@ fn many_selected_bodies_hover_cost() {
             };
             hover(&mut h, 0);
             drop(crate::viewport::build_highlight(&h.app));
-            let loops = std::env::var("SOLIDCRAFT_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(31);
+            let loops = std::env::var("CRYOLITE3D_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(31);
             let changes: Vec<f64> = (1..=loops)
                 .map(|i| {
                     hover(&mut h, i);
@@ -839,12 +839,12 @@ fn sketch_scene_cost_while_the_camera_moves() {
 
 /// Orbiting over many finished, shown sketches (#22709): the window thread's frame while the camera
 /// turns, how many sketch scenes those frames built, and the frame once the view rests.
-/// `SOLIDCRAFT_SCALE_SKETCHES` sketches (default 300) of 4 × 4 blobs each. Run with
+/// `CRYOLITE3D_SCALE_SKETCHES` sketches (default 300) of 4 × 4 blobs each. Run with
 /// `--ignored --nocapture`.
 #[test]
 #[ignore = "manual sketch scene measurement"]
 fn orbit_over_many_finished_sketches() {
-    let n: usize = std::env::var("SOLIDCRAFT_SCALE_SKETCHES").ok().and_then(|v| v.parse().ok()).unwrap_or(300);
+    let n: usize = std::env::var("CRYOLITE3D_SCALE_SKETCHES").ok().and_then(|v| v.parse().ok()).unwrap_or(300);
     let mut h = Harness::new();
     let logo = blob_logo(4);
     for i in 0..n {
@@ -890,20 +890,20 @@ fn orbit_over_many_finished_sketches() {
 /// window thread's frame (the model scene built, as the app builds it once a renderer is there),
 /// its named steps, and the renderer's prepare, draw recording and GPU work on an offscreen device
 /// (skipped without an adapter, as with `WGPU_BACKEND=metal` on Linux, to time the window thread
-/// alone). The design is `SOLIDCRAFT_SCALE_STEP` (inserted as the app opens a STEP file),
-/// `SOLIDCRAFT_SCALE_DESIGN` (opened), or the generated assembly of 300 parts and 500 placements.
-/// `SOLIDCRAFT_SCALE_LOOP` frames (default 60). `painted` fingerprints the window's picture once
+/// alone). The design is `CRYOLITE3D_SCALE_STEP` (inserted as the app opens a STEP file),
+/// `CRYOLITE3D_SCALE_DESIGN` (opened), or the generated assembly of 300 parts and 500 placements.
+/// `CRYOLITE3D_SCALE_LOOP` frames (default 60). `painted` fingerprints the window's picture once
 /// the view rests, to compare two builds. Run with `--ignored --nocapture`.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 #[ignore = "manual measurement on a design file"]
 fn orbit_frame_cost() {
     const SIZE: u32 = 1024;
-    let mut h = if let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_STEP") {
+    let mut h = if let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_STEP") {
         let mut h = Harness::new();
         h.app.run("file.insert_step", json!({"path": path.to_string_lossy()})).unwrap();
         h
-    } else if let Some(path) = std::env::var_os("SOLIDCRAFT_SCALE_DESIGN") {
+    } else if let Some(path) = std::env::var_os("CRYOLITE3D_SCALE_DESIGN") {
         let mut h = Harness::new();
         h.app.run("doc.open", json!({"path": path.to_string_lossy()})).unwrap();
         h
@@ -944,7 +944,7 @@ fn orbit_frame_cost() {
     h.frame_with(vec![egui::Event::PointerMoved(at)]);
     h.frame_with(vec![egui::Event::PointerButton { pos: at, button: egui::PointerButton::Secondary, pressed: true, modifiers: none }]);
     let yaw = h.app.cam.yaw;
-    let n = std::env::var("SOLIDCRAFT_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(60usize);
+    let n = std::env::var("CRYOLITE3D_SCALE_LOOP").ok().and_then(|v| v.parse().ok()).unwrap_or(60usize);
     let mut ui = Vec::new();
     let mut parts = Vec::new();
     let mut tess = Vec::new();

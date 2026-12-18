@@ -1,6 +1,6 @@
 //! A closed solid given as its faces ([`faces::Solid`], made by Convert Mesh's Reconstruct fitting
 //! in `solidcraft-feature-mesh-fit`) built into a body. For now its faces are written as STEP entities with
-//! solidcore-step's writer and read back with SolidCraft's own STEP import, so the body is made and
+//! solidcore-step's writer and read back with Cryolite3D's own STEP import, so the body is made and
 //! checked like any imported part; the kernel layer's own builder will replace that round trip.
 
 use solidcore_step::geom::{BSplineCurve, Curve, CurveForm, KnotSpec, Logical, Placement, Surface};

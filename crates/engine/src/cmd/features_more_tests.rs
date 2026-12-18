@@ -1022,7 +1022,7 @@ fn emboss_and_deboss_on_a_face() {
     assert!(s.execute("solid.emboss", &json!({"sketch": "Logo", "depth": 1, "mode": "sideways"})).is_err());
 }
 
-/// `rib-slanted-wall-0.63.0.sc` was saved by SolidCraft 0.63.0 from the design above, when the
+/// `rib-slanted-wall-0.63.0.sc` was saved by Cryolite3D 0.63.0 from the design above, when the
 /// rib left a wedge of air against the short boss. Opened now, the rebuild says it came out
 /// differently, keeps it as saved, and Undo shows it filled.
 #[test]
@@ -1669,7 +1669,7 @@ fn an_emboss_with_no_face_from_the_top_level_meets_a_moved_parts_body_where_it_i
     }
 }
 
-/// `emboss-root-sketch-moved-part-0.62.0.sc` was saved by SolidCraft 0.62.0 from
+/// `emboss-root-sketch-moved-part-0.62.0.sc` was saved by Cryolite3D 0.62.0 from
 /// [`label_on_a_turned_plate`] embossed 1 mm into `Plate` (the Emboss `Mark`), when the profile
 /// met the plate as if its part were not moved (7.7 mm³ added, away from where it is drawn).
 /// Opened now, the rebuild beside the window says the plate came out differently, keeps it as it
@@ -2108,14 +2108,14 @@ fn emboss_text_sketched_on_a_plane_touching_a_solid_cylinder_wraps_round_it() {
     run(&mut flat, "solid.box", json!({"length": 80, "width": 60, "height": 20, "body_name": "Flat"}));
     let flat_before = volume(&mut flat);
     run(&mut flat, "sketch.create", json!({"plane": {"origin": [20, 20, 20], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "Text"}));
-    run(&mut flat, "sketch.text", json!({"text": "SolidCraft", "at": [-15, 17], "height": 6}));
+    run(&mut flat, "sketch.text", json!({"text": "Cryolite3D", "at": [-15, 17], "height": 6}));
     run(&mut flat, "sketch.finish", json!({}));
     run(&mut flat, "solid.emboss", json!({"sketch": "Text", "depth": 1}));
     let area = volume(&mut flat) - flat_before;
     let mut s = Session::default();
     run(&mut s, "solid.cylinder", json!({"radius": 20, "height": 40, "body_name": "Cylinder"}));
     run(&mut s, "sketch.create", json!({"plane": "YZ", "offset": 20, "name": "Text"}));
-    run(&mut s, "sketch.text", json!({"text": "SolidCraft", "at": [-15, 17], "height": 6}));
+    run(&mut s, "sketch.text", json!({"text": "Cryolite3D", "at": [-15, 17], "height": 6}));
     run(&mut s, "sketch.finish", json!({}));
     let before = volume(&mut s);
     run(&mut s, "solid.emboss", json!({"sketch": "Text", "face": [20, 0, 20], "depth": "1 mm", "mode": "emboss"}));

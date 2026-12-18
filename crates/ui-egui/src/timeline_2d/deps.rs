@@ -1,6 +1,6 @@
 //! Dependency graph engine and topological ripple reorder mapping for the 2D Timeline.
 //!
-//! Analyzes prerequisite and downstream feature dependencies across the SolidCraft document,
+//! Analyzes prerequisite and downstream feature dependencies across the Cryolite3D document,
 //! computing the valid drag-and-drop corridor `[min_slot, max_slot]` within which any feature
 //! or contiguous selection set can be reordered without violating topological constraints.
 
@@ -72,7 +72,7 @@ pub struct DependencyGraph {
 }
 
 impl DependencyGraph {
-    /// Builds the dependency graph from a SolidCraft document.
+    /// Builds the dependency graph from a Cryolite3D document.
     pub fn from_doc(doc: &Document) -> Self {
         let n = doc.features.len();
         let mut features = Vec::with_capacity(n);

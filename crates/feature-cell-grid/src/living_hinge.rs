@@ -24,7 +24,7 @@
 //! hangs from the plate by one end. A piece shorter than the bridge inside the material is left
 //! out ([`rows`]).
 //!
-//! Not upstream: SolidCraft's living hinge planner, a kernel primitive beside the cell grid
+//! Not upstream: Cryolite3D's living hinge planner, a kernel primitive beside the cell grid
 //! planner. No recursion. Inputs are hostile: sizes are checked, and a pattern that would reach
 //! more than [`MAX_SLOTS`] lattice slots is refused before anything is allocated.
 

@@ -1748,7 +1748,7 @@ impl Cache {
     }
     /// Wasmtime's own compilation cache, or none. Its key covers the component's bytes, Wasmtime's
     /// version and every compile setting (fuel, epoch interruption, the processor's features), so a
-    /// changed plugin, a new SolidCraft or another setting never reads another one's code. An entry
+    /// changed plugin, a new Cryolite3D or another setting never reads another one's code. An entry
     /// that is missing, damaged or from another version is compiled again; a folder that can't be
     /// created or written leaves the compile as it was.
     fn disk(&self) -> Option<wasmtime::Cache> {
@@ -2107,7 +2107,7 @@ fn compile_component(engine: &Engine, bytes: &[u8]) -> Result<Component> {
 fn refuse_multi_memory<T>(panic: Box<dyn std::any::Any + Send>) -> Result<T> {
     let text = panic.downcast_ref::<String>().map(String::as_str).or_else(|| panic.downcast_ref::<&str>().copied());
     if text.is_some_and(|text| text.starts_with("invalid adapter module generated: multiple memories")) {
-        return Err(component_error("this component needs WebAssembly multi-memory, which SolidCraft does not enable"));
+        return Err(component_error("this component needs WebAssembly multi-memory, which Cryolite3D does not enable"));
     }
     std::panic::resume_unwind(panic)
 }

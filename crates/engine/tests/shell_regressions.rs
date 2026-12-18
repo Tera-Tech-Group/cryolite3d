@@ -697,7 +697,7 @@ fn shell_keeps_a_closed_cavity_of_the_body_empty() {
     assert!((got - want).abs() < 1e-6 * want, "ball cavity: shell volume {got}, want {want}");
 }
 
-/// `shell-cavity-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI: the 40 × 40 × 20
+/// `shell-cavity-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI: the 40 × 40 × 20
 /// block with the 30 × 30 × 10 cavity, shelled 1 mm with no face open, when the shell filled the
 /// cavity (#32524): 18296 mm³. Opened now, the rebuild says the part came out differently and
 /// keeps it as saved; Undo shows it rebuilt, the cavity empty, 9296 mm³.

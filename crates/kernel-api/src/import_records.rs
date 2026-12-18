@@ -54,7 +54,7 @@ pub struct ImportRecords {
     /// The program that wrote the file, when it says.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub system: String,
-    /// Records already canonicalised by SolidCraft's own kernel (such as a linked design's
+    /// Records already canonicalised by Cryolite3D's own kernel (such as a linked design's
     /// evaluated bodies): validated structurally and geometrically and restored directly with
     /// the kernel's `Body::from_record` without an SMLib round-trip, keeping exact face numbering.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

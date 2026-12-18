@@ -1,10 +1,10 @@
-//! SolidCraft's icon artwork. Compiled only at L5.
+//! Cryolite3D's icon artwork. Compiled only at L5.
 //!
-//! Command, menu, browser and timeline icons are SolidCraft's SVG masters (`solidcraft_look::icons::SET`),
+//! Command, menu, browser and timeline icons are Cryolite3D's SVG masters (`solidcraft_look::icons::SET`),
 //! drawn by the kit's painters ([`crate::ui_kit::icons`], re-exported here): colours come from the
 //! default `palette.toml` roles/accents and optional active-theme overrides, never arbitrary caller
 //! tints. An icon with no master yet draws the placeholder.
-//! The marker and navigator artwork below is not command icons; SolidCraft's code-drawn
+//! The marker and navigator artwork below is not command icons; Cryolite3D's code-drawn
 //! glyphs (`solidcraft_look::glyphs`) are installed with its look.
 pub use crate::ui_kit::icons::{
     clear_texture_cache, paint_accented, paint_app_bar, paint_danger, paint_greyscale, paint_icon, paint_ink, paint_ink_flipped, paint_ink_mirrored,

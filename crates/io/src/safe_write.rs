@@ -1118,7 +1118,7 @@ mod tests {
 
     /// The time of a save with its backup, the backup linked against the backup copied (links
     /// refused, as before hard links were used), taking turns. The file saved is
-    /// `SOLIDCRAFT_SAVE_BENCH_FILE` (a design), in a new folder in `SOLIDCRAFT_SAVE_BENCH_DIR`
+    /// `CRYOLITE3D_SAVE_BENCH_FILE` (a design), in a new folder in `CRYOLITE3D_SAVE_BENCH_DIR`
     /// (on the drive to measure; else the temporary folder). Run with `--ignored --nocapture`.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
@@ -1223,15 +1223,15 @@ mod tests {
     #[test]
     #[ignore = "manual save measurement"]
     fn save_time_with_the_backup_linked_or_copied() {
-        let Some(file) = std::env::var_os("SOLIDCRAFT_SAVE_BENCH_FILE") else { return };
+        let Some(file) = std::env::var_os("CRYOLITE3D_SAVE_BENCH_FILE") else { return };
         let bytes = fs::read(file).unwrap();
-        let base = std::env::var_os("SOLIDCRAFT_SAVE_BENCH_DIR").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
+        let base = std::env::var_os("CRYOLITE3D_SAVE_BENCH_DIR").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
         let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
         let d = base.join(format!("save-bench-{}-{nanos}", std::process::id()));
         fs::create_dir_all(&d).unwrap();
         let p = d.join("design.solidcraft");
         write_atomic(&p, &bytes, true).unwrap();
-        let rounds: usize = std::env::var("SOLIDCRAFT_SAVE_BENCH_ROUNDS").ok().and_then(|n| n.parse().ok()).unwrap_or(11);
+        let rounds: usize = std::env::var("CRYOLITE3D_SAVE_BENCH_ROUNDS").ok().and_then(|n| n.parse().ok()).unwrap_or(11);
         let mut times = [Vec::new(), Vec::new()];
         for round in 0..2 * rounds {
             let refused = round % 2 == 1;

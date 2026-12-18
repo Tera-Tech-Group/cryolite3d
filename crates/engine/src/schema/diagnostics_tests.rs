@@ -40,7 +40,7 @@ fn strict_keeps_todays_errors() {
     ]);
 }
 
-/// The crash test runs only with SOLIDCRAFT_CRASH_TEST set, so its mode is checked here: the
+/// The crash test runs only with CRYOLITE3D_CRASH_TEST set, so its mode is checked here: the
 /// schema lists the five modes (one `const` each, with what it breaks), the type reads them,
 /// and anything else gets the handler's message.
 #[test]

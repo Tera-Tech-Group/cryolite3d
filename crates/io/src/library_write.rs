@@ -405,7 +405,7 @@ fn unused(folder: &str) -> Result<bool, String> {
 }
 
 /// A new library id from `name`: `user.<slug>`, then `-2`, `-3`, against `ids`, every library id
-/// the places list. Never `solidcraft.`, which is kept for SolidCraft's own libraries.
+/// the places list. Never `solidcraft.`, which is kept for Cryolite3D's own libraries.
 fn new_library_id(ids: &[&str], name: &str) -> String {
     unique_id("user.", &super::slug(name), "library", |id| ids.contains(&id))
 }
@@ -436,7 +436,7 @@ fn unique_id(prefix: &str, slug: &str, fallback: &str, taken: impl Fn(&str) -> b
         .unwrap_or_else(|| fit("-x"))
 }
 
-/// A file or folder name made from `name`: a label that works on every system SolidCraft runs
+/// A file or folder name made from `name`: a label that works on every system Cryolite3D runs
 /// on, never an identity. Windows' name rules are [`crate::vfs`]'s.
 fn stem(name: &str) -> String {
     const MAX_STEM: usize = 100;

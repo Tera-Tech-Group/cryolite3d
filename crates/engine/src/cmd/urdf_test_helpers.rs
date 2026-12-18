@@ -74,7 +74,7 @@ fn close(a: &solidcraft_doc::Mat, b: &solidcraft_doc::Mat) -> bool {
     a.iter().flatten().zip(b.iter().flatten()).all(|(x, y)| (x - y).abs() < 1e-9)
 }
 
-/// Every placement's link, composed at the design's current joint values, sits where SolidCraft
+/// Every placement's link, composed at the design's current joint values, sits where Cryolite3D
 /// places it.
 pub(super) fn assert_fk(m: &solidcraft_io::urdf::UrdfModel, s: &crate::Session, what: &str) {
     let vals = solidcraft_doc::joints::joint_values(&s.doc.assembly);
@@ -87,7 +87,7 @@ pub(super) fn assert_fk(m: &solidcraft_io::urdf::UrdfModel, s: &crate::Session, 
         }
         let Some((_, _, want)) = placements.iter().find(|p| p.1 == l.path) else { panic!("{what}: {} has no placement", l.name) };
         let got = solidcraft_doc::mat_mul(f, &l.mesh_origin);
-        assert!(close(&got, want), "{what}: {} at {got:?}, SolidCraft has {want:?}", l.name);
+        assert!(close(&got, want), "{what}: {} at {got:?}, Cryolite3D has {want:?}", l.name);
         seen += 1;
     }
     assert_eq!(seen, placements.len() - 1, "{what}: a link per placement");

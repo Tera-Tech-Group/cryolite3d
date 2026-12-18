@@ -68,7 +68,7 @@ fn package(root: &Path, manifest: &Value, component: &[u8], tests: &[(&str, Valu
     dir.to_string_lossy().into_owned()
 }
 fn cli(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).args(args).output().unwrap()
+    Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).args(args).output().unwrap()
 }
 fn text(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).into_owned()
@@ -282,9 +282,9 @@ fn test_user_settings_are_isolated_from_the_user_and_other_cases() {
         for code in [write.to_string(), format!("{read_empty} {write}")] {
             let module = Path::new(&path).join(manifest["runtime"]["module"].as_str().unwrap());
             std::fs::write(module, wat::parse_str(fixture.replace("__CODE__", &code)).unwrap()).unwrap();
-            let output = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"))
+            let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
                 .args(["plugin", "test", &path, "--json"])
-                .env("SOLIDCRAFT_SETTINGS_DIR", &settings)
+                .env("CRYOLITE3D_SETTINGS_DIR", &settings)
                 .output()
                 .unwrap();
             assert!(output.status.success(), "{}\n{}{}", output.status, text(&output.stdout), text(&output.stderr));

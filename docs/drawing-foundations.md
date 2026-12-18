@@ -137,16 +137,16 @@ need real app evidence when their effect can be shown. Keep generated reference
 documentation, assets and native-format changes outside this slice. Root project
 instructions govern any later change to those areas.
 
-[rfc]: https://github.com/tangency-labs/solidcraft/issues/860
-[plan]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6234779815
-[visibility]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6167030912
-[fabrication]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6231770565
-[study-comment]: https://github.com/tangency-labs/solidcraft/issues/860#issuecomment-6216908058
+[rfc]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860
+[plan]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6234779815
+[visibility]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6167030912
+[fabrication]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6231770565
+[study-comment]: https://github.com/Tera-Tech-Group/cryolite3d/issues/860#issuecomment-6216908058
 [study]: https://github.com/user-attachments/files/33548772/inventor-drawings-research.md
 [study-current]: https://github.com/user-attachments/files/33742361/inventor-drawings-research.md
-[w01-issue]: https://github.com/tangency-labs/solidcraft/issues/2053
-[w01-pr]: https://github.com/tangency-labs/solidcraft/pull/2085
-[w09-issue]: https://github.com/tangency-labs/solidcraft/issues/2054
-[w09-pr]: https://github.com/tangency-labs/solidcraft/pull/2086
-[section-pr]: https://github.com/tangency-labs/solidcraft/pull/2068
-[solidcore]: https://github.com/tangency-labs/solidcraft/issues/1597
+[w01-issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/2053
+[w01-pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2085
+[w09-issue]: https://github.com/Tera-Tech-Group/cryolite3d/issues/2054
+[w09-pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2086
+[section-pr]: https://github.com/Tera-Tech-Group/cryolite3d/pull/2068
+[solidcore]: https://github.com/Tera-Tech-Group/cryolite3d/issues/1597

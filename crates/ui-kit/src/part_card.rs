@@ -60,7 +60,7 @@ impl PartCardSize {
 #[derive(Clone, Copy)]
 pub enum PartFace<'a> {
     /// A part: its picture once drawn (`None` while it is drawn), its kind where it is not a
-    /// SolidCraft design (a STEP or mesh file), and the sizes it comes in, as the one card covers
+    /// Cryolite3D design (a STEP or mesh file), and the sizes it comes in, as the one card covers
     /// a family of them (`M2 – M12`).
     Part { picture: Option<crate::PreviewArt>, badge: Option<&'a str>, sizes: Option<&'a str> },
     /// A folder, with "N parts".

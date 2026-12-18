@@ -1,7 +1,7 @@
-# SolidCraft brand kit
+# Cryolite3D brand kit
 
 Logo files for stickers, shirts, the web and social posts. Everything in `logo/` is drawn
-from the app icon (`assets/icons/app/macos/source/SolidCraft.icon/Assets/03-solid-blue-cutout.svg`),
+from the app icon (`assets/icons/app/macos/source/Cryolite3D.icon/Assets/03-solid-blue-cutout.svg`),
 and `logo/solidcraft-mark.svg` is the mark the web app's loading screen shows.
 The SVGs are plain paths: no scripts, fonts, animation or external links, so any printer can use them.
 
@@ -63,17 +63,17 @@ If a printer can't do gradients, use the one-colour files, or fill every face wi
 
 ## Name and logo
 
-The SolidCraft code is licensed MIT OR Apache-2.0 (see the [README](../../README.md#licence)); these
-files are not (see Licence below). The name SolidCraft and this logo identify the SolidCraft
+The Cryolite3D code is licensed MIT OR Apache-2.0 (see the [README](../../README.md#licence)); these
+files are not (see Licence below). The name Cryolite3D and this logo identify the Cryolite3D
 project. Use them to refer to the project, for example in an article, a talk, or a sticker for a
 meetup. If you publish a fork or a modified build, give it its own name and logo so people
-don't mistake it for SolidCraft.
+don't mistake it for Cryolite3D.
 
 The wordmark is set in IBM Plex Sans Bold (SIL Open Font License 1.1, the interface font in
 `crates/look/fonts/ibm-plex-sans/`) and outlined, so you don't need the font to print it.
 
 ## Licence
 
-The SolidCraft name, logo and brand kit are under the SolidCraft Brand Licence
-([LICENSE-BRAND](../../LICENSE-BRAND)). Using them for anything other than SolidCraft needs the
+The Cryolite3D name, logo and brand kit are under the Cryolite3D Brand Licence
+([LICENSE-BRAND](../../LICENSE-BRAND)). Using them for anything other than Cryolite3D needs the
 maintainers' written permission first.

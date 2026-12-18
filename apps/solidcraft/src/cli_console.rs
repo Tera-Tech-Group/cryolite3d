@@ -1,6 +1,6 @@
 //! The console of `solidcraft-cli.exe`, for this window program when it runs as the CLI (Windows).
 //!
-//! `solidcraft.exe` is a window program, so Windows gives it no console. The CLI launcher
+//! `cryolite3d.exe` is a window program, so Windows gives it no console. The CLI launcher
 //! (apps/solidcraft-cli/src/bundle_stub.rs) starts it with `--cli` and the launcher's standard
 //! input, output and error. Attaching to the launcher's console lets Ctrl+C reach the CLI and end
 //! it, as it ends the real `solidcraft-cli.exe`, and lets output reach the console when it isn't

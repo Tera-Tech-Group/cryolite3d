@@ -2,7 +2,7 @@
 //! link names in it.
 //!
 //! The index is trusted only when its Ed25519 signature, taken from the same response's
-//! `X-Workshop-Signature` header, verifies with a key built into SolidCraft. Its sequence must not
+//! `X-Workshop-Signature` header, verifies with a key built into Cryolite3D. Its sequence must not
 //! go below one seen before (an old snapshot replayed to hide a revocation is refused), and an
 //! expired snapshot is refused. Items that are delisted, or versions revoked with `block`, are
 //! refused with the Workshop's reason.
@@ -14,11 +14,11 @@ use sha2::{Digest, Sha256};
 use super::link::{Kind, Link, Target};
 
 /// The index's address.
-pub const INDEX_URL: &str = "https://workshop.solidcraft.io/api/index.json";
+pub const INDEX_URL: &str = "https://norite.studio/api/index.json";
 /// The only host the index and its files come from (parts libraries also from GitHub releases).
 pub const HOST: &str = "workshop.solidcraft.io";
 const FORMAT: &str = "solidcraft-workshop-index/1";
-const ISSUER: &str = "https://workshop.solidcraft.io";
+const ISSUER: &str = "https://norite.studio";
 
 /// The keys the Workshop signs with: key id (the first 16 hex characters of sha256(key)) and the
 /// raw 32-byte public key. A rotation ships the new key next to the old one.
@@ -38,7 +38,7 @@ pub enum Refusal {
     Unreachable(String),
     /// No signature, an unknown key or a signature that does not verify.
     Untrusted,
-    /// The index isn't one SolidCraft reads (format, issuer, JSON).
+    /// The index isn't one Cryolite3D reads (format, issuer, JSON).
     BadIndex(String),
     /// A lower sequence than one already seen.
     Replayed { seen: u64, got: u64 },
@@ -52,7 +52,7 @@ pub enum Refusal {
     Revoked(Option<String>),
     /// The item has no such version.
     NoSuchVersion(String),
-    /// Every version (or the one asked for) needs a newer SolidCraft.
+    /// Every version (or the one asked for) needs a newer Cryolite3D.
     NeedsNewerApp(String),
     /// The item's entry can't be used (no file, a file from elsewhere, too large).
     BadItem(String),
@@ -157,7 +157,7 @@ pub struct Revoked {
 pub enum Tier {
     Official,
     Community,
-    /// Also any tier this SolidCraft doesn't know: never shown as more trusted than it is.
+    /// Also any tier this Cryolite3D doesn't know: never shown as more trusted than it is.
     Unverified,
 }
 
@@ -227,7 +227,7 @@ pub fn verify_with(keys: &[(&str, &str)], body: &[u8], signature: Option<&str>, 
     Ok(index)
 }
 
-/// [`verify_with`] with the keys built into SolidCraft.
+/// [`verify_with`] with the keys built into Cryolite3D.
 pub fn verify(body: &[u8], signature: Option<&str>, key_id: Option<&str>) -> Result<Index, Refusal> {
     verify_with(KEYS, body, signature, key_id)
 }
@@ -269,7 +269,7 @@ pub fn unix_seconds(text: &str) -> Option<i64> {
     Some(days * 86_400 + hh * 3600 + mm * 60 + ss)
 }
 
-/// A version as SolidCraft compares it: `0.48.0-nightly…` runs what 0.48.0 runs.
+/// A version as Cryolite3D compares it: `0.48.0-nightly…` runs what 0.48.0 runs.
 fn release_of(version: &semver::Version) -> semver::Version {
     semver::Version::new(version.major, version.minor, version.patch)
 }

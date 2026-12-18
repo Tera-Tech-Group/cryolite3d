@@ -1,4 +1,4 @@
-//! Opt-in end-to-end entry point: use the real SolidCraft command session, not fixture JSON.
+//! Opt-in end-to-end entry point: use the real Cryolite3D command session, not fixture JSON.
 use serde_json::{Value, json};
 use solidcraft_engine::Session;
 use solidcraft_gpu::{path, wavefront};

@@ -102,7 +102,7 @@ sheet. Save/export paths are relative to the test's working directory; the expor
   save and reopen.
 - **W23-AS-06, the sheet export** (on-sheet acceptance pending): the same SVG bytes before saving and after opening again; DXF and PDF writers are available but not covered by this recipe.
 
-`validate.py` checks the recipes without running SolidCraft: it works the hand counts out again
+`validate.py` checks the recipes without running Cryolite3D: it works the hand counts out again
 from `assembly.json`, checks every model edit in the four existing recipes is made with the drawing closed, that each recipe's
 expected values follow from the script (quantities, descriptions, item numbers, revisions, where
 the tag goes), that captured IDs and the combined recipe order are consistent, that everything placed fits the A2 sheet an assembly's drawing starts on (#12000),

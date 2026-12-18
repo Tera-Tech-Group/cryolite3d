@@ -1,6 +1,6 @@
 # Glossary
 
-This page sets SolidCraft's **ubiquitous language**: one agreed term for each idea, defined once
+This page sets Cryolite3D's **ubiquitous language**: one agreed term for each idea, defined once
 and used the same way in labels, command ids, parameter keys, the design file, the docs, the MCP
 tools and every translation.
 
@@ -23,7 +23,7 @@ that could replace the term in a sentence. It names no product and doesn't use t
 itself, in the way ISO 704 and ISO 10241-1 describe for terminology. A note follows, with the
 context:
 
-- **In SolidCraft:** the command ids, parameter keys and design-file keys that use the term.
+- **In Cryolite3D:** the command ids, parameter keys and design-file keys that use the term.
 - **Don't use:** the other words for the same idea.
 - **Elsewhere:** general names that people coming from other CAD software may know.
 - **For translators:** what the term must not be confused with.
@@ -38,7 +38,7 @@ later pull requests, one topic at a time, each pointing at its entry here.
 A view of the timeline that draws each feature in the row of the component it changes, with one
 column for each step.
 
-- **In SolidCraft:** the chevron in the bottom History's header (`timeline_2d`) and the options
+- **In Cryolite3D:** the chevron in the bottom History's header (`timeline_2d`) and the options
   behind its settings button (`timeline_2d_*`); its two parts are the *modeling track* and the *assembly track*.
 - **Don't use:** 2D history, matrix timeline.
 - **Elsewhere:** multi-track timeline.
@@ -48,7 +48,7 @@ column for each step.
 
 A tool for drawing and erasing freehand strokes in the 3D view.
 
-- **In SolidCraft:** `sketch.brush_3d` starts the tool or adds a stroke by command.
+- **In Cryolite3D:** `sketch.brush_3d` starts the tool or adds a stroke by command.
   `sketch.erase_ink` erases strokes by command.
 - **For translators:** a sketching tool for ideas and annotations.
 
@@ -56,7 +56,7 @@ A tool for drawing and erasing freehand strokes in the 3D view.
 
 Number measuring optical dispersion as `(nd - 1) / (nF - nC)` at the Fraunhofer d, F and C wavelengths.
 
-- **In SolidCraft:** Glass `model.dispersion.abbe_number`; larger values give less chromatic dispersion.
+- **In Cryolite3D:** Glass `model.dispersion.abbe_number`; larger values give less chromatic dispersion.
 - **For translators:** an optical material quantity, not a sample or photon count.
 
 ### airfoil
@@ -69,7 +69,7 @@ one fit point spline through every point, scaled to the chord. The *chord* is th
 from the leading edge (the nose) to the trailing edge; the *trailing edge* is open when the file's
 first and last point are apart, and a line then closes the profile.
 
-- **In SolidCraft:** `sketch.insert_airfoil`; its `chord`, `pivot`, `flip` and `format` keys; the
+- **In Cryolite3D:** `sketch.insert_airfoil`; its `chord`, `pivot`, `flip` and `format` keys; the
   reply's `trailing_edge`, `te_gap`, `deviation` and `bulge`.
 - **Don't use:** profile (a sketch's closed region), section (a loft's or a view's), wing shape.
 - **Elsewhere:** aerofoil (UK), airfoil section, foil.
@@ -83,7 +83,7 @@ How a body, face or component looks on screen and in renders.
 An appearance sets colour and surface finish only. It has no effect on mass or strength. Compare
 *material* and *display opacity*.
 
-- **In SolidCraft:** `appearance.assign`, `appearance.library`, `appearance.list`; the
+- **In Cryolite3D:** `appearance.assign`, `appearance.library`, `appearance.list`; the
   `appearances` design-file key.
 - **Don't use:** look, colour (for the whole appearance), render material.
 - **Elsewhere:** appearance, visual material, colour.
@@ -93,7 +93,7 @@ An appearance sets colour and surface finish only. It has no effect on mass or s
 
 The part of the 2D Timeline that lists a design's joints in order, with a row for each component.
 
-- **In SolidCraft:** the "Assembly & Joints" heading of the 2D Timeline.
+- **In Cryolite3D:** the "Assembly & Joints" heading of the 2D Timeline.
 - **Don't use:** joint timeline, assembly history.
 - **Elsewhere:** joint track.
 - **For translators:** not an assembly, which is a design with several components.
@@ -105,7 +105,7 @@ A timeline feature that holds bodies as fixed B-rep, with no steps that rebuild 
 A base feature has no parameters to edit. Its bodies are changed by direct edits after it, such as
 Press Pull, Delete Face and Move Face.
 
-- **In SolidCraft:** the Import feature that `file.insert_step` adds, and the one Remove History
+- **In Cryolite3D:** the Import feature that `file.insert_step` adds, and the one Remove History
   (`body.remove_history`) puts in place of the features that built only that body. Its B-rep is
   kept in the design file as a STEP part of its own.
 - **Don't use:** dumb solid, frozen feature.
@@ -119,7 +119,7 @@ The flat length a bend takes in a sheet's flat pattern, measured along the bend'
 For bend angle θ, inner radius R, thickness T and K-factor K, it is θ · (R + K·T). A press brake
 chart often gives it for a 90° bend. Compare *bend deduction*.
 
-- **In SolidCraft:** `allowance_mm` in `sheet.export_bend_table`; the `allowance` value of a sheet
+- **In Cryolite3D:** `allowance_mm` in `sheet.export_bend_table`; the `allowance` value of a sheet
   metal rule's `unfold_method` (Sheet Metal Rules › Unfold › Bend Allowance), with the 90° value
   in `unfold_value`.
 - **Elsewhere:** BA.
@@ -133,7 +133,7 @@ bend.
 At 90° it is 2·(R + T) less the bend allowance, for inner radius R and thickness T. A press brake
 chart often gives it for a 90° bend. Compare *bend allowance*.
 
-- **In SolidCraft:** the `deduction` value of a sheet metal rule's `unfold_method` (Sheet Metal
+- **In Cryolite3D:** the `deduction` value of a sheet metal rule's `unfold_method` (Sheet Metal
   Rules › Unfold › Bend Deduction), with the 90° value in `unfold_value`.
 - **Elsewhere:** BD.
 - **For translators:** a length taken off the flat blank, not a tax or a logical deduction.
@@ -145,7 +145,7 @@ The distance an edge flange's bend is moved out past where its bend position sta
 The panel the flange stands on grows by the strip between, and so does the flat. A negative bend
 offset moves the bend in.
 
-- **In SolidCraft:** the Flange dialog's Bend Offset; `sheet.flange`'s `offset` and the edge
+- **In Cryolite3D:** the Flange dialog's Bend Offset; `sheet.flange`'s `offset` and the edge
   flange feature's `offset` key.
 - **Don't use:** flange offset, bend shift.
 - **Elsewhere:** offset (of a flange position).
@@ -158,7 +158,7 @@ The list of the components placed in a design or in one component, with the quan
 It lists every part at any depth, or only the direct children. Each component's *bill of
 materials type* decides whether it has a row and whether what it holds is counted.
 
-- **In SolidCraft:** `assembly.bom` ("Bill of Materials") and its window on the INSPECT panel;
+- **In Cryolite3D:** `assembly.bom` ("Bill of Materials") and its window on the INSPECT panel;
   each row's `item`, `part_number` and `count`; a component's `metadata` and `properties`
   design-file keys, which `component.metadata.set` changes.
 - **Don't use:** BOM in labels; parts list (for the bill of materials itself).
@@ -182,7 +182,7 @@ There are five:
 One occurrence can have a type of its own, which replaces its component's for that occurrence
 only.
 
-- **In SolidCraft:** the `bom_type` part property, which `component.metadata.set` changes and
+- **In Cryolite3D:** the `bom_type` part property, which `component.metadata.set` changes and
   `component.metadata` reads; `occurrence.bom_type` and an occurrence's `bom_type` design-file
   key; the `bom_type` of each `assembly.bom` row.
 - **Don't use:** BOM structure, item type, kind; made (for *normal*: it reads as "already
@@ -198,7 +198,7 @@ One connected solid or surface shape that features create and change.
 
 A design can hold many bodies. A component groups bodies; an occurrence places them.
 
-- **In SolidCraft:** `body.rename`; the `bodies` browser folder; `body_name` parameters.
+- **In Cryolite3D:** `body.rename`; the `bodies` browser folder; `body_name` parameters.
 - **Don't use:** part, solid (for a surface body too), object.
 - **Elsewhere:** body, solid body, surface body.
 - **For translators:** not a component and not a design.
@@ -208,7 +208,7 @@ A design can hold many bodies. A component groups bodies; an occurrence places t
 The panel that lists the design's components, bodies, sketches, construction planes and joints as
 a tree.
 
-- **In SolidCraft:** `browser.group`, `browser.move`, `browser.order`, `browser.visibility`, and the
+- **In Cryolite3D:** `browser.group`, `browser.move`, `browser.order`, `browser.visibility`, and the
   other `browser.*` commands.
 - **Don't use:** model tree, scene browser, parts browser.
 - **Elsewhere:** browser, model tree, feature tree, design tree.
@@ -220,13 +220,13 @@ a tree.
 
 A concentration or structured redistribution of light caused by reflection or refraction.
 
-- **In SolidCraft:** Render job `caustics` controls the photon estimate for point and hard directional sources; finite sources also have camera-path estimates.
+- **In Cryolite3D:** Render job `caustics` controls the photon estimate for point and hard directional sources; finite sources also have camera-path estimates.
 
 ### chromatic dispersion
 
 Variation of refractive index with wavelength that can separate colours along refracted paths.
 
-- **In SolidCraft:** Glass `model.dispersion`; the current renderer uses three representative wavelength bands.
+- **In Cryolite3D:** Glass `model.dispersion`; the current renderer uses three representative wavelength bands.
 
 ### centre line
 
@@ -235,7 +235,7 @@ A patterned line that shows a feature's centre or axis in a drawing view.
 The initial command joins two named model points and extends beyond each end by a distance in
 paper millimetres. This selection and extent interface is proposed in issue #9419.
 
-- **In SolidCraft:** `drawing.center_line.add`, `drawing.center_line.inspect`, and the drawing's
+- **In Cryolite3D:** `drawing.center_line.add`, `drawing.center_line.inspect`, and the drawing's
   `centre_lines` records.
 - **Don't use:** construction line (for this drawing annotation).
 - **Elsewhere:** centerline, centreline.
@@ -248,7 +248,7 @@ Two crossing patterned lines that show the centre of a circular feature in a dra
 A manual mark follows a named model edge. Its extension beyond the circle is measured in paper
 millimetres, so changing the view scale does not change that extension.
 
-- **In SolidCraft:** `drawing.center_mark.add`, `drawing.center_mark.inspect`, and the drawing's
+- **In Cryolite3D:** `drawing.center_mark.add`, `drawing.center_mark.inspect`, and the drawing's
   `centre_marks` records.
 - **Don't use:** crosshair (for this saved drawing annotation).
 - **Elsewhere:** center mark, centermark.
@@ -262,7 +262,7 @@ placed one or more times.
 Each placement of a component is an *occurrence*. Editing a component changes every occurrence
 of it.
 
-- **In SolidCraft:** `component.create`, `component.activate`, and the other `component.*`
+- **In Cryolite3D:** `component.create`, `component.activate`, and the other `component.*`
   commands; the `components` design-file key.
 - **Don't use:** part, assembly, sub-assembly (for the component itself; see *subassembly* and
   *linked subassembly* for a component that holds components).
@@ -275,7 +275,7 @@ A rule that fixes the relation between sketch entities, such as coincident, para
 
 A constraint with a value is a *dimension*.
 
-- **In SolidCraft:** `sketch.constraint.coincident`, `sketch.constraint.parallel`, and the other
+- **In Cryolite3D:** `sketch.constraint.coincident`, `sketch.constraint.parallel`, and the other
   `sketch.constraint.*` commands; the `constraint` parameter key; the sketch's `constraints`
   design-file key.
 - **Don't use:** relation, condition.
@@ -289,7 +289,7 @@ A sketch entity that guides the drawing but isn't part of any profile.
 A construction entity can be a line, an arc, a circle or any other curve, and it can carry
 constraints and dimensions like any sketch entity.
 
-- **In SolidCraft:** the `construction` parameter of the sketch drawing commands; the
+- **In Cryolite3D:** the `construction` parameter of the sketch drawing commands; the
   `construction` field of a sketch curve; the `ui.construction` catalogue entry.
 - **Don't use:** "construction" on its own where it could mean a *construction plane*.
 - **Elsewhere:** construction line, construction geometry, reference line.
@@ -304,7 +304,7 @@ any body.
 
 They are listed together in the browser's *Construction* folder.
 
-- **In SolidCraft:** `construct.plane.offset`, `construct.axis.two_points`,
+- **In Cryolite3D:** `construct.plane.offset`, `construct.axis.two_points`,
   `construct.point.vertex`, and the other `construct.*` commands; the CONSTRUCT toolbar panel.
 - **Don't use:** "construction" on its own where it could mean a *construction entity*; work plane.
 - **Elsewhere:** construction plane, reference plane, datum plane (and axis, point).
@@ -315,7 +315,7 @@ They are listed together in the browser's *Construction* folder.
 One physical length of structural stock following a connected tangent path of straight lines
 and circular bends.
 
-- **In SolidCraft:** `frame.member` with `continuous: true`; the selected curves are saved in
+- **In Cryolite3D:** `frame.member` with `continuous: true`; the selected curves are saved in
   path order and produce one body, with its name pinned to the feature's `$path` key.
 - **For translators:** a member group can contain several separate stock pieces; selecting a
   group does not join those pieces into one length of stock.
@@ -324,7 +324,7 @@ and circular bends.
 
 A shaped member end that fits against the outside of one or more mating members.
 
-- **In SolidCraft:** `frame.cope` saves the round-tube member, mating members and original path
+- **In Cryolite3D:** `frame.cope` saves the round-tube member, mating members and original path
   end in a `FrameCope` feature. The mating bores do not leave material inside the joint.
 - **Elsewhere:** fishmouth, saddle cut, tube notch.
 - **For translators:** a physical end treatment, rather than a drawing of nominal uncut stock.
@@ -333,7 +333,7 @@ A shaped member end that fits against the outside of one or more mating members.
 
 A full-size development of a member's actual end-cut profile onto its outer cylindrical surface.
 
-- **In SolidCraft:** `frame.export_cope_dxf` writes a millimetre DXF with an explicit seam,
+- **In Cryolite3D:** `frame.export_cope_dxf` writes a millimetre DXF with an explicit seam,
   axial datum, inward direction and scale check.
 - **For translators:** a printable cutting guide; it does not flatten the tube's bends.
 
@@ -341,7 +341,7 @@ A full-size development of a member's actual end-cut profile onto its outer cyli
 
 A sketch entity that is not a point: a line, an arc, a circle, an ellipse, a spline or a conic.
 
-- **In SolidCraft:** the sketch's `curves` design-file key; curve ids in parameters such as `path`.
+- **In Cryolite3D:** the sketch's `curves` design-file key; curve ids in parameters such as `path`.
 - **Don't use:** geometry, edge (for a sketch curve).
 - **Elsewhere:** curve, sketch curve, segment.
 - **For translators:** not an edge of a body.
@@ -350,7 +350,7 @@ A sketch entity that is not a point: a line, an arc, a circle, an ellipse, a spl
 
 A letter designation that names a reference used in a geometrical tolerance specification.
 
-- **In SolidCraft:** `solidcraft_geom::gdt::DatumIdentifier` is a boxed label;
+- **In Cryolite3D:** `solidcraft_geom::gdt::DatumIdentifier` is a boxed label;
   `DatumReference::identifier` names a reference in a frame. On a drawing, the **Datum Feature**
   tool and `drawing.gdt.datum.add` attach one to what a view shows, with its filled triangle
   (`solidcraft_doc::drawing::gdt::DatumFeature`); a frame's datum letters are those of the
@@ -360,12 +360,12 @@ A letter designation that names a reference used in a geometrical tolerance spec
 
 ### design
 
-The model that is open in SolidCraft: its timeline, components, bodies, sketches, parameters and
+The model that is open in Cryolite3D: its timeline, components, bodies, sketches, parameters and
 settings.
 
 A design is saved as a *design file*.
 
-- **In SolidCraft:** `file.new` ("New Design"), `document.units` ("Change Design Units"),
+- **In Cryolite3D:** `file.new` ("New Design"), `document.units` ("Change Design Units"),
   `document.metadata` ("Design Properties"), `doc.open`, `doc.recover`.
 - **Don't use:** document, doc, project, file (for the model itself), part.
 - **Elsewhere:** design, document, model, part file, assembly file.
@@ -373,9 +373,9 @@ A design is saved as a *design file*.
 
 ### design file
 
-A file in which SolidCraft saves one design, with the `.sc` extension (`.solidcraft` in earlier releases; those files still open).
+A file in which Cryolite3D saves one design, with the `.sc` extension (`.solidcraft` in earlier releases; those files still open).
 
-- **In SolidCraft:** `file.save`, `file.save_as`, `doc.open`; the `solidcraft/N` format tag.
+- **In Cryolite3D:** `file.save`, `file.save_as`, `doc.open`; the `solidcraft/N` format tag.
 - **Don't use:** document, project file.
 - **Elsewhere:** design file, model file.
 - **For translators:** "file" is only for what is on disk: opening, saving, importing and
@@ -387,7 +387,7 @@ A constraint that sets a size, such as a length, a distance, an angle or a radiu
 
 A dimension can drive the sketch, or be driven by it and only show the value.
 
-- **In SolidCraft:** `sketch.dimension`, `sketch.dimension_text`, `sketch.toggle_driven`; a
+- **In Cryolite3D:** `sketch.dimension`, `sketch.dimension_text`, `sketch.toggle_driven`; a
   dimension's id is a constraint id.
 - **Don't use:** measurement (for a dimension), size.
 - **Elsewhere:** dimension, dimensional constraint, driving dimension.
@@ -399,7 +399,7 @@ How opaque a body or component is drawn in the modelling view, in percent of wha
 says. It changes no appearance, and renders and exports do not use it. Compare *appearance*, whose
 own opacity is part of how the body looks everywhere.
 
-- **In SolidCraft:** **Opacity** in the menus of bodies and components; `browser.opacity`.
+- **In Cryolite3D:** **Opacity** in the menus of bodies and components; `browser.opacity`.
 - **Don't use:** transparency (the opposite scale), visibility (that is Show/Hide).
 - **Elsewhere:** opacity.
 - **For translators:** in the menus the word is only *Opacity*.
@@ -414,7 +414,7 @@ bisector with its circle through the sharp corner; minimal stops a gap short of 
 T-bone: the relief is centred on one wall's line, the longer or the shorter one. At a square
 corner it bites that wall only; at a sharper corner it also bites the other wall.
 
-- **In SolidCraft:** the `solid.dogbone` command; its `diameter`, `style` (`normal`, `minimal`,
+- **In Cryolite3D:** the `solid.dogbone` command; its `diameter`, `style` (`normal`, `minimal`,
   `t_bone`), `gap`, `side` (`longer`, `shorter`), `max_angle` and `along` parameters; the
   `dogbone` feature type in a design file.
 - **Don't use:** relief cut, corner relief (sheet metal's word for the cut where two flanges meet),
@@ -431,7 +431,7 @@ and set in from its edge.
 An end cap is a separate body named after its member. Compare a mounting plate, which is
 rectangular or round and need not follow the profile.
 
-- **In SolidCraft:** `frame.end_cap`; the `frame_end_cap` design-file key.
+- **In Cryolite3D:** `frame.end_cap`; the `frame_end_cap` design-file key.
 - **Don't use:** plug, lid, blank (for the plate).
 - **Elsewhere:** end cap, end plate, cap plate.
 - **For translators:** a closing plate on a tube's end, not a cap of a sketch or surface.
@@ -443,7 +443,7 @@ A sketch curve whose shape comes from formulas over a range of one variable.
 It is a fit point spline through fixed points that the formulas place, and they place them again
 when the design's parameters change. Compare *spline*, whose points are placed by hand.
 
-- **In SolidCraft:** `sketch.equation_curve`, `sketch.equation_curve.edit`; the `equations`
+- **In Cryolite3D:** `sketch.equation_curve`, `sketch.equation_curve.edit`; the `equations`
   design-file key of a sketch; `variable_unit` says whether the variable is a plain number or a
   length like its range.
 - **Don't use:** formula curve, function curve, parametric curve (for the command).
@@ -455,9 +455,9 @@ when the design's parameters change. Compare *spline*, whose points are placed b
 One step in the timeline that creates or changes geometry, such as an extrude, a fillet or a
 construction plane.
 
-- **In SolidCraft:** `timeline.edit`, `timeline.suppress`, `timeline.reorder`, and the other
+- **In Cryolite3D:** `timeline.edit`, `timeline.suppress`, `timeline.reorder`, and the other
   `timeline.*` commands; the `features` design-file key.
-- **Don't use:** operation, step (in labels); feature (for something SolidCraft can do in
+- **Don't use:** operation, step (in labels); feature (for something Cryolite3D can do in
   general: say *tool* or *capability*).
 - **Elsewhere:** feature, operation.
 - **For translators:** French uses *fonction* for a timeline feature, so "AI features" had to
@@ -467,7 +467,7 @@ construction plane.
 
 A compartmented indication of a geometrical characteristic, tolerance and any datum references.
 
-- **In SolidCraft:** `solidcraft_geom::gdt::Frame` stores the selected standard and edition,
+- **In Cryolite3D:** `solidcraft_geom::gdt::Frame` stores the selected standard and edition,
   characteristic, tolerance zone, supported modifiers and ordered datum references. It supplies
   validated text and local geometry below the UI. On a drawing, the **Feature Control Frame** tool
   and `drawing.gdt.frame.add` place one on a view, controlling an edge, a face's outline or a size
@@ -479,7 +479,7 @@ A compartmented indication of a geometrical characteristic, tolerance and any da
 
 A connection made by alternating rectangular projections on two parts.
 
-- **In SolidCraft:** `solid.finger_joint`; the `FingerJointFeature` timeline feature and its
+- **In Cryolite3D:** `solid.finger_joint`; the `FingerJointFeature` timeline feature and its
   `bodies`, `count`, `clearance`, `inverted` and `edge_offset` parameters.
 - **Don't use:** dovetail joint.
 - **Elsewhere:** box joint, finger joint.
@@ -492,7 +492,7 @@ An occurrence of a linked subassembly that has the joints of the linked design, 
 Each occurrence of a linked subassembly is flexible or rigid on its own. A flexible occurrence
 has its own *pose*.
 
-- **In SolidCraft:** `flexible` on `component.insert_design`, `component.relink` and
+- **In Cryolite3D:** `flexible` on `component.insert_design`, `component.relink` and
   `component.link_mode` (with `occurrence`); **Make Flexible** in the occurrence's menu; the
   `flexible` key of a link's `tree` in the design file.
 - **Don't use:** adaptive, unlocked.
@@ -505,7 +505,7 @@ One of the browser's fixed sections of a component: Bodies, Sketches, Constructi
 A folder is part of every component and can't be renamed or removed. A container that someone
 makes is a *group*.
 
-- **In SolidCraft:** the `folder` parameter of `browser.group`, `browser.order` and
+- **In Cryolite3D:** the `folder` parameter of `browser.group`, `browser.order` and
   `browser.visibility` (`bodies`, `sketches`, `construction`).
 - **Don't use:** folder for a group.
 - **Elsewhere:** folder, node.
@@ -519,7 +519,7 @@ Freeze marks points, Unfreeze releases them. A drag, a soft selection or a proje
 an edit that would move or remove one is refused. Moving or scaling the whole Form takes them
 along, and so does a support that Match or a Form Surface follows.
 
-- **In SolidCraft:** `form.prototype.freeze` with `vertices`, `edges`, `faces`, `all` and
+- **In Cryolite3D:** `form.prototype.freeze` with `vertices`, `edges`, `faces`, `all` and
   `freeze`; **Freeze**, **Unfreeze** and **Unfreeze all** in the Forms panel;
   `form.prototype.inspect` and a Form's saved definition report the points as `frozen`.
 - **Don't use:** locked point, pinned point, fixed point (a Form Surface's rim is fixed by its
@@ -532,7 +532,7 @@ along, and so does a support that Match or a Form Surface follows.
 
 Radius of the surface neighbourhood used to estimate illumination from nearby photon hits.
 
-- **In SolidCraft:** Caustics `radius_mm`; smaller values preserve sharper details and require more photons to reduce noise.
+- **In Cryolite3D:** Caustics `radius_mm`; smaller values preserve sharper details and require more photons to reduce noise.
 
 ### group
 
@@ -541,7 +541,7 @@ A named container that someone makes, in the browser or in the timeline, to keep
 A group changes only how items are listed. It has no effect on the geometry or the order in which
 features are computed.
 
-- **In SolidCraft:** `browser.group`, `browser.ungroup`, `browser.rename_group`; `timeline.group`,
+- **In Cryolite3D:** `browser.group`, `browser.ungroup`, `browser.rename_group`; `timeline.group`,
   `timeline.ungroup`, `timeline.rename_group`, `timeline.move_to_group`; the `group` parameter key;
   the `groups` parameter of `timeline.delete` and `timeline.suppress` (a group with all its features);
   the `browser_groups` and `timeline_groups` design-file keys.
@@ -555,7 +555,7 @@ features are computed.
 The count of separate helical grooves a thread has wound side by side at an even spacing, each turn
 of the thread then advancing that many pitches.
 
-- **In SolidCraft:** the Thread dialog's Interleaved Grooves row; `solid.thread`'s `starts`
+- **In Cryolite3D:** the Thread dialog's Interleaved Grooves row; `solid.thread`'s `starts`
   parameter and the thread's `starts` design-file key.
 - **Don't use:** starts (as a label: it reads as where the thread starts).
 - **Elsewhere:** number of starts, multi-start thread, multiple-start thread, number of leads.
@@ -571,7 +571,7 @@ Once the view is numbered it is saved with the row, kept when the row's part num
 a new row takes the next number at its level. A row listed under another reads as both numbers
 (2.1).
 
-- **In SolidCraft:** each `assembly.bom` row's `item`, with `provisional`, `locked` and
+- **In Cryolite3D:** each `assembly.bom` row's `item`, with `provisional`, `locked` and
   `duplicate`; `assembly.bom.renumber` and `assembly.bom.item.set`; the design file's
   `assembly.item_numbers`.
 - **Don't use:** position, balloon number, find number; index.
@@ -582,20 +582,20 @@ a new row takes the next number at its level. A row listed under another reads a
 
 A named value marked with a star for frequent changes.
 
-- **In SolidCraft:** `parameters.favorite`; the Key parameters band and its compact fields and sliders.
+- **In Cryolite3D:** `parameters.favorite`; the Key parameters band and its compact fields and sliders.
 - **Don't use:** favourites as the name of a separate, duplicated list.
 - **For translators:** a frequently changed input, not a keyboard key or a database key.
 
 ### keyboard profile
 
-A built-in set of another CAD tool's keys, mapped onto SolidCraft's own commands.
+A built-in set of another CAD tool's keys, mapped onto Cryolite3D's own commands.
 
 A keyboard profile sits under the user's own keys: a key the user changes always wins, and stays
 when another keyboard profile is chosen. Each one is a file that maps keys to existing commands,
 and it never adds a command. It is an app setting, not part of a design, and a settings profile
 carries the chosen one.
 
-- **In SolidCraft:** Preferences › Shortcuts › Keyboard profile; the `keyboard_profile`
+- **In Cryolite3D:** Preferences › Shortcuts › Keyboard profile; the `keyboard_profile`
   preference; the files in `crates/ui-egui/keyboard-profiles/`.
 - **Don't use:** keymap, key scheme, preset (for the set of keys).
 - **Elsewhere:** keyboard profile, keyboard scheme, keymap.
@@ -606,7 +606,7 @@ carries the chosen one.
 
 The predominant pattern or direction of marks left on a manufactured surface.
 
-- **In SolidCraft:** `solidcraft_geom::surface_texture::Lay`, used by a surface texture indication.
+- **In Cryolite3D:** `solidcraft_geom::surface_texture::Lay`, used by a surface texture indication.
 - **For translators:** use the manufacturing sense of direction and pattern.
 
 ### leader
@@ -614,7 +614,7 @@ The predominant pattern or direction of marks left on a manufactured surface.
 The line from a note to what it points at on the model. It is worked out from where that thing is
 now and is never saved: if the thing is lost, the note stays and has no leader.
 
-- **In SolidCraft:** `drawing.note.inspect`'s `point`, where the leader ends.
+- **In Cryolite3D:** `drawing.note.inspect`'s `point`, where the leader ends.
 - **Don't use:** arrow (the end of the line, on a balloon or a dimension); pointer.
 - **Elsewhere:** leader, leader line.
 - **For translators:** a drawn line; not a person who leads.
@@ -627,7 +627,7 @@ when the entry is edited.
 Each edit gives the entry a new revision. A library folder holds one file per entry; the file's
 name is only a label.
 
-- **In SolidCraft:** `solidcraft_io::library::Listed` and the catalog's `Entry` (`id`, `revision`,
+- **In Cryolite3D:** `solidcraft_io::library::Listed` and the catalog's `Entry` (`id`, `revision`,
   `provenance`, `definition`); the `materials/` and `appearances/` folders of a library folder.
 - **Don't use:** item, record, preset (a starter appearance's own word).
 - **Elsewhere:** library material, library appearance, asset.
@@ -635,13 +635,13 @@ name is only a label.
 
 ### library place
 
-Where SolidCraft reads material libraries from: the built-in library, one library folder, or a
+Where Cryolite3D reads material libraries from: the built-in library, one library folder, or a
 folder of library folders.
 
 A place that can't be read stays listed, with the reason. Where a library's data came from is
 its provenance, not its place.
 
-- **In SolidCraft:** `solidcraft_io::library::Place` (`built_in`, `library`, `folder`).
+- **In Cryolite3D:** `solidcraft_io::library::Place` (`built_in`, `library`, `folder`).
 - **Don't use:** source (that is where the data came from), location, path.
 - **Elsewhere:** library location, library path.
 - **For translators:** a place on a disk or a drive; not a place in a design.
@@ -653,7 +653,7 @@ The set of line widths a drawing's lines are drawn in, named by the width of its
 A visible edge is a wide line; a hidden edge, a centre line and a thin line are narrow lines, half
 as wide (ISO 128). A drawing has one, and a sheet or a view may choose another.
 
-- **In SolidCraft:** `line_group` of `drawing.create`, `drawing.set`, `drawing.sheet.add`,
+- **In Cryolite3D:** `line_group` of `drawing.create`, `drawing.set`, `drawing.sheet.add`,
   `drawing.sheet.set` and `drawing.view.edit`, one of `0.25`, `0.35`, `0.5`, `0.7`, `1`, `1.4` or
   `2`; the Drawing Settings window's Line group row.
 - **Don't use:** line weight, pen, line thickness.
@@ -666,7 +666,7 @@ A way of working where parts, assemblies and drawings are files of their own tha
 a part file (`.scprt`), an assembly file (`.scasm`) that links part files, and a drawing file
 (`.scdwg`) that draws a part or an assembly file. It mixes freely with a *Unified design*.
 
-- **In SolidCraft:** the file types in Save As and in the file managers; the extension is only a
+- **In Cryolite3D:** the file types in Save As and in the file managers; the extension is only a
   label and a starting template. A `.scprt` and a `.scasm` hold the same design file as a `.sc`,
   and renaming between them loses nothing. `drawing.save_file` and `drawing.open_file` keep a
   drawing in a `.scdwg` file. `component.save_part` and `component.split_all` move a Unified
@@ -681,7 +681,7 @@ A linked component whose link keeps the components of the linked design as compo
 
 Each occurrence of a linked subassembly is a *rigid occurrence* or a *flexible occurrence*.
 
-- **In SolidCraft:** `structure` on `component.insert_design`, `component.relink` and
+- **In Cryolite3D:** `structure` on `component.insert_design`, `component.relink` and
   `component.link_mode`; `subcomponents` in their replies; **Keep Its Components** in a linked
   component's menu; the `tree` key of a link in the design file.
 - **Don't use:** nested assembly, child assembly, linked assembly.
@@ -692,7 +692,7 @@ Each occurrence of a linked subassembly is a *rigid occurrence* or a *flexible o
 
 The on-screen arrows and rings for moving and rotating selected geometry.
 
-- **In SolidCraft:** the **3D manipulator** option in **Move/Copy Sketch Entities**
+- **In Cryolite3D:** the **3D manipulator** option in **Move/Copy Sketch Entities**
   (`sketch.move`) uses world axes.
 - **For translators:** a control for geometry.
 
@@ -701,7 +701,7 @@ The on-screen arrows and rings for moving and rotating selected geometry.
 The point where the move arrows start and the rotation rings meet. **Move anchor**
 changes this point without changing the selected geometry or its preview.
 
-- **In SolidCraft:** `spatial.center` is the rotation centre in world coordinates
+- **In Cryolite3D:** `spatial.center` is the rotation centre in world coordinates
   before applying the translation.
 - **For translators:** a control location. It does not add a sketch constraint.
 ### Make symmetric
@@ -709,7 +709,7 @@ changes this point without changing the selected geometry or its preview.
 A Form edit that pairs the control points through the cage layout and mirrors one side onto the
 other about a plane, then keeps the Form symmetric about that plane.
 
-- **In SolidCraft:** `form.prototype.make_symmetric` with `axis` or `plane`, `keep` and
+- **In Cryolite3D:** `form.prototype.make_symmetric` with `axis` or `plane`, `keep` and
   `tolerance`; `form.prototype.inspect` reports the plane as `symmetry_plane`; a Form's saved
   `symmetry` carries `normal` for a tilted plane.
 - **Don't use:** mirror (Mirror copies bodies or features), symmetrize.
@@ -721,7 +721,7 @@ other about a plane, then keeps the Form symmetric about that plane.
 
 One tooth left out, or one space filled, in a shaft spline, so that the hub goes on in one position only.
 
-- **In SolidCraft:** the `master_spline` parameter of `shaft_spline.insert` (`none`, `tooth_out`,
+- **In Cryolite3D:** the `master_spline` parameter of `shaft_spline.insert` (`none`, `tooth_out`,
   `wide_tooth`) and its `master_angle`.
 - **Don't use:** key, keyway (for the odd tooth).
 - **Elsewhere:** master spline, indexing spline.
@@ -734,7 +734,7 @@ The physical substance of a body, which sets its density and mechanical properti
 A material sets mass, centre of gravity and strength values. How the body looks is its
 *appearance*.
 
-- **In SolidCraft:** `material.assign` ("Physical Material"), `material.list`, `material.create`,
+- **In Cryolite3D:** `material.assign` ("Physical Material"), `material.list`, `material.create`,
   and the other `material.*` commands; the `materials` and `user_materials` design-file keys.
 - **Don't use:** material for a render or visual material.
 - **Elsewhere:** material, physical material.
@@ -749,7 +749,7 @@ A design keeps its own copy of what it uses, so a change to a library never chan
 itself. A library folder is marked by its `<Library name>.sclibrary.json` file; the built-in
 library can't be changed.
 
-- **In SolidCraft:** `solidcraft_io::library::Library` and `Set`; `library.inspect`, `library.export`
+- **In Cryolite3D:** `solidcraft_io::library::Library` and `Set`; `library.inspect`, `library.export`
   and `library.apply`; the `solidcraft-library/2` file and the `solidcraft-library-folder/1`
   manifest.
 - **Don't use:** catalogue for the library itself (the single-file format is the catalog), pack.
@@ -761,7 +761,7 @@ library can't be changed.
 The part of the 2D Timeline that lists a design's features in timeline order, with a row for each
 component.
 
-- **In SolidCraft:** the "Modeling Features" heading of the 2D Timeline.
+- **In Cryolite3D:** the "Modeling Features" heading of the 2D Timeline.
 - **Don't use:** feature track, feature lane.
 - **Elsewhere:** feature track.
 - **For translators:** not the Model workspace or its toolbar tab.
@@ -772,7 +772,7 @@ A short text pinned to a point of the model, drawn in the view as a callout that
 the screen. It is for the people working on the design (a reminder, a review comment) and is saved
 with it; it is not printed on a drawing.
 
-- **In SolidCraft:** Inspect › Add Note, and Add Note Here in the view's right-click menu;
+- **In Cryolite3D:** Inspect › Add Note, and Add Note Here in the view's right-click menu;
   `note.add`, `note.update`, `note.delete` and `note.list`; a design's `notes`.
 - **Don't use:** annotation (the wider kind of thing that includes dimensions and symbols);
   drawing note (see note).
@@ -784,11 +784,11 @@ with it; it is not printed on a drawing.
 How a body's mass resists turning about an axis: the mass times the square of its distance from
 that axis, summed over the body.
 
-SolidCraft reports the whole inertia tensor about the centre of mass in world axes, with its
+Cryolite3D reports the whole inertia tensor about the centre of mass in world axes, with its
 *principal moments* and *principal axes*: the three axes with no products of inertia between
 them. The *first moments* are the mass times the centre of mass.
 
-- **In SolidCraft:** `inertia_g_mm2`, `principal_moments_g_mm2`, `principal_axes`,
+- **In Cryolite3D:** `inertia_g_mm2`, `principal_moments_g_mm2`, `principal_axes`,
   `first_moment_g_mm` and `about` in `component.properties` and `occurrence.properties`; the
   Properties window's Moment of inertia section.
 - **Don't use:** rotational inertia, second moment of mass, mass moment.
@@ -802,7 +802,7 @@ What a 3D mouse's cap moves: the model, or a camera that looks at the point the 
 With **Object** the model goes the way the cap is pushed, tilted or twisted. With **Target camera**
 the camera goes that way, so the model goes the other way along every axis.
 
-- **In SolidCraft:** the `space_mouse_motion` preference (`object`, `target_camera`);
+- **In Cryolite3D:** the `space_mouse_motion` preference (`object`, `target_camera`);
   Preferences › Input › 3D mouse › Motion model.
 - **Don't use:** navigation mode (the mouse mappings), camera mode.
 - **Elsewhere:** object mode, camera mode, target camera mode, navigation mode.
@@ -813,7 +813,7 @@ the camera goes that way, so the model goes the other way along every axis.
 The range of timeline steps where the selected feature can move without coming before a feature
 it depends on or after a feature that depends on it.
 
-- **In SolidCraft:** the green `[ ... ]` brackets of the 2D Timeline; a feature dropped on a step
+- **In Cryolite3D:** the green `[ ... ]` brackets of the 2D Timeline; a feature dropped on a step
   outside its movable corridor stays where it was, and the target cell turns red while the pointer
   is over such a step. A pointer past either end of the grid counts as the first or last step, so a
   drop there moves the feature to that step when it is inside the corridor.
@@ -828,7 +828,7 @@ Cutting a frame member by the shapes of the other members it meets, so that it f
 A frame's corner cuts, copes, fitted ends, the pieces where members cross and the notches where they
 overlap are all multi-trims; `frame.multi_trim` sets how one corner of a frame is finished.
 
-- **In SolidCraft:** `frame.multi_trim` ("Multi-Trim Corner"); the Frame Member's `corners`
+- **In Cryolite3D:** `frame.multi_trim` ("Multi-Trim Corner"); the Frame Member's `corners`
   parameter and design-file key.
 - **Don't use:** cope (one kind of cut it makes), trim on its own.
 - **Elsewhere:** member trim, coping, end fitting.
@@ -840,7 +840,7 @@ A selection kept in the design under a name, so its items can be selected again 
 then hidden, coloured or moved together. It can hold components, bodies, faces, edges and features
 from anywhere in the design. It does not change how the Browser lists them, as a group does.
 
-- **In SolidCraft:** `named_selection.save`, `named_selection.apply`, `named_selection.update`,
+- **In Cryolite3D:** `named_selection.save`, `named_selection.apply`, `named_selection.update`,
   `named_selection.rename`, `named_selection.delete`, `named_selection.list`; the Named Selections
   folder in the Browser; the `named_selections` design-file key.
 - **Don't use:** group (that only changes how items are listed), set on its own.
@@ -852,7 +852,7 @@ from anywhere in the design. It does not change how the Browser lists them, as a
 Text on a sheet or a view of a drawing, in its fields and its words, that may point at the model
 with a leader. A note on a view moves with the view. Its alignment (left, centre or right, as a title block's) says which end of its text sits at its place, each line standing that way. A note saved before alignments has none: its block is centred and its lines start at the block's left edge, as they always did.
 
-- **In SolidCraft:** `drawing.note.add`, `drawing.note.edit` and `drawing.note.inspect`; a drawing's
+- **In Cryolite3D:** `drawing.note.add`, `drawing.note.edit` and `drawing.note.inspect`; a drawing's
   `notes`.
 - **Don't use:** comment (that is for people working on a design); annotation (the wider kind of
   thing that includes dimensions and symbols).
@@ -866,7 +866,7 @@ One placed copy of a component inside its parent component.
 A component can have several occurrences. Moving an occurrence moves only that copy; editing the
 component changes every copy. The browser names occurrences with a number, such as `Bolt M20:3`.
 
-- **In SolidCraft:** `occurrence.copy`, `occurrence.move`, `occurrence.drag`, `occurrence.ground`,
+- **In Cryolite3D:** `occurrence.copy`, `occurrence.move`, `occurrence.drag`, `occurrence.ground`,
   `occurrence.properties`, `occurrence.bom_type`; the `occurrences` design-file key; the `path` of
   occurrence ids.
 - **Don't use:** instance, placement.
@@ -877,7 +877,7 @@ component changes every copy. The browser names occurrences with a number, such 
 
 Indirect diffuse and specular illumination computed by tracing finite light paths between opaque surfaces. Shown as **Indirect lighting (opaque surfaces)** in Sampling.
 
-- **In SolidCraft:** optional CPU `job.options.path` / runtime `raytrace.path`, enabled explicitly in Sampling.
+- **In Cryolite3D:** optional CPU `job.options.path` / runtime `raytrace.path`, enabled explicitly in Sampling.
 - **Don't use:** ambient occlusion, glass, full optical parity.
 - **For translators:** this describes light transport; it is unrelated to a modelling path or physical material density.
 
@@ -890,7 +890,7 @@ An operation is work that takes long enough to run beside the window: opening or
 a feature dialog's OK computing, an undo or a history marker move recomputing the timeline, an
 agent's command. A new one goes on top; one that ends fades out.
 
-- **In SolidCraft:** the `ui.operations` control method; the `operations_panel` preference.
+- **In Cryolite3D:** the `ui.operations` control method; the `operations_panel` preference.
 - **Don't use:** job, task, activity.
 - **Elsewhere:** progress panel, background tasks.
 - **For translators:** an operation is work under way, not a feature's *operation* (join, cut,
@@ -901,7 +901,7 @@ agent's command. A new one goes on top; one that ends fades out.
 A view that highlights the parts of downward-facing surfaces that are steeper than a chosen
 angle from vertical before 3D printing.
 
-- **In SolidCraft:** Inspect › Check › Overhang; `inspect.overhang` takes the build direction as
+- **In Cryolite3D:** Inspect › Check › Overhang; `inspect.overhang` takes the build direction as
   `direction` and the angle limit as `angle`. The build plate is at the lowest point along
   the build direction. Contact with that plate is excluded.
 - **For translators:** the tilt of a surface relative to the direction in which the printed part
@@ -913,7 +913,7 @@ A user parameter group whose name becomes a dot-separated prefix of its members'
 
 An ordinary parameter group only organizes rows in the Parameters table without changing how expressions refer to them; a parameter namespace opts in so its members are named by full dot path (for example `servo.width` or `servo.mounting.hole`), and child groups inherit the setting.
 
-- **In SolidCraft:** `parameters.group.create` (`namespace: true`), `parameters.group.rename`, `parameters.group.delete`, `parameters.group.assign`; the `user_parameter_groups` design-file key; **Use group name in expressions** in the Parameters dialog.
+- **In Cryolite3D:** `parameters.group.create` (`namespace: true`), `parameters.group.rename`, `parameters.group.delete`, `parameters.group.assign`; the `user_parameter_groups` design-file key; **Use group name in expressions** in the Parameters dialog.
 - **Don't use:** parameter prefix group, dot folder, scoped parameter folder.
 - **Elsewhere:** parameter namespace, hierarchical parameters, scoped parameters.
 - **For translators:** a parameter group whose name is part of each member's formula identifier, distinct from an ordinary parameter group that only folds rows visually.
@@ -922,7 +922,7 @@ An ordinary parameter group only organizes rows in the Parameters table without 
 
 A design property that holds the identifier an organisation gives a design.
 
-- **In SolidCraft:** the `part_number` design property, shown in Design Properties and set with
+- **In Cryolite3D:** the `part_number` design property, shown in Design Properties and set with
   `document.metadata.set`.
 - **Don't use:** part number for a standard part's size.
 - **For translators:** see *Words with more than one meaning*, "part".
@@ -931,7 +931,7 @@ A design property that holds the identifier an organisation gives a design.
 
 The maximum number of shaded surfaces in a rendering path, starting with the first visible surface. A depth of 1 uses direct lighting only; higher values allow more light bounces. This does not count CAD mesh vertices.
 
-- **In SolidCraft:** CPU `path.max_depth` is 1–16; longer paths are truncated.
+- **In Cryolite3D:** CPU `path.max_depth` is 1–16; longer paths are truncated.
 - **For translators:** a count, not a geometric depth in millimetres or timeline depth.
 
 ### pattern extent
@@ -940,7 +940,7 @@ The distance from the first pattern instance to the last along one direction of 
 pattern. With Quantity and Extent the spacing is worked out from it; with Spacing and Extent
 the quantity is.
 
-- **In SolidCraft:** `solid.pattern.rectangular`'s `extent1` and `extent2`, chosen by the
+- **In Cryolite3D:** `solid.pattern.rectangular`'s `extent1` and `extent2`, chosen by the
   direction's Distance Type (`distance1`, `distance2`).
 - **Don't use:** span, length (for the setting); total length is fine in a sentence.
 - **For translators:** a length along the row, not an extrude's Extent (how far it reaches).
@@ -951,7 +951,7 @@ One copy that a pattern makes of its features, bodies or sketch entities.
 
 The first instance is the original.
 
-- **In SolidCraft:** `solid.pattern.rectangular`, `solid.pattern.circular`, `solid.pattern.path`,
+- **In Cryolite3D:** `solid.pattern.rectangular`, `solid.pattern.circular`, `solid.pattern.path`,
   `sketch.pattern.rectangular`, `sketch.pattern.circular`; the `count` and `spacing` parameters
   ("between instances").
 - **Don't use:** instance for an occurrence; element, item.
@@ -965,7 +965,7 @@ A sheet metal rule kept in the user's preferences instead of a design, ready to 
 Picking one in Sheet Metal Rules fills the rule manager, and its OK copies the rule into the
 design, which then keeps a copy of its own. It is an app setting, not part of a design.
 
-- **In SolidCraft:** Sheet Metal Rules › Personal rules (`sheet.manage_rules`); the
+- **In Cryolite3D:** Sheet Metal Rules › Personal rules (`sheet.manage_rules`); the
   `personal_sheet_rules` key of the stored preferences.
 - **Don't use:** preset, template, library rule.
 - **Elsewhere:** rule library, sheet metal style library.
@@ -978,7 +978,7 @@ The arrangement of the components inside one flexible occurrence of a linked sub
 Two flexible occurrences of one linked subassembly can have different poses. A rigid occurrence
 shows the *saved pose*: the arrangement that the linked design was saved with.
 
-- **In SolidCraft:** the `assembly.poses` key of the design file.
+- **In Cryolite3D:** the `assembly.poses` key of the design file.
 - **Don't use:** position, configuration, state.
 - **Elsewhere:** position, positional representation.
 - **For translators:** not the position of the occurrence itself.
@@ -987,7 +987,7 @@ shows the *saved pose*: the arrangement that the linked design was saved with.
 
 A nut, stud or standoff that is pressed into a punched hole in sheet metal and holds there without welding or a loose nut.
 
-- **In SolidCraft:** `sheet.hardware` cuts its mounting hole and records it in a Hole's `hardware` (`kind`: `nut`, `flush_nut`, `stud`, `standoff`; `thread`; `length`; `part`); sizes in `docs/hardware-catalogue.md`.
+- **In Cryolite3D:** `sheet.hardware` cuts its mounting hole and records it in a Hole's `hardware` (`kind`: `nut`, `flush_nut`, `stud`, `standoff`; `thread`; `length`; `part`); sizes in `docs/hardware-catalogue.md`.
 - **Don't use:** insert, and a maker's product names.
 - **For translators:** a fastener fixed in the sheet itself, not a loose screw or a standard part inserted as a component (`parts.fastener`).
 ### print face
@@ -997,7 +997,7 @@ The flat face of a body that lies on the print bed when the body is sent to a sl
 A body has one print face at most. The export turns a copy of the body so this face points down
 at Z = 0, with the centre of mass over the origin; the design itself does not move.
 
-- **In SolidCraft:** `body.print_face`; the `print_faces` of a design; the `print_faces` and
+- **In Cryolite3D:** `body.print_face`; the `print_faces` of a design; the `print_faces` and
   `warnings` of a `file.send_to_slicer` reply.
 - **Don't use:** bottom face, base face (both say where a face is now, not where it is printed).
 - **Elsewhere:** place on face, lay flat, bed face.
@@ -1011,7 +1011,7 @@ Without one, a placement is one piece and its row's count says it all. With one,
 placements: a 2.5 m cable placed three times is 7.5 m. It is an expression, so it can follow the
 design's parameters.
 
-- **In SolidCraft:** the `bom_quantity` part property, which `component.metadata.set` and
+- **In Cryolite3D:** the `bom_quantity` part property, which `component.metadata.set` and
   `component.create` set; each `assembly.bom` row's `quantity` and `quantity_unit`.
 - **Don't use:** amount, count (for a quantity).
 - **Elsewhere:** quantity, BOM quantity, base quantity.
@@ -1025,7 +1025,7 @@ centre, keeps a set distance from, measured in that face's plane.
 Up to two reference edges place one hole, cylinder or cone. Each distance is a parameter, and
 the feature follows its edges when the part changes.
 
-- **In SolidCraft:** the `references` parameter of `solid.hole`, `solid.cylinder` and
+- **In Cryolite3D:** the `references` parameter of `solid.hole`, `solid.cylinder` and
   `solid.cone` (each `{edge, distance}`); the windows' Reference 1, Reference 2 and Distance 1,
   Distance 2 rows; the "Reference distance" input (`ui.reference_1`, `ui.reference_2`,
   `ui.reference_distance`).
@@ -1039,7 +1039,7 @@ the feature follows its edges when the part changes.
 The unsuppress mode in which unsuppressing a feature in the 2D Timeline leaves suppressed the
 dependents that were suppressed separately there in the same session.
 
-- **In SolidCraft:** `timeline_2d_unsuppress_mode: "restore_state"` (the default); **Unsuppress:
+- **In Cryolite3D:** `timeline_2d_unsuppress_mode: "restore_state"` (the default); **Unsuppress:
   Restore State** behind the 2D Timeline's settings button. The other mode is `unsuppress_all`.
 - **Don't use:** restore, undo suppression.
 - **Elsewhere:** keep suppression state.
@@ -1054,7 +1054,7 @@ A tag is bound to one row of the drawing's revision table and shows that row's r
 text is typed over it. It sits on the sheet in paper millimetres. A tag whose row is deleted keeps
 showing the text it showed: the row's revision, or the text typed over it.
 
-- **In SolidCraft:** Revision Tag on the Review tab (`drawing.revision.tag.add.planned`),
+- **In Cryolite3D:** Revision Tag on the Review tab (`drawing.revision.tag.add.planned`),
   `drawing.revision.tag.add`, `drawing.revision.tag.edit`, `drawing.revision.tag.delete`, and the
   drawing's `revisions.tags` records.
 - **Don't use:** revision symbol, revision flag, delta (for this drawing annotation).
@@ -1068,7 +1068,7 @@ An occurrence of a linked subassembly that moves as one body and shows the saved
 A new occurrence is rigid. The joints of the linked design are not joints of the design that
 uses a rigid occurrence. See *flexible occurrence*.
 
-- **In SolidCraft:** `flexible: false` on `component.link_mode` (with `occurrence`); **Make
+- **In Cryolite3D:** `flexible: false` on `component.link_mode` (with `occurrence`); **Make
   Rigid** in the occurrence's menu.
 - **Don't use:** fixed (`joint.list` gives the occurrences that are held still as `fixed`),
   locked.
@@ -1082,7 +1082,7 @@ The marker in the timeline after which no feature is computed.
 Moving the rollback marker back shows the design as it was at that step. Features after the marker
 are kept, not deleted.
 
-- **In SolidCraft:** `timeline.rollback`, `timeline.roll_to`; the `marker` design-file key.
+- **In Cryolite3D:** `timeline.rollback`, `timeline.roll_to`; the `marker` design-file key.
 - **Don't use:** timeline marker, history marker, rollback bar.
 - **Elsewhere:** rollback bar, rollback marker, end-of-part marker.
 - **For translators:** "history" is the undo history, not the timeline. French had three names
@@ -1095,7 +1095,7 @@ A plane of a Section Analysis; the view hides what lies beyond any section plane
 One section plane hides its normal's side, and the view keeps what every plane keeps: two square
 to each other keep a quarter, three an eighth. A section has at most six.
 
-- **In SolidCraft:** `inspect.section` (`plane`, `add`, `replace`, `remove`, `hide`, `show`, `folder`, `clear`); the
+- **In Cryolite3D:** `inspect.section` (`plane`, `add`, `replace`, `remove`, `hide`, `show`, `folder`, `clear`); the
   `section_plane` of a `view.pick` hit on a cut face; the viewport menu's Section View, Edit Section View
   and Turn Off Section View; the Analysis folder's Section 1, Section 2 rows.
 - **Don't use:** cutting plane, clip plane, section view (for the plane).
@@ -1111,7 +1111,7 @@ mesh's section there, and optionally the slabs extruded between them.
 The planes run along one plane's normal at a set spacing; a plane that misses the mesh gets no
 sketch. The sketches and slabs are ordinary features in one timeline folder.
 
-- **In SolidCraft:** `mesh.section_stack` (`body`, `plane`, `from`, `to`, `spacing`,
+- **In Cryolite3D:** `mesh.section_stack` (`body`, `plane`, `from`, `to`, `spacing`,
   `max_sections`, `extrude`, `name`); the Section Stack button under SURFACE › Convert.
 - **Don't use:** slice stack, X-ray (for the command), section sketch.
 - **Elsewhere:** mesh slicing, cross-section stack.
@@ -1128,7 +1128,7 @@ A settings profile holds the Interface, Navigation and Sketch preferences, the i
 language, keyboard shortcuts, the toolbar and the S box favourites. Settings that belong to one
 computer (the 3D mouse, graphics, units) stay out. It is an app setting, not part of a design.
 
-- **In SolidCraft:** `settings.profile.list`, `settings.profile.save`, `settings.profile.apply`,
+- **In Cryolite3D:** `settings.profile.list`, `settings.profile.save`, `settings.profile.apply`,
   `settings.profile.rename`, `settings.profile.delete`, `settings.profile.export`,
   `settings.profile.import`; the `settings_profiles` key of the stored preferences; the
   `solidcraft-profile/1` file format.
@@ -1144,7 +1144,7 @@ A ring of teeth along a round shaft that fits spaces in a hub, so that the hub t
 A shaft spline is one feature that cuts the teeth into a picked shaft or bore, or makes a new
 splined shaft and hub.
 
-- **In SolidCraft:** `shaft_spline.insert` ("Shaft Spline"); the `shaft_spline` feature kind.
+- **In Cryolite3D:** `shaft_spline.insert` ("Shaft Spline"); the `shaft_spline` feature kind.
 - **Don't use:** gear (for a spline), keyed shaft.
 - **Elsewhere:** spline shaft, splined shaft, spline.
 - **For translators:** not a sketch spline, which is a curve through points, and not a gear that
@@ -1155,7 +1155,7 @@ splined shaft and hub.
 A set of points and curves, with their constraints, on one plane, that features use as profiles,
 paths and guides.
 
-- **In SolidCraft:** `sketch.create`, `sketch.finish`, and the other `sketch.*` commands; the
+- **In Cryolite3D:** `sketch.create`, `sketch.finish`, and the other `sketch.*` commands; the
   `sketches` browser folder.
 - **Don't use:** drawing, profile (for the whole sketch).
 - **Elsewhere:** sketch, 2D sketch.
@@ -1165,7 +1165,7 @@ paths and guides.
 
 A point or a curve in a sketch.
 
-- **In SolidCraft:** the `entities` parameter of the sketch commands (it takes point and curve
+- **In Cryolite3D:** the `entities` parameter of the sketch commands (it takes point and curve
   ids); the sketch's `points` and `curves` design-file keys.
 - **Don't use:** geometry (for sketch content), element, object.
 - **Elsewhere:** sketch entity, sketch geometry, sketch element.
@@ -1182,7 +1182,7 @@ Contents* and *Ungroup* let those that still hold drive again. A group is picked
 Contents* opens it to change its curves in place, and *Close Group* keeps the new shape in the same
 group.
 
-- **In SolidCraft:** `sketch.group.make` ("Make Group"), `sketch.group.properties` ("Group
+- **In Cryolite3D:** `sketch.group.make` ("Make Group"), `sketch.group.properties` ("Group
   Properties"), `sketch.group.open` ("Edit Group Contents"), `sketch.group.close` ("Close Group"),
   `sketch.group.ungroup` ("Ungroup"); the sketch's `groups` design-file key, and each group's
   `axis`, `scale`, `held` and `open`.
@@ -1197,7 +1197,7 @@ group.
 Toolbar commands shown as unlabelled icon cells, up to three rows high, beside a panel's large
 buttons.
 
-- **In SolidCraft:** Preferences › Layout › Ribbon › Small icons (`ribbon_small_icons`) adds
+- **In Cryolite3D:** Preferences › Layout › Ribbon › Small icons (`ribbon_small_icons`) adds
   them to the Sketch tab's panels; a command's Show Small and Show Large menu items and the Small
   column of Customize Toolbar choose them per command, kept as `small` in the toolbar settings
   (`DESIGN/<tab>/<command>`). The constraint gallery of the Constrain panel is shown this way by
@@ -1211,10 +1211,10 @@ buttons.
 
 ### standard part
 
-A ready-made component, such as a screw, nut, washer, pin or bearing, that SolidCraft builds from
+A ready-made component, such as a screw, nut, washer, pin or bearing, that Cryolite3D builds from
 a standard size.
 
-- **In SolidCraft:** `parts.library` ("Standard Parts"), `parts.insert`, `parts.fastener`,
+- **In Cryolite3D:** `parts.library` ("Standard Parts"), `parts.insert`, `parts.fastener`,
   `parts.resize`; the `parts` design-file key.
 - **Don't use:** library part, part (on its own), content.
 - **Elsewhere:** standard part, library part, fastener, catalogue part.
@@ -1228,7 +1228,7 @@ section `SHS 100x100x5`, that a frame member can be made of without typing its d
 Its frame profile carries the standard's dimensions; a taper flange channel's flanges slope by its
 flange slope.
 
-- **In SolidCraft:** `frame.profile.list` (`sizes`), `profile: {"size": …}` in `frame.member`,
+- **In Cryolite3D:** `frame.profile.list` (`sizes`), `profile: {"size": …}` in `frame.member`,
   `frame.profile.properties` and `frame.profile.insert`; a channel's `flange_slope`.
 - **Don't use:** catalogue profile, library profile (for the size).
 - **Elsewhere:** standard section, section size, section designation.
@@ -1239,7 +1239,7 @@ flange slope.
 A point of a Form where more or fewer than four patches meet, or more than three on its open
 boundary.
 
-- **In SolidCraft:** Check Form CAD (`form.prototype.validate`) sorts the fitted patches' seams by
+- **In Cryolite3D:** Check Form CAD (`form.prototype.validate`) sorts the fitted patches' seams by
   whether they run beside or end at one (`beside_star_point`, `ending_at_star_point`).
 - **Don't use:** pole, singular point.
 - **Elsewhere:** extraordinary vertex, irregular vertex.
@@ -1249,7 +1249,7 @@ boundary.
 
 A freehand curve in a sketch with its own color and diameter.
 
-- **In SolidCraft:** **Edit Stroke**, the `strokes` command input, and the saved `ink_color` and `ink_diameter` fields.
+- **In Cryolite3D:** **Edit Stroke**, the `strokes` command input, and the saved `ink_color` and `ink_diameter` fields.
 
 ### subassembly
 
@@ -1258,7 +1258,7 @@ A component that holds components.
 The bill of materials counts the parts of a subassembly through it. A *linked subassembly* is
 a subassembly whose components come from a linked design.
 
-- **In SolidCraft:** `assembly.bom` (`levels: "top"` lists a subassembly as one row).
+- **In Cryolite3D:** `assembly.bom` (`levels: "top"` lists a subassembly as one row).
 - **Don't use:** sub-assembly, nested assembly.
 - **Elsewhere:** sub-assembly.
 - **For translators:** one word, without a hyphen.
@@ -1267,7 +1267,7 @@ a subassembly whose components come from a linked design.
 A drawing requirement for the small-scale shape of a manufactured surface, expressed by
 parameters and a production-process symbol.
 
-- **In SolidCraft:** `solidcraft_geom::surface_texture::Indication`; the record retains its
+- **In Cryolite3D:** `solidcraft_geom::surface_texture::Indication`; the record retains its
   standard, parameter limits, lay, process note and all-round intent.
 - **Don't use:** appearance, render material.
 - **For translators:** describes manufactured geometry and acceptance requirements.
@@ -1281,7 +1281,7 @@ each side of every tab.
 The tab plate gets the tabs, the slot plate gets the slots; a plate joint is one place where a tab
 plate's end meets a slot plate's face, and one feature can make several.
 
-- **In SolidCraft:** the `solid.tab_slot` command ("Tab and Slot") and its `tab_slot` feature
+- **In Cryolite3D:** the `solid.tab_slot` command ("Tab and Slot") and its `tab_slot` feature
   type; its `tab_plates`, `slot_plates`, `count`, `spacing`, `tab_width`, `end_distance`,
   `clearance` (on each side) and `protrusion` parameters and design-file keys.
 - **Don't use:** slot and tab, tabbed joint, finger joint (a corner joint), mortise and tenon.
@@ -1292,13 +1292,13 @@ plate's end meets a slot plate's face, and one feature can make several.
 
 Interference between coherent optical waves reflected at the interfaces of a thin layer.
 
-- **In SolidCraft:** Glass `model.thin_film`, with `ior` and `thickness_nm`; this differs from an incoherent ideal Glass sheet.
+- **In Cryolite3D:** Glass `model.thin_film`, with `ior` and `thickness_nm`; this differs from an incoherent ideal Glass sheet.
 
 ### timeline
 
-The ordered list of a design's features, which SolidCraft computes from first to last.
+The ordered list of a design's features, which Cryolite3D computes from first to last.
 
-- **In SolidCraft:** the `timeline.*` commands; the `features` design-file key, in timeline
+- **In Cryolite3D:** the `timeline.*` commands; the `features` design-file key, in timeline
   order.
 - **Don't use:** feature history, history (for the timeline).
 - **Elsewhere:** timeline, history, feature tree.
@@ -1310,7 +1310,7 @@ How a loft closes at a sketch point that ends it: in a point, its walls straight
 profile, or in a dome that reaches the sketch point tangent to the plane through it parallel to
 the profile's sketch plane.
 
-- **In SolidCraft:** the `tip` key of a point section of `solid.loft` (`{sketch, point, tip}`)
+- **In Cryolite3D:** the `tip` key of a point section of `solid.loft` (`{sketch, point, tip}`)
   and of the design file: `pointed` (the default, and a loft saved without the key) or
   `tangent`; the Loft dialog's Tip row, shown when a sketch point is among the profiles.
 - **Don't use:** end condition (that is how a loft leaves a profile or a face), cap, apex (for
@@ -1324,7 +1324,7 @@ the profile's sketch plane.
 The sides of a mesh body's triangles, drawn as faint lines on that body to show how it is
 triangulated.
 
-- **In SolidCraft:** `body.triangle_edges {body | bodies, show}`, the mesh body menu's Show
+- **In Cryolite3D:** `body.triangle_edges {body | bodies, show}`, the mesh body menu's Show
   Triangle Edges and Hide Triangle Edges, and the design file's `triangle_edge_bodies` (by body
   name). Off unless set on the body.
 - **Don't use:** wireframe (that is a visual style for every body), mesh lines, facet lines.
@@ -1338,7 +1338,7 @@ as the rounds along a boss's base at its upright edges: in a mitre, or swept rou
 edge as a torus, where the rolling ball can pass the edge and the rounds are one radius round a
 straight edge square to them.
 
-- **In SolidCraft:** the `turn` parameter of `solid.fillet` and its design-file key: `auto` (the
+- **In Cryolite3D:** the `turn` parameter of `solid.fillet` and its design-file key: `auto` (the
   default for a new fillet, "Auto": mitred, swept only where the mitre is not built), `mitre` (a
   fillet saved without the key, as older designs are) or `swept` ("Swept": swept where the
   swept turn is built, mitred elsewhere; what `auto` was before, and what older designs' `auto`
@@ -1354,7 +1354,7 @@ straight edge square to them.
 A way of working where one `.sc` file holds everything: its parts, its assemblies and its drawings.
 The default. It mixes freely with a *Linked design*: a `.sc` may link part and assembly files too.
 
-- **In SolidCraft:** a `.sc` design; its drawings are in its own file (`drawings/` in the container).
+- **In Cryolite3D:** a `.sc` design; its drawings are in its own file (`drawings/` in the container).
 - **Don't use:** hybrid design, single-file mode.
 - **Elsewhere:** multi-body part file.
 - **For translators:** one file holds all of the design.
@@ -1369,7 +1369,7 @@ Back 180°); pitch is how far the eye is above the ground plane (Top view 90°, 
 positive roll turns the picture clockwise. They are the camera's own angles, which `view.apply`
 and the MCP camera take in radians.
 
-- **In SolidCraft:** `view.angle_readout` and the View angles readout under the orientation
+- **In Cryolite3D:** `view.angle_readout` and the View angles readout under the orientation
   gizmo; the `yaw`, `pitch` and `roll` of `view.apply`'s `camera`.
 - **Don't use:** camera angles, view rotation.
 - **Elsewhere:** view orientation, azimuth and elevation.
@@ -1382,16 +1382,16 @@ label, packaging.
 
 It holds no bodies, sketches or components and can't be the active component.
 
-- **In SolidCraft:** the `virtual` part property; `component.create {virtual: true}`.
+- **In Cryolite3D:** the `virtual` part property; `component.create {virtual: true}`.
 - **Don't use:** phantom (a phantom has no row), reference, empty component.
 - **Elsewhere:** virtual component, virtual part, non-geometric part.
 - **For translators:** not a *bill of materials type*.
 
 ### web browser
 
-A program that shows web pages, such as the one that runs SolidCraft's web build.
+A program that shows web pages, such as the one that runs Cryolite3D's web build.
 
-- **In SolidCraft:** the web build; the `home.in_this_browser` catalogue entry.
+- **In Cryolite3D:** the web build; the `home.in_this_browser` catalogue entry.
 - **Don't use:** browser on its own.
 - **For translators:** not the *browser* panel. Where a language uses one word for both, use the
   CAD word for the panel.
@@ -1400,7 +1400,7 @@ A program that shows web pages, such as the one that runs SolidCraft's web build
 
 The space left between frame members where they meet, for a weld to fill.
 
-- **In SolidCraft:** the `gap` parameter of `frame.member` and `frame.multi_trim` and of each
+- **In Cryolite3D:** the `gap` parameter of `frame.member` and `frame.multi_trim` and of each
   `corners` entry, and the same design-file keys; the Frame Member dialog's Gap rows.
 - **Don't use:** clearance; gap on its own where it could mean a hem gap.
 - **Elsewhere:** weld gap, root gap, root opening.
@@ -1410,7 +1410,7 @@ The space left between frame members where they meet, for a weld to fill.
 
 A mark identifying the type of weld required at a joint.
 
-- **In SolidCraft:** `solidcraft_geom::weld::Kind` and the elementary strokes drawn by
+- **In Cryolite3D:** `solidcraft_geom::weld::Kind` and the elementary strokes drawn by
   `Weld::draw`.
 - **For translators:** ISO calls this an elementary symbol; it forms part of a *welding symbol*.
 
@@ -1422,7 +1422,7 @@ The arrow side and other side describe joint requirements; the selected conventi
 their placement. The backend record needs no modelled weld bead. A leader and sheet/view
 placement complete the annotation later.
 
-- **In SolidCraft:** `solidcraft_geom::weld::Weld` backend records; see the
+- **In Cryolite3D:** `solidcraft_geom::weld::Weld` backend records; see the
   [supported subset and limits](../../../weld-symbols.md).
 - **For translators:** the whole annotation, including its reference line and any elementary marks.
 
@@ -1447,7 +1447,7 @@ share a catalogue entry. Each meaning below gets its own term and, in time, its 
 | | a named set of preferences | *settings profile* | `settings.profile.*`, Preferences › General |
 | Grid | the grid drawn in the viewport and sketches | grid | "Grid follows the view" (`grid_follows_view`) |
 | | icon cells beside a panel's large buttons | *small icons* | Preferences › Layout › Ribbon |
-| | another CAD tool's keys on SolidCraft's commands | *keyboard profile* | `keyboard_profile`, Preferences › Shortcuts |
+| | another CAD tool's keys on Cryolite3D's commands | *keyboard profile* | `keyboard_profile`, Preferences › Shortcuts |
 | Gap | the space a hem leaves | hem gap | the Hem dialog's Gap row |
 | | the clearance between two flanges at a sheet corner | *corner gap* | the Gap row in a Flange corner card or the Corner Join dialog |
 | | an open end in the sketch continuity legend | open end | the sketch continuity legend |
@@ -1526,4 +1526,4 @@ its display name. Replies and scripts use the design-file key (`timeline.inspect
 
 ## Gusset
 
-A reinforcing plate fitted between two structural support faces. SolidCraft keeps it as a separate fabrication body with its own dimensions and persistent attachments.
+A reinforcing plate fitted between two structural support faces. Cryolite3D keeps it as a separate fabrication body with its own dimensions and persistent attachments.

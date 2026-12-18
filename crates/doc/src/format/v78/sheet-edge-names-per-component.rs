@@ -13,7 +13,7 @@
 //! names and edge names already upgraded by `v62`. If the optional collinearity comparison budget is
 //! exhausted, this step leaves the file's names untouched so the design still opens. Designs saved
 //! with this change list it in `format_pending` so this step does not run on them again. The last
-//! release opens a design saved with this change with its notice that a newer SolidCraft saved it,
+//! release opens a design saved with this change with its notice that a newer Cryolite3D saved it,
 //! reads all features as usual, and preserves any unknown fields (`crates/doc/src/newer_file.rs`).
 
 use cad_geom::det::DetMath;

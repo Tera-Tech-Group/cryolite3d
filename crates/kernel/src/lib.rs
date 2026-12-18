@@ -1,4 +1,4 @@
-//! The kernel router: SolidCraft's one door to a B-rep kernel (docs/design/kernel-layer.md §1).
+//! The kernel router: Cryolite3D's one door to a B-rep kernel (docs/design/kernel-layer.md §1).
 //!
 //! Every app crate calls the kernel through this crate's paths (`solidcraft_kernel::fillet`,
 //! `solidcraft_kernel::Body`, ...). It names no kernel itself: solidcore's adapter, the kernel we
@@ -195,7 +195,7 @@ pub use modelling::{
 /// build.
 pub use cad_geom::affine::direction_cosine;
 pub use cad_geom::vector::directions_aligned;
-/// SolidCraft's kernel interface: the trait each kernel's adapter implements, its operations,
+/// Cryolite3D's kernel interface: the trait each kernel's adapter implements, its operations,
 /// inputs and errors. The router's own, so the stub build has it too.
 pub use solidcraft_kernel_api as api;
 /// The display mesh's facet angle (`cad-mesh`'s), in every build.
@@ -406,7 +406,7 @@ use solidcraft_kernel_api::OpKind;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Which {
     /// solidcore, through its adapter (`solidcraft_kernel_solidcore::backend::Solidcore`): the
-    /// kernel SolidCraft maintains, and the default.
+    /// kernel Cryolite3D maintains, and the default.
     #[cfg(feature = "solidcore")]
     Solidcore,
     /// No kernel: the stub build (`--no-default-features`, `cargo xtask kernel-stub`), which has

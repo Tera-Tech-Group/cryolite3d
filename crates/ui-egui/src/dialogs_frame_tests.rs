@@ -2723,7 +2723,7 @@ fn each_corner_override_has_its_own_type_flip_gap_and_remove() {
         assert!(corner_nodes(&h, n).any(|node| node.label() == Some("Flip") && node.is_disabled() == (n == 1)));
         assert!(corner_nodes(&h, n).any(|node| node.label() == Some("Gap") && node.role() == egui::accesskit::Role::TextInput));
     }
-    if let Some(path) = std::env::var_os("SOLIDCRAFT_FRAME_CORNER_CARDS_EVIDENCE") {
+    if let Some(path) = std::env::var_os("CRYOLITE3D_FRAME_CORNER_CARDS_EVIDENCE") {
         let m = member(h.app.dialog.as_mut().unwrap());
         m.overrides[0].gap = "1.5 mm".into();
         m.overrides[1].gap = "2 mm".into();
@@ -3060,7 +3060,7 @@ fn path_group_picker_precedes_path_and_adds_or_switches_groups() {
             assert!(picker.bottom() <= add.top() && add.bottom() <= path.top());
             assert_eq!(rect_of("dialog:frame_group:remove").is_some(), count > 1);
             if (width, count) == (1280, 3)
-                && let Some(path) = std::env::var_os("SOLIDCRAFT_FRAME_GROUPS_EVIDENCE")
+                && let Some(path) = std::env::var_os("CRYOLITE3D_FRAME_GROUPS_EVIDENCE")
             {
                 crate::test_support::capture_tool_panel(&mut h.app, path);
                 h.frames(3);

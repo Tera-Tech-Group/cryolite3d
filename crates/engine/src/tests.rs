@@ -2754,7 +2754,7 @@ fn command_ids_resolve_one_way() {
     assert!(command_specs().iter().all(|c| normalize_command_id(c.id) == Some(c.id)), "a registered id that does not read as itself");
 }
 
-/// Only SolidCraft's own dotted ids name commands; other ids are unknown commands.
+/// Only Cryolite3D's own dotted ids name commands; other ids are unknown commands.
 #[test]
 fn only_own_ids_name_commands() {
     for old in ["Extrude", "SketchCreate", "FusionFilletEdgesCommand"] {
@@ -5833,7 +5833,7 @@ fn sample_plate_step_round_trip() {
 
 /// #22579: a bent strip with two cuts whose slanted sides cross 7e-5 mm inside the strip's
 /// outer line (edges about 7e-5 mm long), the lower cut kinked 1.85e-5 mm from the inner arc's
-/// end. The body passes SMLib's full check where it is built; read back from SolidCraft's own
+/// end. The body passes SMLib's full check where it is built; read back from Cryolite3D's own
 /// STEP export it must pass it too, not come back as "needs repair".
 #[test]
 fn bent_strip_with_micrometre_cuts_passes_the_check_after_a_step_round_trip() {

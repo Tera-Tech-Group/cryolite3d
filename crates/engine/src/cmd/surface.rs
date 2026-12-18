@@ -3482,7 +3482,7 @@ mod tests {
 
     /// `stitch-moved-part-0.62.0.sc`: the design of
     /// `stitch_sews_a_sheet_in_a_placed_component_where_it_is_shown` (A first), saved by
-    /// SolidCraft 0.62.0, which sewed B where it is modelled: 2 faces and 10 edges, not sewn.
+    /// Cryolite3D 0.62.0, which sewed B where it is modelled: 2 faces and 10 edges, not sewn.
     /// It opens showing what it saved, and the rebuild beside the window, which sews B where it
     /// is shown, says that A came out differently; Undo shows the rebuilt sheet (7 edges).
     #[test]
@@ -3556,7 +3556,7 @@ mod tests {
         assert!((b.min.z - 1.0).abs() < 1e-6 && (b.min.y - 8.0).abs() < 1e-6, "on the plate's top: {b:?}");
     }
 
-    /// `unstitch-face-near-edge-0.64.0.sc`: the plate above unstitched at (50, 1, 1) by SolidCraft
+    /// `unstitch-face-near-edge-0.64.0.sc`: the plate above unstitched at (50, 1, 1) by Cryolite3D
     /// 0.64.0, which took the 100 mm² front wall. It opens showing what it saved; the rebuild
     /// beside the window takes the top the point lies on, says so, and Undo shows it.
     #[test]
@@ -5358,7 +5358,7 @@ mod tests {
 
     /// `sweep-loft-moved-part-0.63.0.sc`: the sweep and the loft of
     /// `surface_loft_and_sweep_follow_edges_of_a_body_in_a_placed_component`, made before the
-    /// box's part was moved 7 mm along x and saved by SolidCraft 0.63.0, which followed the
+    /// box's part was moved 7 mm along x and saved by Cryolite3D 0.63.0, which followed the
     /// box's edges where they are modelled: the tube and the strip at x 0…10, away from the box
     /// shown at x 7…17. It opens showing what it saved, and the rebuild beside the window, which
     /// looks for the edges where the box is shown, says that both came out differently: the picks
@@ -6162,7 +6162,7 @@ mod tests {
         }
     }
 
-    /// A design saved by SolidCraft 0.62.0 (its `solidcraft-cli run --save`), opened in a window
+    /// A design saved by Cryolite3D 0.62.0 (its `solidcraft-cli run --save`), opened in a window
     /// as the rebuild beside the window sees it.
     fn opened_0_62_0(name: &str) -> Session {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/tests/fixtures").join(name);
@@ -7037,7 +7037,7 @@ mod tests {
     }
 
     /// `mutual-trim-moved-part-0.62.0.sc`: the stitched trim of
-    /// `mutual_trim_cuts_a_sheet_in_a_placed_component_where_it_is_shown`, saved by SolidCraft
+    /// `mutual_trim_cuts_a_sheet_in_a_placed_component_where_it_is_shown`, saved by Cryolite3D
     /// 0.62.0, which cut the wall where it is modelled: 270. It opens showing what it saved, and
     /// the rebuild beside the window, which cuts the wall where it is shown, says that the floor
     /// came out differently; Undo shows the rebuilt L of 200.
@@ -7482,7 +7482,7 @@ mod tests {
     }
 
     /// `trim-tool-moved-part-0.62.0.sc`: a floor drawn at x -7…13 in a part moved 7 mm along x
-    /// (shown at 0…20), trimmed by a root sheet at x = 2 keeping x > 6, saved by SolidCraft 0.62.0.
+    /// (shown at 0…20), trimmed by a root sheet at x = 2 keeping x > 6, saved by Cryolite3D 0.62.0.
     /// That cut the floor where it is modelled, at x = 2 of the drawing: 11 × 10 = 110. It opens
     /// showing what it saved; the rebuild beside the window cuts it where it is shown (18 × 10 =
     /// 180), says that the floor came out differently, and Undo shows the rebuilt one.
@@ -7585,7 +7585,7 @@ mod tests {
 
     /// `surface-extend-moved-part-0.62.0.sc`: the sheet of
     /// `extend_up_to_a_body_in_a_placed_component_stops_where_it_is_shown`, extended up to the
-    /// block before its part was moved 5 mm along x and saved by SolidCraft 0.62.0, which stopped
+    /// block before its part was moved 5 mm along x and saved by Cryolite3D 0.62.0, which stopped
     /// it at the block's modelled place (x = 15, area 150). The file opens showing what it saved,
     /// and the rebuild beside the window stops it where the block is shown (200) and says so.
     #[test]
@@ -7713,7 +7713,7 @@ mod tests {
         assert!((v - want).abs() < 1e-9 * want, "{v} against {want}");
     }
 
-    /// `large-patch-trimmed-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI: the patch
+    /// `large-patch-trimmed-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI: the patch
     /// and the trim of the test above (#32867), the sheet's tolerance 0.014 then, where 0.64.0
     /// refused the thicken ("not a closed solid"). Opened now, the patch is made again with its
     /// working tolerance (the Make family's pending change): the rebuild says the sheet came out
@@ -8176,7 +8176,7 @@ mod tests {
     }
 
     /// `thicken-new-moved-part-0.63.0.sc`: a new body thickened from a sheet in a part moved 7 mm
-    /// along x, saved by SolidCraft 0.63.0, which made the slab at x 0 rather than on the sheet.
+    /// along x, saved by Cryolite3D 0.63.0, which made the slab at x 0 rather than on the sheet.
     /// The file opens showing what it saved, and the rebuild beside the window says it came out
     /// differently.
     #[test]
@@ -8191,7 +8191,7 @@ mod tests {
 
     /// `thicken-cut-moved-part-0.62.0.sc`: the cut of
     /// `thicken_cuts_and_joins_a_solid_in_a_placed_component_where_it_is_shown`, made before the
-    /// block's part was moved 7 mm along x and saved by SolidCraft 0.62.0, which cut the block at
+    /// block's part was moved 7 mm along x and saved by Cryolite3D 0.62.0, which cut the block at
     /// its modelled place (440 left). The file opens showing what it saved, and the rebuild beside
     /// the window cuts it where it is shown (300) and says so.
     #[test]
@@ -8526,7 +8526,7 @@ mod tests {
 
     /// `surface-blend-moved-part-0.62.0.sc`: the blend of
     /// `surface_blend_bridges_to_a_box_in_a_placed_component`, made before the far box's part was
-    /// moved 7 mm along x and saved by SolidCraft 0.62.0, which found that box's rim where it is
+    /// moved 7 mm along x and saved by Cryolite3D 0.62.0, which found that box's rim where it is
     /// modelled: the bridge at x 0...10, away from the box shown at x 7...17. It opens showing what
     /// it saved, and the rebuild beside the window, which looks for the rim where the box is shown,
     /// says the bridge came out differently: the pick lies 2 mm from the shown rim, so the blend

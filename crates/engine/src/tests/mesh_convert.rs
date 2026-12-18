@@ -1609,7 +1609,7 @@ fn converted_face_extrusion_keeps_its_source_bound_profile_across_reopen_and_und
     check(&Session::new(Document::from_json(&s.doc.to_json()).unwrap()), false);
 }
 
-/// #22924: opening the lock file SolidCraft keeps beside an open design says what it is and
+/// #22924: opening the lock file Cryolite3D keeps beside an open design says what it is and
 /// which design to open, not that an importer could read it.
 #[test]
 fn open_names_the_design_a_lock_file_belongs_to() {
@@ -1629,7 +1629,7 @@ fn open_names_the_design_a_lock_file_belongs_to() {
     held.host = "workshop-pc".into();
     design_lock::write(&design, &held).unwrap();
     let error = open();
-    assert!(error.contains("open in SolidCraft on workshop-pc"), "{error}");
+    assert!(error.contains("open in Cryolite3D on workshop-pc"), "{error}");
     // Outside the folders the caller may use, the lock is not read to say who holds it.
     let refused = solidcraft_io::vfs::scoped(Some(Default::default()), open_any);
     assert!(!refused.contains("workshop-pc"), "{refused}");
@@ -1638,7 +1638,7 @@ fn open_names_the_design_a_lock_file_belongs_to() {
     design_lock::write(&design, &held).unwrap();
     let error = open();
     assert!(!error.contains("workshop-pc"), "{error}");
-    // Another program's file with such a name is not called SolidCraft's.
+    // Another program's file with such a name is not called Cryolite3D's.
     let other = dir.join(".~report.xlsx.lock");
     std::fs::write(&other, b"someone").unwrap();
     let error = Session::default().execute("doc.open", &json!({"path": other.to_string_lossy()})).unwrap_err().to_string();
@@ -1678,7 +1678,7 @@ fn open_names_an_unsupported_file_instead_of_the_design_readers_complaint() {
     let copy = dir.join("design.sc.bak");
     std::fs::copy(&design, &copy).unwrap();
     assert!(s.execute("doc.open", &json!({"path": copy.to_string_lossy()})).is_ok());
-    // #28160: a path with no file at it is not found, with or without an extension SolidCraft
+    // #28160: a path with no file at it is not found, with or without an extension Cryolite3D
     // knows; it is not a kind of file to export from another program.
     for name in ["gone", "gone.f3d", "gone.sc"] {
         let missing = dir.join(name).to_string_lossy().into_owned();

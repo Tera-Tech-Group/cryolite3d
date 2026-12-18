@@ -9,9 +9,9 @@ pub use solidcore_tess::eval::{MAX_EVAL_KNOTS, MAX_EVAL_POINTS, MAX_SPLINE_DEGRE
 pub use solidcore_tess::nurbs_derivs;
 pub use solidcore_tess::{EvalCurve, EvalSurface, FacePlan, SurfaceJet};
 
-/// A plan evaluated into SolidCraft's `Mesh`.
+/// A plan evaluated into Cryolite3D's `Mesh`.
 pub trait EvaluateMesh {
-    /// The plan's mesh ([`solidcore_tess::TessPlan::evaluate`]), as SolidCraft's mesh.
+    /// The plan's mesh ([`solidcore_tess::TessPlan::evaluate`]), as Cryolite3D's mesh.
     fn evaluate_mesh(&self) -> solidcore_tess::Mesh;
 }
 

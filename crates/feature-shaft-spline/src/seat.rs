@@ -12,7 +12,7 @@
 //! the map into it the kernel's inverse of the frame's placement
 //! ([`solidcraft_kernel::affine::inverse_unchecked`]: a nearly singular placement is inverted).
 //!
-//! Not upstream: SolidCraft's shaft spline, a kernel primitive because it computes geometry any
+//! Not upstream: Cryolite3D's shaft spline, a kernel primitive because it computes geometry any
 //! client could use (docs/layers.md §1). No recursion. Inputs are hostile: a direction that has
 //! no length, a face of no size, numbers that are not finite give a refusal or a plain answer,
 //! never a panic.

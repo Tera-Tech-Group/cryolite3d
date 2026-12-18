@@ -1,7 +1,7 @@
 # solidcraft-look
 
-SolidCraft's look, ready to install into the UI kit (`solidcraft-ui-kit`), which ships no artwork,
-faces or themes of its own. SolidCraft installs it from here, and so can any other host that wants
+Cryolite3D's look, ready to install into the UI kit (`solidcraft-ui-kit`), which ships no artwork,
+faces or themes of its own. Cryolite3D installs it from here, and so can any other host that wants
 the same look: one copy of each piece.
 
 | Item | What it is |
@@ -13,7 +13,7 @@ the same look: one copy of each piece.
 | `fonts::definitions()`, `fonts::apply(ctx, defs)`, `fonts::install(ctx)`, `fonts::PLEX_SANS`, `fonts::PLEX_MONO` | IBM Plex Sans (four weights of one variable face) and Plex Mono bound to the kit's weight families, egui's faces after them and Hack last |
 | `themes::BUILTIN`, `themes::install()` | The built-in theme files (`themes/*.json`) |
 
-A host that draws SolidCraft's icons plus a few masters of its own installs
+A host that draws Cryolite3D's icons plus a few masters of its own installs
 `solidcraft_ui_kit::icons::IconSet::extended(solidcraft_look::icons::DATA, extension)` with
 `solidcraft_ui_kit::icons::install`, then the other parts (`glyphs::install`, `themes::install`,
 `fonts::install`). The extension's masters, aliases and default accents win a name both have.
@@ -24,15 +24,14 @@ Read `icons/AGENTS.md` and `icons/STYLE_GUIDE.md` before icon work.
 
 ## Licence
 
-The crate's licence expression is `(MIT OR Apache-2.0) AND LicenseRef-SolidCraft-Brand AND OFL-1.1`,
+The crate's licence expression is `(MIT OR Apache-2.0) AND OFL-1.1`,
 because it ships three kinds of file:
 
 - **Code** (`src/`, `build.rs`, the icon tools in `icons/design/tools/`), the palette and alias
-  tables and the built-in themes (`themes/*.json`): MIT OR Apache-2.0, like the rest of SolidCraft.
-- **Interface icon artwork**, the SVG masters in `icons/design/svg/`: the SolidCraft Brand Licence
-  ([LICENSE-BRAND](../../LICENSE-BRAND)), except masters whose row in ATTRIBUTION.md names another
-  licence. Use them as part of SolidCraft; using them in another program needs the maintainers'
-  written permission first. A host that installs the kit with its own icon set uses none of them.
+  tables and the built-in themes (`themes/*.json`): MIT OR Apache-2.0, like the rest of Cryolite3D.
+- **Interface icon artwork**, the SVG masters in `icons/design/svg/`: original Cryolite3D geometry
+  under MIT OR Apache-2.0. The SolidCraft Brand Licence masters were removed and are not in this
+  tree. A file whose row in ATTRIBUTION.md names another licence stays under that licence.
 - **IBM Plex faces** (`fonts/`): SIL OFL 1.1, with the licence text beside each (`fonts/*/OFL.txt`).
 
 Every file has a row in the repository's ATTRIBUTION.md naming its licence.

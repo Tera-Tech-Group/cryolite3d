@@ -13,7 +13,7 @@ pub struct Feature {
     pub id: FeatureId,
     /// The name the user sees (`Extrude1`).
     pub name: String,
-    /// SolidCraft's name for the kind (`extrude`, `thread`, …), also for kinds [`FeatureKind`]
+    /// Cryolite3D's name for the kind (`extrude`, `thread`, …), also for kinds [`FeatureKind`]
     /// has no variant for.
     pub kind_name: String,
     pub suppressed: bool,

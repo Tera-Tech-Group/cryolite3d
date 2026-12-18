@@ -4,7 +4,7 @@
 //! Only the `solidcraft` entries change; every other byte (other servers, other settings, comments,
 //! key order) stays as it was. Updates replace the file atomically, keeping the previous version
 //! as `<name>.bak`. A file that cannot be read as JSON (with comments) or TOML is
-//! left alone, and so is an entry the user changed (its command is not a SolidCraft CLI, or its
+//! left alone, and so is an entry the user changed (its command is not a Cryolite3D CLI, or its
 //! arguments differ); an entry that only has an old path to the CLI is updated.
 //! A client counts as installed when its configuration folder exists; no client program is run.
 
@@ -115,7 +115,7 @@ pub fn current_exe() -> Result<String, String> {
 
 /// The first line AppRun puts under `#!/bin/sh` in the `solidcraft-cli` wrapper it writes
 /// (packaging/linux/AppRun).
-const APPIMAGE_WRAPPER_MARKER: &str = "# solidcraft-cli wrapper written by the SolidCraft AppImage";
+const APPIMAGE_WRAPPER_MARKER: &str = "# solidcraft-cli wrapper written by the Cryolite3D AppImage";
 
 /// What to tell the user when [`lasting_cli`] finds nothing to register.
 pub const NO_LASTING_CLI: &str = "no lasting solidcraft-cli: this AppImage has not written its launcher in ~/.local/bin (desktop \
@@ -278,9 +278,9 @@ enum Verdict {
     Custom,
 }
 
-/// Whether `command` runs a SolidCraft CLI (under this name or the pre-rename one), or is the
-/// SolidCraft app's own executable. Older `mcp setup` runs under a package's launcher wrote the
-/// app's executable (`solidcraft.exe`), which opens the window instead of serving MCP (#29089):
+/// Whether `command` runs a Cryolite3D CLI (under this name or the pre-rename one), or is the
+/// Cryolite3D app's own executable. Older `mcp setup` runs under a package's launcher wrote the
+/// app's executable (`cryolite3d.exe`), which opens the window instead of serving MCP (#29089):
 /// such an entry is ours and stale, so a later setup corrects it.
 fn is_solidcraft_cli(command: &str) -> bool {
     let name = command.rsplit(['/', '\\']).next().unwrap_or(command).to_ascii_lowercase();
@@ -498,7 +498,7 @@ enum Change {
     Added,
     Updated,
     Unchanged,
-    /// Taken out (a SolidCraft entry of ours).
+    /// Taken out (a Cryolite3D entry of ours).
     Removed,
     /// Not touched, because the user's own entry is there.
     Custom,
@@ -667,7 +667,7 @@ fn configure_file(t: &Target, exe: &str, live: bool, dry_run: bool, mode: Mode) 
             Change::Updated => format!("updated the path of {name}"),
             Change::Unchanged => format!("{name} already set up"),
             Change::Removed => format!("removed {name}"),
-            Change::Custom => format!("{name} left as you have it (it is not a plain SolidCraft entry)"),
+            Change::Custom => format!("{name} left as you have it (it is not a plain Cryolite3D entry)"),
         })
         .collect();
     let said = said.join(", ");
@@ -691,7 +691,7 @@ fn read_config(path: &Path) -> std::io::Result<Option<String>> {
     }
 }
 
-/// Refuse a stale edit before writing. Other clients do not share a lock with SolidCraft, so
+/// Refuse a stale edit before writing. Other clients do not share a lock with Cryolite3D, so
 /// this narrows the race with their writes; it cannot exclude a write after the comparison.
 fn write_config(path: &Path, expected: Option<&str>, text: &str) -> std::io::Result<()> {
     if let Some(dir) = path.parent() {
@@ -744,7 +744,7 @@ pub fn setup(args: &[String], env: &Env, exe: &str) -> Result<(Vec<String>, bool
     Ok((lines, ok))
 }
 
-/// Where an assistant stands with SolidCraft's server.
+/// Where an assistant stands with Cryolite3D's server.
 #[derive(Clone, Debug, PartialEq)]
 pub enum State {
     /// The `solidcraft` entry is there, for this CLI.
@@ -777,7 +777,7 @@ pub struct Assistant {
 
 /// Every assistant found now, with its state for the CLI at `exe`. Nothing is written. The same
 /// detection the start-up registration ([`quiet`]) and `mcp setup` use, run again on each call,
-/// so an assistant installed after SolidCraft is found.
+/// so an assistant installed after Cryolite3D is found.
 pub fn assistants(env: &Env, exe: &str) -> Vec<Assistant> {
     detect(env, None)
         .into_iter()
@@ -893,7 +893,7 @@ mod tests {
         assert_eq!(edit(other, Shape::McpServers).1, [("solidcraft", Change::Custom)]);
         // The app's own executable, as `mcp setup` under a package's launcher wrote it (#29089):
         // ours and stale, so it is corrected to the CLI.
-        for app in [r"C:\\Pkg\\solidcraft.exe", "/Applications/SolidCraft.app/Contents/MacOS/SolidCraft"] {
+        for app in [r"C:\\Pkg\\cryolite3d.exe", "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D"] {
             let wrong = format!(r#"{{"mcpServers": {{"solidcraft": {{"command": "{app}", "args": ["mcp"]}}}}}}"#);
             let (t, c) = edit(&wrong, Shape::McpServers);
             assert_eq!(c, [("solidcraft", Change::Updated)], "{app}");

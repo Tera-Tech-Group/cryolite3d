@@ -1,12 +1,12 @@
-//! SolidCraft's control channel identity for the shared token files (`solidcraft_control::auth`):
-//! its name, data folder, `SOLIDCRAFT_` environment and default port (docs/control-protocol.md).
+//! Cryolite3D's control channel identity for the shared token files (`solidcraft_control::auth`):
+//! its name, data folder, `CRYOLITE3D_` environment and default port (docs/control-protocol.md).
 
 use solidcraft_control::auth::App;
 
-/// SolidCraft's control channel: token files in `<data folder>/control` (`SOLIDCRAFT_CONTROL_DIR`
-/// replaces it), `SOLIDCRAFT_CONTROL_TOKEN`, and 27878 first when the launch names no port.
+/// Cryolite3D's control channel: token files in `<data folder>/control` (`CRYOLITE3D_CONTROL_DIR`
+/// replaces it), `CRYOLITE3D_CONTROL_TOKEN`, and 27878 first when the launch names no port.
 pub const APP: App =
-    App { name: "SolidCraft", data_dir: crate::recovery::data_dir, env: solidcraft_geom::env::var_os, utc: crate::crash::utc, default_port: 27878 };
+    App { name: "Cryolite3D", data_dir: crate::recovery::data_dir, env: solidcraft_geom::env::var_os, utc: crate::crash::utc, default_port: 27878 };
 
 #[cfg(test)]
 mod tests {

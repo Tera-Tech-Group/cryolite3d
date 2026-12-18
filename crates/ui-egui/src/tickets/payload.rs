@@ -252,7 +252,7 @@ pub fn build_via(form: &Form, ticks: Ticks, evidence: &Evidence, client: &str, v
     .collect();
     let now = web_time::SystemTime::now().duration_since(web_time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     // A ticked kernel case box is the person's "build a test case from this": the case (and the
-    // model, if it goes too) may be kept privately in SolidCraft's test set (`retain`), which the
+    // model, if it goes too) may be kept privately in Cryolite3D's test set (`retain`), which the
     // box's note says. Nothing else the app sends is: the model alone reproduces this report only.
     // The public CC0 test case (`public_test_case`) is never chosen here: the report's page asks
     // it, and that page has the last word on both.
@@ -341,7 +341,7 @@ pub fn build_via(form: &Form, ticks: Ticks, evidence: &Evidence, client: &str, v
     Outgoing { ticket, files, filed: None, form: 0 }
 }
 
-/// The SolidCraft and solidcore commits a kernel case ran on, as its entry names them.
+/// The Cryolite3D and solidcore commits a kernel case ran on, as its entry names them.
 fn commits(case: &solidcraft_engine::kernel_case::KernelCase) -> (String, String) {
     let entry: Value = serde_json::from_slice(&case.entry).unwrap_or_default();
     let text = |k: &str| entry.get(k).and_then(Value::as_str).unwrap_or_default().to_owned();

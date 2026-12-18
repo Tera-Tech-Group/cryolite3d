@@ -11,7 +11,7 @@
 //! operation; one it doesn't take, or answers with an error but a stop, runs on solidcore as it
 //! would without the feature, logged and counted ([`fell_back`]).
 //!
-//! `SOLIDCRAFT_KERNEL=solidcore` keeps every operation on solidcore in such a build, and
+//! `CRYOLITE3D_KERNEL=solidcore` keeps every operation on solidcore in such a build, and
 //! [`set_kernel`] changes the choice while the program runs, so one build can compare both.
 
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -28,7 +28,7 @@ pub enum Kernel {
 }
 
 impl Kernel {
-    /// The kernel's name, as `SOLIDCRAFT_KERNEL` spells it.
+    /// The kernel's name, as `CRYOLITE3D_KERNEL` spells it.
     pub const fn name(self) -> &'static str {
         match self {
             Kernel::Solidcore => "solidcore",
@@ -45,18 +45,18 @@ const EXPLICIT_CHOICE: u8 = 4;
 
 static CHOICE: AtomicU8 = AtomicU8::new(UNREAD);
 
-/// The kernel chosen: [`set_kernel`]'s, else `SOLIDCRAFT_KERNEL`'s, else Open CASCADE (the build
+/// The kernel chosen: [`set_kernel`]'s, else `CRYOLITE3D_KERNEL`'s, else Open CASCADE (the build
 /// asked for it). An unknown name is logged and ignored.
 pub fn kernel() -> Kernel {
     match CHOICE.load(Ordering::Relaxed) & !EXPLICIT_CHOICE {
         SOLIDCORE => Kernel::Solidcore,
         OCCT => Kernel::Occt,
         _ => {
-            let chosen = match std::env::var("SOLIDCRAFT_KERNEL").ok().as_deref().map(str::trim) {
+            let chosen = match std::env::var("CRYOLITE3D_KERNEL").ok().as_deref().map(str::trim) {
                 Some("solidcore") => Kernel::Solidcore,
                 None | Some("" | "occt") => Kernel::Occt,
                 Some(other) => {
-                    log::warn!("SOLIDCRAFT_KERNEL={other}: no such kernel in this build (solidcore, occt); using occt");
+                    log::warn!("CRYOLITE3D_KERNEL={other}: no such kernel in this build (solidcore, occt); using occt");
                     Kernel::Occt
                 }
             };

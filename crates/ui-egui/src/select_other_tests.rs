@@ -1006,7 +1006,7 @@ fn a_long_click_on_stacked_profiles_shows_all_eight_rows_and_none_beside_them() 
     h.step(&json!({"hold":[pos.x,pos.y]})).unwrap();
     assert_eq!(h.app.viewport.select_other.popup.as_ref().unwrap().rows.len(), 8);
     h.frames(3);
-    if let Ok(dir) = std::env::var("SOLIDCRAFT_SELECT_OTHER_EVIDENCE") {
+    if let Ok(dir) = std::env::var("CRYOLITE3D_SELECT_OTHER_EVIDENCE") {
         let ctx = crate::fonts::test_context();
         let mut textures = std::collections::HashMap::new();
         let mut last = None;
@@ -1358,7 +1358,7 @@ fn hidden_edge_clicks_feed_fillet_before_and_after_opening_the_dialog() {
 /// Optional real viewport captures for local review, using the same GPU pipeline as the app.
 #[cfg(not(target_arch = "wasm32"))]
 fn save_hidden_edge_evidence(h: &Harness, name: &str) {
-    let Ok(dir) = std::env::var("SOLIDCRAFT_HIDDEN_EDGE_EVIDENCE") else { return };
+    let Ok(dir) = std::env::var("CRYOLITE3D_HIDDEN_EDGE_EVIDENCE") else { return };
     let size = 768;
     let proj = crate::viewport::projection(&h.app, egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(size as f32, size as f32)));
     let eye = proj.cam.eye().to_f32();

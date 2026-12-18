@@ -82,7 +82,7 @@ const METADATA_MAX_KEYS: usize = 256;
 const METADATA_MAX_TEXT_BYTES: usize = 4096;
 const METADATA_MAX_NAME_BYTES: usize = 128;
 
-/// SolidCraft's own property names: a STEP property of one of these names is mapped to the
+/// Cryolite3D's own property names: a STEP property of one of these names is mapped to the
 /// matching field, never kept as a free property.
 const METADATA_KNOWN: &[&str] = &[
     "project",
@@ -1574,7 +1574,7 @@ impl Reader {
     }
 
     /// The metadata the file gives product definition `pd`: its own fields and its properties,
-    /// mapped to SolidCraft's names, with the file's placeholders and bad values left out.
+    /// mapped to Cryolite3D's names, with the file's placeholders and bad values left out.
     fn product_metadata(&mut self, pd: u64) -> StepMetadata {
         let fields = self.product_fields(pd);
         let mut props: BTreeMap<String, String> = BTreeMap::new();
@@ -1587,7 +1587,7 @@ impl Reader {
             }
             let is_field = matches!(key.as_str(), "part_number" | "description" | "revision" | "material" | "finish");
             if !is_field && METADATA_KNOWN.iter().any(|k| k.eq_ignore_ascii_case(&key)) {
-                self.warn(format!("property `{name}` is a SolidCraft property name; skipped"));
+                self.warn(format!("property `{name}` is a Cryolite3D property name; skipped"));
                 continue;
             }
             props.insert(key, value);
@@ -1861,7 +1861,7 @@ fn text_param(p: Option<&Param>) -> String {
     p.and_then(Param::as_str).map(str::trim).unwrap_or("").to_string()
 }
 
-/// A property name mapped to SolidCraft's spelling for its known aliases; other names keep the
+/// A property name mapped to Cryolite3D's spelling for its known aliases; other names keep the
 /// file's spelling.
 fn normalize_property_name(name: &str) -> String {
     let n = name.trim();

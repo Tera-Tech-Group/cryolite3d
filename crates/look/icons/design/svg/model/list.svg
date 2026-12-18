@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>List</title>
-  <circle cx="12" cy="16" r="4" fill="#236ead"/>
-  <path d="M23 16L54 16" fill="none" stroke="#8e9faf" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="12" cy="32" r="4" fill="#236ead"/>
-  <path d="M23 32L54 32" fill="none" stroke="#8e9faf" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="12" cy="48" r="4" fill="#236ead"/>
-  <path d="M23 48L54 48" fill="none" stroke="#8e9faf" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="21" cy="39" r="11" fill="#34465b"/>
+  <path d="M19 9L36 9L36 29L19 29Z" fill="none" stroke="#e5d99b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 50L32 23L52 50Z" fill="none" stroke="#34465b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

@@ -2,7 +2,7 @@
 //! §4, §12 "Decoupling stages").
 //!
 //! Only builds with the `backend-loopback` feature have this module, and no build we ship turns
-//! it on. In such a build, `SOLIDCRAFT_KERNEL=loopback` holds every solid body solidcore makes
+//! it on. In such a build, `CRYOLITE3D_KERNEL=loopback` holds every solid body solidcore makes
 //! ([`hold`]) behind the held-body handle ([`crate::Body::held`]'s cell), the way a body another
 //! kernel made is held: the body keeps its own form (here, solidcore's body made again from
 //! what solidcore's adapter exports, the record and the history: [`Loopback::of`]), answers
@@ -16,7 +16,7 @@
 //! - [`crate::record_reads`] after a run shows which callers still read the record of a body
 //!   another kernel holds: the work the decoupling stages have left.
 //!
-//! With `SOLIDCRAFT_LOOPBACK_OPERATIONS=1` as well, the loopback's operations ([`LoopbackKernel`])
+//! With `CRYOLITE3D_LOOPBACK_OPERATIONS=1` as well, the loopback's operations ([`LoopbackKernel`])
 //! are registered as the kernel the router asks first ([`operations_on`]), so every operation it
 //! takes runs through a registered kernel's path and its results must equal solidcore's too.
 //!
@@ -28,27 +28,27 @@ use solidcraft_kernel_api::{BackendError, BackendId, ClassifiedPoint, Exported, 
 
 use crate::body::Body;
 
-/// The loopback kernel's name, as `SOLIDCRAFT_KERNEL` spells it and as its held bodies report
+/// The loopback kernel's name, as `CRYOLITE3D_KERNEL` spells it and as its held bodies report
 /// their kernel.
 pub const NAME: &str = "loopback";
 
-/// Whether `SOLIDCRAFT_KERNEL=loopback` asks for every solid body to be held by the loopback
+/// Whether `CRYOLITE3D_KERNEL=loopback` asks for every solid body to be held by the loopback
 /// kernel; read once.
 pub fn on() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
     *ON.get_or_init(|| {
-        let on = std::env::var("SOLIDCRAFT_KERNEL").is_ok_and(|v| v.trim() == NAME);
+        let on = std::env::var("CRYOLITE3D_KERNEL").is_ok_and(|v| v.trim() == NAME);
         if on {
-            log::info!("SOLIDCRAFT_KERNEL={NAME}: every solid body is held by the loopback kernel; its record is made when read");
+            log::info!("CRYOLITE3D_KERNEL={NAME}: every solid body is held by the loopback kernel; its record is made when read");
         }
         on
     })
 }
 
-/// The variable that, beside `SOLIDCRAFT_KERNEL=loopback`, also registers the loopback's
+/// The variable that, beside `CRYOLITE3D_KERNEL=loopback`, also registers the loopback's
 /// operations ([`LoopbackKernel`]) as the kernel the router asks first, as the composition root
-/// registers another kernel: `SOLIDCRAFT_LOOPBACK_OPERATIONS=1`.
-pub const OPERATIONS_ENV: &str = "SOLIDCRAFT_LOOPBACK_OPERATIONS";
+/// registers another kernel: `CRYOLITE3D_LOOPBACK_OPERATIONS=1`.
+pub const OPERATIONS_ENV: &str = "CRYOLITE3D_LOOPBACK_OPERATIONS";
 
 /// Whether the loopback's operations are registered ([`OPERATIONS_ENV`], with [`on`]), so a run
 /// (the naming corpus, the kernel rig) takes the whole path a registered kernel's results take:
@@ -59,7 +59,7 @@ pub fn operations_on() -> bool {
     *ON.get_or_init(|| on() && std::env::var(OPERATIONS_ENV).is_ok_and(|v| v.trim() == "1"))
 }
 
-/// `body`, held by the loopback kernel when `SOLIDCRAFT_KERNEL=loopback` asks for it ([`on`]),
+/// `body`, held by the loopback kernel when `CRYOLITE3D_KERNEL=loopback` asks for it ([`on`]),
 /// else `body` itself.
 pub(crate) fn maybe_hold(body: Body) -> Body {
     if on() { hold(body) } else { body }
@@ -128,7 +128,7 @@ impl LoopbackKernel {
     }
 
     /// `made` (solidcore's result on the loopback's own forms) held by the loopback. A result
-    /// the loopback already holds (with `SOLIDCRAFT_KERNEL=loopback` every body solidcore makes
+    /// the loopback already holds (with `CRYOLITE3D_KERNEL=loopback` every body solidcore makes
     /// is) is its own form again.
     fn held(made: crate::Result<Body>) -> Option<Result<Arc<dyn HeldBody>, BackendError>> {
         Some(made.map(Self::hold_made).map_err(BackendError::from))
@@ -162,7 +162,7 @@ impl LoopbackKernel {
     }
 
     /// One body solidcore made on the loopback's own forms, held by the loopback. With
-    /// `SOLIDCRAFT_KERNEL=loopback` solidcore's result is held already: it is held as solidcore
+    /// `CRYOLITE3D_KERNEL=loopback` solidcore's result is held already: it is held as solidcore
     /// finished it ([`unhold`]), never as the form it was first held in, which lacks what the
     /// operation set after (its history, so the router renumbers none and the result's faces are
     /// named from geometry).
@@ -193,7 +193,7 @@ impl solidcraft_kernel_api::HeldKernel for LoopbackKernel {
     }
 
     /// A body from its record alone, as another kernel imports one: what a route that sends
-    /// single operations here (`SOLIDCRAFT_KERNEL_ROUTE=fillet=loopback`) runs them on. Only the
+    /// single operations here (`CRYOLITE3D_KERNEL_ROUTE=fillet=loopback`) runs them on. Only the
     /// record crosses (nothing solidcore keeps beside it: its faces' construction sources, its
     /// rounds), so the run measures what the exchange format carries. Its ids are its record's
     /// indices.
@@ -2417,7 +2417,7 @@ mod tests {
         }
     }
 
-    /// With `SOLIDCRAFT_KERNEL=loopback` solidcore holds a body as soon as it makes it, and the
+    /// With `CRYOLITE3D_KERNEL=loopback` solidcore holds a body as soon as it makes it, and the
     /// operation then sets what it knows of the result (its history, its faces' construction
     /// sources) on the held body. The loopback's operations hand over their result as finished,
     /// with its form's record: a result handed over as first held has no history, so the router

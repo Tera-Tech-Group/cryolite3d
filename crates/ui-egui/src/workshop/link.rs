@@ -1,4 +1,4 @@
-//! The `solidcraft://` link a Workshop page's Open in SolidCraft button carries
+//! The `solidcraft://` link a Workshop page's Open in Cryolite3D button carries
 //! (workshop docs/link-scheme.md):
 //!
 //! ```text
@@ -64,7 +64,7 @@ pub enum Target {
 pub struct Link {
     pub kind: Kind,
     pub target: Target,
-    /// `None`: the newest version this SolidCraft can run.
+    /// `None`: the newest version this Cryolite3D can run.
     pub version: Option<semver::Version>,
 }
 

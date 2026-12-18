@@ -1,4 +1,4 @@
-//! SolidCraft holes: entry rise, spacing, bore copies, board drilling and hole stacks.
+//! Cryolite3D holes: entry rise, spacing, bore copies, board drilling and hole stacks.
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![forbid(unsafe_code)]

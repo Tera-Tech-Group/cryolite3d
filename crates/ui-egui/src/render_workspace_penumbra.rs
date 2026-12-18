@@ -9,11 +9,11 @@ fn opt_in(flag: &str) -> bool {
 }
 
 pub(super) fn enabled() -> bool {
-    opt_in("SOLIDCRAFT_EXPERIMENTAL_PENUMBRA")
+    opt_in("CRYOLITE3D_EXPERIMENTAL_PENUMBRA")
 }
 
 fn make_host() -> Result<solidcraft_engine::render::job::ImageHost, String> {
-    let host = if opt_in("SOLIDCRAFT_EXPERIMENTAL_PENUMBRA_TILED_FINAL") {
+    let host = if opt_in("CRYOLITE3D_EXPERIMENTAL_PENUMBRA_TILED_FINAL") {
         solidcraft_gpu::wavefront::tiled_final_host()
     } else {
         solidcraft_gpu::wavefront::automatic_host()
@@ -38,7 +38,7 @@ fn request(app: &SolveApp, manual: bool) -> Result<Value, String> {
     // camera, lighting, bindings and job options. Other launches retain the
     // existing transient draft path rather than silently discarding edits.
     use solidcraft_engine::doc::render_settings::RenderJob;
-    if std::env::var_os("SOLIDCRAFT_EXPERIMENTAL_PENUMBRA_SAVED_SHOT").as_deref() == Some(std::ffi::OsStr::new("1"))
+    if std::env::var_os("CRYOLITE3D_EXPERIMENTAL_PENUMBRA_SAVED_SHOT").as_deref() == Some(std::ffi::OsStr::new("1"))
         && !manual
         && !v.dirty
         && v.clean_persisted

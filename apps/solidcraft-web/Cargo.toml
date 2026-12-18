@@ -1,6 +1,6 @@
 [package]
 name = "solidcraft-web"
-description = "SolidCraft in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
+description = "Cryolite3D in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -27,7 +27,7 @@ solidcore = ["solidcraft-engine/solidcore", "solidcraft-engine-app/solidcore"]
 usage-stats = ["solidcraft-ui-egui/usage-stats"]
 bundled-render-library = ["solidcraft-engine/bundled-render-library"]
 # The profiler, compiled in so any build can say where its time goes (the Profile operations
-# preference, SOLIDCRAFT_PROFILE=1, diagnostics.profile); it records nothing until asked.
+# preference, CRYOLITE3D_PROFILE=1, diagnostics.profile); it records nothing until asked.
 profile = ["solidcraft-engine/profile"]
 # Convert Mesh's Standard method and its Repair option, which still need solidcore (#25258's
 # mesh-fit port is not done); left out of the kernel stub build.
@@ -43,7 +43,7 @@ solidcraft-control = { workspace = true }
 solidcraft-ui-egui = { workspace = true }
 # The window device's request (`window_device_request`).
 solidcraft-viewport-gpu = { workspace = true }
-# SolidCraft's look (icons, glyphs, built-in themes), installed at startup.
+# Cryolite3D's look (icons, glyphs, built-in themes), installed at startup.
 solidcraft-look = { workspace = true }
 solidcraft-ui-text = { workspace = true }
 egui = { workspace = true }

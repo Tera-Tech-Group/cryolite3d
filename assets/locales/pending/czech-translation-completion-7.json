@@ -1265,10 +1265,10 @@
     "ui.weld.h2": "Výška druhé poloviny",
     "ui.weld.size.edge_width": "Prázdné: krycí vrstva přes celou výšku.",
     "ui.weld.wrap_corners": "Ovinout rohy",
-    "update.dmg_ready": "Obraz disku je ověřený a připravený. Finder ho otevře, jakmile se SolidCraft ukončí.",
-    "update.dmg_step_copy": "2. Ve Finderu přetáhněte SolidCraft do složky Aplikace a nahraďte předchozí verzi.",
+    "update.dmg_ready": "Obraz disku je ověřený a připravený. Finder ho otevře, jakmile se Cryolite3D ukončí.",
+    "update.dmg_step_copy": "2. Ve Finderu přetáhněte Cryolite3D do složky Aplikace a nahraďte předchozí verzi.",
     "update.dmg_step_quit": "1. Zvolte Ukončit a aktualizovat a na výzvu uložte neuložené návrhy.",
-    "update.dmg_step_reopen": "3. Znovu otevřete SolidCraft ze složky Aplikace.",
+    "update.dmg_step_reopen": "3. Znovu otevřete Cryolite3D ze složky Aplikace.",
     "update.prepare_dmg": "Stáhnout a ověřit",
     "update.quit_and_update": "Ukončit a aktualizovat"
   }

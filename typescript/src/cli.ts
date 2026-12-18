@@ -1,5 +1,5 @@
 // Finding `solidcraft-cli`, the program every session talks to, in the order the Python client
-// uses (python/src/solidcraft/_mcp.py, _download.py): $SOLIDCRAFT_CLI, the one downloaded earlier
+// uses (python/src/solidcraft/_mcp.py, _download.py): $CRYOLITE3D_CLI, the one downloaded earlier
 // for this package's version, one on PATH of the same minor version or newer, then a download of
 // this version's own from the GitHub release, checked against its SHA256SUMS.txt. The cache folder
 // is the Python client's, so the two share one download.
@@ -9,15 +9,15 @@ import { homedir, platform, arch } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-export const REPO = "tangency-labs/solidcraft";
+export const REPO = "Tera-Tech-Group/cryolite3d";
 const EXE = platform() === "win32" ? "solidcraft-cli.exe" : "solidcraft-cli";
-export const HINT = "install SolidCraft from solidcraft.io or set SOLIDCRAFT_CLI to the path of solidcraft-cli";
+export const HINT = "install Cryolite3D from solidcraft.io or set CRYOLITE3D_CLI to the path of solidcraft-cli";
 
 export class SolidCraftError extends Error {
   override name = "SolidCraftError";
 }
 
-/** The SolidCraft version the generated bindings came from (`0.52.0`), or "" without them. */
+/** The Cryolite3D version the generated bindings came from (`0.52.0`), or "" without them. */
 export async function packageVersion(): Promise<string> {
   try {
     const m = (await import("./generated/commands.ts")) as { VERSION?: string };
@@ -88,13 +88,13 @@ export function checksums(text: string): Record<string, string> {
 
 async function download(version: string): Promise<string> {
   const names = assetNames(version);
-  if (!names.length) throw new SolidCraftError(`the SolidCraft ${version} release has no solidcraft-cli for ${platform()} ${arch()}`);
-  const base = (process.env.SOLIDCRAFT_DOWNLOAD_URL || `https://github.com/${REPO}/releases/download/v${version}`).replace(/\/$/, "");
+  if (!names.length) throw new SolidCraftError(`the Cryolite3D ${version} release has no solidcraft-cli for ${platform()} ${arch()}`);
+  const base = (process.env.CRYOLITE3D_DOWNLOAD_URL || `https://github.com/${REPO}/releases/download/v${version}`).replace(/\/$/, "");
   const sumsRes = await fetch(`${base}/SHA256SUMS.txt`, { headers: { "User-Agent": "solidcraft-typescript" } });
   if (!sumsRes.ok) throw new SolidCraftError(`cannot download ${base}/SHA256SUMS.txt: HTTP ${sumsRes.status}`);
   const sums = checksums(await sumsRes.text());
   const name = names.find((n) => n in sums);
-  if (!name) throw new SolidCraftError(`the SolidCraft ${version} release lists none of ${names.join(", ")} in SHA256SUMS.txt`);
+  if (!name) throw new SolidCraftError(`the Cryolite3D ${version} release lists none of ${names.join(", ")} in SHA256SUMS.txt`);
   const folder = cacheDir(version);
   mkdirSync(folder, { recursive: true });
   process.stderr.write(`solidcraft: downloading solidcraft-cli ${version}, once; it is kept in ${folder}\n`);
@@ -133,8 +133,8 @@ function findFile(dir: string, name: string): string | undefined {
 
 /** The `solidcraft-cli` to run and where it came from; may download it the first time. */
 export async function locateCli(): Promise<{ path: string; from: string }> {
-  const env = process.env.SOLIDCRAFT_CLI;
-  if (env) return { path: env, from: "SOLIDCRAFT_CLI" };
+  const env = process.env.CRYOLITE3D_CLI;
+  if (env) return { path: env, from: "CRYOLITE3D_CLI" };
   const version = await packageVersion();
   if (version && existsSync(join(cacheDir(version), EXE))) return { path: join(cacheDir(version), EXE), from: "downloaded for this version" };
   const found = onPath();
@@ -147,7 +147,7 @@ export async function locateCli(): Promise<{ path: string; from: string }> {
     skipped = `${found} (found on PATH) is ${r.status === 0 ? r.stdout.trim() : "not runnable"}; `;
   }
   if (!version) throw new SolidCraftError(`solidcraft-cli not found; ${skipped}${HINT}`);
-  if (["1", "true", "yes"].includes((process.env.SOLIDCRAFT_NO_DOWNLOAD ?? "").trim().toLowerCase()))
-    throw new SolidCraftError(`solidcraft-cli not found and SOLIDCRAFT_NO_DOWNLOAD is set; ${skipped}${HINT}`);
+  if (["1", "true", "yes"].includes((process.env.CRYOLITE3D_NO_DOWNLOAD ?? "").trim().toLowerCase()))
+    throw new SolidCraftError(`solidcraft-cli not found and CRYOLITE3D_NO_DOWNLOAD is set; ${skipped}${HINT}`);
   return { path: await download(version), from: "downloaded for this version" };
 }

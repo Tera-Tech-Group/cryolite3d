@@ -9,9 +9,9 @@
 //!
 //! ```text
 //! cargo xtask perf-big                     # release-like build, every action, a table
-//! SOLIDCRAFT_PERF_BIG_SCALE=0.2 cargo xtask perf-big   # a smaller robot
-//! SOLIDCRAFT_PERF_BIG_JSON=out.json cargo xtask perf-big   # the numbers as JSON too
-//! SOLIDCRAFT_PERF_BIG_ONLY=hover,box cargo xtask perf-big  # only actions whose name has these
+//! CRYOLITE3D_PERF_BIG_SCALE=0.2 cargo xtask perf-big   # a smaller robot
+//! CRYOLITE3D_PERF_BIG_JSON=out.json cargo xtask perf-big   # the numbers as JSON too
+//! CRYOLITE3D_PERF_BIG_ONLY=hover,box cargo xtask perf-big  # only actions whose name has these
 //! ```
 //!
 //! Each action is timed right after opening (first use), again with nothing active, with one

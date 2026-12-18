@@ -162,7 +162,7 @@ fn saved_faces_follow_edits_and_bodies_follow_renames() {
 }
 
 /// A name typed in the exact shape of a default name ("Selection7 – 2 faces", saved holding two
-/// faces) is still the user's: an update keeps it. A name SolidCraft made follows the update, and
+/// faces) is still the user's: an update keeps it. A name Cryolite3D made follows the update, and
 /// stops following once the user renames the selection.
 #[test]
 fn a_typed_name_that_looks_like_a_default_stays_on_update() {

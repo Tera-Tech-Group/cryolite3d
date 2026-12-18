@@ -119,7 +119,7 @@ static DUMP_DIR_TESTS: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// `current_call` may return no snapshot while another test changes its process-wide registry.
 /// Tests that require a snapshot run alone, with only the worker calls they control.
 fn in_own_process(test: &str, f: impl FnOnce()) {
-    const CHILD: &str = "SOLIDCRAFT_SMLIB_TEST_CHILD";
+    const CHILD: &str = "CRYOLITE3D_SMLIB_TEST_CHILD";
     if std::env::var(CHILD).as_deref() == Ok(test) {
         f();
         return;

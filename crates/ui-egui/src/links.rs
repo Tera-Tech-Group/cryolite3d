@@ -10,8 +10,9 @@
 use crate::SolveApp;
 use crate::prefs::Prefs;
 
-pub const KOFI_URL: &str = "https://ko-fi.com/bherbruck";
-pub const DISCORD_URL: &str = "https://discord.gg/FtU4NQNVDH";
+pub const KOFI_URL: &str = "https://norite.studio";
+pub const DISCORD_URL: &str = "https://norite.studio/docs/cryolite3d";
+pub const PRODUCT_URL: &str = "https://norite.studio/cryolite3d";
 
 /// One link and every place that shows it.
 pub struct Link {
@@ -123,7 +124,7 @@ mod tests {
         crate::i18n::install();
         let ctx = egui::Context::default();
         let urls: Vec<_> = LINKS.iter().map(|l| l.url).collect();
-        assert_eq!(urls, ["https://ko-fi.com/bherbruck", "https://discord.gg/FtU4NQNVDH"]);
+        assert_eq!(urls, ["https://norite.studio", "https://norite.studio/docs/cryolite3d"]);
         for link in LINKS {
             ctx.begin_pass(egui::RawInput::default());
             assert!(run(&ctx, link.id), "{}", link.id);

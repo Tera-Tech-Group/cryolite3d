@@ -4,10 +4,10 @@
 #
 # Exports:
 #   ROOT                    workspace root
-#   VERSION                 [workspace.package] version from Cargo.toml (override: SOLIDCRAFT_VERSION)
+#   VERSION                 [workspace.package] version from Cargo.toml (override: CRYOLITE3D_VERSION)
 #
 #   DIST                    output directory for release artifacts (default: $ROOT/dist/release)
-#   SOLIDCRAFT_BUILD_DATE   UTC build date, YYYY-MM-DD
+#   CRYOLITE3D_BUILD_DATE   UTC build date, YYYY-MM-DD
 #   CARGO_TARGET_DIR        cargo's target dir (default: $ROOT/target)
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,7 +21,7 @@ workspace_version() {
   ' "$ROOT/Cargo.toml"
 }
 
-VERSION="${SOLIDCRAFT_VERSION:-$(workspace_version)}"
+VERSION="${CRYOLITE3D_VERSION:-$(workspace_version)}"
 if [ -z "$VERSION" ]; then
   echo "error: could not read [workspace.package] version from $ROOT/Cargo.toml" >&2
   exit 1
@@ -33,13 +33,18 @@ mkdir -p "$DIST"
 DIST="$(cd "$DIST" && pwd)"
 export DIST
 
-export SOLIDCRAFT_BUILD_DATE="${SOLIDCRAFT_BUILD_DATE:-$(date -u +%Y-%m-%d)}"
+export CRYOLITE3D_BUILD_DATE="${CRYOLITE3D_BUILD_DATE:-$(date -u +%Y-%m-%d)}"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
 # The reverse-DNS id: Flatpak app id, desktop, metainfo and MIME file names, icon name and the
 # window's Wayland app_id / X11 class. Earlier releases used ai.storyteller.solidcraft (0.8 until
 # the move to Tangency Labs); the Flatpak repository rebases it to this one (packaging/flatpak-site.sh, docs/compatibility.md).
-APP_ID=io.tangencylabs.solidcraft
-export APP_ID
+APP_ID=studio.norite.cryolite3d
+APP_ID_NIGHTLY=studio.norite.cryolite3d.nightly
+# A nightly package uses its own id so it does not replace the stable install.
+if [ "${CRYOLITE3D_NIGHTLY:-}" = "1" ] || [[ "${VERSION}" == *nightly* ]]; then
+  APP_ID="$APP_ID_NIGHTLY"
+fi
+export APP_ID APP_ID_NIGHTLY
 
 # Emit a GitHub Actions warning (plain stderr outside Actions).
 warn() {
@@ -66,5 +71,5 @@ make_icons() {
     mkdir -p "$out/hicolor/${s}x${s}/mimetypes"
     cp "$ROOT/assets/icons/documents/linux/exports/hicolor/${s}x${s}/mimetypes/"*.png "$out/hicolor/${s}x${s}/mimetypes/" || return
   done
-  cp "$ROOT/assets/icons/app/windows/exports/solidcraft.ico" "$out/solidcraft.ico"
+  cp "$ROOT/assets/icons/app/windows/exports/cryolite3d.ico" "$out/cryolite3d.ico"
 }

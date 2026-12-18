@@ -20,7 +20,7 @@ use solidcraft_io::design_lock::FileStamp;
 use crate::forms_prototype::draft::{self, Draft};
 use crate::{EngineError, Result, Session};
 
-/// The recovery folder: `SOLIDCRAFT_RECOVERY_DIR`, else the platform's per-user data folder.
+/// The recovery folder: `CRYOLITE3D_RECOVERY_DIR`, else the platform's per-user data folder.
 /// Spelled with long names (`vfs::long_names`): an agent's commands reach it by this path, and
 /// short (8.3) names are refused there.
 pub fn default_dir() -> Option<PathBuf> {
@@ -51,40 +51,40 @@ pub fn default_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
-/// SolidCraft's per-user data folder (the recovery folder's parent unless
-/// `SOLIDCRAFT_RECOVERY_DIR` moves that): `%LOCALAPPDATA%\SolidCraft`,
-/// `~/Library/Application Support/SolidCraft`, or `$XDG_DATA_HOME/solidcraft`
-/// (`~/.local/share/solidcraft`).
+/// Cryolite3D's per-user data folder (the recovery folder's parent unless
+/// `CRYOLITE3D_RECOVERY_DIR` moves that): `%LOCALAPPDATA%\Cryolite3D`,
+/// `~/Library/Application Support/Cryolite3D`, or `$XDG_DATA_HOME/cryolite3d`
+/// (`~/.local/share/cryolite3d`).
 pub fn data_dir() -> Option<PathBuf> {
     let env = |k: &str| std::env::var_os(k).filter(|d| !d.is_empty()).map(PathBuf::from);
     if cfg!(windows) {
-        Some(env("LOCALAPPDATA")?.join("SolidCraft"))
+        Some(env("LOCALAPPDATA")?.join("Cryolite3D"))
     } else if cfg!(target_os = "macos") {
-        Some(env("HOME")?.join("Library/Application Support/SolidCraft"))
+        Some(env("HOME")?.join("Library/Application Support/Cryolite3D"))
     } else {
-        Some(env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share")))?.join("solidcraft"))
+        Some(env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share")))?.join("cryolite3d"))
     }
 }
 
-/// SolidCraft's per-user cache folder, for files it can make again (Home's pictures, files sent to
-/// a slicer): `%LOCALAPPDATA%\SolidCraft`, `~/Library/Caches/SolidCraft`, or
-/// `$XDG_CACHE_HOME/solidcraft` (`~/.cache/solidcraft`). Unlike the system's temporary folder, it
+/// Cryolite3D's per-user cache folder, for files it can make again (Home's pictures, files sent to
+/// a slicer): `%LOCALAPPDATA%\Cryolite3D`, `~/Library/Caches/Cryolite3D`, or
+/// `$XDG_CACHE_HOME/cryolite3d` (`~/.cache/cryolite3d`). Unlike the system's temporary folder, it
 /// is still there after a restart.
 pub fn cache_dir() -> Option<PathBuf> {
     let env = |k: &str| std::env::var_os(k).filter(|d| !d.is_empty()).map(PathBuf::from);
     if cfg!(windows) {
-        Some(env("LOCALAPPDATA")?.join("SolidCraft"))
+        Some(env("LOCALAPPDATA")?.join("Cryolite3D"))
     } else if cfg!(target_os = "macos") {
-        Some(env("HOME")?.join("Library/Caches/SolidCraft"))
+        Some(env("HOME")?.join("Library/Caches/Cryolite3D"))
     } else {
-        Some(env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))?.join("solidcraft"))
+        Some(env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))?.join("cryolite3d"))
     }
 }
 
 /// The recovery folder under the per-user data `root`. Windows and macOS name the app's folder
 /// in title case, other systems in lower case.
 fn dir_under(root: &Path, title_case: bool) -> PathBuf {
-    root.join(if title_case { "SolidCraft" } else { "solidcraft" }).join("recovery")
+    root.join(if title_case { "Cryolite3D" } else { "cryolite3d" }).join("recovery")
 }
 
 /// What an entry's `<id>.json` holds.
@@ -187,11 +187,11 @@ fn file(dir: &Path, id: &str, ext: &str) -> PathBuf {
     dir.join(format!("{id}.{ext}"))
 }
 
-/// Marker written into SolidCraft's own recovery lock files so startup cleanup never deletes
+/// Marker written into Cryolite3D's own recovery lock files so startup cleanup never deletes
 /// unrelated `.lock` files in a shared or custom recovery folder (#25571).
 const LOCK_MARKER: &[u8] = b"solidcraft-recovery-lock\n";
 
-/// Whether `id` matches SolidCraft's own `<unix_secs>-<pid>-<seq>` recovery lock naming.
+/// Whether `id` matches Cryolite3D's own `<unix_secs>-<pid>-<seq>` recovery lock naming.
 fn is_recovery_lock_id(id: &str) -> bool {
     let mut parts = id.split('-');
     let Some(ts) = parts.next() else { return false };
@@ -205,10 +205,10 @@ fn lock_is_available(lock: File) -> bool {
     lock.try_lock().is_ok() && lock.unlock().is_ok()
 }
 
-/// Whether `p` is an unheld SolidCraft-owned recovery lock file with no matching `.json` entry.
+/// Whether `p` is an unheld Cryolite3D-owned recovery lock file with no matching `.json` entry.
 ///
 /// Unrecognized `.lock` files (foreign names, unrecognized bytes, or symlinks) are left untouched
-/// so pointing `SOLIDCRAFT_RECOVERY_DIR` at a shared folder never deletes another tool's locks
+/// so pointing `CRYOLITE3D_RECOVERY_DIR` at a shared folder never deletes another tool's locks
 /// (#25571).
 fn is_stale_owned_lock(p: &Path) -> bool {
     if p.extension().and_then(|x| x.to_str()) != Some("lock") {
@@ -1043,7 +1043,7 @@ mod tests {
     #[test]
     fn recovery_dirs_are_named_per_platform() {
         assert_eq!(super::dir_under(Path::new("/data"), false), Path::new("/data/solidcraft/recovery"));
-        assert_eq!(super::dir_under(Path::new("/data"), true), Path::new("/data/SolidCraft/recovery"));
+        assert_eq!(super::dir_under(Path::new("/data"), true), Path::new("/data/Cryolite3D/recovery"));
     }
 
     use super::*;
@@ -1674,7 +1674,7 @@ mod tests {
         fs::remove_dir_all(&d).unwrap();
     }
 
-    /// #25571: startup recovery cleanup removes only unheld SolidCraft-owned lock files and
+    /// #25571: startup recovery cleanup removes only unheld Cryolite3D-owned lock files and
     /// leaves unrelated `.lock` files (including empty files, foreign payloads, and symlinks)
     /// untouched.
     #[test]
@@ -1712,10 +1712,10 @@ mod tests {
         drop(stale);
         assert!(stale_lock.is_file());
 
-        // Starting another Autosaver sweeps only the stale SolidCraft-owned lock.
+        // Starting another Autosaver sweeps only the stale Cryolite3D-owned lock.
         let next = Autosaver::new(&d, Duration::ZERO).unwrap();
-        assert!(!stale_lock.exists(), "stale SolidCraft lock should be removed");
-        assert!(live_lock.is_file(), "live SolidCraft lock must remain");
+        assert!(!stale_lock.exists(), "stale Cryolite3D lock should be removed");
+        assert!(live_lock.is_file(), "live Cryolite3D lock must remain");
         assert_eq!(fs::read(&foreign_text).unwrap(), b"other-tool pid=42\n");
         assert_eq!(fs::read(&foreign_empty).unwrap(), b"");
         assert_eq!(fs::read(&foreign_numeric).unwrap(), b"foreign numeric lock");
@@ -1834,14 +1834,14 @@ mod tests {
 
     /// Wall time of a recovery copy of a design holding a large import, alternated in one process:
     /// with the copy it replaces to copy the STEP from (this change), and without it (every copy
-    /// before). `SOLIDCRAFT_BENCH_STEP=<file.step> cargo test --profile profiling -p solidcraft-engine
+    /// before). `CRYOLITE3D_BENCH_STEP=<file.step> cargo test --profile profiling -p solidcraft-engine
     /// --lib recovery::tests::bench_recovery_copy_of_a_large_import -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn bench_recovery_copy_of_a_large_import() {
         use sha2::{Digest, Sha256};
-        let Some(step) = std::env::var_os("SOLIDCRAFT_BENCH_STEP") else {
-            println!("RECOVERY_COPY skipped: SOLIDCRAFT_BENCH_STEP is not set");
+        let Some(step) = std::env::var_os("CRYOLITE3D_BENCH_STEP") else {
+            println!("RECOVERY_COPY skipped: CRYOLITE3D_BENCH_STEP is not set");
             return;
         };
         let step = fs::read_to_string(step).unwrap();

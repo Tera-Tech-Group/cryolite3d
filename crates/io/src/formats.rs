@@ -1,4 +1,4 @@
-//! The format registry: one table describing every file format SolidCraft reads or writes,
+//! The format registry: one table describing every file format Cryolite3D reads or writes,
 //! with the options each one takes. The UI's pickers and panels, the hosts' file-dialog
 //! filters and the web `accept` list all derive from this table, so a new format (or a new
 //! option) is added in one place. The writers and readers themselves stay where they are
@@ -30,7 +30,7 @@ pub enum ImportTarget {
     PointCloud,
     /// A 2D drawing read into the active sketch (`sketch.insert_dxf` / `sketch.insert_svg`).
     Sketch,
-    /// A SolidCraft drawing file (`.scdwg`): `doc.open` opens the design it draws with the drawing
+    /// A Cryolite3D drawing file (`.scdwg`): `doc.open` opens the design it draws with the drawing
     /// open; it is never inserted.
     Drawing,
 }
@@ -269,7 +269,7 @@ pub static DESIGN_SAVE_OPTIONS: &[OptionSpec] = &[
     OptionSpec {
         param: "format",
         label: "Format",
-        kind: OptionKind::Choice { choices: &[("container", "SolidCraft container"), ("json", "Plain JSON design")], default: 0 },
+        kind: OptionKind::Choice { choices: &[("container", "Cryolite3D container"), ("json", "Plain JSON design")], default: 0 },
     },
     OptionSpec {
         param: "compression",
@@ -286,7 +286,7 @@ pub static DESIGN_SAVE_OPTIONS: &[OptionSpec] = &[
 pub static FORMATS: &[FormatSpec] = &[
     FormatSpec {
         id: "design",
-        label: "SolidCraft design",
+        label: "Cryolite3D design",
         extensions: &[crate::DESIGN_EXTS[0], crate::DESIGN_EXTS[1], crate::DESIGN_EXTS[2], crate::DESIGN_EXTS[3], "json"],
         role: Role::Design,
         import: Some(ImportSpec { target: ImportTarget::Design, options: &[], native_only: false }),
@@ -294,7 +294,7 @@ pub static FORMATS: &[FormatSpec] = &[
     },
     FormatSpec {
         id: "drawing",
-        label: "SolidCraft drawing",
+        label: "Cryolite3D drawing",
         extensions: &[crate::DRAWING_EXT],
         role: Role::Design,
         import: Some(ImportSpec { target: ImportTarget::Drawing, options: &[], native_only: false }),
@@ -593,7 +593,7 @@ pub fn import_filters(native: bool) -> Vec<(&'static str, Vec<&'static str>)> {
     for f in importable(native) {
         let Some(import) = f.import.as_ref() else { continue };
         match import.target {
-            ImportTarget::Design => add("SolidCraft design (container or JSON)", f.extensions),
+            ImportTarget::Design => add("Cryolite3D design (container or JSON)", f.extensions),
             ImportTarget::Drawing => add(f.label, f.extensions),
             ImportTarget::Brep if import.native_only => add("FreeCAD and Rhino", f.extensions),
             ImportTarget::Brep => add(f.label, f.extensions),
@@ -619,10 +619,10 @@ pub const DESIGN_SAVE_EXTS: [&str; 4] = [crate::SAVED_DESIGN_EXTS[0], crate::SAV
 pub fn design_type_label(ext: &str) -> &'static str {
     match ext.to_ascii_lowercase().as_str() {
         "json" => "Plain JSON design",
-        e if e == crate::PART_EXT => "SolidCraft Part",
-        e if e == crate::ASSEMBLY_EXT => "SolidCraft Assembly",
-        e if e == crate::DRAWING_EXT => "SolidCraft Drawing",
-        _ => "SolidCraft design",
+        e if e == crate::PART_EXT => "Cryolite3D Part",
+        e if e == crate::ASSEMBLY_EXT => "Cryolite3D Assembly",
+        e if e == crate::DRAWING_EXT => "Cryolite3D Drawing",
+        _ => "Cryolite3D design",
     }
 }
 
@@ -737,14 +737,14 @@ mod tests {
         assert_eq!(exts("Frame.SCASM"), ["scasm", "sc", "scprt", "json"]);
         assert_eq!(exts("Plate.json"), ["json", "sc", "scprt", "scasm"]);
         assert_eq!(exts("Plate"), ["sc", "scprt", "scasm", "json"]);
-        assert_eq!(design_save_filters("Plate.scprt")[0], ("SolidCraft Part", "scprt"));
+        assert_eq!(design_save_filters("Plate.scprt")[0], ("Cryolite3D Part", "scprt"));
         assert_eq!(import_for_path("a.SCDWG").and_then(|f| f.import.as_ref()).map(|i| i.target), Some(ImportTarget::Drawing));
         assert!(open_extensions(true).contains(&"scdwg") && !import_extensions(true).contains(&"scdwg"));
     }
 
     #[test]
     fn paths_resolve_to_the_canonical_rows() {
-        assert_eq!(for_path("a.SolidCraft").map(|f| f.id), Some("design"));
+        assert_eq!(for_path("a.Cryolite3D").map(|f| f.id), Some("design"));
         assert_eq!(for_path("a.json").map(|f| f.id), Some("design"));
         assert_eq!(for_path("a.STEP").map(|f| f.id), Some("step"));
         assert_eq!(for_path("a.3mf").map(|f| f.id), Some("3mf"));
@@ -814,8 +814,8 @@ mod tests {
     fn import_filter_groups_hold_the_expected_extensions() {
         let native = import_filters(true);
         let find = |label: &str| native.iter().find(|(l, _)| *l == label).map(|(_, e)| e.clone()).unwrap_or_default();
-        assert_eq!(find("SolidCraft design (container or JSON)"), vec!["sc", "scprt", "scasm", "solidcraft", "json"]);
-        assert_eq!(find("SolidCraft drawing"), vec!["scdwg"]);
+        assert_eq!(find("Cryolite3D design (container or JSON)"), vec!["sc", "scprt", "scasm", "solidcraft", "json"]);
+        assert_eq!(find("Cryolite3D drawing"), vec!["scdwg"]);
         assert_eq!(find("STEP"), vec!["step", "stp"]);
         assert_eq!(find("IGES"), vec!["igs", "iges"]);
         assert_eq!(find("FreeCAD and Rhino"), vec!["fcstd", "3dm"]);
@@ -836,7 +836,7 @@ mod tests {
         }
     }
 
-    /// Start › Import offers every foreign CAD, board, mesh and scan file SolidCraft reads, and no
+    /// Start › Import offers every foreign CAD, board, mesh and scan file Cryolite3D reads, and no
     /// design or sketch drawing (#7328).
     #[test]
     fn import_extensions_are_the_foreign_cad_mesh_and_scan_files() {

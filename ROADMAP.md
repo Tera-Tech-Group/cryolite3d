@@ -1,10 +1,10 @@
-# SolidCraft roadmap
+# Cryolite3D roadmap
 
-## What SolidCraft is
+## What Cryolite3D is
 
-SolidCraft is open-source parametric 3D CAD written in Rust. You can sketch a part, constrain it,
+Cryolite3D is open-source parametric 3D CAD written in Rust. You can sketch a part, constrain it,
 build features and change a parameter to rebuild the timeline. The desktop app, browser app,
-command-line tool and MCP server share the same modelling commands. [Try the browser app](https://solidcraft.io/app).
+command-line tool and MCP server share the same modelling commands. [Try the browser app](https://norite.studio/cryolite3d/app).
 
 ## Works today
 
@@ -29,26 +29,26 @@ the tools you use, or a release's notes to see which changes shipped together.
 
 | Area | Live milestones |
 |---|---|
-| Part design | [Sketching](https://github.com/tangency-labs/solidcraft/milestone/14), [Solid modeling](https://github.com/tangency-labs/solidcraft/milestone/2), [Surfacing](https://github.com/tangency-labs/solidcraft/milestone/16), [Sheet metal](https://github.com/tangency-labs/solidcraft/milestone/15) |
-| Assemblies and documentation | [Assemblies & joints](https://github.com/tangency-labs/solidcraft/milestone/3), [Drawings](https://github.com/tangency-labs/solidcraft/milestone/8) |
-| Data and presentation | [Import & export](https://github.com/tangency-labs/solidcraft/milestone/5), [Scan to CAD](https://github.com/tangency-labs/solidcraft/milestone/20), [Rendering & materials](https://github.com/tangency-labs/solidcraft/milestone/17) |
-| App and automation | [Interface, web app & plugins](https://github.com/tangency-labs/solidcraft/milestone/4), [AI agents & MCP](https://github.com/tangency-labs/solidcraft/milestone/18) |
+| Part design | [Sketching](https://github.com/Tera-Tech-Group/cryolite3d/milestone/14), [Solid modeling](https://github.com/Tera-Tech-Group/cryolite3d/milestone/2), [Surfacing](https://github.com/Tera-Tech-Group/cryolite3d/milestone/16), [Sheet metal](https://github.com/Tera-Tech-Group/cryolite3d/milestone/15) |
+| Assemblies and documentation | [Assemblies & joints](https://github.com/Tera-Tech-Group/cryolite3d/milestone/3), [Drawings](https://github.com/Tera-Tech-Group/cryolite3d/milestone/8) |
+| Data and presentation | [Import & export](https://github.com/Tera-Tech-Group/cryolite3d/milestone/5), [Scan to CAD](https://github.com/Tera-Tech-Group/cryolite3d/milestone/20), [Rendering & materials](https://github.com/Tera-Tech-Group/cryolite3d/milestone/17) |
+| App and automation | [Interface, web app & plugins](https://github.com/Tera-Tech-Group/cryolite3d/milestone/4), [AI agents & MCP](https://github.com/Tera-Tech-Group/cryolite3d/milestone/18) |
 
 ## Next
 
-The plan is to add CamCraft as a workspace inside SolidCraft for CNC machining.
+The plan is to add CamCraft as a workspace inside Cryolite3D for CNC machining.
 The [Craft bridge proposal](docs/rfcs/0001-craft-bridge.md) describes an earlier plan
 for two separate applications.
 
-Other proposed work and its discussion can be found in the [full milestone list](https://github.com/tangency-labs/solidcraft/milestones)
-and the [issue tracker](https://github.com/tangency-labs/solidcraft/issues).
+Other proposed work and its discussion can be found in the [full milestone list](https://github.com/Tera-Tech-Group/cryolite3d/milestones)
+and the [issue tracker](https://github.com/Tera-Tech-Group/cryolite3d/issues).
 
 ## How releases work
 
-- The [latest stable release](https://github.com/tangency-labs/solidcraft/releases/latest)
-  has downloads and release notes. The [release history](https://github.com/tangency-labs/solidcraft/releases)
+- The [latest stable release](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest)
+  has downloads and release notes. The [release history](https://github.com/Tera-Tech-Group/cryolite3d/releases)
   also lists pre-releases.
-- SolidCraft offers an update when a newer stable release is available. You choose whether
+- Cryolite3D offers an update when a newer stable release is available. You choose whether
   to install it. The available options depend on your platform and package.
   [Updates and privacy](docs/book/src/guide/updates.md)
 - Current builds upgrade older design formats on open. A design saved in a newer format opens
@@ -58,11 +58,11 @@ and the [issue tracker](https://github.com/tangency-labs/solidcraft/issues).
 
 ## Licence
 
-SolidCraft is available under the [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) licence,
+Cryolite3D is available under the [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) licence,
 at your option. Versions already released stay available under those licences permanently.
 
 ## How to follow along
 
 - [Developer roadmap, known limitations and historical plans](docs/roadmap-detail.md)
 - [Contributing](CONTRIBUTING.md)
-- [Community Discord](https://discord.gg/FtU4NQNVDH)
+- [Community Discord](https://norite.studio/docs/cryolite3d)

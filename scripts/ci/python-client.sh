@@ -10,4 +10,4 @@ cargo xtask python --cli "$cli"
 venv="${RUNNER_TEMP:-/tmp}/python-client"
 python3 -m venv "$venv"
 "$venv/bin/pip" install --quiet --disable-pip-version-check --require-hashes --only-binary :all: -r python/tests/requirements.txt
-SOLIDCRAFT_CLI="$cli" PYTHONPATH="$PWD/python/src" "$venv/bin/python" -m pytest -q -p no:cacheprovider python/tests
+CRYOLITE3D_CLI="$cli" PYTHONPATH="$PWD/python/src" "$venv/bin/python" -m pytest -q -p no:cacheprovider python/tests

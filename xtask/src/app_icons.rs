@@ -13,14 +13,14 @@ pub fn run(root: &Path) -> Result<(), String> {
     for size in [16, 24, 32, 48, 64, 128, 256, 512] {
         let png = stage.join(format!("{size}.png"));
         draw(&png, size)?;
-        exports.push((png, format!("linux/exports/hicolor/{size}x{size}/apps/io.tangencylabs.solidcraft.png")));
+        exports.push((png, format!("linux/exports/hicolor/{size}x{size}/apps/studio.norite.cryolite3d.png")));
     }
-    let installer = stage.join("solidcraft.ico");
+    let installer = stage.join("cryolite3d.ico");
     draw(&installer, 256)?;
-    exports.push((installer, "windows/exports/solidcraft.ico".into()));
-    let executable = stage.join("solidcraft-executable.ico");
+    exports.push((installer, "windows/exports/cryolite3d.ico".into()));
+    let executable = stage.join("cryolite3d-executable.ico");
     std::fs::write(&executable, windows_ico::encode().map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
-    exports.push((executable, "windows/exports/solidcraft-executable.ico".into()));
+    exports.push((executable, "windows/exports/cryolite3d-executable.ico".into()));
 
     // Finish generation before replacing any canonical exports.
     for (source, relative) in exports {

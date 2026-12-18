@@ -1,4 +1,4 @@
-//! What SolidCraft's requests do when they outlast their wait (docs/control-protocol.md, #1618), as
+//! What Cryolite3D's requests do when they outlast their wait (docs/control-protocol.md, #1618), as
 //! a [`solidcraft_control::Effect`]: nothing (it only reads), write a file (an export or a save),
 //! or change the design. The app's control server and the bridged MCP server both say it.
 

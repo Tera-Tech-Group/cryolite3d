@@ -67,7 +67,7 @@ test('missing: reproducible, long, app-filed and non-bug issues are left alone',
   assert.deepEqual(info.missing('Feature request: dark mode', 'please'), []);
   assert.deepEqual(info.missing('[FEAT] threads', 'please'), []);
   assert.deepEqual(info.missing('How do I draw a polygon?', ''), []);
-  assert.deepEqual(info.missing('Crash: SolidCraft 0.15.0 ended without a clean exit', ''), []);
+  assert.deepEqual(info.missing('Crash: Cryolite3D 0.15.0 ended without a clean exit', ''), []);
 });
 
 const opened = (title, body, login = 'reporter') => ({
@@ -81,7 +81,7 @@ test('an opened thin report is labelled and asked once', async () => {
   assert.deepEqual(find(calls, 'addLabels')[1].labels, ['needs-info']);
   const body = find(calls, 'comment')[1].body;
   assert.match(body, /Steps to reproduce/);
-  assert.match(body, /SolidCraft version/);
+  assert.match(body, /Cryolite3D version/);
   assert.match(body, /14 days/);
 });
 
@@ -169,7 +169,7 @@ test('app reports without images are asked for a screenshot once, including work
     '![Screenshot][image]\n[image]: https://example.org/image.png',
     '<img src="https://example.org/image.png">',
     'https://github.com/user-attachments/assets/1234',
-    'https://github.com/tangency-labs/solidcraft/assets/1234/5678',
+    'https://github.com/Tera-Tech-Group/cryolite3d/assets/1234/5678',
     'https://user-images.githubusercontent.com/1234/image.png',
   ]) {
     const attached = fake();

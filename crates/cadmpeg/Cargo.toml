@@ -1,6 +1,6 @@
 [package]
 name = "solidcraft-cadmpeg"
-description = "SolidCraft's one boundary to cadmpeg (RFC 0021): FreeCAD, Rhino, OpenUSD and IGES files read into B-rep records and SolidCraft's own types, with no cadmpeg type in its API"
+description = "Cryolite3D's one boundary to cadmpeg (RFC 0021): FreeCAD, Rhino, OpenUSD and IGES files read into B-rep records and Cryolite3D's own types, with no cadmpeg type in its API"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
