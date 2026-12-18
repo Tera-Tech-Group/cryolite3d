@@ -76,7 +76,8 @@ permissions:
 concurrency:
   # A new push to a pull request replaces its old run.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  group: kernel-rig-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
+  # `-gh` keeps a push off the group held by the Blacksmith-queued run from 822ff82e (see ci.yml).
+  group: kernel-rig-gh-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:

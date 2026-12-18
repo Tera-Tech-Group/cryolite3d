@@ -113,7 +113,9 @@ concurrency:
   # behind) the PR's real run, so it gets a group of its own; approved-for-ci replaces the
   # unlabelled run with the full one.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  group: ci-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}${{ github.event.action == 'labeled' && github.event.label.name != 'approved-for-ci' && format('-ignored-{0}', github.run_id) || '' }}
+  # `-gh` keeps a push off the group held by the Blacksmith-queued runs from 822ff82e.
+  # Those jobs never receive a runner on this fork, and a push does not cancel the run already in its group, so a later push would stay pending with no jobs.
+  group: ci-gh-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}${{ github.event.action == 'labeled' && github.event.label.name != 'approved-for-ci' && format('-ignored-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
