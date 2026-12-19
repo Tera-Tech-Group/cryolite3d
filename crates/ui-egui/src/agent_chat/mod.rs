@@ -1734,7 +1734,7 @@ fn cli_override() -> Option<std::path::PathBuf> {
 /// window.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn find_cli() -> Option<std::path::PathBuf> {
-    let name = if cfg!(windows) { "solidcraft-cli.exe" } else { "solidcraft-cli" };
+    let name = if cfg!(windows) { "cryolite3d-cli.exe" } else { "cryolite3d-cli" };
     if let Some(p) = cli_override() {
         return Some(p);
     }
@@ -1742,7 +1742,7 @@ pub(crate) fn find_cli() -> Option<std::path::PathBuf> {
         .ok()
         .and_then(|e| e.parent().map(|d| d.join(name)))
         .filter(|p| p.is_file())
-        .or_else(|| discover::find_in("solidcraft-cli", &discover::search_dirs()))
+        .or_else(|| discover::find_in("cryolite3d-cli", &discover::search_dirs()))
 }
 
 /// The agent's working folder: an empty folder of Cryolite3D's own, so an agent's own file tools

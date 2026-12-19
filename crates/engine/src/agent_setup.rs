@@ -115,10 +115,10 @@ pub fn current_exe() -> Result<String, String> {
 
 /// The first line AppRun puts under `#!/bin/sh` in the `solidcraft-cli` wrapper it writes
 /// (packaging/linux/AppRun).
-const APPIMAGE_WRAPPER_MARKER: &str = "# solidcraft-cli wrapper written by the Cryolite3D AppImage";
+const APPIMAGE_WRAPPER_MARKER: &str = "# cryolite3d-cli wrapper written by the Cryolite3D AppImage";
 
 /// What to tell the user when [`lasting_cli`] finds nothing to register.
-pub const NO_LASTING_CLI: &str = "no lasting solidcraft-cli: this AppImage has not written its launcher in ~/.local/bin (desktop \
+pub const NO_LASTING_CLI: &str = "no lasting cryolite3d-cli: this AppImage has not written its launcher in ~/.local/bin (desktop \
 integration is off, or another file is there), so no assistant was changed; see docs/mcp.md";
 
 /// The command to write into a client's configuration for the CLI at `cli`. An AppImage runs from
@@ -136,7 +136,7 @@ fn lasting_in(cli: &str, appdir: Option<&Path>, bin: Option<&Path>) -> Option<St
     if !appdir.is_some_and(|d| real(Path::new(cli)).starts_with(real(d))) {
         return Some(cli.to_owned());
     }
-    let wrapper = bin?.join("solidcraft-cli");
+    let wrapper = bin?.join("cryolite3d-cli");
     let ours = std::fs::read_to_string(&wrapper).is_ok_and(|t| t.lines().any(|l| l == APPIMAGE_WRAPPER_MARKER));
     ours.then(|| plain_path(&wrapper))
 }
@@ -285,7 +285,7 @@ enum Verdict {
 fn is_solidcraft_cli(command: &str) -> bool {
     let name = command.rsplit(['/', '\\']).next().unwrap_or(command).to_ascii_lowercase();
     let stem = name.strip_suffix(".exe").unwrap_or(&name);
-    stem == "solidcraft-cli" || stem == "solidcraft"
+    stem == "cryolite3d-cli" || stem == "solidcraft-cli" || stem == "cryolite3d" || stem == "solidcraft"
 }
 
 /// The command and arguments of an entry, whether it spells them as `command` + `args` or as
@@ -925,12 +925,12 @@ mod tests {
         let (appdir, bin) = (root.join(".mount_solidc"), root.join("bin"));
         std::fs::create_dir_all(appdir.join("usr/bin")).unwrap();
         std::fs::create_dir_all(&bin).unwrap();
-        let inside = plain_path(&appdir.join("usr/bin/solidcraft-cli"));
+        let inside = plain_path(&appdir.join("usr/bin/cryolite3d-cli"));
         // The file exists, as in a real mount: a missing one cannot be canonicalized.
         std::fs::write(&inside, "").unwrap();
         let lasting = |cli: &str| lasting_in(cli, Some(&appdir), Some(&bin));
         assert_eq!(lasting(&inside), None, "no wrapper: nothing to register");
-        let wrapper = bin.join("solidcraft-cli");
+        let wrapper = bin.join("cryolite3d-cli");
         std::fs::write(&wrapper, "#!/bin/sh\necho mine\n").unwrap();
         assert_eq!(lasting(&inside), None, "a file the user put there is not ours");
         std::fs::write(&wrapper, format!("#!/bin/sh\n{APPIMAGE_WRAPPER_MARKER}\n")).unwrap();

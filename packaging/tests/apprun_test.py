@@ -19,7 +19,7 @@ class AppRunCli(unittest.TestCase):
         (self.appdir / "usr/share/applications").mkdir(parents=True)
         shutil.copy(ROOT / "packaging/linux/AppRun", self.appdir / "AppRun")
         (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text("[Desktop Entry]\nExec=solidcraft\n")
-        for name in ("solidcraft", "solidcraft-cli"):
+        for name in ("cryolite3d", "cryolite3d-cli"):
             p = self.appdir / "usr/bin" / name
             p.write_text(f"#!/bin/sh\necho {name} \"$@\"\n")
             p.chmod(0o755)
@@ -38,10 +38,10 @@ class AppRunCli(unittest.TestCase):
         return subprocess.run([str(self.appdir / "AppRun"), *args], env=env, capture_output=True, text=True, check=True).stdout.strip()
 
     def test_wrapper_runs_the_bundled_cli(self):
-        self.assertEqual(self.run_apprun("a"), "solidcraft a")
+        self.assertEqual(self.run_apprun("a"), "cryolite3d a")
         self.assertTrue(self.wrapper.is_file())
         out = subprocess.run([str(self.wrapper), "mcp", "setup"], env=self.env, capture_output=True, text=True, check=True).stdout.strip()
-        self.assertEqual(out, "solidcraft-cli mcp setup")
+        self.assertEqual(out, "cryolite3d-cli mcp setup")
 
     def test_wrapper_follows_a_moved_appimage(self):
         self.run_apprun()
@@ -51,7 +51,7 @@ class AppRunCli(unittest.TestCase):
         self.run_apprun()
         self.assertIn(str(moved), self.wrapper.read_text())
         out = subprocess.run([str(self.wrapper), "mcp"], env=self.env, capture_output=True, text=True, check=True).stdout.strip()
-        self.assertEqual(out, "solidcraft-cli mcp")
+        self.assertEqual(out, "cryolite3d-cli mcp")
 
     def test_wrapper_of_a_removed_appimage_says_so_in_one_line(self):
         self.run_apprun()

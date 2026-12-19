@@ -17,7 +17,7 @@ license: MIT OR Apache-2.0
 description: |-
   Open-source, independent parametric 3D CAD
   Sketches with a constraint solver, a parametric feature timeline, components and
-  joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a
+  joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes cryolite3d-cli, a
   headless command runner and MCP server for AI agents.
 
 # The binaries link only glibc and libgcc_s directly. Windowing (X11/Wayland, xkbcommon) and the
@@ -66,11 +66,11 @@ rpm:
   compression: xz
 
 contents:
-  - src: ${STAGE}/usr/bin/solidcraft
-    dst: /usr/bin/solidcraft
+  - src: ${STAGE}/usr/bin/cryolite3d
+    dst: /usr/bin/cryolite3d
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/bin/solidcraft-cli
-    dst: /usr/bin/solidcraft-cli
+  - src: ${STAGE}/usr/bin/cryolite3d-cli
+    dst: /usr/bin/cryolite3d-cli
     file_info: { mode: 0755 }
   - src: ${STAGE}/usr/lib/solidcraft/Cryolite3D.sym.gz
     dst: /usr/lib/solidcraft/Cryolite3D.sym.gz

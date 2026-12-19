@@ -137,7 +137,7 @@
         Condition="SolidcraftUserUpgrade" />
     <!-- The two folders the scope page switches between; an earlier install's folder in each. -->
     <SetProperty Id="SolidcraftMachineFolder" Action="SetSolidcraftMachineFolder" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="ui" Condition="NOT $(var.PerUser)" />
-    <SetProperty Id="SolidcraftUserFolder" Action="SetSolidcraftUserFolder" Value="[LocalAppDataFolder]Programs\Cryolite3D\" After="SetSolidcraftMachineFolder" Sequence="ui" />
+    <SetProperty Id="SolidcraftUserFolder" Action="SetSolidcraftUserFolder" Value="[LocalAppDataFolder]Programs\Norite\Cryolite3D\" After="SetSolidcraftMachineFolder" Sequence="ui" />
     <Property Id="SolidcraftScope" Value="machine" />
 
     <Feature Id="Main" Title="Cryolite3D" Level="1">

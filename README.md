@@ -18,8 +18,7 @@
   <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-287AA9" alt="Licence: MIT OR Apache-2.0" /></a>
 </p>
 
-Cryolite3D is Norite's parametric 3D CAD application. It is based on SolidCraft
-(MIT OR Apache-2.0) and does not read or replace a SolidCraft installation.
+Cryolite3D is Norite's parametric 3D CAD application.
 
 ## Download
 
@@ -49,7 +48,7 @@ Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the [down
 ## For developers
 
 - **Build:** install Rust and run `cargo run --release -p solidcraft`. More in [docs/building.md](docs/building.md).
-- **Docs:** the user and developer guide is at [docs.solidcraft.io](https://norite.studio/docs/cryolite3d/); every command is listed in [docs/features.md](docs/features.md).
+- **Docs:** the user and developer guide is at [norite.studio/docs/cryolite3d](https://norite.studio/docs/cryolite3d/); every command is listed in [docs/features.md](docs/features.md).
 - **Agents and MCP:** [docs/mcp.md](docs/mcp.md). Plugins: [docs/plugin-runtime.md](docs/plugin-runtime.md).
 - **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md); open work is in [GitHub issues](https://github.com/Tera-Tech-Group/cryolite3d/issues).
 

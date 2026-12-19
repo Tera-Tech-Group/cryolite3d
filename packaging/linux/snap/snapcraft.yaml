@@ -40,7 +40,7 @@ platforms:
 
 apps:
   solidcraft:
-    command: usr/bin/solidcraft
+    command: usr/bin/cryolite3d
     desktop: usr/share/applications/studio.norite.cryolite3d.desktop
     # Ties the snap to the AppStream id (studio.norite.cryolite3d, the same in every package) so
     # software centres treat it as the same app.
@@ -61,15 +61,15 @@ apps:
       - network
       - network-bind
   # solidcraft:// links (a Workshop page's Open in Cryolite3D button): the same app, started by
-  # the hidden handler entry (`Exec=solidcraft --open-url %u`, which snapd points at this app),
+  # the hidden handler entry (`Exec=cryolite3d --open-url %u`, which snapd points at this app),
   # so the visible entry above opens files as it always has.
   workshop-links:
-    command: usr/bin/solidcraft
+    command: usr/bin/cryolite3d
     desktop: usr/share/applications/studio.norite.cryolite3d.workshop-links.desktop
     extensions: [gnome]
     plugs: *app-plugs
   cli:
-    command: usr/bin/solidcraft-cli
+    command: usr/bin/cryolite3d-cli
     plugs: [home, removable-media, network, network-bind]
 
 parts:

@@ -17,7 +17,7 @@ use std::process::ExitCode;
 
 /// The app's executable beside this program.
 #[cfg(unix)]
-const APP: &str = if cfg!(target_os = "macos") { "Cryolite3D" } else { "solidcraft" };
+const APP: &str = if cfg!(target_os = "macos") { "Cryolite3D" } else { "cryolite3d" };
 
 /// The app's executable beside this program. `current_exe` can name the PATH symlink a package
 /// installed rather than the launcher itself, so resolve the link first and then look beside the
@@ -36,12 +36,12 @@ fn main() -> ExitCode {
     use std::os::unix::process::CommandExt as _;
 
     let Some(app) = app_beside_this_program() else {
-        let _ = writeln!(std::io::stderr(), "solidcraft-cli: Cryolite3D is not beside this program ({APP}); install the package again");
+        let _ = writeln!(std::io::stderr(), "cryolite3d-cli: Cryolite3D is not beside this program ({APP}); install the package again");
         return ExitCode::FAILURE;
     };
     // `exec` replaces this process, so the CLI keeps its standard input, output and signals.
     let error = std::process::Command::new(&app).arg("--cli").args(std::env::args_os().skip(1)).exec();
-    let _ = writeln!(std::io::stderr(), "solidcraft-cli: cannot start {}: {error}", app.display());
+    let _ = writeln!(std::io::stderr(), "cryolite3d-cli: cannot start {}: {error}", app.display());
     ExitCode::FAILURE
 }
 
@@ -51,7 +51,7 @@ fn main() -> ExitCode {
 
     let app = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("cryolite3d.exe"))).filter(|app| app.is_file());
     let Some(app) = app else {
-        let _ = writeln!(std::io::stderr(), "solidcraft-cli: Cryolite3D is not beside this program (cryolite3d.exe); install Cryolite3D again");
+        let _ = writeln!(std::io::stderr(), "cryolite3d-cli: Cryolite3D is not beside this program (cryolite3d.exe); install Cryolite3D again");
         return ExitCode::FAILURE;
     };
     // Ctrl+C reaches every program on the console. The app ends on it, as the real CLI does; this
@@ -60,7 +60,7 @@ fn main() -> ExitCode {
     let mut child = match std::process::Command::new(&app).arg("--cli").args(std::env::args_os().skip(1)).spawn() {
         Ok(child) => child,
         Err(error) => {
-            let _ = writeln!(std::io::stderr(), "solidcraft-cli: cannot start {}: {error}", app.display());
+            let _ = writeln!(std::io::stderr(), "cryolite3d-cli: cannot start {}: {error}", app.display());
             return ExitCode::FAILURE;
         }
     };
@@ -68,7 +68,7 @@ fn main() -> ExitCode {
         // The app's own code, also an NTSTATUS such as STATUS_CONTROL_C_EXIT after Ctrl+C.
         Ok(status) => std::process::exit(status.code().unwrap_or(1)),
         Err(error) => {
-            let _ = writeln!(std::io::stderr(), "solidcraft-cli: lost {}: {error}", app.display());
+            let _ = writeln!(std::io::stderr(), "cryolite3d-cli: lost {}: {error}", app.display());
             ExitCode::FAILURE
         }
     }
@@ -78,6 +78,6 @@ fn main() -> ExitCode {
 #[cfg(not(any(unix, windows)))]
 fn main() -> ExitCode {
     use std::io::Write as _;
-    let _ = writeln!(std::io::stderr(), "solidcraft-cli: this launcher starts the Cryolite3D app's CLI on Windows, macOS, Linux and FreeBSD");
+    let _ = writeln!(std::io::stderr(), "cryolite3d-cli: this launcher starts the Cryolite3D app's CLI on Windows, macOS, Linux and FreeBSD");
     ExitCode::FAILURE
 }

@@ -168,12 +168,12 @@ jobs:
         run: |
           # Tonight's CLI for the next night, with its commit and runner type.
           mkdir -p "$RUNNER_TEMP/keep/profiling"
-          cp target/profiling/solidcraft-cli "$RUNNER_TEMP/keep/profiling/"
+          cp target/profiling/cryolite3d-cli "$RUNNER_TEMP/keep/profiling/"
           git rev-parse HEAD > "$RUNNER_TEMP/keep/SHA"
           echo "$RUNNER_TYPE" > "$RUNNER_TEMP/keep/RUNNER"
           tar -cf "$RUNNER_TEMP/kernel-speed-cli.tar" -C "$RUNNER_TEMP/keep" profiling SHA RUNNER
           # The shards' binaries: tonight's CLI and the runner, and last night's in base/ when found.
-          tar -cf "$RUNNER_TEMP/kernel-speed-bin.tar" -C target profiling/solidcraft-cli debug/xtask
+          tar -cf "$RUNNER_TEMP/kernel-speed-bin.tar" -C target profiling/cryolite3d-cli debug/xtask
           if [ -d "$RUNNER_TEMP/bin/base" ]; then tar -rf "$RUNNER_TEMP/kernel-speed-bin.tar" -C "$RUNNER_TEMP/bin" base; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.base.outputs.run == 'true'
@@ -216,8 +216,8 @@ jobs:
         run: |
           failed=
           perf=()
-          if [ -x target/base/profiling/solidcraft-cli ]; then
-            perf=(--base-cli target/base/profiling/solidcraft-cli --accepted-base target/base/SLOWDOWNS_ACCEPTED)
+          if [ -x target/base/profiling/cryolite3d-cli ]; then
+            perf=(--base-cli target/base/profiling/cryolite3d-cli --accepted-base target/base/SLOWDOWNS_ACCEPTED)
             # last night's main commit: a finding's annotation says how to compare with it locally
             KERNEL_PERF_BASE_SHA=$(cat target/base/SHA 2>/dev/null || true)
             export KERNEL_PERF_BASE_SHA
@@ -231,7 +231,7 @@ jobs:
             else
               set -- --area "$area" --known-failing "tests/kernel-cases/$area/KNOWN_FAILING"
             fi
-            target/debug/xtask kernel-cases "$@" --cli target/profiling/solidcraft-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-speed/$area" \
+            target/debug/xtask kernel-cases "$@" --cli target/profiling/cryolite3d-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-speed/$area" \
               || failed="$failed $area"
             echo "::endgroup::"
           done

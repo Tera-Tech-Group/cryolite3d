@@ -77,8 +77,8 @@ source directly for its ICO encoder.
 | --- | --- |
 | macOS | Composer master and paired exports; bundle installs `Assets.car` and `Cryolite3D.icns` |
 | File types (Part, Assembly, Drawing, Drawing Template) | `icons/documents/`: SVG masters and their hicolor PNG, ICO and ICNS exports (`cargo xtask document-icons`), installed by every desktop package |
-| Windows executable | `solidcraft-executable.ico`: original DIB/mask representations at 16/24/32/48/64/128/256 px |
-| Windows installer | `solidcraft.ico`: PNG representations at 16/20/24/32/40/48/64/128/256 px; `CRYOLITE3D_ICONS` override retained |
+| Windows executable | `cryolite3d-executable.ico`: original DIB/mask representations at 16/24/32/48/64/128/256 px |
+| Windows installer | `cryolite3d.ico`: PNG representations at 16/20/24/32/40/48/64/128/256 px; `CRYOLITE3D_ICONS` override retained |
 | Linux, Nix, deb/rpm, tar, Flatpak, Snap | Copy canonical hicolor images; icon name stays `studio.norite.cryolite3d` |
 | AppImage | Uses the Linux 256 px image and `.DirIcon` alias |
 | FreeBSD | Shares Linux hicolor images and freedesktop metadata |

@@ -30,7 +30,7 @@ import zipfile
 from pathlib import Path
 
 REPO = "Tera-Tech-Group/cryolite3d"
-EXE = "solidcraft-cli.exe" if os.name == "nt" else "solidcraft-cli"
+EXE = "cryolite3d-cli.exe" if os.name == "nt" else "cryolite3d-cli"
 HINT = "install Cryolite3D from solidcraft.io or set CRYOLITE3D_CLI to the path of solidcraft-cli"
 
 
@@ -174,13 +174,13 @@ def download(version: str) -> str:
     """Downloads, checks and caches this platform's CLI of ``version``; returns its path."""
     names = asset_names(version)
     if not names:
-        raise DownloadError(f"the Cryolite3D {version} release has no solidcraft-cli for this platform ({sys.platform} {platform.machine()})")
+        raise DownloadError(f"the Cryolite3D {version} release has no cryolite3d-cli for this platform ({sys.platform} {platform.machine()})")
     base = release_url(version)
     try:
         with _open(f"{base}/SHA256SUMS.txt") as r:
             sums = checksums(r.read().decode("utf-8", "replace"))
     except (urllib.error.URLError, OSError, ValueError) as e:
-        raise DownloadError(f"cannot download solidcraft-cli {version}: {base}/SHA256SUMS.txt: {getattr(e, 'reason', e)}") from e
+        raise DownloadError(f"cannot download cryolite3d-cli {version}: {base}/SHA256SUMS.txt: {getattr(e, 'reason', e)}") from e
     name = next((n for n in names if n in sums), None)
     if name is None:
         raise DownloadError(f"the Cryolite3D {version} release lists none of {', '.join(names)} in SHA256SUMS.txt")
@@ -195,10 +195,10 @@ def download(version: str) -> str:
                 with _open(f"{base}/{name}") as r:
                     size = r.headers.get("Content-Length")
                     mb = f" ({int(size) / 1e6:.0f} MB)" if size and size.isdigit() else ""
-                    print(f"solidcraft: downloading solidcraft-cli {version}{mb}, once; it is kept in {folder}", file=sys.stderr, flush=True)
+                    print(f"solidcraft: downloading cryolite3d-cli {version}{mb}, once; it is kept in {folder}", file=sys.stderr, flush=True)
                     shutil.copyfileobj(r, out, 1 << 20)
             except (urllib.error.URLError, OSError, ValueError) as e:
-                raise DownloadError(f"cannot download solidcraft-cli {version}: {base}/{name}: {getattr(e, 'reason', e)}") from e
+                raise DownloadError(f"cannot download cryolite3d-cli {version}: {base}/{name}: {getattr(e, 'reason', e)}") from e
         return install_archive(version, archive, name, expected)
     finally:
         archive.unlink(missing_ok=True)

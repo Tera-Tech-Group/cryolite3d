@@ -149,8 +149,8 @@ function Invoke-Msi([string[]] $Arguments, [string] $What) {
   Write-Host "==> msiexec $($Arguments -join ' ')  ->  $($p.ExitCode)  ($What)"
   return $p.ExitCode
 }
-$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\Cryolite3D" } else { "$env:ProgramFiles\Cryolite3D" }
-$UserDir = "$env:LOCALAPPDATA\Programs\Cryolite3D"
+$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\Norite\Cryolite3D" } else { "$env:ProgramFiles\Norite\Cryolite3D" }
+$UserDir = "$env:LOCALAPPDATA\Programs\Norite\Cryolite3D"
 $MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Cryolite3D.lnk"
 $UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Cryolite3D.lnk"
 # The installed Cryolite3D versions in one Windows Installer context: 4 all users, 2 this user
@@ -284,7 +284,7 @@ $r = [ordered]@{ user = [Security.Principal.WindowsIdentity]::GetCurrent().Name 
 $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 $p = Start-Process msiexec -ArgumentList '/i', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1', '/l*v', 'C:\sc-scope-test\user-install.log' -Wait -PassThru
 $r.perUserExit = $p.ExitCode
-$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\Cryolite3D\cryolite3d.exe"
+$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\Norite\Cryolite3D\cryolite3d.exe"
 $r.perUserHandler = Test-Path 'HKCU:\Software\Classes\solidcraft\shell\open\command'
 $r.machineHandler = Test-Path 'HKLM:\Software\Classes\solidcraft'
 $p = Start-Process msiexec -ArgumentList '/x', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1' -Wait -PassThru
@@ -327,13 +327,28 @@ foreach ($f in 'user-install.log', 'user-machine.log') { Copy-Item (Join-Path $S
 # ---- the latest release, then this MSI over it ------------------------------------------------
 if ($FromRelease) {
   $released = Join-Path $Out 'released.msi'
-  Invoke-WebRequest "https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-windows-$Arch.msi" -OutFile $released
-  Check ((Invoke-Msi @('/i', "`"$released`"", '/qn') 'released install') -eq 0) 'the latest release installs'
-  Check ((Invoke-Msi @('/i', "`"$V1`"", '/qn') 'upgrade from release') -eq 0) 'this MSI upgrades it by default'
-  Assert-Machine '99.0.1'
-  Assert-NoUser
-  Check ((Invoke-Msi @('/x', "`"$V1`"", '/qn') 'uninstall after release upgrade') -eq 0) 'uninstall'
-  Assert-NoMachine
+  $releaseUrl = "https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/cryolite3d-windows-$Arch.msi"
+  $releaseMissing = $false
+  try {
+    Invoke-WebRequest $releaseUrl -OutFile $released
+  } catch {
+    $status = $null
+    if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode }
+    if ($status -eq 404 -or "$_" -match '\b404\b') {
+      Write-Output "==> no published GitHub Release yet (404 for $releaseUrl); skipping the previous-release upgrade check"
+      $releaseMissing = $true
+    } else {
+      throw
+    }
+  }
+  if (-not $releaseMissing) {
+    Check ((Invoke-Msi @('/i', "`"$released`"", '/qn') 'released install') -eq 0) 'the latest release installs'
+    Check ((Invoke-Msi @('/i', "`"$V1`"", '/qn') 'upgrade from release') -eq 0) 'this MSI upgrades it by default'
+    Assert-Machine '99.0.1'
+    Assert-NoUser
+    Check ((Invoke-Msi @('/x', "`"$V1`"", '/qn') 'uninstall after release upgrade') -eq 0) 'uninstall'
+    Assert-NoMachine
+  }
 }
 
 # ---- the wizard ----------------------------------------------------------------------------

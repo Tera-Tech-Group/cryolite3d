@@ -165,11 +165,11 @@ jobs:
       - name: Check the packages
         run: |
           dpkg-deb --info dist/release/*.deb
-          dpkg-deb --contents dist/release/*.deb | grep -E 'usr/bin/solidcraft$|usr/bin/solidcraft-cli$|metainfo|applications|THIRD-PARTY-LICENSES.txt'
+          dpkg-deb --contents dist/release/*.deb | grep -E 'usr/bin/cryolite3d$|usr/bin/cryolite3d-cli$|metainfo|applications|THIRD-PARTY-LICENSES.txt'
           rpm -qip dist/release/*.rpm
-          rpm -qlp dist/release/*.rpm | grep -E '/usr/bin/solidcraft$|THIRD-PARTY-LICENSES.txt'
-          tar -tzf dist/release/solidcraft-[0-9]*-linux-*.tar.gz | grep -E '/bin/solidcraft$|THIRD-PARTY-LICENSES.txt'
-          ldd target/release/solidcraft
+          rpm -qlp dist/release/*.rpm | grep -E '/usr/bin/cryolite3d$|THIRD-PARTY-LICENSES.txt'
+          tar -tzf dist/release/solidcraft-[0-9]*-linux-*.tar.gz | grep -E '/bin/cryolite3d$|THIRD-PARTY-LICENSES.txt'
+          ldd target/release/cryolite3d
           for appimage in dist/release/*.AppImage; do
             chmod +x "$appimage"
             APPIMAGE_EXTRACT_AND_RUN=1 "$appimage" --version
@@ -272,7 +272,7 @@ jobs:
         env:
           PKG: dist/release/solidcraft-${{ env.VERSION }}-linux-${{ matrix.arch }}.pkg.tar.zst
         run: |
-          tar --zstd -tf "$PKG" | grep -E '^usr/bin/solidcraft$|^usr/bin/solidcraft-cli$|^usr/share/applications/io\.tangencylabs\.solidcraft\.desktop$'
+          tar --zstd -tf "$PKG" | grep -E '^usr/bin/cryolite3d$|^usr/bin/cryolite3d-cli$|^usr/share/applications/studio\.norite\.cryolite3d\.desktop$'
           tar --zstd -xOf "$PKG" .PKGINFO | grep -E '^(pkgname|pkgver|arch) = '
           tar --zstd -xOf "$PKG" .PKGINFO | grep -qx 'pkgname = studio.norite.cryolite3d'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -404,7 +404,7 @@ jobs:
           export CARGO_TARGET_DIR=/var/tmp/solidcraft-target
           bash packaging/freebsd/package.sh
           tar -tzf dist/release/solidcraft-[0-9]*-freebsd-x86_64.tar.gz \
-            | grep -E '/bin/solidcraft$|/bin/solidcraft-cli$|/share/applications/io\.tangencylabs\.solidcraft\.desktop$|/share/doc/solidcraft/THIRD-PARTY-LICENSES\.txt$'
+            | grep -E '/bin/cryolite3d$|/bin/cryolite3d-cli$|/share/applications/studio\.norite\.cryolite3d\.desktop$|/share/doc/solidcraft/THIRD-PARTY-LICENSES\.txt$'
           VM
       - name: Copy the package out of the VM
         run: |
@@ -450,10 +450,10 @@ jobs:
         with:
           name: macos-bin-${{ matrix.arch }}
           path: |
-            target/${{ matrix.target }}/release/solidcraft
-            target/${{ matrix.target }}/release/solidcraft-cli
-            target/${{ matrix.target }}/release/solidcraft-cli-bundle
-            target/${{ matrix.target }}/release/solidcraft.sym.gz
+            target/${{ matrix.target }}/release/cryolite3d
+            target/${{ matrix.target }}/release/cryolite3d-cli
+            target/${{ matrix.target }}/release/cryolite3d-cli-bundle
+            target/${{ matrix.target }}/release/cryolite3d.sym.gz
             target/${{ matrix.target }}/release/solidcraft-thumbnail-extension
             target/${{ matrix.target }}/release/solidcraft-preview-extension
           if-no-files-found: error
@@ -500,8 +500,8 @@ jobs:
       - name: Sign, package and check (dmg, CLI zip; the dmg is mounted and checked)
         run: |
           # Artifacts don't keep the executable bit.
-          chmod +x target/*-apple-darwin/release/solidcraft target/*-apple-darwin/release/solidcraft-cli \
-            target/*-apple-darwin/release/solidcraft-cli-bundle \
+          chmod +x target/*-apple-darwin/release/cryolite3d target/*-apple-darwin/release/cryolite3d-cli \
+            target/*-apple-darwin/release/cryolite3d-cli-bundle \
             target/*-apple-darwin/release/solidcraft-thumbnail-extension target/*-apple-darwin/release/solidcraft-preview-extension
           packaging/macos/package.sh --arch ${{ matrix.arch }} --skip-build ${MACOS_SIGN_IDENTITY:+--sign}
       - name: Remove the signing keychain and API key
@@ -713,11 +713,11 @@ jobs:
           # `solidcraft` (what `uvx solidcraft` runs) downloads the CLI, says so once, and runs it.
           env -u CRYOLITE3D_CLI solidcraft --version 2>"$RUNNER_TEMP/first.err"
           cat "$RUNNER_TEMP/first.err"
-          grep -q "downloading solidcraft-cli $VERSION" "$RUNNER_TEMP/first.err"
-          test -x "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli"
+          grep -q "downloading cryolite3d-cli $VERSION" "$RUNNER_TEMP/first.err"
+          test -x "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/cryolite3d-cli"
           mkdir -p "$RUNNER_TEMP/x"
           tar -xzf "dist/python/solidcraft-cli-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/x"
-          cmp "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli" "$RUNNER_TEMP/x/solidcraft-cli-$VERSION-linux-x86_64/solidcraft-cli"
+          cmp "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/cryolite3d-cli" "$RUNNER_TEMP/x/solidcraft-cli-$VERSION-linux-x86_64/cryolite3d-cli"
           cd "$RUNNER_TEMP" && env -u CRYOLITE3D_CLI "$RUNNER_TEMP/wheel-check/bin/python" -m pytest -q -p no:cacheprovider "$GITHUB_WORKSPACE/python/tests"
 
   release:
@@ -775,23 +775,26 @@ jobs:
             echo "Once published, the Flatpak repository keeps its previous build for that architecture until a release carries one."
           } >>"$GITHUB_STEP_SUMMARY"
       - name: Version-less copies for permanent download links
-        # The README links to releases/latest/download/<name>, which must not change between
-        # releases: solidcraft-<version>-windows-x64.msi is also uploaded as
-        # solidcraft-windows-x64.msi, and so on for the main installers.
+        # The README links to releases/latest/download/<name>. Windows packages are
+        # cryolite3d-<version>-windows-<arch>.msi (packaging/windows/package.ps1) and are also
+        # uploaded as cryolite3d-windows-<arch>.msi. The other installers are still
+        # solidcraft-<version>-... and keep that prefix without the version.
         working-directory: artifacts
         run: |
           shopt -s nullglob
-          for f in "solidcraft-$VERSION-"*; do
-            case "$f" in
-              *.msi | *-portable.zip | *.dmg | *.AppImage | *.deb | *.rpm | *.flatpak | *.snap | *.pkg.tar.zst)
-                cp -- "$f" "solidcraft-${f#"solidcraft-$VERSION-"}" ;;
-            esac
+          for prefix in cryolite3d solidcraft; do
+            for f in "$prefix-$VERSION-"*; do
+              case "$f" in
+                *.msi | *-portable.zip | *.dmg | *.AppImage | *.deb | *.rpm | *.flatpak | *.snap | *.pkg.tar.zst)
+                  cp -- "$f" "$prefix-${f#"$prefix-$VERSION-"}" ;;
+              esac
+            done
           done
-          for f in solidcraft-windows-x64.msi solidcraft-macos-aarch64.dmg solidcraft-macos-x86_64.dmg solidcraft-macos-universal.dmg \
+          for f in cryolite3d-windows-x64.msi solidcraft-macos-aarch64.dmg solidcraft-macos-x86_64.dmg solidcraft-macos-universal.dmg \
             solidcraft-linux-x86_64.AppImage solidcraft-linux-x86_64.deb solidcraft-linux-x86_64.rpm; do
             test -s "$f" || { echo "::error::missing version-less copy $f"; exit 1; }
           done
-          ls -l solidcraft-[!0-9]*
+          ls -l cryolite3d-[!0-9]* solidcraft-[!0-9]*
       - name: Checksums and notes
         run: |
           (cd artifacts && sha256sum -- * | tee SHA256SUMS.txt)

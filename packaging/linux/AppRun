@@ -193,12 +193,12 @@ integrate() {
 }
 
 # Started through the wrapper `integrate` installs: the command-line tool, with no integration.
-# The package still ships these two files as solidcraft and solidcraft-cli: the bundle stub
+# The package ships these two files as cryolite3d and cryolite3d-cli: the bundle stub
 # looks for the app under that name (apps/solidcraft-cli/src/bundle_stub.rs).
 if [ "${CRYOLITE3D_APPIMAGE_CLI:-}" = 1 ]; then
   unset CRYOLITE3D_APPIMAGE_CLI
-  exec "$APPDIR/usr/bin/solidcraft-cli" "$@"
+  exec "$APPDIR/usr/bin/cryolite3d-cli" "$@"
 fi
 
 integrate
-exec "$APPDIR/usr/bin/solidcraft" "$@"
+exec "$APPDIR/usr/bin/cryolite3d" "$@"

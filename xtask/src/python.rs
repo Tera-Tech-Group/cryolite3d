@@ -90,7 +90,7 @@ pub(crate) fn build_cli(root: &Path) -> Result<PathBuf, String> {
     build.args(["build", "-q", "--profile", "ci", "-p", "solidcraft-cli"]);
     crate::run(build, "cargo build --profile ci -p solidcraft-cli")?;
     let target = std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(|| root.join("target"));
-    Ok(target.join("ci").join(if cfg!(windows) { "solidcraft-cli.exe" } else { "solidcraft-cli" }))
+    Ok(target.join("ci").join(if cfg!(windows) { "cryolite3d-cli.exe" } else { "cryolite3d-cli" }))
 }
 
 pub(crate) fn cli_json(cli: &Path, args: &[&str]) -> Result<Value, String> {
@@ -581,7 +581,7 @@ fn wheel(root: &Path, args: &[&str]) -> Result<(), String> {
         (Some(_), "any") => return Err("python wheel: a wheel for any platform carries no binary; leave out --cli".into()),
         (None, p) if p != "any" => return Err(format!("python wheel: a {p} wheel needs --cli, the release's solidcraft-cli for it")),
         (Some(path), _) => {
-            let name = if platform.starts_with("win") { "solidcraft-cli.exe" } else { "solidcraft-cli" };
+            let name = if platform.starts_with("win") { "cryolite3d-cli.exe" } else { "cryolite3d-cli" };
             Some((name, std::fs::read(path).map_err(|e| format!("python wheel: {}: {e}", path.display()))?))
         }
         (None, _) => None,
