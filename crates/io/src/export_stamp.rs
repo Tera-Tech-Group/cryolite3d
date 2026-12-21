@@ -560,7 +560,7 @@ mod tests {
     #[test]
     fn info_keys_are_names() {
         let info = stamp().info();
-        assert!(info.iter().any(|(key, value)| key == "SolidCraftDesignHash" && value == &stamp().design_hash));
-        assert!(info.iter().any(|(key, _)| key == "SolidCraftSignerFingerprint"));
+        assert!(info.iter().any(|(key, value)| key == "Cryolite3DDesignHash" && value == &stamp().design_hash));
+        assert!(info.iter().any(|(key, _)| key == "Cryolite3DSignerFingerprint"));
     }
 }
