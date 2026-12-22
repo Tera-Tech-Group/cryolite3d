@@ -47,7 +47,7 @@ fn arc_rim_variable_round(s: &mut Session) {
     run(s, "solid.fillet", json!({"edges": [[5, 0, 6]], "type": "variable", "start": [2.5, -y, 6], "radius": 0.5, "radius2": 0.8}));
 }
 
-/// T-5031: SolidCraft 0.67.1 saved `variable-round-on-an-arc-0.67.1.sc` from the design above,
+/// T-5031: Cryolite3D 0.67.1 saved `variable-round-on-an-arc-0.67.1.sc` from the design above,
 /// when a variable round's linear law ran linearly in the edge curve's parameter (the part's
 /// volume then was 91.38762101234768 mm3: away from the arc's ends and the curve's knots, the
 /// radius a share of the way along the parameter is not the radius that share of the way along
@@ -86,7 +86,7 @@ fn upright_hole_chamfered_twice(s: &mut Session) {
     run(s, "solid.chamfer", json!({"edges": [[c, c, -1]], "distance": 0.3}));
 }
 
-/// SolidCraft 0.67.1 saved `chamfered-hole-cones-0.67.1.sc` from the design above, when reading a
+/// Cryolite3D 0.67.1 saved `chamfered-hole-cones-0.67.1.sc` from the design above, when reading a
 /// body back walked its chamfers' cones by a few units in the last place on every read (the
 /// reader kept the cone it found in a face's NURBS form with a NURB made again from its numbers,
 /// so each write wrote another form). This build keeps such a cone on its written form, so its
@@ -181,7 +181,7 @@ fn a_root_round_run_out_with_a_remote_tangent_conic_glyph_fills_the_corner_exact
     assert!(b.validity().is_empty(), "{:?}", b.validity());
 }
 
-/// SolidCraft 0.67.1 saved `root-round-conic-outline-run-out-0.67.1.sc` from the design above,
+/// Cryolite3D 0.67.1 saved `root-round-conic-outline-run-out-0.67.1.sc` from the design above,
 /// the volume the closed form gives, 15527.168146928205. This build's fill gives the same, so
 /// opened, the design is shown as saved, its recheck keeps it without saying it came out
 /// differently, and built fresh it has the same volume.

@@ -1,6 +1,6 @@
 use super::*;
 
-/// The design of `drafted-off-xy-filleted-0.67.1.sc`, as SolidCraft 0.67.1 built and saved it:
+/// The design of `drafted-off-xy-filleted-0.67.1.sc`, as Cryolite3D 0.67.1 built and saved it:
 /// a slot 40 long and 20 wide (two lines, two half circles of radius 10) drafted 3 deg outward
 /// over 15, twice, each with its top rim filleted 2:
 /// - Housing: sketched on XZ (Drafted, then Rim).

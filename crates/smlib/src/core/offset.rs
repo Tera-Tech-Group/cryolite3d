@@ -243,7 +243,7 @@ pub(crate) fn offset_sheet_joined(body: &Body, distance: f64) -> Result<Body> {
     }
     const CALL: &str = "smlib_offset_sheet_joined";
     let w = working_copy(CALL, body)?;
-    // Closed, as offset_sheet: the feature's body is checked by SolidCraft, not proved here too
+    // Closed, as offset_sheet: the feature's body is checked by Cryolite3D, not proved here too
     ops_as(CALL, &[("brep", body)], offset_error, || solidcore_ops::offset::offset_sheet_joined(&w, distance, solidcore_ops::Contract::Closed))?;
     Ok(w)
 }

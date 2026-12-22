@@ -262,7 +262,7 @@ turned to all the others.
 Each control's partner is the control one sector further around; a control on the axis is its own
 partner and moves only along the axis.
 
-- **In SolidCraft:** `form.prototype.make_circular` (`axis` or `line`, `sectors`, `keep`,
+- **In Cryolite3D:** `form.prototype.make_circular` (`axis` or `line`, `sectors`, `keep`,
   `sector_point`, `tolerance`) sets it up; `form.prototype.inspect` reports `symmetry_axis`; a
   Form's saved `symmetry` carries `circular`.
 - **Don't use:** rotational pattern, circular pattern (Circular Pattern copies features),
@@ -711,7 +711,7 @@ A Form edit that pairs the control points through the cage layout, from one sect
 around an axis, and makes every sector a turned copy of the kept one, then keeps the Form's
 *circular symmetry* about that axis.
 
-- **In SolidCraft:** `form.prototype.make_circular` with `axis` or `line`, `sectors`, `keep`,
+- **In Cryolite3D:** `form.prototype.make_circular` with `axis` or `line`, `sectors`, `keep`,
   `sector_point` and `tolerance`; `form.prototype.inspect` reports the axis as `symmetry_axis`;
   a Form's saved `symmetry` carries `circular`.
 - **Don't use:** Circular Pattern (it copies bodies or features), revolve, radial mirror.
@@ -1039,7 +1039,7 @@ at Z = 0, with the centre of mass over the origin; the design itself does not mo
 A Form edit that moves points of a Form onto a body, or to a set distance from it, and tells
 whether the Form between the points keeps that distance.
 
-- **In SolidCraft:** `form.prototype.pull` with `body`, `faces`, `vertices`, `points`, `offset`,
+- **In Cryolite3D:** `form.prototype.pull` with `body`, `faces`, `vertices`, `points`, `offset`,
   `direction`, `max_distance` and `clearance`; the `pull` of its reply and of a
   `form.prototype.tool.preview` reply, whose `clearance` gives the `verdict`.
 - **Don't use:** snap, wrap, project (Flatten and Straighten project points onto a plane or a
@@ -1169,7 +1169,7 @@ sketch. The sketches and slabs are ordinary features in one timeline folder.
 One of the equal turns of a Form with circular symmetry: the part between one partner and the
 next around the axis.
 
-- **In SolidCraft:** `form.prototype.make_circular` `sectors` (2 to 64), keep `sector` with
+- **In Cryolite3D:** `form.prototype.make_circular` `sectors` (2 to 64), keep `sector` with
   `sector_point`; the symmetry row's **Circular** choice shows the sector count.
 - **Don't use:** segment (a Form's spans), slice, wedge.
 - **Elsewhere:** circular sector, repeat.
@@ -1270,7 +1270,7 @@ buttons.
 Two Form edits that step points toward the average of their neighbours along the cage edges:
 Smooth takes the whole step, Even out only the part of it that lies along the cage.
 
-- **In SolidCraft:** `form.prototype.smooth` with `mode` (`smooth`, `even_out`), `strength`,
+- **In Cryolite3D:** `form.prototype.smooth` with `mode` (`smooth`, `even_out`), `strength`,
   `iterations`, `weights` and `points`.
 - **Don't use:** relax; fair (Fair Surface smooths a CAD surface).
 - **Elsewhere:** relax, Laplacian smoothing; tangential smoothing, slide (Even out).

@@ -13,7 +13,7 @@ fn open_inclined_rim_chamfered(s: &mut Session) {
     run(s, "solid.chamfer", json!({"edges": [[-5.0 / cs / 2f64.sqrt(), -5.0 / 2f64.sqrt(), 0]], "distance": 1}));
 }
 
-/// T-7073: SolidCraft 0.67.0 saved `chamfer-open-rim-inclined-hole-0.67.0.sc` from the design
+/// T-7073: Cryolite3D 0.67.0 saved `chamfer-open-rim-inclined-hole-0.67.0.sc` from the design
 /// above, when an equal chamfer on a single open edge kept one offset taken at one wedge (the
 /// plate's volume then was 13742.096760314786 mm3). This build holds its setback at every
 /// station (the blend family's pending result version, `blend-open-chamfer-stationwise.txt`),

@@ -38851,22 +38851,22 @@ mod display_preparation_tests {
     }
 
     /// The time [`ModelState::warm_display`] takes on a scene as a design opens:
-    /// `SOLIDCRAFT_SCALE_PARTS` plates with `SOLIDCRAFT_SCALE_HOLES` holes (default 10 plates, 20 holes), each placed
-    /// `SOLIDCRAFT_SCALE_COPIES` times side by side (default 30), and `SOLIDCRAFT_SCALE_SIMPLE`
+    /// `CRYOLITE3D_SCALE_PARTS` plates with `CRYOLITE3D_SCALE_HOLES` holes (default 10 plates, 20 holes), each placed
+    /// `CRYOLITE3D_SCALE_COPIES` times side by side (default 30), and `CRYOLITE3D_SCALE_SIMPLE`
     /// simple parts (default 150). Before: the cold bodies in body order; after: one copy of each
-    /// part first. `SOLIDCRAFT_WARM_ORDER=old` or `new` times one side only, else both, alternated,
-    /// `SOLIDCRAFT_SCALE_PASSES` times each (default 5). Every pass warms a scene of its own,
+    /// part first. `CRYOLITE3D_WARM_ORDER=old` or `new` times one side only, else both, alternated,
+    /// `CRYOLITE3D_SCALE_PASSES` times each (default 5). Every pass warms a scene of its own,
     /// built before the clock starts.
     /// `cargo test --release -p solidcraft-doc --lib eval::display_preparation_tests::bench_warm_display_with_copies -- --ignored --nocapture`
     #[test]
     #[ignore = "bench: prints the time warm_display takes, before and after one copy of each part goes first"]
     fn bench_warm_display_with_copies() {
         let var = |name: &str, default: usize| std::env::var(name).ok().and_then(|v| v.trim().parse().ok()).unwrap_or(default);
-        let (parts, copies, simple) = (var("SOLIDCRAFT_SCALE_PARTS", 10), var("SOLIDCRAFT_SCALE_COPIES", 30), var("SOLIDCRAFT_SCALE_SIMPLE", 150));
-        let holes = var("SOLIDCRAFT_SCALE_HOLES", 20);
-        let passes = var("SOLIDCRAFT_SCALE_PASSES", 5).max(1);
+        let (parts, copies, simple) = (var("CRYOLITE3D_SCALE_PARTS", 10), var("CRYOLITE3D_SCALE_COPIES", 30), var("CRYOLITE3D_SCALE_SIMPLE", 150));
+        let holes = var("CRYOLITE3D_SCALE_HOLES", 20);
+        let passes = var("CRYOLITE3D_SCALE_PASSES", 5).max(1);
         let (old, new): (fn(&ModelState), fn(&ModelState)) = (warm_display_in_body_order, warm_display_now);
-        let sides = match std::env::var("SOLIDCRAFT_WARM_ORDER").unwrap_or_default().trim() {
+        let sides = match std::env::var("CRYOLITE3D_WARM_ORDER").unwrap_or_default().trim() {
             "old" => vec![("before", old)],
             "new" => vec![("after", new)],
             _ => vec![("before", old), ("after", new)],

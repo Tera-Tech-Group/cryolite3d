@@ -5,6 +5,6 @@
 //! one sector further around, and a control on the axis is its own partner. `axis` names the
 //! direction's largest component and `origin` is zero. It is saved only for circular symmetry;
 //! a mirror is saved as before, and an older design has none. The last release opens a
-//! design with circular symmetry with a warning that a newer SolidCraft saved it: its symmetry
+//! design with circular symmetry with a warning that a newer Cryolite3D saved it: its symmetry
 //! reader refuses the unknown key, so that Form feature keeps its place on the timeline as a
 //! placeholder that reports an error when evaluated, and saving writes it back unchanged.

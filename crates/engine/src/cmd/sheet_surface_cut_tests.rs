@@ -198,7 +198,7 @@ fn an_edge_flange_on_an_edge_a_flat_cut_across_a_bend_leaves_is_refused_where_it
     assert!((exact_volume(&s) - v0).abs() < 1e-9 * v0, "{} vs {v0}", exact_volume(&s));
 }
 
-/// `sheet-flange-cut-across-bend-near-end-0.67.1.sc` was saved by the released SolidCraft 0.67.1
+/// `sheet-flange-cut-across-bend-near-end-0.67.1.sc` was saved by the released Cryolite3D 0.67.1
 /// (`solidcraft-cli run`, headless) from [`cut_across_the_wall`] with a 15 high edge flange
 /// inside, `Lip`, picked at (199, 80): that release built it on the base's end at x = 200, 80
 /// long. Opened now, the design is shown as saved at first, the rebuild beside the window says the

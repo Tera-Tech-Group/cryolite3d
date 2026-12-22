@@ -413,7 +413,7 @@ fn split_body_by_an_extended_face_meets_a_moved_tool_where_it_is_shown() {
     }
 }
 
-/// `split-moved-tool-face-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI from the
+/// `split-moved-tool-face-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI from the
 /// sheet drawn at x = 3 and shown at x = 8 above (#33019), the block cut at x = 3: 300 and
 /// 700 mm³. Opened now, the rebuild says the block came out differently and keeps it as saved;
 /// Undo shows it rebuilt, cut where the sheet is shown: 200 and 800 mm³.

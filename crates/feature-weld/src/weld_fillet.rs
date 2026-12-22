@@ -2848,7 +2848,7 @@ mod tests {
 
     /// Between two separate tubes (#28999 review): a span along the 38 mm branch on 40 either
     /// builds, within 135, or is refused naming the groove weld, never with the kernel's own
-    /// refusal. SolidCraft's tubes meet in three curves here, and a weld's spans are fractions of
+    /// refusal. Cryolite3D's tubes meet in three curves here, and a weld's spans are fractions of
     /// each alike, so every one of these spans keeps some bead within 135 on one of them.
     #[test]
     fn spans_round_two_tubes_build_or_name_the_groove_weld() {

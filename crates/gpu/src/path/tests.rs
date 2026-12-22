@@ -3003,7 +3003,7 @@ fn path_performance() {
     );
     assert_eq!(centre[3], 1.0);
     assert!(centre[0] > 0.01, "benchmark must actually shade the sphere: {centre:?}");
-    if let Ok(path) = std::env::var("SOLIDCRAFT_PATH_BENCH_DUMP") {
+    if let Ok(path) = std::env::var("CRYOLITE3D_PATH_BENCH_DUMP") {
         let bytes: Vec<u8> = linear.iter().flat_map(|p| p.iter().flat_map(|v| v.to_le_bytes())).collect();
         std::fs::write(path, bytes).unwrap();
     }
@@ -9253,17 +9253,17 @@ mod room_bench {
         linear.iter().flatten().fold(0xcbf2_9ce4_8422_2325u64, |h, v| (h ^ u64::from(v.to_bits())).wrapping_mul(0x0100_0000_01b3))
     }
 
-    /// `SOLIDCRAFT_PATH_BENCH_CASES` is a comma list of `scene:depth[:nolights]` with scene one of
+    /// `CRYOLITE3D_PATH_BENCH_CASES` is a comma list of `scene:depth[:nolights]` with scene one of
     /// `sphere` (the legacy grid), `room_glass`, `room_opaque`, `room_opaque_x10` (a tenth of the objects), `room_empty` (walls and floor only); default `room_glass:8,room_opaque:8,sphere:8`.
-    /// `SOLIDCRAFT_PATH_BENCH_PASSES` repeats the whole list (default 1). Depth 1 with `nolights` is the
+    /// `CRYOLITE3D_PATH_BENCH_PASSES` repeats the whole list (default 1). Depth 1 with `nolights` is the
     /// primary-ray cost (closest-hit traversal + material fetch, no shadow rays, no bounces).
     #[test]
     #[ignore = "manual 1M-triangle 1920x1080 divergent GPU performance measurement"]
     fn path_performance_room() {
         let executor = executor().expect("benchmark requires an adapter");
-        let samples = std::env::var("SOLIDCRAFT_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
-        let cases = std::env::var("SOLIDCRAFT_PATH_BENCH_CASES").unwrap_or_else(|_| "room_glass:8,room_opaque:8,sphere:8".into());
-        let passes = std::env::var("SOLIDCRAFT_PATH_BENCH_PASSES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
+        let samples = std::env::var("CRYOLITE3D_PATH_BENCH_SAMPLES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
+        let cases = std::env::var("CRYOLITE3D_PATH_BENCH_CASES").unwrap_or_else(|_| "room_glass:8,room_opaque:8,sphere:8".into());
+        let passes = std::env::var("CRYOLITE3D_PATH_BENCH_PASSES").ok().map(|s| s.parse::<u32>().unwrap()).unwrap_or(1);
         let mut reported = std::collections::BTreeSet::new();
         for pass in 0..passes {
             for case in cases.split(',') {

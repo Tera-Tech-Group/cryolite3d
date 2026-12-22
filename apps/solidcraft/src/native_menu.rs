@@ -5,7 +5,7 @@
 //! Entries that are control actions use their ids and do the same there: `app.quit`,
 //! `ui.prefs {open}` (Settings and Keyboard Shortcuts), `ui.agent_chat {toggle}`, `ui.help {item}`.
 //! The Edit menu has only the system's entries (Undo, Redo, Cut, Copy, Paste, Select All). Their
-//! keys reach SolidCraft's window as key presses; chosen with the mouse, each does what its key
+//! keys reach Cryolite3D's window as key presses; chosen with the mouse, each does what its key
 //! does (`edit_clipboard::menu_edit`). In a save panel each acts on the panel's name field.
 //! The other entries' ids are defined here: `ui.file.new`,
 //! `ui.file.new_drawing`, `ui.file.open`, `ui.file.open_recent {path}`, `ui.file.clear_recent`, `ui.file.save`,
@@ -242,7 +242,7 @@ impl NativeMenu {
         let _language = solidcraft_ui_text::scope(&app.preferences.language);
         let menu = native_menu::NativeMenu::new(&menu_bar(app, &recent_paths), ctx)?;
         // The menu bar's own items are on as set; AppKit asks the first responder about the Edit
-        // menu's, so a save panel's name field and SolidCraft's window each grey what does nothing.
+        // menu's, so a save panel's name field and Cryolite3D's window each grey what does nothing.
         winit::platform::macos::validate_edit_menus();
         let native = Self { menu, recent_paths };
         native.update(app, ctx);

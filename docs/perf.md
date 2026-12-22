@@ -64,7 +64,7 @@ follows the kernel pool's measurements on many-core servers (#34241); counts abo
 measured here. `an_import_reads_its_solids_on_up_to_32_threads` checks the count, and that twenty
 different solids shared between 12, 16 and 20 workers import exactly as on one thread.
 
-Cold imports with `solidcraft-cli bench-open` and `SOLIDCRAFT_NO_MODEL_CACHE=1`, main and the
+Cold imports with `solidcraft-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
 change alternating, on Linux, Intel Core i7-12800H, 20 threads, `profiling` build. Wall time and
 peak resident memory (`/usr/bin/time -v`):
 

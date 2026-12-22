@@ -1227,7 +1227,7 @@
   "ai.prefs.availability": "利用設定",
   "ai.prefs.background_commands": "時間のかかるコマンドをバックグラウンドで実行",
   "ai.prefs.connect_apps": "Cryolite3DをAIアプリに追加",
-  "ai.prefs.connect_apps_note": "オフにすると追加した項目を削除します。\n\nSolidCraft の起動時に、このコンピューターで見つかった AI アプリ（OpenCode、Claude Desktop、Claude Code、Cursor、Codex、Gemini CLI、Copilot CLI、Windsurf、Zed、VS Code）へ MCP サーバーとして追加します。追加または更新するのは solidcraft のエントリのみで、変更済みのエントリには触れず、ファイルは先にバックアップされます。オフにすると追加したエントリを削除します。「ヘルプ › AI アシスタントを接続…」から手動で行うこともできます。",
+  "ai.prefs.connect_apps_note": "オフにすると追加した項目を削除します。\n\nCryolite3D の起動時に、このコンピューターで見つかった AI アプリ（OpenCode、Claude Desktop、Claude Code、Cursor、Codex、Gemini CLI、Copilot CLI、Windsurf、Zed、VS Code）へ MCP サーバーとして追加します。追加または更新するのは solidcraft のエントリのみで、変更済みのエントリには触れず、ファイルは先にバックアップされます。オフにすると追加したエントリを削除します。「ヘルプ › AI アシスタントを接続…」から手動で行うこともできます。",
   "ai.prefs.connect_at_start": "起動時に前回のエージェントに接続",
   "ai.prefs.connect_at_start_note": "Cryolite3D を起動するたびに、前回接続したエージェント (またはデフォルトのエージェント) をバックグラウンドで起動し、すぐにチャットできるようにします。--control を付けて起動した場合は行いません。接続できない場合、アシスタントに「接続に失敗しました」と「再試行」ボタンが表示されます。",
   "ai.prefs.control_failed": "コントロールチャネルを開始できませんでした: {error}",

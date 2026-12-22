@@ -16940,7 +16940,7 @@ mod settings_search_tests {
         (10, "Slot 7"),
         (11, "Ctrl + modifiers"),
         (11, "Filter commands or keys"),
-        (11, "SolidCraft (default)"),
+        (11, "Cryolite3D (default)"),
         (12, "Changes per message"),
         (12, "Speed"),
         (13, "Max plugin fuel"),

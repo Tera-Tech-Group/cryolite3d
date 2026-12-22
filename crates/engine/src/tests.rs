@@ -16355,7 +16355,7 @@ fn a_face_look_given_again_wins_over_a_later_one_on_the_same_face() {
     assert_eq!(shown(&s), shown(&green));
 }
 
-/// `tetrahedron-pocket-0.67.1.sc`, saved by SolidCraft 0.67.1: a 20 mm block about the origin
+/// `tetrahedron-pocket-0.67.1.sc`, saved by Cryolite3D 0.67.1: a 20 mm block about the origin
 /// and the regular tetrahedron with corners (3, 3, 3), (3, -3, -3), (-3, 3, -3), (-3, -3, 3)
 /// (edge e = 6 sqrt 2; a 6 mm cube split by four planes), cut from the block by Pocket, a
 /// combine whose clearance is the parameter `gap`, its edges round. Saved at 0 mm (a plain cut,
@@ -16384,7 +16384,7 @@ fn a_tetrahedron_pocket_saved_by_0_67_1_grows_its_clearance_to_steiners_body() {
     assert!(rel(a, want_a) < 1e-8, "A {a} vs {want_a}");
 }
 
-/// `tetrahedron-pocket-gap-0.03-0.67.1.sc`, saved by SolidCraft 0.67.1: the design of
+/// `tetrahedron-pocket-gap-0.03-0.67.1.sc`, saved by Cryolite3D 0.67.1: the design of
 /// `tetrahedron-pocket-0.67.1.sc` (a 20 mm block, the regular tetrahedron of edge e = 6 sqrt 2
 /// cut from it by Pocket, a combine whose round clearance is the parameter `gap`) saved at
 /// gap 0.03 mm, which 0.67.1 built (its corner balls missed their far sides by 0.03 x 0.27,

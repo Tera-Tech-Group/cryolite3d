@@ -9101,7 +9101,7 @@ fn a_shoulder_cone_flatter_than_smlib_names_a_cone_imports_closed() {
 }
 
 /// A shoulder whose cone's semi-angle is a rounding error from zero — the 3.49E-14 rad a
-/// leadscrew file writes, and the 6.9e-13 of SolidCraft's own export (#33823) — is read as the
+/// leadscrew file writes, and the 6.9e-13 of Cryolite3D's own export (#33823) — is read as the
 /// cylinder it is within the file's tolerance, and the shaft closes with its volume of
 /// revolution.
 #[test]

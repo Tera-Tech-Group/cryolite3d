@@ -2508,7 +2508,7 @@ mod tests {
         let root = super::temp_dir().join(format!("solidcraft-agent-font-{}", std::process::id()));
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(root.join("Copy.ttf"), include_bytes!("../../sketch/assets/fonts/liberation-sans/LiberationSans-Regular.ttf")).unwrap();
-        std::fs::write(root.join("Symbols.ttf"), include_bytes!("../../sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf")).unwrap();
+        std::fs::write(root.join("Symbols.ttf"), include_bytes!("../../sketch/assets/fonts/drawing-symbols/Cryolite3DDrawingSymbols.ttf")).unwrap();
         let child = std::process::Command::new(std::env::current_exe().unwrap())
             .arg("an_agent_reads_a_font_from_a_font_folder")
             .env("CRYOLITE3D_FONT_DIRS", &root)

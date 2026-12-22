@@ -6557,7 +6557,7 @@ mod tests {
         s
     }
 
-    /// `extend-lofted-edge-curvature-0.67.0.sc` was saved by the SolidCraft 0.67.0 release CLI
+    /// `extend-lofted-edge-curvature-0.67.0.sc` was saved by the Cryolite3D 0.67.0 release CLI
     /// from [`fit_point_loft`] with its last section's edge (y = 120, picked at (30, 120, 10))
     /// extended 12 mm in Curvature mode. 0.67.0 extended it at its middle only: the far edge lies
     /// 11.84 to 18.60 mm from the old one, and the sheet is 14502.493509956439 mm². This build
@@ -6857,7 +6857,7 @@ mod tests {
 
     /// `surface-extend-tangent-0.58.0.sc`: the quarter cylinder of
     /// `extend_a_cylinder_strip_every_way` (radius 10, 20 high), its straight side at (0, 10)
-    /// extended 5 with Tangent, saved by SolidCraft 0.58.0, whose Tangent was the mirrored
+    /// extended 5 with Tangent, saved by Cryolite3D 0.58.0, whose Tangent was the mirrored
     /// run-off: it curls back round the axis, reaching only x = -4.4511. It opens showing what it
     /// saved, and the rebuild beside the window, which runs off flat along -x (the plane y = 10 out
     /// to x = -5, the same 5 × 20 more), says that the strip came out differently; Undo shows the
@@ -8735,7 +8735,7 @@ mod tests {
         assert!(said.contains("came out differently") && said.contains("Undo shows the rebuilt one"), "{said}");
     }
 
-    /// `extend-moved-part-up-to-a-body-0.67.1.sc` was saved by the SolidCraft 0.67.1 release CLI.
+    /// `extend-moved-part-up-to-a-body-0.67.1.sc` was saved by the Cryolite3D 0.67.1 release CLI.
     /// SheetPart holds Sheet, the 100 x 60 plane (its own x 0...100, y 0...60, z = 0), and Sheet2,
     /// 90 x 40 at its own z = 4. The part is moved by (37, -12, 5) and turned a quarter turn about
     /// z through that point, so its own (x, y, z) is shown at (37 - y, -12 + x, 5 + z). StopPart

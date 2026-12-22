@@ -5,7 +5,7 @@ upgrade notes for each system, the web app's builds and links, self-hosting and 
 
 ## Windows
 
-An update keeps the choice: the installer, and SolidCraft's own **Install** button, update an
+An update keeps the choice: the installer, and Cryolite3D's own **Install** button, update an
 install for all users for all users and an install just for you just for you. Both can be on one
 computer; each is updated and uninstalled on its own, and while both are there your own
 `.sc` files and `solidcraft://` links open the copy installed just for you.
@@ -33,33 +33,33 @@ From a terminal, remove the quarantine flag from a copy macOS blocks, instead of
 **Open Anyway**:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/SolidCraft.app
+xattr -dr com.apple.quarantine /Applications/Cryolite3D.app
 ```
 
 When updating from a build released under the previous product name, follow the
-[macOS upgrade notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md#macos) so you replace it rather than install a second copy.
+[macOS upgrade notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#macos) so you replace it rather than install a second copy.
 
 Tip: For command line convenience, symlink the executable to your `usr/local/bin`, or other location in your `PATH`.
 
 ```
-sudo ln -s /Applications/SolidCraft.app/Contents/MacOS/SolidCraft /usr/local/bin/SolidCraft
-sudo ln -s /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli /usr/local/bin/solidcraft-cli
+sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D /usr/local/bin/Cryolite3D
+sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/solidcraft-cli /usr/local/bin/solidcraft-cli
 ```
-`SolidCraft` and `solidcraft-cli` will now work natively in the terminal.
+`Cryolite3D` and `solidcraft-cli` will now work natively in the terminal.
 
 ## Linux AppImage
 
 The first time you open the AppImage it adds a menu entry and icons under `~/.local/share`
-(`applications/io.tangencylabs.solidcraft.desktop`, `icons/hicolor`), so the desktop shows the
+(`applications/studio.norite.cryolite3d.desktop`, `icons/hicolor`), so the desktop shows the
 right name and icon. It adds nothing if [appimaged](https://github.com/probonopd/go-appimage)
 already made an entry for the file, or if a launcher such as Gear Lever or AppImageLauncher
-started it (and removes the entry SolidCraft added before). To
+started it (and removes the entry Cryolite3D added before). To
 turn it off for good, create an empty file `~/.local/share/solidcraft/no-desktop-integration`, or
-start the AppImage with `SOLIDCRAFT_NO_DESKTOP_INTEGRATION=1`.
+start the AppImage with `CRYOLITE3D_NO_DESKTOP_INTEGRATION=1`.
 
 If the AppImage doesn't start and prints a FUSE message followed by `execv error: No such file
 or directory`, AppImageLauncher 2.x is intercepting it: it can't start AppImages built on the
-static runtime, as SolidCraft's is. Update AppImageLauncher to 3.0 (so far only published as
+static runtime, as Cryolite3D's is. Update AppImageLauncher to 3.0 (so far only published as
 betas; 3.0.0-beta-3 or newer works), or remove it.
 
 ## Linux apt repository
@@ -77,35 +77,35 @@ The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 F
 
 ## Linux Flatpak
 
-A SolidCraft remote added before the project moved to `docs.solidcraft.io` (from
+A Cryolite3D remote added before the project moved to `norite.studio/docs/cryolite3d` (from
 `bherbruck.github.io`) no longer finds updates. Point it at the new address, then update:
-`flatpak remote-modify --user --url=https://docs.solidcraft.io/flatpak/repo/ solidcraft` and
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft` and
 `flatpak update --user`.
 
-Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the SolidCraft remote,
+Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the Cryolite3D remote,
 `flatpak update --user` reports it as end-of-life and offers to replace it with
-`io.tangencylabs.solidcraft`; accept, and your settings and autosaves move with it. If you
+`studio.norite.cryolite3d`; accept, and your settings and autosaves move with it. If you
 installed a `.flatpak` bundle, install the new bundle, launch it once (it copies your settings),
 then run `flatpak uninstall --user ai.storyteller.solidcraft` (see the
-[compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md#linux-app-id)).
+[compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#linux-app-id)).
 
 Alternatively, download the release's `.flatpak` file for your architecture and run
 `flatpak install --user ./solidcraft-VERSION-linux-ARCH.flatpak`. The bundle supplies the
 Flathub runtime repository address; installation still needs internet access to fetch any
-missing runtime. Launch with `flatpak run io.tangencylabs.solidcraft`, rather than looking for
+missing runtime. Launch with `flatpak run studio.norite.cryolite3d`, rather than looking for
 a host `solidcraft` binary. Files chosen through Open/Save use the desktop file-chooser portal;
 command-line paths outside Documents may need a specific additional filesystem permission.
 
 ## Linux Snap
 
 `--dangerous` is required for a local package without a Snap Store signature. These installs
-do not update automatically. Check the [releases page](https://github.com/tangency-labs/solidcraft/releases)
+do not update automatically. Check the [releases page](https://github.com/Tera-Tech-Group/cryolite3d/releases)
 for newer packages.
 
 After installation:
 
 ```sh
-solidcraft                # or open SolidCraft from the app menu
+solidcraft                # or open Cryolite3D from the app menu
 solidcraft.cli --version  # the CLI, for scripts and `solidcraft.cli mcp`
 ```
 
@@ -132,9 +132,9 @@ launch gets the latest published build (the browser downloads it once when it ch
 when the network doesn't answer within a few seconds, or when a new build can't be downloaded
 whole, the kept copy starts (and the download carries on for the next launch).
 
-Browsers that can install web apps add **Install app…** to the File menu: it installs SolidCraft
+Browsers that can install web apps add **Install app…** to the File menu: it installs Cryolite3D
 as an app with its own window and launcher icon, working offline like the page. In Chrome, Edge
-and other Chromium browsers it shows the browser's install prompt, and once SolidCraft is
+and other Chromium browsers it shows the browser's install prompt, and once Cryolite3D is
 installed the item is gone. Safari has no such prompt, so the item shows its steps instead:
 Share › Add to Home Screen on iPhone and iPad, File › Add to Dock on a Mac (Safari 17 or later).
 
@@ -165,25 +165,25 @@ For example, expose a reverse-proxy service in Compose, routing `/` to
 `/?open=/dutchman/jobs/abc/part.sc` without a separate origin or CORS setup.
 Paths must start with one `/`; protocol-relative paths (`//`), backslashes, control
 characters, and decoded `..` segments are refused. Redirects must end at HTTPS or
-the page's own origin. Embed mode and **Open in SolidCraft** preserve the path.
+the page's own origin. Embed mode and **Open in Cryolite3D** preserve the path.
 
 Add `embed` to show the viewport, timeline, browser tree, and joint controls without
 the ribbon, file menus, or start page:
 
 ```html
-<iframe src="https://docs.solidcraft.io/app/?embed&open=https://example.org/arm.sc"
+<iframe src="https://norite.studio/docs/cryolite3d/app/?embed&open=https://example.org/arm.sc"
         width="960" height="540" title="Arm design"></iframe>
 ```
 
 Embedded designs do not save designs, preferences, or recovery copies to browser
-storage and do not ask before unloading. **Open in SolidCraft** opens the same link
+storage and do not ask before unloading. **Open in Cryolite3D** opens the same link
 in the full app in a new tab. `?embed` without `open` keeps the normal app layout.
 
 Use `embed=editor` instead for a page that keeps the designs itself and has people model in
 the frame. It needs no `open`:
 
 ```html
-<iframe src="https://docs.solidcraft.io/app/?embed=editor"
+<iframe src="https://norite.studio/docs/cryolite3d/app/?embed=editor"
         width="1280" height="800" title="Modelling"></iframe>
 ```
 
@@ -195,29 +195,28 @@ storage: the page moves the design in and out with the `document.export` and
 
 ### Self-hosting with Docker
 
-The web app is also a container image, `ghcr.io/tangency-labs/solidcraft-web`, for Linux on x86_64
-and ARM64: `latest` is the latest release, `0.14.0` or `0.14` a release, `edge` the newest `main`.
-It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
-visitor's browser.
+The web app can also run from a container image built from this repository, for Linux on x86_64
+and ARM64. It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
+visitor's browser. This repository does not publish that image to a public registry.
 
 ```sh
-docker run -d --name solidcraft -p 8080:8080 --restart unless-stopped ghcr.io/tangency-labs/solidcraft-web:latest
+docker build -f packaging/docker/Dockerfile -t cryolite3d-web .
+docker run -d --name cryolite3d -p 8080:8080 --restart unless-stopped cryolite3d-web
 ```
 
 Or with Docker Compose, using
-[`packaging/docker/compose.yaml`](https://github.com/tangency-labs/solidcraft/blob/main/packaging/docker/compose.yaml)
-(`SOLIDCRAFT_PORT` picks another port):
+[`packaging/docker/compose.yaml`](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/packaging/docker/compose.yaml)
+(`CRYOLITE3D_PORT` picks another port):
 
 ```sh
-docker compose -f packaging/docker/compose.yaml up -d      # start
-docker compose -f packaging/docker/compose.yaml pull && docker compose -f packaging/docker/compose.yaml up -d   # update
-docker compose -f packaging/docker/compose.yaml up -d --build   # build the image from your checkout instead
+docker compose -f packaging/docker/compose.yaml up -d --build   # start from this checkout
+docker compose -f packaging/docker/compose.yaml up -d --build   # rebuild after a change
 ```
 
 Then open `http://localhost:8080/`. On another machine the browser only saves designs over HTTPS,
 so put a reverse proxy with a certificate in front (Caddy, Traefik, nginx); the app works under
 any URL path, such as `https://example.com/cad/`. To build the image without Compose, from the
-repository root: `docker build -f packaging/docker/Dockerfile -t solidcraft-web .`
+repository root: `docker build -f packaging/docker/Dockerfile -t cryolite3d-web .`
 
 ### 3D mouse in the browser
 
@@ -272,8 +271,8 @@ joystick instead of the mouse wheel. Delete the file to undo it.
 ### Shift+right-click in Firefox
 
 In Firefox, holding Shift while you right-click opens Firefox's own menu (Save Image As…,
-Inspect and so on), and a web page can't stop it. SolidCraft opens no menu of its own under
-Firefox's, and says on the status line that the browser took the click. On Linux, SolidCraft
+Inspect and so on), and a web page can't stop it. Cryolite3D opens no menu of its own under
+Firefox's, and says on the status line that the browser took the click. On Linux, Cryolite3D
 doesn't see the click at all: the face isn't selected either. Chrome, Edge and the desktop app
 aren't affected.
 
@@ -295,13 +294,13 @@ Setting it back to `true` undoes it.
 
 The desktop executable is `solidcraft`, the CLI is `solidcraft-cli`, and designs are saved as
 `.sc` (`.solidcraft` designs from earlier releases still open, and Save keeps their name). Designs, settings and setups from builds released under the previous product name keep
-working (see the [compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md)).
+working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
-SolidCraft was renamed from an earlier working name, and that name is gone: the `solidcraft`
-and `solidcraft-cli` programs, `.sc` designs, `SOLIDCRAFT_*` environment variables, settings
+Cryolite3D was renamed from an earlier working name, and that name is gone: the `solidcraft`
+and `solidcraft-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
 folders and the `solidcraft` MCP server all use the current name. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
-[compatibility notes](https://github.com/tangency-labs/solidcraft/blob/main/docs/compatibility.md).
+[compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
 
-Use the SolidCraft documentation and web-app URLs. GitHub redirects links to the renamed
+Use the Cryolite3D documentation and web-app URLs. GitHub redirects links to the renamed
 repository; old-name Pages and Flatpak URLs are not maintained as permanent aliases.

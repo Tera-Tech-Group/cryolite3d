@@ -151,7 +151,7 @@ fn panel_words(why: PanelRefusal) -> &'static str {
     }
 }
 
-/// Why a joint is refused, in SolidCraft's words.
+/// Why a joint is refused, in Cryolite3D's words.
 pub fn joint_words(why: JointRefusal) -> &'static str {
     match why {
         JointRefusal::NoDirection => "an anchor has no direction",

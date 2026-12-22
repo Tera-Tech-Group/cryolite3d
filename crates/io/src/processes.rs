@@ -1,5 +1,5 @@
 //! The programs running on this computer, and asking one of them to end: what the in-app updater
-//! needs to find SolidCraft's own background programs (MCP servers that AI apps keep running)
+//! needs to find Cryolite3D's own background programs (MCP servers that AI apps keep running)
 //! before it replaces the files they run from (#33082, #30745, #22835).
 //!
 //! The browser build has no processes to list: there everything here finds nothing and does nothing.
@@ -60,8 +60,8 @@ pub fn running(_pid: u32) -> bool {
 }
 
 /// Ask a program to end, the way the system asks at shutdown: SIGTERM on Unix; on Windows a close
-/// request to its windows (`taskkill` without `/F`), which SolidCraft's CLI answers by ending
-/// (apps/solidcraft/src/cli_close.rs) and a SolidCraft window answers as its close button does,
+/// request to its windows (`taskkill` without `/F`), which Cryolite3D's CLI answers by ending
+/// (apps/solidcraft/src/cli_close.rs) and a Cryolite3D window answers as its close button does,
 /// asking about unsaved designs. False when the request could not be made.
 #[cfg(unix)]
 pub fn ask_to_end(pid: u32) -> bool {

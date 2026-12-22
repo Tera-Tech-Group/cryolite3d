@@ -1206,7 +1206,7 @@
   "ai.prefs.availability": "사용 설정",
   "ai.prefs.background_commands": "느린 명령을 백그라운드에서 실행",
   "ai.prefs.connect_apps": "AI 앱에 Cryolite3D 추가",
-  "ai.prefs.connect_apps_note": "끄면 추가한 항목이 다시 제거됩니다.\n\nSolidCraft 시작 시 이 컴퓨터에서 찾은 AI 앱(OpenCode, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Copilot CLI, Windsurf, Zed, VS Code)에 MCP 서버로 추가합니다. solidcraft 항목만 추가하거나 경로를 갱신하며, 사용자가 변경한 항목은 그대로 두고 파일을 먼저 백업합니다. 끄면 추가했던 항목을 제거합니다. 도움말 > AI 어시스턴트 연결…에서 수동으로 실행할 수도 있습니다.",
+  "ai.prefs.connect_apps_note": "끄면 추가한 항목이 다시 제거됩니다.\n\nCryolite3D 시작 시 이 컴퓨터에서 찾은 AI 앱(OpenCode, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Copilot CLI, Windsurf, Zed, VS Code)에 MCP 서버로 추가합니다. solidcraft 항목만 추가하거나 경로를 갱신하며, 사용자가 변경한 항목은 그대로 두고 파일을 먼저 백업합니다. 끄면 추가했던 항목을 제거합니다. 도움말 > AI 어시스턴트 연결…에서 수동으로 실행할 수도 있습니다.",
   "ai.prefs.connect_at_start": "시작할 때 마지막 에이전트 연결",
   "ai.prefs.connect_at_start_note": "Cryolite3D를 시작할 때마다 마지막에 연결한 에이전트(또는 기본 에이전트)를 백그라운드에서 시작하여 바로 대화할 수 있게 합니다. Cryolite3D를 --control로 시작한 경우에는 적용되지 않습니다. 연결할 수 없으면 어시스턴트에 연결 실패와 다시 시도 버튼이 표시됩니다.",
   "ai.prefs.control_failed": "제어 채널을 시작할 수 없습니다: {error}",

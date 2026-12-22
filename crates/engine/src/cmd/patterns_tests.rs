@@ -6976,7 +6976,7 @@ fn a_remove_of_a_named_stitch_result_removes_each_sewn_copy() {
     }
 }
 
-/// `mirror-named-stitch-0.64.0.sc` was saved by SolidCraft 0.64.0, built from its tag, from
+/// `mirror-named-stitch-0.64.0.sc` was saved by Cryolite3D 0.64.0, built from its tag, from
 /// [`block_with_a_cap`] with a cap 4 deep and the Stitch's result named `Joined`, and a mirror of
 /// `BlockBox`, `DeleteFace1` and `Stitch1` across x = 50. The copy sewed the mirrored cap into
 /// `Joined` itself, which it left open ("Stitch result `Joined` remains open"), and left the

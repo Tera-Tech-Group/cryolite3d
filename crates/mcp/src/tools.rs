@@ -1703,7 +1703,7 @@ fn command_error(command: &str, error: String) -> String {
         return error;
     }
     let raw_id = command.split(['{', '(']).next().unwrap_or(command).trim();
-    let id = raw_id.strip_prefix("solidcraft.").or_else(|| raw_id.strip_prefix("SolidCraft.")).unwrap_or(raw_id);
+    let id = raw_id.strip_prefix("solidcraft.").or_else(|| raw_id.strip_prefix("Cryolite3D.")).unwrap_or(raw_id);
     // An id that is exactly a registered tool name confuses the two namespaces: name the
     // distinction and its recovery instead of offering unrelated closest-command suggestions.
     if raw_id == command.trim() && is_tool_name(id) {

@@ -5059,7 +5059,7 @@ pub(super) fn insert_importer(s: &Session, p: &Value, given: &str) -> Result<Opt
 }
 
 /// Why `component.insert_design` does not take `given`, a STEP, IGES, FreeCAD or Rhino file that
-/// no importer plugin claims: SolidCraft reads it itself, through `file.insert_step`.
+/// no importer plugin claims: Cryolite3D reads it itself, through `file.insert_step`.
 fn cad_file_refusal(given: &str) -> EngineError {
     let name = Path::new(given).file_name().map_or_else(|| given.to_string(), |n| n.to_string_lossy().into_owned());
     let kind = if solidcraft_io::is_iges_path(given) {

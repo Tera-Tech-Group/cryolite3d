@@ -40,7 +40,7 @@ pub const REPO: &str = "Tera-Tech-Group/cryolite3d";
 pub const LATEST_API: &str = "https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest";
 /// Where Download goes when no package fits this installation.
 pub const RELEASES_PAGE: &str = "https://norite.studio/cryolite3d";
-/// Release pages and assets must be on this repository. SolidCraft's GitHub releases are not
+/// Release pages and assets must be on this repository. Cryolite3D's GitHub releases are not
 /// Cryolite3D packages and are refused.
 const RELEASE_PREFIXES: [&str; 1] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
 
@@ -394,7 +394,7 @@ pub fn managed_by(
         }
     }
     // Cryolite3D is not managed by ArtCraft Launcher and does not read its installed.json,
-    // or any SolidCraft install record. `read` is unused on purpose.
+    // or any Cryolite3D install record. `read` is unused on purpose.
     let _ = (os, exe, kind, read);
     None
 }
@@ -731,7 +731,7 @@ pub struct Updater {
     launch: Option<(PathBuf, Vec<String>)>,
     /// The host should drop process-local graphics fallback overrides for this restart.
     graphics_restart: bool,
-    /// The program to start once the other SolidCraft programs are closed ([`hand_off`]).
+    /// The program to start once the other Cryolite3D programs are closed ([`hand_off`]).
     pending: Option<(PathBuf, Vec<String>)>,
     /// Closing them, in the background: what still runs afterwards.
     closing: Option<Receiver<Vec<others::Other>>>,
@@ -1049,9 +1049,9 @@ pub fn quit_and_open_dmg(app: &mut SolveApp) {
     }
 }
 
-/// Hand over to the installer or the disk image (`launch`, started as SolidCraft exits), once no
-/// other SolidCraft program runs from the installation it replaces (#33082, #30745, #22835): MCP
-/// servers that AI apps keep running are closed first, in the background; another SolidCraft
+/// Hand over to the installer or the disk image (`launch`, started as Cryolite3D exits), once no
+/// other Cryolite3D program runs from the installation it replaces (#33082, #30745, #22835): MCP
+/// servers that AI apps keep running are closed first, in the background; another Cryolite3D
 /// window stops the update until the user closes it or chooses Close them and update.
 fn hand_off(app: &mut SolveApp, launch: (PathBuf, Vec<String>)) {
     app.updater.pending = Some(launch);
@@ -1081,7 +1081,7 @@ fn close_others(app: &mut SolveApp, windows: bool) {
         Ok(_) => app.updater.closing = Some(rx),
         Err(e) => {
             // Without the check, the update goes on as before: the installer closes what it can.
-            log::warn!("update: cannot look for other SolidCraft programs: {e}");
+            log::warn!("update: cannot look for other Cryolite3D programs: {e}");
             finish_hand_off(app);
         }
     }
@@ -1098,7 +1098,7 @@ fn poll_closing(app: &mut SolveApp) {
     if still.is_empty() {
         finish_hand_off(app);
     } else {
-        log::info!("update: waiting for other SolidCraft programs: {}", others::describe(&still));
+        log::info!("update: waiting for other Cryolite3D programs: {}", others::describe(&still));
         app.updater.blocked = still;
         app.updater.open = true;
     }
@@ -1113,7 +1113,7 @@ fn finish_hand_off(app: &mut SolveApp) {
     }
 }
 
-/// Close them and update: ask the other SolidCraft windows to close too, then go on.
+/// Close them and update: ask the other Cryolite3D windows to close too, then go on.
 pub fn close_others_and_update(app: &mut SolveApp) {
     close_others(app, true);
 }
@@ -1209,7 +1209,7 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
         _ => tr!("update.download"),
     };
     let download = if kind.system_managed() { tr!("update.release_page") } else { tr!("update.download") };
-    // Other SolidCraft programs from this installation being closed, or still open (#33082).
+    // Other Cryolite3D programs from this installation being closed, or still open (#33082).
     let closing = app.updater.closing.is_some();
     let blocked = (!app.updater.blocked.is_empty()).then(|| others::describe(&app.updater.blocked));
     // Where windows are not asked to close (macOS, Linux), the user closes them: the card says

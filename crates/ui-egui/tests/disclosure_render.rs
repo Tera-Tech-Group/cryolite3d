@@ -320,7 +320,7 @@ fn stand_up_memory_controls_apply_and_forget_with_visible_evidence() {
 #[test]
 fn browser_nested_tree_renders_indent_guides_in_both_themes() {
     let previous = solidcraft_theme::is_dark();
-    let shots_dir = std::env::var_os("SOLIDCRAFT_SCENARIO_SHOTS").map(std::path::PathBuf::from);
+    let shots_dir = std::env::var_os("CRYOLITE3D_SCENARIO_SHOTS").map(std::path::PathBuf::from);
     if let Some(dir) = &shots_dir {
         std::fs::create_dir_all(dir).unwrap();
     }
@@ -521,7 +521,7 @@ fn forms_tool_actions_stay_visible_while_settings_scroll() {
     }
 
     fn capture(h: &mut Harness, name: &str) {
-        let Some(dir) = std::env::var_os("SOLIDCRAFT_SCENARIO_SHOTS") else { return };
+        let Some(dir) = std::env::var_os("CRYOLITE3D_SCENARIO_SHOTS") else { return };
         let dir = std::path::PathBuf::from(dir);
         std::fs::create_dir_all(&dir).unwrap();
         let original_context = std::mem::take(&mut h.ctx);

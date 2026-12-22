@@ -1172,7 +1172,7 @@ fn cut_corner_top_round(s: &mut Session) {
     run(s, "solid.fillet", json!({"edges": [[10, 0, 20], [19.75, 0.25, 20], [20, 10, 20]], "radius": 2, "fit": "reduce", "name": "Top round"}));
 }
 
-/// SolidCraft 0.67.1 saved `cut-corner-top-round-reduce-0.67.1.sc` from the design above. It
+/// Cryolite3D 0.67.1 saved `cut-corner-top-round-reduce-0.67.1.sc` from the design above. It
 /// refused the rounds of 2 (the chamfer's band is crossed whole by the front's and the right's)
 /// and reduced them to 0.853 (the block's volume then 7991.349178109803). This build swallows the
 /// chamfer's short top edge (the blend family's pending result version,

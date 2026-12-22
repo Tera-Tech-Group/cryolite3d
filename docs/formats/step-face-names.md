@@ -7,7 +7,7 @@ belong to another saved face selection. The current selection does not matter.
 
 The usual **STEP** command and its shortcut still go straight to Save. **STEP options** appears
 only for designs with at least one selection made entirely of faces. Its checkbox starts off
-for each export. Checking it uses SolidCraft's writer and flattens assemblies,
+for each export. Checking it uses Cryolite3D's writer and flattens assemblies,
 keeping each body at its placed position. Mixed selections and groups of other items are ignored.
 Update a selection with missing faces or resolve conflicting names before exporting.
 

@@ -1310,7 +1310,7 @@ fn export_filename(app: &SolveApp, ext: &str) -> String {
     format!("{}.{ext}", crate::export_name::offered(app, body.as_deref(), &app.session.doc.name))
 }
 
-/// Only SolidCraft's STEP writer supports named faces. Leave the user's usual writer
+/// Only Cryolite3D's STEP writer supports named faces. Leave the user's usual writer
 /// and assembly structure alone when the box is clear.
 pub(crate) fn export_step(app: &mut SolveApp, named_selections: bool) {
     if !named_selections {

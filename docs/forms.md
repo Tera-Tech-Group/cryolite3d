@@ -309,7 +309,7 @@ their weights, 256 points at most. With symmetry on, the mirror image of each
 point moves with it.
 
 **Move control points** is on when Smooth opens, whatever the section has.
-With it off the surface points move, and SolidCraft solves for the control
+With it off the surface points move, and Cryolite3D solves for the control
 points that put them there: 256 at once at most, and fewer at a high display
 level. The same holds for all points of a refined Form. A refusal says how
 many points would move. A solved edit changes only the control points of the
