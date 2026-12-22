@@ -2699,7 +2699,7 @@ fn a_stamped_export_verifies_against_its_design_until_the_design_changes() {
     assert_eq!(stamp["line"], json!(format!("{name} | Rev 1 | ID {} | Unsigned", &saved[..12])));
     let bytes = std::fs::read(&pdf).unwrap();
     let text = String::from_utf8_lossy(&bytes);
-    assert!(text.contains(&format!("<sc:design-hash>{saved}</sc:design-hash>")) && text.contains("/Cryolite3DDesignHash"), "XMP and Info");
+    assert!(text.contains(&format!("<sc:design-hash>{saved}</sc:design-hash>")) && text.contains("/CryoliteThreeDDesignHash"), "XMP and Info");
     assert!(text.contains("(PROVENANCE)") && text.contains("/Metadata "), "the line on a layer of its own, the packet in the catalog");
     let checked = verify_export(&mut s, &pdf);
     assert_eq!((checked["kind"].as_str(), checked["status"].as_str()), (Some("pdf"), Some("match")), "{checked}");

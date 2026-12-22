@@ -1042,7 +1042,7 @@ mod tests {
 
     #[test]
     fn recovery_dirs_are_named_per_platform() {
-        assert_eq!(super::dir_under(Path::new("/data"), false), Path::new("/data/solidcraft/recovery"));
+        assert_eq!(super::dir_under(Path::new("/data"), false), Path::new("/data/cryolite3d/recovery"));
         assert_eq!(super::dir_under(Path::new("/data"), true), Path::new("/data/Cryolite3D/recovery"));
     }
 
