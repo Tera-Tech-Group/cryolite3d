@@ -139,7 +139,13 @@ fn design_url(value: &str, page_origin: &str) -> Result<url::Url, String> {
     }
     let page = url::Url::parse(page_origin).map_err(|_| "Invalid page origin")?;
     let url = if value.starts_with('/') && !value.starts_with("//") {
-        page.join(value).map_err(|_| "Invalid design path")?
+        // A leading slash is the site root in the URL rules, which would drop a folder
+        // such as /cryolite3d. Resolve the path under the page's own folder instead.
+        let mut base = page.clone();
+        if !base.path().ends_with('/') {
+            base.set_path(&format!("{}/", base.path()));
+        }
+        base.join(value.trim_start_matches('/')).map_err(|_| "Invalid design path")?
     } else {
         url::Url::parse(value).map_err(|_| "Invalid design URL")?
     };

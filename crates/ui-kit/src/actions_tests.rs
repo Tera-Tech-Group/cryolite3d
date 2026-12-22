@@ -261,8 +261,10 @@ fn positioned_shared_buttons_center_text_and_respect_disabled_clicks_in_both_the
                         })
                         .expect("primary button fill is painted");
                     assert!(solidcraft_theme::contrast_ratio(ink, fill) >= 4.5, "primary label remains legible in both themes");
-                    // The built-in themes keep their white ink on the accent; Dark's blue deepens for it.
-                    assert_eq!(ink, Tokens::get().on_accent, "dark={dark}: primary label keeps the theme's on-accent ink");
+                    // Light keeps white ink on the cryolite-blue accent. Dark's accent is the light
+                    // tint #8FC3E0, so the label uses the dark ink that reads on it.
+                    let expected = if dark { Tokens::get().tab_on_fill_dark } else { Tokens::get().on_accent };
+                    assert_eq!(ink, expected, "dark={dark}: primary label keeps a readable ink");
                 }
                 let center = text.pos + text.galley.size() / 2.0;
                 assert!((center.x - rects[index].center().x).abs() <= 1.0, "{label} horizontal center: {center:?}");
