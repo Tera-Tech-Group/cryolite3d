@@ -7193,15 +7193,14 @@ fn pattern_markers_of_a_remove_are_none() {
 fn mirror_and_pattern_still_refuse_the_other_surface_features() {
     let mut s = block_with_a_flat_corner();
     let features = s.doc.features.len();
-    for name in ["SplitFace1"] {
-        for (copy, params) in [
-            ("solid.mirror", json!({"features": [name], "plane": "YZ"})),
-            ("solid.pattern.circular", json!({"features": [name], "axis": {"origin": [0, 0, 0], "dir": [0, 0, 1]}, "count": 2})),
-        ] {
-            let error = s.execute(copy, &params).map(|_| ()).unwrap_err().to_string();
-            assert!(error.contains(&format!("{name} cannot be patterned or mirrored yet")), "{copy} of {name}: {error}");
-            assert_eq!(s.doc.features.len(), features, "{copy} of {name}: the refused copy is not left in the timeline");
-        }
+    let name = "SplitFace1";
+    for (copy, params) in [
+        ("solid.mirror", json!({"features": [name], "plane": "YZ"})),
+        ("solid.pattern.circular", json!({"features": [name], "axis": {"origin": [0, 0, 0], "dir": [0, 0, 1]}, "count": 2})),
+    ] {
+        let error = s.execute(copy, &params).map(|_| ()).unwrap_err().to_string();
+        assert!(error.contains(&format!("{name} cannot be patterned or mirrored yet")), "{copy} of {name}: {error}");
+        assert_eq!(s.doc.features.len(), features, "{copy} of {name}: the refused copy is not left in the timeline");
     }
 }
 
