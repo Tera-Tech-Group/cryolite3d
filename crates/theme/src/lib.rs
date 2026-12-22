@@ -2302,10 +2302,11 @@ mod tests {
     #[test]
     fn a_fill_deepens_only_as_far_as_its_ink_needs() {
         let dark = super::Tokens::dark();
-        let deeper = super::deepened_for(dark.on_accent, dark.accent).expect("Dark's accent deepens for its white ink");
-        assert_ne!(deeper, dark.accent);
-        assert!(super::contrast_ratio(dark.on_accent, deeper) >= 4.5);
-        assert!(super::contrast_ratio(dark.on_accent, super::darkened(dark.accent, 0.3)) >= super::contrast_ratio(dark.on_accent, deeper));
+        // Cryolite3D's dark accent is #8FC3E0. White on that fill is 1.90:1, and a 0.3 deepen
+        // still only reaches about 3.8:1, so the fill stays and the caller picks a dark ink.
+        assert_eq!(super::deepened_for(dark.on_accent, dark.accent), None, "Dark's pale accent is not darkened out of its look");
+        assert!(super::contrast_ratio(dark.on_accent, dark.accent) < 4.5);
+        assert!(super::contrast_ratio(dark.tab_on_fill_dark, dark.accent) >= 4.5);
         let light = super::Tokens::light();
         assert_eq!(super::deepened_for(light.on_accent, light.form_primary_fill), Some(light.form_primary_fill), "a readable pair keeps its fill");
         let pale = egui::Color32::from_rgb(250, 250, 250);
@@ -2325,8 +2326,11 @@ mod tests {
                 assert!(ratio >= 4.5, "{tab:?} dark={is_dark}: pill text is {ratio:.2}:1");
                 if tab == super::AccentRamp::Mesh {
                     assert_eq!((fill, ink), (accent.color, accent.on_fill(&t)), "dark={is_dark}: the yellow pill keeps its colour and dark ink");
-                } else {
+                } else if super::contrast_ratio(t.on_accent, accent.color) >= 4.5 || super::deepened_for(t.on_accent, accent.color).is_some() {
                     assert_eq!(ink, t.on_accent, "{tab:?} dark={is_dark}: the pill keeps the on-accent ink");
+                } else {
+                    // Cryolite3D's dark Main accent is #8FC3E0, which cannot carry white ink at 4.5:1.
+                    assert_eq!(ink, accent.on_fill(&t), "{tab:?} dark={is_dark}: a pale pill takes the readable ink");
                 }
             }
         }
