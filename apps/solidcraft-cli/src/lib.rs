@@ -2499,7 +2499,7 @@ fn cmd_mcp(args: &[String]) -> Result<(), String> {
             let mut remote = solidcraft_mcp::Remote::new(addr, flag(args, "--token")).with_param_check(param_check);
             if let Err(e) = remote.try_connect() {
                 solidcraft_engine::note!(
-                    "solidcraft mcp: no Cryolite3D app at {addr} yet ({e}); start it with `solidcraft --control {port}` \
+                    "solidcraft mcp: no Cryolite3D app at {addr} yet ({e}); start it with `cryolite3d --control {port}` \
                      (or CRYOLITE3D_CONTROL_PORT={port}), tool calls connect once it runs"
                 );
             }

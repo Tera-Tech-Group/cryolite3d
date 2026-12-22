@@ -563,6 +563,6 @@ mod tests {
         let info = stamp().info();
         assert!(info.iter().any(|(key, value)| key == "CryoliteThreeDDesignHash" && value == &stamp().design_hash));
         assert!(info.iter().any(|(key, _)| key == "CryoliteThreeDSignerFingerprint"));
-        assert!(info.iter().all(|(key, _)| key.bytes().all(|b| b.is_ascii_alphabetic())));
+        assert!(info.iter().all(|(key, _)| !key.is_empty() && key.bytes().all(|b| b.is_ascii_alphabetic())));
     }
 }

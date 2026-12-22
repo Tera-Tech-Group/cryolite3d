@@ -2292,8 +2292,8 @@ mod tests {
             let accent = super::TabAccent::for_ramp(&super::Tokens::light(), ramp);
             assert_eq!(accent.ink != accent.color, ramp == Mesh, "only light Mesh separates ink from fill");
         }
-        // These existing Model values intentionally take precedence over the board's proposal.
-        for (t, values) in [(super::Tokens::light(), [0x2678da, 0x1a507f, 0xd6e6fa]), (super::Tokens::dark(), [0x3a88ee, 0x9cc7f5, 0x2a466e])] {
+        // Norite's accent: cryolite blue #287AA9 on light, tint #8FC3E0 on dark.
+        for (t, values) in [(super::Tokens::light(), [0x287aa9, 0x1a507f, 0xd6e6fa]), (super::Tokens::dark(), [0x8fc3e0, 0x9cc7f5, 0x2a466e])] {
             let [color, ink, soft] = values.map(rgb);
             assert_eq!(super::TabAccent::for_ramp(&t, super::AccentRamp::Main), super::TabAccent { color, ink, soft });
         }
@@ -2302,9 +2302,9 @@ mod tests {
     #[test]
     fn a_fill_deepens_only_as_far_as_its_ink_needs() {
         let dark = super::Tokens::dark();
-        // Cryolite3D's dark accent is #8FC3E0. White on that fill is 1.90:1, and a 0.3 deepen
-        // still only reaches about 3.8:1, so the fill stays and the caller picks a dark ink.
-        assert_eq!(super::deepened_for(dark.on_accent, dark.accent), None, "Dark's pale accent is not darkened out of its look");
+        // The dark accent is the light tint #8FC3E0. White ink does not read on it, and
+        // darkening the fill by at most 0.3 cannot make white read, so the pill chooses dark ink.
+        assert_eq!(super::deepened_for(dark.on_accent, dark.accent), None, "the dark accent stays the light tint");
         assert!(super::contrast_ratio(dark.on_accent, dark.accent) < 4.5);
         assert!(super::contrast_ratio(dark.tab_on_fill_dark, dark.accent) >= 4.5);
         let light = super::Tokens::light();
@@ -2326,11 +2326,14 @@ mod tests {
                 assert!(ratio >= 4.5, "{tab:?} dark={is_dark}: pill text is {ratio:.2}:1");
                 if tab == super::AccentRamp::Mesh {
                     assert_eq!((fill, ink), (accent.color, accent.on_fill(&t)), "dark={is_dark}: the yellow pill keeps its colour and dark ink");
-                } else if super::contrast_ratio(t.on_accent, accent.color) >= 4.5 || super::deepened_for(t.on_accent, accent.color).is_some() {
+                } else if super::deepened_for(t.on_accent, accent.color).is_some() {
                     assert_eq!(ink, t.on_accent, "{tab:?} dark={is_dark}: the pill keeps the on-accent ink");
                 } else {
-                    // Cryolite3D's dark Main accent is #8FC3E0, which cannot carry white ink at 4.5:1.
-                    assert_eq!(ink, accent.on_fill(&t), "{tab:?} dark={is_dark}: a pale pill takes the readable ink");
+                    assert_eq!(
+                        (fill, ink),
+                        (accent.color, accent.on_fill(&t)),
+                        "{tab:?} dark={is_dark}: a light accent keeps its colour and the ink that reads"
+                    );
                 }
             }
         }

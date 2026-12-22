@@ -659,7 +659,7 @@ fn hole_callout_symbols_are_searchable_paper_text_without_installed_fonts() {
     let callout = "⌴ Ø12 ↧ 4\n⌵ Ø10 × 90°";
     let style = TextStyle::default();
     let (runs, fonts) = mixed(paper_text_in(&[], callout, None, "", AT, 5.0, 0.0, &style).unwrap().unwrap());
-    let symbols = fonts.iter().find(|font| font.postscript_name == "SolidCraftDrawingSymbols").unwrap();
+    let symbols = fonts.iter().find(|font| font.postscript_name == "Cryolite3DDrawingSymbols").unwrap();
     assert_eq!(symbols.embed, Embed::Subset);
     assert_eq!(symbols.glyphs.len(), 3);
     assert!(symbols.glyphs.values().all(|glyph| !glyph.outline.is_empty()));

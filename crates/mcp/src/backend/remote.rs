@@ -46,7 +46,7 @@ fn echoed(v: &Value) -> Option<ParamCheck> {
 }
 
 /// A running Cryolite3D app reached through its loopback control port
-/// (`solidcraft --control PORT`): the shared control client ([`Connection`]), with the agent's
+/// (`cryolite3d --control PORT`): the shared control client ([`Connection`]), with the agent's
 /// folders on every request and the calls checked against their commands' contracts.
 pub struct Remote {
     conn: Connection,
@@ -476,7 +476,7 @@ impl Backend for Remote {
             // Still "connected to the Cryolite3D app": the skills tell bridged from headless by it.
             format!(
                 "connected to the Cryolite3D app at {} once it runs (the user watches the viewport). It was not running \
-                 when this server started; until it is (`solidcraft --control {}`), tool calls say so",
+                 when this server started; until it is (`cryolite3d --control {}`), tool calls say so",
                 self.conn.addr(),
                 self.conn.port()
             )

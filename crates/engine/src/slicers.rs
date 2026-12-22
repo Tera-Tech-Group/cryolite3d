@@ -660,10 +660,8 @@ fn desktop_entries(env: &Env, add: &mut impl FnMut(Slicer, &Path)) {
             // A program we don't know by name counts when it says it opens 3MF or STL files.
             let claims_meshes =
                 entry.get("MimeType").is_some_and(|m| m.split(';').any(|t| MESH_TYPES.iter().any(|w| t.trim().eq_ignore_ascii_case(w))));
-            let ours = {
-                let n = normalize(name);
-                n.starts_with("cryolite3d") || n.starts_with("solidcraft")
-            };
+            let app = normalize(name);
+            let ours = app.starts_with("cryolite3d") || app.starts_with("solidcraft");
             if known.is_none() && (!claims_meshes || ours || flag("Terminal")) {
                 continue;
             }
