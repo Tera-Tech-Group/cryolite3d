@@ -124,7 +124,10 @@ mod tests {
         assert!(APP_ID_NIGHTLY.ends_with(".nightly"));
         assert!(desktop.lines().any(|l| l == format!("StartupWMClass={APP_ID}")));
         assert!(desktop.lines().any(|l| l == format!("Icon={APP_ID}")));
-        assert!(!desktop.contains("ai.storyteller.solidcraft"), "not a rename of the upstream desktop id");
+        assert!(
+            desktop.lines().all(|l| !l.contains("ai.storyteller.solidcraft") || l.starts_with("X-Flatpak-RenamedFrom=")),
+            "the old desktop id is only the Flatpak rename source"
+        );
         let metainfo = std::fs::read_to_string(linux.join(format!("{APP_ID}.metainfo.xml.in"))).unwrap();
         assert!(metainfo.contains(&format!("<id>{APP_ID}</id>")));
         assert!(!metainfo.contains("ai.storyteller.solidcraft"), "does not replace or provide the upstream app id");

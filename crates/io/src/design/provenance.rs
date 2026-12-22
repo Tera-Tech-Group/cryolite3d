@@ -1515,7 +1515,8 @@ mod tests {
     fn gnupg_ed25519_detached_signature_verifies() {
         let (fingerprint, user_id) = verify_openpgp(&hex_bytes(GNUPG_KEY), &hex_bytes(GNUPG_SIGNATURE), GNUPG_MANIFEST).unwrap();
         assert_eq!(fingerprint, "900D0FC44F3044C168362CB200187B908ED1DAB4");
-        assert_eq!(user_id.as_deref(), Some("Cryolite3D Test <test@solidcraft.invalid>"));
+        // The GnuPG fixture's user id is part of the signed key, so it stays as the key was made.
+        assert_eq!(user_id.as_deref(), Some("SolidCraft Test <test@solidcraft.invalid>"));
     }
 
     #[test]
