@@ -1282,6 +1282,8 @@ pub struct Tokens {
     /// Hovered profile: faint tint and a bright outline.
     pub hover_profile: Color32,
     pub hover_profile_edge: Color32,
+    /// A weld bead under the pointer, picked or being moved: a see-through yellow drawn over it.
+    pub weld_lit: Color32,
     /// Selected vertex dot.
     pub sel_vertex: Color32,
     // ---- origin ----
@@ -1713,6 +1715,7 @@ impl Tokens {
             sel_profile_edge: view.sel_profile_edge,
             hover_profile: view.hover_profile,
             hover_profile_edge: view.hover_profile_edge,
+            weld_lit: view.weld_lit,
             sel_vertex: view.sel_vertex,
             origin_plane: view.origin_plane,
             origin_plane_edge: view.origin_plane_edge,
@@ -2302,6 +2305,8 @@ mod tests {
         // The dark accent is the light tint #8FC3E0. White ink does not read on it, and
         // darkening the fill by at most 0.3 cannot make white read, so the pill chooses dark ink.
         assert_eq!(super::deepened_for(dark.on_accent, dark.accent), None, "the dark accent stays the light tint");
+        assert!(super::contrast_ratio(dark.on_accent, dark.accent) < 4.5);
+        assert!(super::contrast_ratio(dark.tab_on_fill_dark, dark.accent) >= 4.5);
         let light = super::Tokens::light();
         assert_eq!(super::deepened_for(light.on_accent, light.form_primary_fill), Some(light.form_primary_fill), "a readable pair keeps its fill");
         let pale = egui::Color32::from_rgb(250, 250, 250);

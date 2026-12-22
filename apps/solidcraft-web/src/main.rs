@@ -8,6 +8,8 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 #[cfg(target_arch = "wasm32")]
+mod ahead_worker;
+#[cfg(target_arch = "wasm32")]
 mod api;
 #[cfg(any(target_arch = "wasm32", test))]
 mod channel;
@@ -563,6 +565,7 @@ mod web {
         full_url: Option<String>,
         api: Api,
         form_check_worker: Rc<crate::form_check_worker::FormCheckWorker>,
+        ahead_worker: Rc<crate::ahead_worker::AheadWorker>,
         files: Rc<Files>,
         /// When the last autosave attempt was made (seconds).
         autosaved_at: f64,
@@ -810,6 +813,8 @@ mod web {
             if self.files.ready.get() && !self.recents_synced {
                 self.recents_synced = true;
                 self.sync_recents();
+                // The start page may have drawn before the storage loaded, and kept "missing".
+                self.app.home.recheck_recent();
             }
             if !self.files.ready.get() || !self.files.incoming.borrow().is_empty() {
                 ctx.request_repaint_after(std::time::Duration::from_millis(100));
@@ -1614,6 +1619,7 @@ mod web {
             self.fetch_drawing_fonts(ctx);
             self.app.logic(ctx);
             self.form_check_worker.poll(ctx);
+            self.ahead_worker.poll();
             self.api.poll();
             self.space_mouse.logic(&mut self.app, ctx);
             self.files_tick(ctx);
@@ -1875,9 +1881,11 @@ mod web {
                         solidcraft_ui_egui::gpu::install_cpu_picture_renderer();
                         let (sender, receiver) = std::sync::mpsc::channel();
                         let form_check_worker = Rc::new(crate::form_check_worker::FormCheckWorker::default());
+                        let ahead_worker = Rc::new(crate::ahead_worker::AheadWorker::new(&cc.egui_ctx));
                         let mut app = SolveApp::new(Session::default(), services)
                             .with_control(receiver)
-                            .with_browser_form_check(form_check_worker.clone());
+                            .with_browser_form_check(form_check_worker.clone())
+                            .with_browser_ahead(ahead_worker.clone());
                         app.embedded = launch.embed;
                         app.embed_editor = launch.editor;
                         // Listening before reading: settings another tab writes from now on are
@@ -1938,6 +1946,7 @@ mod web {
                             full_url,
                             api,
                             form_check_worker,
+                            ahead_worker,
                             files,
                             autosaved_at: f64::NEG_INFINITY,
                             autosaved: None,

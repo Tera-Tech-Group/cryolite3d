@@ -35,7 +35,7 @@ fn a_disc_swept_leaning_into_its_own_return_is_refused() {
     assert!(e.contains("runs into itself"), "{e}");
 }
 
-/// `sweep-leaning-into-itself-0.67.1.sc` was saved by SolidCraft 0.67.1 from the design above,
+/// `sweep-leaning-into-itself-0.67.1.sc` was saved by Cryolite3D 0.67.1 from the design above,
 /// when the sweep built the self-crossing tube: its volume the disc's area square to the path
 /// (π · 1² · cos 60°) times the path's length (10 + 5π + 6.1 + 2.5π + 15), as though nothing
 /// crossed. Opened now, the saved model is shown as it was, the rebuild beside the window says

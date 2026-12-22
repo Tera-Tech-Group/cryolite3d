@@ -28,6 +28,7 @@ fn schemas_and_the_key_check_agree() {
             "sketch",
             "tool",
             "tool_bodies",
+            "tool_body_features",
             "tool_faces",
             "tool_plane",
             "tool_sheet",
@@ -412,7 +413,7 @@ fn split_body_by_an_extended_face_meets_a_moved_tool_where_it_is_shown() {
     }
 }
 
-/// `split-moved-tool-face-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI from the
+/// `split-moved-tool-face-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI from the
 /// sheet drawn at x = 3 and shown at x = 8 above (#33019), the block cut at x = 3: 300 and
 /// 700 mm³. Opened now, the rebuild says the block came out differently and keeps it as saved;
 /// Undo shows it rebuilt, cut where the sheet is shown: 200 and 800 mm³.
@@ -542,7 +543,7 @@ fn split_body_by_several_surface_bodies_refuses_what_cannot_cut() {
     s.execute("solid.box", &json!({"corner": [30, 0, 0], "length": 5, "width": 5, "height": 5, "body_name": "Block"})).unwrap();
     let tool = json!({"body": "AtX3", "point": [3, 2, 10]});
     for (p, says) in [
-        (json!({"body": "Cube", "tool": tool, "tool_bodies": ["AtX8"]}), "needs `tool_sheet` \"body\""),
+        (json!({"body": "Cube", "tool": tool, "tool_bodies": ["AtX8"]}), "`tool_bodies` and `tool_body_features` need `tool_sheet` \"body\""),
         (json!({"body": "Cube", "plane": "XY", "tool_bodies": ["AtX8"]}), "needs a face `tool`"),
         (json!({"body": "Cube", "tool": tool, "tool_sheet": "body", "tool_bodies": ["Nope"]}), "no body `Nope`"),
         (json!({"body": "Cube", "tool": tool, "tool_sheet": "body", "tool_bodies": ["Block"]}), "not a surface body"),
