@@ -157,7 +157,8 @@ impl ExportStamp {
         out.into_bytes()
     }
 
-    /// The PDF Info dictionary entries: `Cryolite3D` and the key in title case.
+    /// The PDF Info dictionary entries: `CryoliteThreeD` and the key in title case.
+    /// PDF Info names are letters only, so the product's digit is written out.
     pub fn info(&self) -> Vec<(String, String)> {
         self.entries().map(|(key, value)| (info_key(key), value.to_owned())).collect()
     }
@@ -203,7 +204,7 @@ fn clip(text: &str) -> String {
 }
 
 fn info_key(key: &str) -> String {
-    let mut out = String::from("Cryolite3D");
+    let mut out = String::from("CryoliteThreeD");
     for word in key.split('-') {
         let mut chars = word.chars();
         if let Some(first) = chars.next() {
@@ -560,7 +561,8 @@ mod tests {
     #[test]
     fn info_keys_are_names() {
         let info = stamp().info();
-        assert!(info.iter().any(|(key, value)| key == "SolidCraftDesignHash" && value == &stamp().design_hash));
-        assert!(info.iter().any(|(key, _)| key == "SolidCraftSignerFingerprint"));
+        assert!(info.iter().any(|(key, value)| key == "CryoliteThreeDDesignHash" && value == &stamp().design_hash));
+        assert!(info.iter().any(|(key, _)| key == "CryoliteThreeDSignerFingerprint"));
+        assert!(info.iter().all(|(key, _)| !key.is_empty() && key.bytes().all(|b| b.is_ascii_alphabetic())));
     }
 }

@@ -134,9 +134,9 @@ fn the_real_process_lookup_tells_a_running_process_from_a_missing_one() {
 
 #[test]
 fn program_names_compare_by_their_first_fifteen_characters_ignoring_case() {
-    assert!(same_exe("Cryolite3D.exe", "solidcraft.EXE"));
-    assert!(same_exe("solidcraft-desktop", "solidcraft-desk"));
-    assert!(!same_exe("solidcraft", "notepad"));
+    assert!(same_exe("Cryolite3D.exe", "cryolite3d.EXE"));
+    assert!(same_exe("cryolite3d-desktop", "cryolite3d-desk"));
+    assert!(!same_exe("cryolite3d", "notepad"));
 }
 
 #[test]
