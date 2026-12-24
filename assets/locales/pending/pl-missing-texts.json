@@ -1509,10 +1509,10 @@
     "ui.workspace_options.preferences": "Preferencje układu…",
     "ui.workspace_options.reset_done": "Przywrócono domyślny układ środowiska {workspace}",
     "ui.workspace_options.save_layout": "Zapisz układ jako…",
-    "update.dmg_ready": "Obraz dysku został zweryfikowany i jest gotowy. Finder otworzy go po zamknięciu SolidCrafta.",
-    "update.dmg_step_copy": "2. W Finderze przeciągnij SolidCrafta do Programów, zastępując poprzednią wersję.",
+    "update.dmg_ready": "Obraz dysku został zweryfikowany i jest gotowy. Finder otworzy go po zamknięciu Cryolite3D.",
+    "update.dmg_step_copy": "2. W Finderze przeciągnij Cryolite3D do Programów, zastępując poprzednią wersję.",
     "update.dmg_step_quit": "1. Wybierz Zamknij i zaktualizuj, a gdy pojawi się prośba, zapisz niezapisane projekty.",
-    "update.dmg_step_reopen": "3. Otwórz SolidCrafta ponownie z Programów.",
+    "update.dmg_step_reopen": "3. Otwórz Cryolite3D ponownie z Programów.",
     "update.prepare_dmg": "Pobierz i zweryfikuj",
     "update.quit_and_update": "Zamknij i zaktualizuj"
   }
