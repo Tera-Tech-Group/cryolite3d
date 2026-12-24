@@ -271,7 +271,7 @@ fn an_icon_that_cannot_be_written_in_full_leaves_the_old_file_whole() {
     let output = Command::new("sh")
         .arg("-c")
         .arg("trap '' XFSZ; ulimit -f 1; exec \"$0\" icon --out \"$1\" --size 256")
-        .arg(env!("CARGO_BIN_EXE_solidcraft-cli"))
+        .arg(env!("CARGO_BIN_EXE_cryolite3d-cli"))
         .arg(&out)
         .output()
         .unwrap();

@@ -29,7 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
         let res = out.join("solidcraft.res");
         std::fs::write(&res, windows_res::resource_file(&std::fs::read(&icon)?, &std::env::var("CARGO_PKG_VERSION")?)?)?;
-        println!("cargo:rustc-link-arg-bin=solidcraft={}", res.display());
+        println!("cargo:rustc-link-arg-bin=cryolite3d={}", res.display());
     }
     Ok(())
 }
