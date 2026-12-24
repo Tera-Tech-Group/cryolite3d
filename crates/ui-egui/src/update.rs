@@ -297,7 +297,7 @@ pub fn this_install() -> InstallKind {
     }
 }
 
-/// The folder the Windows installer recorded (solidcraft.wxs writes it for upgrades), if any:
+/// The folder the Windows installer recorded (cryolite3d.wxs writes it for upgrades), if any:
 /// under HKLM for an all-users install (`machine`), under HKCU for a "just for me" one.
 #[cfg(windows)]
 fn msi_install_dir(machine: bool) -> Option<PathBuf> {
