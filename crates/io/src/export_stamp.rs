@@ -158,7 +158,7 @@ impl ExportStamp {
     }
 
     /// The PDF Info dictionary entries: `CryoliteThreeD` and the key in title case.
-    /// PDF Info names are letters only, so the product's digit is written out.
+    /// PDF names are letters only, so the digit in Cryolite3D is written as ThreeD.
     pub fn info(&self) -> Vec<(String, String)> {
         self.entries().map(|(key, value)| (info_key(key), value.to_owned())).collect()
     }
