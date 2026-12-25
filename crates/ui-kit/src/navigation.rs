@@ -150,7 +150,8 @@ pub fn navigation_fill(t: &Tokens, fill: NavigationFill) -> Option<egui::Color32
 /// gets the theme's selected-text ink instead, so an active toggle never turns into a blank block.
 pub fn navigation_ink(t: &Tokens, fill: NavigationFill) -> egui::Color32 {
     if fill == NavigationFill::Strong {
-        return t.on_accent;
+        // Dark Cryolite3D uses the pale accent #8FC3E0. White ink does not read on it.
+        return if solidcraft_theme::contrast_ratio(t.on_accent, t.form_primary_fill) >= 3.0 { t.on_accent } else { t.tab_on_fill_dark };
     }
     if fill != NavigationFill::Active {
         return t.form_ink;

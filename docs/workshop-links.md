@@ -44,9 +44,9 @@ If Cryolite3D is already running, a link opened from the browser goes to that wi
 
 | Platform | Where |
 |---|---|
-| Windows (MSI) | `HKLM\Software\Classes\solidcraft` (an install for all users) or `HKCU\Software\Classes\solidcraft` (just for me), command `"cryolite3d.exe" --open-url "%1"` (`assets/platforms/windows/solidcraft.wxs`) |
+| Windows (MSI) | `HKLM\Software\Classes\solidcraft` (an install for all users) or `HKCU\Software\Classes\solidcraft` (just for me), command `"cryolite3d.exe" --open-url "%1"` (`assets/platforms/windows/cryolite3d.wxs`) |
 | macOS | `CFBundleURLTypes` in `assets/platforms/macos/Info.plist.in`; AppKit hands the link to `application:openURLs:` |
-| Linux (deb, rpm, Flatpak, Snap, Nix, FreeBSD) | `x-scheme-handler/solidcraft` in a hidden entry of its own, `studio.norite.cryolite3d.workshop-links.desktop` (`NoDisplay=true`, `Exec=solidcraft --open-url %u`); the visible `studio.norite.cryolite3d.desktop` opens files as before (`%f`) |
+| Linux (deb, rpm, Flatpak, Snap, Nix, FreeBSD) | `x-scheme-handler/solidcraft` in a hidden entry of its own, `studio.norite.cryolite3d.workshop-links.desktop` (`NoDisplay=true`, `Exec=cryolite3d --open-url %u`); the visible `studio.norite.cryolite3d.desktop` opens files as before (`%f`) |
 | AppImage | the two entries AppRun installs into `~/.local/share/applications` (`Exec="<AppImage>" %F`, and `Exec="<AppImage>" --open-url %u` for links) |
 
 With `--open-url`, the argument right after it is the link and the app reads nothing else from

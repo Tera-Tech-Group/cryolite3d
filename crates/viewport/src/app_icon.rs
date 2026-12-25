@@ -1,11 +1,11 @@
 //! Cryolite3D application mark.
 //!
 //! The pixels are the Norite Cryolite3D icon (bone glyph on #287AA9), stored as straight-alpha
-//! RGBA at 256×256. This file does not contain the SolidCraft five-face mark.
+//! RGBA at 256×256. This file does not contain the upstream five-face mark.
 
 /// Width and height of [`MASTER`].
 const MASTER_SIZE: usize = 256;
-const MASTER: &[u8] = include_bytes!("../../../assets/icons/app/shared/source/cryolite-256.rgba");
+const MASTER: &[u8] = include_bytes!("cryolite-256.rgba");
 
 /// Render the application mark as row-major, straight-alpha RGBA pixels.
 ///

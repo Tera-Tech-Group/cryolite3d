@@ -1,6 +1,7 @@
 # Cryolite3D app icon
 
-The Cryolite3D app icon: its sources (`shared/source`, `macos/source`) and the platform exports
+The Cryolite3D app icon: its sources (`shared/source`, `macos/source`, and the 256×256
+badge pixels in `crates/viewport/src/cryolite-256.rgba`) and the platform exports
 built from them (`linux`, `macos/exports`, `windows`).
 
 ## Licence

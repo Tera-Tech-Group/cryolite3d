@@ -148,6 +148,22 @@ class IconReviewTest(unittest.TestCase):
         with review_fixture() as (root, design, get, post):
             for name in ('environment_map', 'new', 'draft', 'bounding_solid', 'extend'):
                 shutil.copy2(TOOLS.parent / f'svg/model/{name}.svg', design / f'svg/model/{name}.svg')
+            # Production masters on this fork draw with palette source colours and no clip ids.
+            # The probe supplies the clip, mask and dash the review page must still scope.
+            (design / 'svg/model/clip_probe.svg').write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+                '<title>Clip probe</title>'
+                '<defs><clipPath id="disc-env"><path d="M8 32A24 24 0 1 0 56 32A24 24 0 1 0 8 32Z" fill="none"/></clipPath>'
+                '<mask id="probe-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">'
+                '<path d="M0 0L64 0L64 64L0 64Z" fill="white"/></mask></defs>'
+                '<g clip-path="url(#disc-env)">'
+                '<path d="M8 32L56 32" fill="none" stroke="#8e9faf" stroke-width="2.55" '
+                'stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0.1 4.6"/>'
+                '</g>'
+                '<path d="M16 48L48 48" fill="none" stroke="#8e9faf" stroke-width="2" '
+                'stroke-linejoin="round" stroke-linecap="round" mask="url(#probe-mask)"/>'
+                '</svg>',
+                encoding='utf-8')
             with (design / 'aliases.toml').open('a') as aliases:
                 aliases.write('surface_env={master="environment_map",accent="surface"}\n')
             page = get('/')
@@ -169,11 +185,19 @@ class IconReviewTest(unittest.TestCase):
                     if id(node) in mask_nodes and stroke == 'black': continue
                     self.assertTrue(any(role in stroke for role in ('roles-guide-', 'active-3-')), stroke)
                 self.assertNotIn('var(--icon-palette-roles-gap-', svg)
-            self.assertIn('review-environment_map-off-dark-full-disc-env', page)
+            self.assertIn('review-clip_probe-off-dark-full-disc-env', page)
             def card(icon): return page.split('data-id="' + icon + '"', 1)[1].split('<div class="meta">', 1)[0]
-            self.assertIn('stroke="var(--icon-palette-roles-active-3-', card('bounding_solid'))
-            self.assertIn('stroke="var(--icon-palette-accents-sketch-active-3-', card('extend'))
-            self.assertIn('stroke="var(--icon-palette-roles-guide-', card('draft'))
+            # bounding_solid.svg fills #236ead, the active-3 source.
+            self.assertIn('fill="var(--icon-palette-roles-active-3-', card('bounding_solid'))
+            # extend.svg strokes #a28200, the component-yellow-2 source, and #ffffff, the gap knockout.
+            self.assertIn('stroke="var(--icon-palette-roles-component-yellow-2-', card('extend'))
+            self.assertIn('review-extend-off-light-full-sc-knockout-', card('extend'))
+            # draft.svg strokes #a28200 and #b9ddf8, the component-yellow-2 and active-1 sources.
+            self.assertIn('stroke="var(--icon-palette-roles-component-yellow-2-', card('draft'))
+            self.assertIn('stroke="var(--icon-palette-roles-active-1-', card('draft'))
+            # environment_map.svg strokes #328bd3, active-2; the surface alias uses that accent.
+            self.assertIn('stroke="var(--icon-palette-roles-active-2-', card('environment_map'))
+            self.assertIn('stroke="var(--icon-palette-accents-surface-active-2-', card('surface_env'))
 
     def test_live_palette_tokens_save_only_display_colours_and_reject_stale_or_invalid_changes(self):
         with review_fixture() as (root, design, get, post):

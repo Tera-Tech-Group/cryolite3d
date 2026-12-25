@@ -59,14 +59,14 @@ const pr = (number, login = 'other', state = 'open', extra = {}) => ({
   event: 'cross-referenced',
   source: { issue: {
     number, state, pull_request: {}, user: { login },
-    title: 'Work (#7)', body: '', repository: { full_name: 'bherbruck/solidcraft' },
+    title: 'Work (#7)', body: '', repository: { full_name: 'Tera-Tech-Group/cryolite3d' },
     ...extra,
   } },
 });
 
 function ctx(body, { assignees = [], labels = [], user = 'alice', extra = {} } = {}) {
   return {
-    repo: { owner: 'bherbruck', repo: 'solidcraft' },
+    repo: { owner: 'Tera-Tech-Group', repo: 'cryolite3d' },
     payload: {
       issue: {
         number: 7,
@@ -244,10 +244,10 @@ test('only the bot\'s latest claim reply, before any release or assignment, name
 
 test('unclaim on an owner-assigned issue works only for the owner', async () => {
   let w = fake();
-  await claim.handleComment({ github: w.github, context: ctx('/unclaim', { user: 'carol', assignees: ['bherbruck'], labels: ['in progress'] }), now: NOW });
+  await claim.handleComment({ github: w.github, context: ctx('/unclaim', { user: 'carol', assignees: ['Tera-Tech-Group'], labels: ['in progress'] }), now: NOW });
   assert.equal(find(w.calls, 'removeLabel'), undefined);
   w = fake();
-  await claim.handleComment({ github: w.github, context: ctx('/unclaim', { user: 'bherbruck', assignees: ['bherbruck'], labels: ['in progress'] }), now: NOW });
+  await claim.handleComment({ github: w.github, context: ctx('/unclaim', { user: 'Tera-Tech-Group', assignees: ['Tera-Tech-Group'], labels: ['in progress'] }), now: NOW });
   assert.ok(find(w.calls, 'removeLabel'));
 });
 
@@ -258,7 +258,7 @@ const issue = (number, assignees = ['bob']) => ({
   assignees: assignees.map((login) => ({ login })),
   labels: [{ name: 'in progress' }],
 });
-const repo = { owner: 'bherbruck', repo: 'solidcraft' };
+const repo = { owner: 'Tera-Tech-Group', repo: 'cryolite3d' };
 
 test('sweep releases a claim older than 72 h with no PR', async () => {
   const { github, calls } = fake({ issues: [issue(7)], timeline: [labeled(ago(80 * H))] });
@@ -298,7 +298,7 @@ test('an incidental PR mention does not extend a claim past 72 hours', async () 
 
 test('sweep never touches owner- or maintainer-claimed issues', async () => {
   const w = fake({
-    issues: [issue(1, ['bherbruck']), issue(2, ['carol']), issue(3, ['bob', 'carol'])],
+    issues: [issue(1, ['Tera-Tech-Group']), issue(2, ['carol']), issue(3, ['bob', 'carol'])],
     timeline: [labeled(ago(900 * H))],
     perms: { carol: 'write' },
   });
@@ -326,9 +326,9 @@ test('referencedIssues reads same-repo issue URLs and owner/repo#N closing keywo
     claim.referencedIssues(
       'Chamfer: flip per edge',
       'Fixes https://github.com/Tera-Tech-Group/cryolite3d/issues/28323\n' +
-        'Closes: http://github.com/BHerbruck/Cryolite3D/issues/28324/\n' +
+        'Closes: http://github.com/tera-tech-group/Cryolite3D/issues/28324/\n' +
         'Resolves https://github.com/Tera-Tech-Group/cryolite3d/issues/28325#issuecomment-1.\n' +
-        'Fixed bherbruck/solidcraft#28326',
+        'Fixed Tera-Tech-Group/cryolite3d#28326',
       repo,
     ),
     [28323, 28324, 28325, 28326],
@@ -341,7 +341,7 @@ test('referencedIssues reads same-repo issue URLs and owner/repo#N closing keywo
         'Fixes https://github.com/Tera-Tech-Group/cryolite3d/pull/9\n' +
         'Fixes https://github.com/Tera-Tech-Group/cryolite3d/issues/10/timeline\n' +
         'See https://github.com/Tera-Tech-Group/cryolite3d/issues/11\n' +
-        'See bherbruck/solidcraft#12',
+        'See Tera-Tech-Group/cryolite3d#12',
       repo,
     ),
     [],
@@ -349,7 +349,7 @@ test('referencedIssues reads same-repo issue URLs and owner/repo#N closing keywo
   assert.deepEqual(
     claim.referencedIssues(
       'Omitted repo ignores repo-qualified references',
-      'Fixes https://github.com/Tera-Tech-Group/cryolite3d/issues/7 and closes bherbruck/solidcraft#8',
+      'Fixes https://github.com/Tera-Tech-Group/cryolite3d/issues/7 and closes Tera-Tech-Group/cryolite3d#8',
     ),
     [],
   );
@@ -358,7 +358,7 @@ test('referencedIssues reads same-repo issue URLs and owner/repo#N closing keywo
 test('sweep keeps a claim past 72 h when the linked PR uses a full issue URL or owner/repo#N', async () => {
   for (const body of [
     'Fixes https://github.com/Tera-Tech-Group/cryolite3d/issues/7',
-    'Closes bherbruck/solidcraft#7',
+    'Closes Tera-Tech-Group/cryolite3d#7',
   ]) {
     const w = fake({
       issues: [issue(7)],
@@ -460,7 +460,7 @@ test('a PR in another repository cannot reserve a local issue with the same numb
     byNumber: { 7: openIssue(7) },
     timeline: [pr(42, 'bob', 'open', {
       repository: { full_name: 'someone/other-project' },
-      body: 'Fixes #7. Related: bherbruck/solidcraft#7.',
+      body: 'Fixes #7. Related: Tera-Tech-Group/cryolite3d#7.',
     })],
   });
   assert.deepEqual(await claim.handlePull({ github, context: pullCtx(50, 'Thing (#7)') }), [7]);
