@@ -672,7 +672,10 @@ mod tests {
         for (dark, t) in [(false, Tokens::light()), (true, Tokens::dark())] {
             for hovered in [false, true] {
                 let (fill, ink) = send_look(&t, hovered);
-                assert_eq!(ink, t.on_accent, "dark={dark} hovered={hovered}: the send icon keeps the theme's on-accent ink");
+                // Light keeps white ink on the cryolite-blue accent. Dark's accent is the light
+                // tint #8FC3E0, so the icon uses the dark ink that reads on it.
+                let expected = if dark { t.tab_on_fill_dark } else { t.on_accent };
+                assert_eq!(ink, expected, "dark={dark} hovered={hovered}: the send icon keeps a readable ink");
                 let ratio = solidcraft_theme::contrast_ratio(ink, fill);
                 assert!(ratio >= 4.5, "dark={dark} hovered={hovered}: the send icon is {ratio:.2}:1");
             }

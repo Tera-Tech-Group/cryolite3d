@@ -16,7 +16,7 @@ use super::link::{Kind, Link, Target};
 /// The index's address.
 pub const INDEX_URL: &str = "https://norite.studio/api/index.json";
 /// The only host the index and its files come from (parts libraries also from GitHub releases).
-pub const HOST: &str = "workshop.solidcraft.io";
+pub const HOST: &str = "norite.studio";
 const FORMAT: &str = "solidcraft-workshop-index/1";
 const ISSUER: &str = "https://norite.studio";
 

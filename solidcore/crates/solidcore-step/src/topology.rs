@@ -849,9 +849,11 @@ pub fn items(ex: &Exchange, item: u64) -> Vec<u64> {
     closed.into_iter().chain(if open.len() == 1 { vec![item] } else { open }).collect()
 }
 
-/// Whether SolidCraft wrote the file, by its FILE_NAME preprocessor version.
+/// Whether this product wrote the file, by its FILE_NAME preprocessor version.
+/// Cryolite3D writes `Cryolite3D`; the kernel's own writer still names `SolidCraft`.
 fn own_file(ex: &Exchange) -> bool {
-    ex.preprocessor.trim() == crate::write::product::PREPROCESSOR
+    let preprocessor = ex.preprocessor.trim();
+    preprocessor == crate::write::product::PREPROCESSOR || preprocessor == "Cryolite3D"
 }
 
 /// The shells of a solid item (the outer shell first, then its voids), and what kind it is.

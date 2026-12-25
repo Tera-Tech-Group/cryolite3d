@@ -148,7 +148,7 @@ pub mod colors {
     pub const SKETCH_LOCKED: Rgb = Rgb(0, 140, 60);
     pub const SKETCH_CENTERLINE: Rgb = Rgb(200, 110, 60);
     /// Isocurve Analysis curves: the light theme's accent.
-    pub const ISOCURVE: Rgb = Rgb(38, 120, 218);
+    pub const ISOCURVE: Rgb = Rgb(40, 122, 169);
     /// Linked (projected) reference geometry.
     pub const SKETCH_PROJECTED: Rgb = Rgb(150, 60, 190);
     /// Linked geometry whose reference was lost.
@@ -163,7 +163,7 @@ pub mod colors {
     pub const AXIS_X: Rgb = Rgb(220, 60, 60);
     pub const AXIS_Y: Rgb = Rgb(60, 170, 60);
     pub const AXIS_Z: Rgb = Rgb(60, 100, 230);
-    pub const BG_TOP: Rgb = Rgb(240, 243, 247);
+    pub const BG_TOP: Rgb = Rgb(242, 238, 230);
     pub const BG_BOTTOM: Rgb = Rgb(203, 210, 221);
     /// What the section cap is tinted toward.
     pub const SECTION_CAP: Rgb = solidcraft_viewport::SECTION_CAP;

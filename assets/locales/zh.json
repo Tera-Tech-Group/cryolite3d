@@ -3616,7 +3616,7 @@
   "links.discord_button": "Docs",
   "links.discord_hide": "Hide the documentation button (turn it back on in Preferences, General)",
   "links.discord_hide_name": "Hide documentation button",
-  "links.discord_label": "Documentation",
+  "links.discord_label": "文档",
   "links.discord_menu": "Cryolite3D documentation…",
   "links.discord_name": "Cryolite3D documentation",
   "links.discord_tip": "Open the Cryolite3D documentation (opens in your browser)",

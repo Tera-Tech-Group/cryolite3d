@@ -143,7 +143,7 @@ fn an_msi_install_outside_program_files_is_recognised() {
     };
     // The installer records [INSTALLFOLDER], which ends in a backslash; Windows paths ignore case.
     assert_eq!(kind(Some(r"D:\Program Files\Cryolite3D\")), InstallKind::WindowsMsi);
-    assert_eq!(kind(Some(r"d:\program files\solidcraft")), InstallKind::WindowsMsi);
+    assert_eq!(kind(Some(r"d:\program files\cryolite3d")), InstallKind::WindowsMsi);
     // No installer copy here: the portable zip, as before.
     assert_eq!(kind(None), InstallKind::WindowsPortable);
     assert_eq!(kind(Some("")), InstallKind::WindowsPortable);
@@ -173,7 +173,7 @@ fn per_user_msi_install_is_told_apart() {
             msi_user_dir: user.map(PathBuf::from),
         })
     };
-    let here = r"c:\users\a b\appdata\local\programs\solidcraft\";
+    let here = r"c:\users\a b\appdata\local\programs\cryolite3d\";
     assert_eq!(kind(None, Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(r"C:\Program Files\Cryolite3D\"), Some(here)), InstallKind::WindowsMsiPerUser, "an all-users install elsewhere");
     assert_eq!(kind(Some(here), Some(here)), InstallKind::WindowsMsi);
@@ -389,6 +389,7 @@ fn the_policy_interval_reaches_the_scheduler_in_the_app() {
     let dir = scratch();
     let (feed, _version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.policy = crate::policy::Policy::from_json(r#"{"UpdateCheckInterval": 6}"#);
     h.app.updater.feed = Some(feed);
     let now = unix_now();
@@ -467,6 +468,7 @@ fn a_new_launch_checks_even_when_the_last_check_was_today() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     // Yesterday's version was started and checked this morning: no check due until tomorrow.
     let now = unix_now();
     h.app.preferences.update.last_check = now - 3600.0;
@@ -491,6 +493,7 @@ fn the_window_never_locks_its_context_inside_its_own_lock_while_a_check_runs() {
     let (feed, version) = next_release_feed(&dir.0);
     let (release, nested) = egui::Context::record_nested_locks(|| {
         let mut h = crate::scenario::Harness::new();
+        h.app.preferences.check_updates = true;
         h.app.updater.feed = Some(feed);
         h.frame();
         wait_for_check(&mut h);
@@ -819,6 +822,7 @@ fn the_title_bar_offers_the_new_version_and_opens_the_update_window() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     let report = crate::scenario::rect_of("titlebar:report").unwrap();
     assert!(crate::scenario::rect_of("titlebar:update").is_none(), "nothing offered before a check");
     h.app.updater.feed = Some(feed);
@@ -966,6 +970,7 @@ fn the_pill_shortens_in_a_narrow_title_bar() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1007,6 +1012,7 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1387,6 +1393,7 @@ fn open_update_window(managed: Option<&str>) -> (crate::scenario::Harness, Scrat
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     let get: HttpGet = Arc::new(|_| Err(FetchError::Failed("offline".into())));
     let download: install::HttpDownload = Arc::new(|_, _, _| Err(FetchError::Failed("offline".into())));
     h.app.services.http_get = Some(get);
@@ -1432,6 +1439,7 @@ fn periodic_checks_refresh_the_offered_label() {
     let dir = scratch();
     let (feed, first) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed.clone());
     h.frame();
     wait_for_check(&mut h);
@@ -1836,6 +1844,7 @@ fn every_other_build_keeps_the_updater() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     assert!(available(&mut h.app));
     assert!(crate::help::available(&h.app, "updates"));
