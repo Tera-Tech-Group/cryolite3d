@@ -69,3 +69,10 @@ drawing_detail_rect = "rect"
 # Render workspace drafts: shared meanings; owner review remains Open.
 # Removing a look override returns the body to its material look.
 render_remove_override = "render_from_material"
+
+# No contour mark: the Norite drawing is the elementary weld symbol itself.
+weld_contour_butt_none = "weld_symbol_v"
+weld_contour_fillet_none = "weld_symbol_fillet"
+weld_contour_plug_none = "weld_symbol_plug"
+# The shipped face-standard drawing is that same V mark.
+weld_face_standard = "weld_symbol_v"
