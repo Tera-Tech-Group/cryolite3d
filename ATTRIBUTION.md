@@ -1809,7 +1809,6 @@ The original adapters in `crates/engine/src/cmd/render/library.rs`, the generate
 | assets/branding/logo/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
 | assets/branding/logo/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
 | assets/branding/logo/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/shared/source/cryolite-256.rgba | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
 | assets/icons/app/linux/exports/hicolor/16x16/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
 | assets/icons/app/linux/exports/hicolor/24x24/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
 | assets/icons/app/linux/exports/hicolor/32x32/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |

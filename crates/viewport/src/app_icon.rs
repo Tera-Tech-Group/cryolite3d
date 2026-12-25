@@ -5,7 +5,7 @@
 
 /// Width and height of [`MASTER`].
 const MASTER_SIZE: usize = 256;
-const MASTER: &[u8] = include_bytes!("../../../assets/icons/app/shared/source/cryolite-256.rgba");
+const MASTER: &[u8] = include_bytes!("cryolite-256.rgba");
 
 /// Render the application mark as row-major, straight-alpha RGBA pixels.
 ///
