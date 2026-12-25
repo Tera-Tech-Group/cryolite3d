@@ -281,7 +281,7 @@ cp "$WORK/bin/cryolite3d" "$APP/Contents/MacOS/Cryolite3D"
 cp "$WORK/bin/cryolite3d-cli-bundle" "$APP/Contents/MacOS/cryolite3d-cli"
 # Apple-compiled layered icon and older-macOS fallback (regeneration: assets/README.md).
 # Keep compiled resources so packaging also works on runners with older Xcode versions.
-# Assets.car was SolidCraft brand artwork and is not shipped. The bundle icon is icon.icns.
+# Assets.car was Cryolite3D brand artwork and is not shipped. The bundle icon is icon.icns.
 cp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$APP/Contents/Resources/Cryolite3D.icns"
 # The file types' document icons (CFBundleTypeIconFile and UTTypeIconFile in Info.plist).
 for kind in part:Part assembly:Assembly drawing:Drawing drawing-template:DrawingTemplate; do
@@ -372,7 +372,7 @@ done
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$MNT/Cryolite3D.app/Contents/Info.plist")" = "$MACOS_BUNDLE_ID"
 test -s "$MNT/Cryolite3D.app/Contents/Resources/Cryolite3D.icns"
 cmp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$MNT/Cryolite3D.app/Contents/Resources/Cryolite3D.icns"
-# No Assets.car: the Cryolite3D icon is icon.icns, not the SolidCraft compiled asset catalog.
+# No Assets.car: the Cryolite3D icon is icon.icns, not the Cryolite3D compiled asset catalog.
 cmp "$ROOT/assets/platforms/macos/README.txt" "$MNT/README.txt"
 for app_bin in \
   "$MNT/Cryolite3D.app/Contents/MacOS/Cryolite3D" \

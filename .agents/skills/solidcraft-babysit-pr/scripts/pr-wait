@@ -2,7 +2,7 @@
 """pr-wait: watch one tangency-labs PR and print one line per real event.
 
 Adapted from tstack's pr-wait (https://github.com/t3dotgg/tstack, MIT, Copyright (c) 2026
-Theo Browne; see .agents/skills/LICENSE-tstack). Rewritten for SolidCraft's CI and the shared API budget.
+Theo Browne; see .agents/skills/LICENSE-tstack). Rewritten for Cryolite3D's CI and the shared API budget.
 
   python3 -I pr-wait <pr> [--repo owner/name] [--until green|full|ready|any-change]
                           [--interval 90] [--max-hours 6] [--sha <commit>|any] [--head-wait 300]

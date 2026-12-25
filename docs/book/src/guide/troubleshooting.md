@@ -39,21 +39,6 @@ why a launch is in safe graphics mode. A full-graphics
 launch that runs a minute without losing its device clears the failures. To try it yourself, tick
 Preferences › Graphics › **Start in safe graphics mode**; it applies to the next launch only.
 
-## The window misbehaves after an update (window runner)
-
-Cryolite3D now runs its window on its own window runner, which keeps pop-out windows smooth.
-Safe graphics mode, and the software renderer it falls back to, use the earlier runner. If
-the window misbehaves in a way it didn't before (a key or text input that no longer works, a
-pop-out window, the title bar, the window's size or place), start Cryolite3D with
-`CRYOLITE3D_WINDOW_RUNNER=eframe` to run the earlier runner, and please report what you saw:
-
-```sh
-CRYOLITE3D_WINDOW_RUNNER=eframe solidcraft
-```
-
-On Windows, run it once from PowerShell in a PowerShell of its own, so the setting doesn't stay for
-later launches: `powershell -NoProfile -Command '$env:CRYOLITE3D_WINDOW_RUNNER="eframe"; & "C:\Program Files\Cryolite3D\cryolite3d.exe"'`.
-
 ## "Using software rendering because the graphics driver failed a start-up test"
 
 Before the window opens, Cryolite3D tests the graphics driver in a separate, hidden process: it
@@ -290,9 +275,8 @@ The API switch does not reduce shader compiler memory use.
 
 With OpenGL on Windows, Cryolite3D presents the OpenGL surface inside a borderless child window
 so the application bar stays the window's title bar without older Intel drivers shifting the
-picture down by a system title bar's height. If the eframe runner is used
-(`CRYOLITE3D_WINDOW_RUNNER=eframe`) or the child surface cannot be created, the window falls back
-to the Windows title bar above Cryolite3D's application bar.
+picture down by a system title bar's height. If the child surface cannot be created, the window
+falls back to the Windows title bar above Cryolite3D's application bar.
 
 ## Cryolite3D restarted, saying the graphics device was reset
 
