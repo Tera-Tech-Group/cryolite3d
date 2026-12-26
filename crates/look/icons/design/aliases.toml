@@ -69,3 +69,9 @@ drawing_detail_rect = "rect"
 # Render workspace drafts: shared meanings; owner review remains Open.
 # Removing a look override returns the body to its material look.
 render_remove_override = "render_from_material"
+
+# Weld ids that draw the same picture as the matching contour-none master.
+weld_face_standard = "weld_contour_butt_none"
+weld_symbol_fillet = "weld_contour_fillet_none"
+weld_symbol_plug = "weld_contour_plug_none"
+weld_symbol_v = "weld_contour_butt_none"

@@ -976,7 +976,7 @@ fn fetch_approved(feed: Option<&Path>, http: Option<&HttpGet>, url: Option<&str>
         && url.is_none()
         && let (Some(get), Some(cap)) = (http, cap)
     {
-        let tag_url = format!("https://api.github.com/repos/tangency-labs/solidcraft/releases/tags/v{cap}");
+        let tag_url = format!("https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/tags/v{cap}");
         match get(&tag_url).and_then(|body| Release::parse(&body)) {
             Ok(release) if approved(&release, Some(cap)) => return Ok(release),
             Err(e @ FetchError::RateLimited { .. }) => return Err(e),

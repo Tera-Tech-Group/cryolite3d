@@ -14,11 +14,11 @@ Silent installs, for scripts and deployment tools:
 
 ```bat
 :: For all users (run as administrator), as before
-msiexec /i solidcraft-windows-x64.msi /qn
+msiexec /i cryolite3d-windows-x64.msi /qn
 :: Just for me, no administrator
-msiexec /i solidcraft-windows-x64.msi ALLUSERS=2 MSIINSTALLPERUSER=1 /qn
+msiexec /i cryolite3d-windows-x64.msi ALLUSERS=2 MSIINSTALLPERUSER=1 /qn
 :: Uninstall an install just for me
-msiexec /x solidcraft-windows-x64.msi ALLUSERS=2 MSIINSTALLPERUSER=1 /qn
+msiexec /x cryolite3d-windows-x64.msi ALLUSERS=2 MSIINSTALLPERUSER=1 /qn
 ```
 
 A silent update of an install just for you needs the same two properties. Without them a silent
@@ -43,9 +43,9 @@ Tip: For command line convenience, symlink the executable to your `usr/local/bin
 
 ```
 sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D /usr/local/bin/Cryolite3D
-sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/solidcraft-cli /usr/local/bin/solidcraft-cli
+sudo ln -s /Applications/Cryolite3D.app/Contents/MacOS/cryolite3d-cli /usr/local/bin/cryolite3d-cli
 ```
-`Cryolite3D` and `solidcraft-cli` will now work natively in the terminal.
+`Cryolite3D` and `cryolite3d-cli` will now work natively in the terminal.
 
 ## Linux AppImage
 
@@ -292,12 +292,12 @@ Setting it back to `true` undoes it.
 
 ## Name and compatibility
 
-The desktop executable is `solidcraft`, the CLI is `solidcraft-cli`, and designs are saved as
+The desktop executable is `cryolite3d`, the CLI is `cryolite3d-cli`, and designs are saved as
 `.sc` (`.solidcraft` designs from earlier releases still open, and Save keeps their name). Designs, settings and setups from builds released under the previous product name keep
 working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
-Cryolite3D was renamed from an earlier working name, and that name is gone: the `solidcraft`
-and `solidcraft-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
+Cryolite3D was renamed from an earlier working name, and that name is gone: the `cryolite3d`
+and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
 folders and the `solidcraft` MCP server all use the current name. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
 [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
