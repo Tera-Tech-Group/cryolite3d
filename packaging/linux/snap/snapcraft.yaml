@@ -7,7 +7,7 @@
 # The binaries need glibc >= 2.35 (core24 has 2.39) and load X11, Wayland, xkbcommon and Vulkan
 # at runtime: the gnome extension supplies the desktop libraries and the GPU userspace (mesa,
 # through the gpu-2404 content interface) for the wgpu viewport.
-name: solidcraft
+name: cryolite3d
 title: Cryolite3D
 summary: Open-source parametric 3D CAD
 description: |
@@ -21,8 +21,8 @@ description: |
   - STEP and IGES import and export; 3MF, STL and OBJ
   - Every action is a command, scriptable from a CLI, a JSON control channel and an MCP server
 
-  The command-line tool is `solidcraft.cli` (for example `solidcraft.cli mcp`).
-adopt-info: solidcraft
+  The command-line tool is `cryolite3d.cli` (for example `cryolite3d.cli mcp`).
+adopt-info: cryolite3d
 license: MIT OR Apache-2.0
 contact: https://github.com/Tera-Tech-Group/cryolite3d/issues
 website: https://norite.studio/docs/cryolite3d/
@@ -39,7 +39,7 @@ platforms:
   arm64:
 
 apps:
-  solidcraft:
+  cryolite3d:
     command: usr/bin/cryolite3d
     desktop: usr/share/applications/studio.norite.cryolite3d.desktop
     # Ties the snap to the AppStream id (studio.norite.cryolite3d, the same in every package) so
@@ -73,7 +73,7 @@ apps:
     plugs: [home, removable-media, network, network-bind]
 
 parts:
-  solidcraft:
+  cryolite3d:
     plugin: dump
     source: stage
     organize:

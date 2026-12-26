@@ -109,7 +109,7 @@ echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Licenses"
 cp "$WORK/bin/cryolite3d" "$APP/Contents/MacOS/Cryolite3D"
 cp "$WORK/bin/cryolite3d-cli-bundle" "$APP/Contents/MacOS/cryolite3d-cli"
-# Assets.car was SolidCraft brand artwork and is not shipped. The bundle icon is icon.icns.
+# Assets.car was Cryolite3D brand artwork and is not shipped. The bundle icon is icon.icns.
 cp "$ROOT/assets/icons/app/macos/exports/icon.icns" "$APP/Contents/Resources/Cryolite3D.icns"
 # The file types' document icons (CFBundleTypeIconFile and UTTypeIconFile in Info.plist).
 for kind in part:Part assembly:Assembly drawing:Drawing drawing-template:DrawingTemplate; do

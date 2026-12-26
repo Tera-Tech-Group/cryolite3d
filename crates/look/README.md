@@ -30,7 +30,7 @@ because it ships three kinds of file:
 - **Code** (`src/`, `build.rs`, the icon tools in `icons/design/tools/`), the palette and alias
   tables and the built-in themes (`themes/*.json`): MIT OR Apache-2.0, like the rest of Cryolite3D.
 - **Interface icon artwork**, the SVG masters in `icons/design/svg/`: original Cryolite3D geometry
-  under MIT OR Apache-2.0. The SolidCraft Brand Licence masters were removed and are not in this
+  under MIT OR Apache-2.0. The Cryolite3D Brand Licence masters were removed and are not in this
   tree. A file whose row in ATTRIBUTION.md names another licence stays under that licence.
 - **IBM Plex faces** (`fonts/`): SIL OFL 1.1, with the licence text beside each (`fonts/*/OFL.txt`).
 

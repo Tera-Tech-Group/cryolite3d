@@ -593,7 +593,13 @@ fn navigation_board_metrics_and_state_colors_are_shared_in_both_themes() {
         assert_eq!(navigation_fill(&tokens, NavigationFill::Press), Some(tokens.nav_press));
         assert_eq!(navigation_fill(&tokens, NavigationFill::Active), Some(tokens.selected_bg));
         assert_eq!(navigation_fill(&tokens, NavigationFill::Strong), Some(tokens.form_primary_fill));
-        assert_eq!(navigation_ink(&tokens, NavigationFill::Strong), tokens.on_accent);
+        // Dark Cryolite3D uses the pale accent #8FC3E0. White ink does not read on it.
+        let strong_ink = if solidcraft_theme::contrast_ratio(tokens.on_accent, tokens.form_primary_fill) >= 3.0 {
+            tokens.on_accent
+        } else {
+            tokens.tab_on_fill_dark
+        };
+        assert_eq!(navigation_ink(&tokens, NavigationFill::Strong), strong_ink);
         let frame = navigation_popup_frame();
         assert_eq!(frame.fill, tokens.dialog_body);
         assert_eq!(frame.stroke, Menu::frame().stroke);

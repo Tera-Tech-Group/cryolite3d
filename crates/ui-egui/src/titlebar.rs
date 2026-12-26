@@ -264,9 +264,9 @@ mod tests {
             if let Some(tabs) = tabs {
                 assert!(tabs.right() <= donate.left(), "{width}: tabs {tabs:?} run under the pills {donate:?}");
             }
-            // Donate's label follows the width allocated by the uniform layout, not a
+            // Norite's label follows the width allocated by the uniform layout, not a
             // window-width breakpoint: the same item can be placed in either stack.
-            let named = texts(&out).iter().any(|(t, r)| t == "Donate" && donate.contains_rect(*r));
+            let named = texts(&out).iter().any(|(t, r)| t == "Norite" && donate.contains_rect(*r));
             assert_eq!(named, donate.width() > solidcraft_ui_kit::app_bar_layout::application::PILL_MIN, "{width}");
         }
     }

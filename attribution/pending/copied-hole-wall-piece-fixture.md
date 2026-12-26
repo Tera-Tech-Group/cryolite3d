@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/copied-hole-wall-piece-0.69.0.sc` | Cryolite3D | made for the test, not from anyone's model: a plate with a patterned hole and a chamfer, saved with Cryolite3D 0.69.0 | MIT OR Apache-2.0 |

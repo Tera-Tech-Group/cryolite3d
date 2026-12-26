@@ -327,8 +327,8 @@ jobs:
           snap_file="dist/release/solidcraft-$CRYOLITE3D_VERSION-linux-${{ matrix.arch }}.snap"
           sudo snap install --dangerous "$snap_file"
           snap info --verbose "$snap_file" | head -n 12
-          snap connections solidcraft
-          solidcraft.cli --version
+          snap connections cryolite3d
+          cryolite3d.cli --version
           # Snaps expect the login session's runtime directory, which runners don't create.
           sudo install -d -m 700 -o "$(id -u)" -g "$(id -g)" "/run/user/$(id -u)"
           python3 packaging/linux/snap-smoke.py --out snap-smoke

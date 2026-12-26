@@ -50,6 +50,8 @@ fn sha256(bytes: &[u8]) -> String {
 /// and downloads `download`.
 fn installed(answer: Result<Vec<u8>, FetchError>, download: Vec<u8>) -> (crate::scenario::Harness, Arc<Mutex<Vec<String>>>) {
     let mut h = crate::scenario::Harness::new();
+    // Cryolite3D leaves automatic checks off until the person turns them on.
+    h.app.preferences.check_updates = true;
     h.app.session.plugin_state.plugins_dir = Some(h.dir.join("plugins"));
     let zip = h.dir.join("gears-1.0.0.zip");
     std::fs::write(&zip, package("gears", "1.0.0")).unwrap();
@@ -179,6 +181,7 @@ fn a_rate_limit_ends_the_round_and_a_failure_skips_one_plugin() {
 fn a_url_package_uses_the_existing_review_before_installing_with_approved_folders() {
     crate::i18n::install();
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     let root = plugins_dir(&h);
     h.app.session.plugin_state.plugins_dir = Some(root.clone());
     let package = package_without_repository("gears", "1.1.0");

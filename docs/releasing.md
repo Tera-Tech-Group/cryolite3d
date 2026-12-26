@@ -241,6 +241,13 @@ change release infrastructure does not itself request publication of the applica
    When the run has pushed and Cloudflare Pages has deployed, `curl -s https://norite.studio/cryolite3d/download/`
    (no JavaScript) shows the new version in its links. A failed run leaves the site on the older
    release, so check it rather than assume.
+7. Check that the web app's container image followed: `docker.yml` moves `solidcraft-web:latest` to a
+   release when it becomes Latest, and leaves it alone for a pre-release. A release event runs the
+   workflow as it is at the release's tag, so for a tag older than a change to that workflow, move it by hand:
+
+   ```sh
+   gh workflow run docker.yml -R tangency-labs/solidcraft -f tag=v0.70.0 -f latest=true
+   ```
 
 ## Dry runs and retries
 
@@ -314,12 +321,12 @@ without it they are skipped and the `.snap` files are still attached to the rele
 To enable the Snap Store once (owner):
 
 1. Sign in at <https://snapcraft.io> with an Ubuntu One account and register the name at
-   <https://snapcraft.io/register-snap> (or `snapcraft login` then `snapcraft register solidcraft`).
+   <https://snapcraft.io/register-snap> (or `snapcraft login` then `snapcraft register cryolite3d`).
 2. On a machine with snapcraft (`sudo snap install snapcraft --classic`), export upload-only
    credentials for this snap:
 
    ```sh
-   snapcraft export-login --snaps=solidcraft \
+   snapcraft export-login --snaps=cryolite3d \
      --channels=edge,candidate,stable \
      --acls=package_access,package_push,package_update,package_release \
      --expires=2027-10-01 solidcraft-store-credentials.txt
@@ -332,7 +339,7 @@ To enable the Snap Store once (owner):
    rm solidcraft-store-credentials.txt
    ```
 
-4. Optional: fill in the store listing at <https://snapcraft.io/solidcraft/listing> (the icon,
+4. Optional: fill in the store listing at <https://snapcraft.io/cryolite3d/listing> (the icon,
    summary and description come from the snap; add screenshots and the category "Art and design").
 5. The next nightly fills `edge` and the next release fills `candidate`, then `stable` on
    publication. To fill `stable` from an already published release right away, download its
@@ -340,7 +347,7 @@ To enable the Snap Store once (owner):
 
 Renew the credentials before `--expires` by repeating steps 2 and 3. The snap uses strict
 confinement and only plugs that connect automatically, apart from `removable-media`, which users
-connect with `sudo snap connect solidcraft:removable-media` (getting-started.md).
+connect with `sudo snap connect cryolite3d:removable-media` (getting-started.md).
 
 ## WinGet (Windows Package Manager)
 
@@ -428,7 +435,8 @@ other asset. Wheel versions follow PEP 440: `0.52.0`, `0.52.0rc1`, and
 `0.52.0.dev<date><run><attempt>` for a nightly.
 
 `pypi.yml` uploads the release's wheel with PyPI trusted publishing, so no token is stored.
-Publishing a pre-release sends its wheels to TestPyPI only. The release reaches PyPI when it becomes
+Publishing a pre-release sends its wheels to TestPyPI only, once the repository variable
+`TESTPYPI_PUBLISH` is `true` (step 4 below). The release reaches PyPI when it becomes
 a full release: flipping the pre-release to a release (or publishing one as a release) uploads its
 wheels to PyPI with no manual run, and the flip doesn't upload to TestPyPI again. A pre-release
 never goes to PyPI. Like `winget.yml`, an event made with `GITHUB_TOKEN` (every nightly) doesn't
@@ -453,6 +461,7 @@ The workflow does nothing until the owner turns it on, once:
    from its tag, so releases are unaffected. Requiring a reviewer on `pypi` adds a manual approval
    before each upload.
 3. Set the repository variable: `gh variable set PYTHON_PUBLISH -R tangency-labs/solidcraft --body true`.
+4. For TestPyPI, once its trusted publisher exists: `gh variable set TESTPYPI_PUBLISH -R tangency-labs/solidcraft --body true`.
 
 A platform wheel holds the whole `solidcraft-cli`. PyPI's default limit is 100 MB per file, and the
 macOS binary may come close to it: the `python` job's log lists every wheel's size. If one
