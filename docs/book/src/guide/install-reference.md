@@ -93,7 +93,7 @@ Alternatively, download the release's `.flatpak` file for your architecture and 
 `flatpak install --user ./solidcraft-VERSION-linux-ARCH.flatpak`. The bundle supplies the
 Flathub runtime repository address; installation still needs internet access to fetch any
 missing runtime. Launch with `flatpak run studio.norite.cryolite3d`, rather than looking for
-a host `solidcraft` binary. Files chosen through Open/Save use the desktop file-chooser portal;
+a host `cryolite3d` binary. Files chosen through Open/Save use the desktop file-chooser portal;
 command-line paths outside Documents may need a specific additional filesystem permission.
 
 ## Linux Snap
@@ -105,13 +105,13 @@ for newer packages.
 After installation:
 
 ```sh
-solidcraft                # or open Cryolite3D from the app menu
-solidcraft.cli --version  # the CLI, for scripts and `solidcraft.cli mcp`
+cryolite3d                # or open Cryolite3D from the app menu
+cryolite3d.cli --version  # the CLI, for scripts and `cryolite3d.cli mcp`
 ```
 
 The snap can open designs in your home folder (not hidden folders) and, through the file
 chooser, anywhere else. For USB drives and other mounted disks, run
-`sudo snap connect solidcraft:removable-media` once.
+`sudo snap connect cryolite3d:removable-media` once.
 
 ## Web app
 
@@ -297,8 +297,8 @@ The desktop executable is `cryolite3d`, the CLI is `cryolite3d-cli`, and designs
 working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
 Cryolite3D was renamed from an earlier working name, and that name is gone: the `cryolite3d`
-and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
-folders and the `solidcraft` MCP server all use the current name. Designs saved by earlier
+and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables and settings
+folders use the current name. The MCP server is still named `solidcraft`. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
 [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
 

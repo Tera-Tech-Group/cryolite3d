@@ -34,7 +34,7 @@ it against the release's `SHA256SUMS.txt`, and keeps it in your user cache. An i
 Cryolite3D of the same minor version or newer is used instead, with no second copy: a
 `solidcraft-cli` on `PATH`, or the one the app installs beside itself (a small launcher that
 runs the app as the CLI, `Cryolite3D --cli`). The places it looks: `/Applications` and `~/Applications` on macOS;
-`/usr/bin`, `/usr/local/bin`, `/snap/bin/solidcraft.cli`, `~/.local/bin` (the AppImage's
+`/usr/bin`, `/usr/local/bin`, `/snap/bin/cryolite3d.cli`, `~/.local/bin` (the AppImage's
 wrapper) and `~/.nix-profile/bin` on Linux and FreeBSD; `Program Files\Cryolite3D` and
 `%LocalAppData%\Programs\Cryolite3D` on Windows. `CRYOLITE3D_CLI` overrides all of them.
 To always run this package's own `solidcraft-cli` version instead of a newer installed one, set

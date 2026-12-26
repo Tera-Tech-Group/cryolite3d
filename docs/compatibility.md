@@ -123,8 +123,8 @@ sandbox they don't move. The shims cover the earlier ID:
 deb and rpm need no shim: the package (`solidcraft`) is unchanged, and an upgrade removes the old
 `/usr/share/applications/ai.storyteller.*.desktop`, metainfo, MIME and icon files
 because the new version doesn't ship them; the post-install script refreshes the desktop, MIME
-and icon caches, so no stale menu entry is left. The Snap is unaffected apart from its
-`common-id`: snapd names its menu entry after the snap.
+and icon caches, so no stale menu entry is left. The Snap name is `cryolite3d`, so snapd's
+menu entry and commands are `cryolite3d` and `cryolite3d.cli`.
 
 Flatpak installed from a downloaded `.flatpak` bundle (no update feed): install the new bundle,
 launch it once (settings and autosaves are copied), then

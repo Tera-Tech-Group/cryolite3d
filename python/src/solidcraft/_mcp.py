@@ -63,7 +63,7 @@ def installed_app_clis() -> list[str]:
     return [
         "/usr/bin/cryolite3d-cli",
         "/usr/local/bin/cryolite3d-cli",
-        "/snap/bin/solidcraft.cli",
+        "/snap/bin/cryolite3d.cli",
         os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "cryolite3d-cli"),
         os.path.join(home, ".nix-profile", "bin", "cryolite3d-cli"),
     ]

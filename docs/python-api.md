@@ -76,7 +76,7 @@ in this order:
 3. a `solidcraft-cli` on `PATH` (an installed Cryolite3D), when it is the same minor version or newer;
 4. the installed app's `solidcraft-cli`, the launcher that runs the app itself as the CLI
    (`Cryolite3D --cli`), when it is the same minor version or newer: in `/Applications` or
-   `~/Applications` on macOS; `/usr/bin`, `/usr/local/bin`, `/snap/bin/solidcraft.cli`,
+   `~/Applications` on macOS; `/usr/bin`, `/usr/local/bin`, `/snap/bin/cryolite3d.cli`,
    `~/.local/bin` (the AppImage's wrapper) or `~/.nix-profile/bin` on Linux and FreeBSD;
    `Program Files\Cryolite3D` or `%LocalAppData%\Programs\Cryolite3D` on Windows. An installed app
    needs no second copy;

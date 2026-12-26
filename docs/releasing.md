@@ -321,12 +321,12 @@ without it they are skipped and the `.snap` files are still attached to the rele
 To enable the Snap Store once (owner):
 
 1. Sign in at <https://snapcraft.io> with an Ubuntu One account and register the name at
-   <https://snapcraft.io/register-snap> (or `snapcraft login` then `snapcraft register solidcraft`).
+   <https://snapcraft.io/register-snap> (or `snapcraft login` then `snapcraft register cryolite3d`).
 2. On a machine with snapcraft (`sudo snap install snapcraft --classic`), export upload-only
    credentials for this snap:
 
    ```sh
-   snapcraft export-login --snaps=solidcraft \
+   snapcraft export-login --snaps=cryolite3d \
      --channels=edge,candidate,stable \
      --acls=package_access,package_push,package_update,package_release \
      --expires=2027-10-01 solidcraft-store-credentials.txt
