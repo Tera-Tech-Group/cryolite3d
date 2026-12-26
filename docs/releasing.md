@@ -339,7 +339,7 @@ To enable the Snap Store once (owner):
    rm solidcraft-store-credentials.txt
    ```
 
-4. Optional: fill in the store listing at <https://snapcraft.io/solidcraft/listing> (the icon,
+4. Optional: fill in the store listing at <https://snapcraft.io/cryolite3d/listing> (the icon,
    summary and description come from the snap; add screenshots and the category "Art and design").
 5. The next nightly fills `edge` and the next release fills `candidate`, then `stable` on
    publication. To fill `stable` from an already published release right away, download its
@@ -347,7 +347,7 @@ To enable the Snap Store once (owner):
 
 Renew the credentials before `--expires` by repeating steps 2 and 3. The snap uses strict
 confinement and only plugs that connect automatically, apart from `removable-media`, which users
-connect with `sudo snap connect solidcraft:removable-media` (getting-started.md).
+connect with `sudo snap connect cryolite3d:removable-media` (getting-started.md).
 
 ## WinGet (Windows Package Manager)
 
