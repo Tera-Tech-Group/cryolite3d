@@ -1,4 +1,4 @@
-//! STEP (ISO 10303-21) export of Cryolite3D bodies: AP242 product structure, assemblies, names,
+//! STEP (ISO 10303-21) export of SolidCraft bodies: AP242 product structure, assemblies, names,
 //! colours, layers and physical materials, written by solidcore-step
 //! ([`solidcore_step::write::product`]) from each body's record, paint and material.
 
@@ -19,9 +19,9 @@ pub use pmi::{
 pub type ExportBody<'a> = solidcraft_kernel_api::step_export::ExportBody<'a, Body>;
 /// A part or assembly: its own bodies and placed child products.
 pub type ExportProduct<'a> = solidcraft_kernel_api::step_export::ExportProduct<'a, Body>;
-pub use solidcraft_kernel_api::step_export::{StepExport, StepHeader};
+pub use solidcraft_kernel_api::step_export::{Ap242Edition, StepExport, StepHeader};
 
-/// The header solidcore-step writes: Cryolite3D as the program and system that wrote the file.
+/// The header solidcore-step writes: SolidCraft as the program and system that wrote the file.
 fn product_header(h: &StepHeader) -> product::Header {
     product::Header {
         part_number: h.part_number.clone(),
@@ -30,9 +30,10 @@ fn product_header(h: &StepHeader) -> product::Header {
         time_stamp: h.time_stamp.clone(),
         author: h.author.clone(),
         organization: h.organization.clone(),
-        description: if h.description.is_empty() { "Cryolite3D model".into() } else { h.description.clone() },
-        preprocessor_version: "Cryolite3D".into(),
-        originating_system: "Cryolite3D".into(),
+        description: if h.description.is_empty() { "SolidCraft model".into() } else { h.description.clone() },
+        preprocessor_version: product::PREPROCESSOR.into(),
+        originating_system: "SolidCraft".into(),
+        edition: h.edition,
     }
 }
 
@@ -640,8 +641,7 @@ mod tests {
         // The geometric tolerance's own attributes: name, description, magnitude, toleranced aspect.
         let gt = |e: &p21::Entity| e.record("GEOMETRIC_TOLERANCE").unwrap_or(e.params()).to_vec();
         assert_eq!(tolerances[1].params().len(), 5, "perpendicularity carries its datum system");
-        assert_eq!(tolerances[3].params().len(), 6, "circular runout: datum system and its unset angle");
-        assert_eq!(tolerances[3].params()[5], p21::Param::Null);
+        assert_eq!(tolerances[3].params().len(), 5, "circular runout carries its datum system and no attribute of its own");
         let value = |e: &p21::Entity| {
             let m = ex.get(gt(e)[2].as_ref_id().unwrap()).unwrap();
             assert_eq!(m.name(), "LENGTH_MEASURE_WITH_UNIT");
@@ -1034,8 +1034,9 @@ mod tests {
 
     /// A size whose feature is a datum (RFC 0025 S3): the pin's Ø10 with datum A is one
     /// `DIMENSIONAL_SIZE_WITH_DATUM_FEATURE` naming the pin's cylinder face, related to datum A,
-    /// with its own value; a frame may name A. A datum on a distance, or a letter used twice,
-    /// refuses the export.
+    /// with its own value; a frame may name A. It applies to itself, as WR1 of the entity in the
+    /// AP242 schema asks from edition 2 on. A datum on a distance, or a letter used twice, refuses
+    /// the export.
     #[test]
     fn a_size_on_a_datum_feature_is_one_dimensional_size_with_datum_feature() {
         let with_datum = |p: &mut StepPmi| {
@@ -1060,7 +1061,7 @@ mod tests {
         let sized = named("DIMENSIONAL_SIZE_WITH_DATUM_FEATURE");
         let [(feature, entity)] = sized.as_slice() else { panic!("one size with datum feature\n{}", written.text) };
         let p = entity.params();
-        assert_eq!((p[0].as_str(), p[3].as_enum(), &p[4], p[5].as_str()), (Some("A"), Some("T"), &p21::Param::Derived, Some("diameter")));
+        assert_eq!((p[0].as_str(), p[3].as_enum(), p[4].as_ref_id(), p[5].as_str()), (Some("A"), Some("T"), Some(*feature), Some("diameter")));
         let side = (0..pin.face_count()).find(|f| matches!(crate::face_surface(&pin, *f), Some(crate::FaceSurface::Cylinder { .. }))).unwrap();
         let faces: Vec<u64> = named("GEOMETRIC_ITEM_SPECIFIC_USAGE")
             .iter()
@@ -1328,8 +1329,8 @@ mod tests {
         assert!((area - want).abs() < 1e-6 * want, "{area} vs {want}");
         // The same surface model in another system's file is the solid it encloses, as other
         // systems read a closed shell: pi r^2 h.
-        assert_eq!(text.matches("'Cryolite3D','Cryolite3D'").count(), 1, "{text}");
-        let foreign = text.replacen("'Cryolite3D','Cryolite3D'", "'Other','Other'", 1);
+        assert_eq!(text.matches("'SolidCraft','SolidCraft'").count(), 1, "{text}");
+        let foreign = text.replacen("'SolidCraft','SolidCraft'", "'Other','Other'", 1);
         let read = crate::step_import(&foreign).unwrap();
         assert_eq!(read.bodies.len(), 1, "{:?}", read.warnings);
         assert!(!read.bodies[0].body.is_surface(), "another system's closed shell is a solid");

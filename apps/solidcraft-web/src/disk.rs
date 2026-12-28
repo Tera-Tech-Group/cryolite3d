@@ -286,11 +286,11 @@ pub fn save_type(name: &str) -> (&'static str, &'static str, String) {
     let ext = std::path::Path::new(name).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
     match ext.as_deref() {
         Some("json") => ("Plain JSON design", "application/json", ".json".into()),
-        Some("scprt") => ("Cryolite3D Part", "application/octet-stream", ".scprt".into()),
-        Some("scasm") => ("Cryolite3D Assembly", "application/octet-stream", ".scasm".into()),
-        Some("scdwg") => ("Cryolite3D Drawing", "application/octet-stream", ".scdwg".into()),
-        Some(e) if solidcraft_engine::io::is_design_ext(e) => ("Cryolite3D design", "application/octet-stream", format!(".{e}")),
-        _ => ("Cryolite3D design", "application/octet-stream", format!(".{}", solidcraft_engine::io::DESIGN_EXT)),
+        Some("scprt") => ("SolidCraft Part", "application/octet-stream", ".scprt".into()),
+        Some("scasm") => ("SolidCraft Assembly", "application/octet-stream", ".scasm".into()),
+        Some("scdwg") => ("SolidCraft Drawing", "application/octet-stream", ".scdwg".into()),
+        Some(e) if solidcraft_engine::io::is_design_ext(e) => ("SolidCraft design", "application/octet-stream", format!(".{e}")),
+        _ => ("SolidCraft design", "application/octet-stream", format!(".{}", solidcraft_engine::io::DESIGN_EXT)),
     }
 }
 
@@ -300,7 +300,7 @@ pub fn is_abort(error_name: &str) -> bool {
 }
 
 /// Why a design stored in the browser can't take the name `name` (trimmed), if it can't: a name
-/// with a slash, `.` or `..` (which the browser's storage refuses), or one Cryolite3D keeps for its
+/// with a slash, `.` or `..` (which the browser's storage refuses), or one SolidCraft keeps for its
 /// own files: `reserved` (the recovered design) and the kept copies.
 pub fn stored_name_refusal(name: &str, reserved: &[&str]) -> Option<String> {
     if name.is_empty() || name.contains('/') || name.contains('\\') || name.len() > 200 {
@@ -310,13 +310,24 @@ pub fn stored_name_refusal(name: &str, reserved: &[&str]) -> Option<String> {
         return Some(format!("`{name}` is not a file name"));
     }
     if reserved.contains(&name) || crate::keep::parse_name(name).is_some() {
-        return Some(format!("`{name}` is a name Cryolite3D keeps for its own files"));
+        return Some(own_name(name));
     }
     None
 }
 
+fn own_name(name: &str) -> String {
+    format!("`{name}` is a name SolidCraft keeps for its own files")
+}
+
+/// Why a command may not write `path`, if so: it is the recovered design or a kept copy in the
+/// browser's storage, and writing it would lose unsaved work (#35267).
+pub fn own_file_refusal(path: &str) -> Option<String> {
+    let name = path.strip_prefix(OPFS_PREFIX)?;
+    own_file(name).then(|| own_name(name))
+}
+
 /// The stored name of a design saved or brought in as `name`, one the browser's storage takes
-/// and Cryolite3D doesn't use for its own files. A design's name may hold slashes, and may be
+/// and SolidCraft doesn't use for its own files. A design's name may hold slashes, and may be
 /// the autosave's.
 pub fn stored_name(name: &str) -> String {
     let name = name.replace(['/', '\\'], "-");
@@ -371,7 +382,7 @@ pub async fn unused_save_path<F: std::future::Future<Output = Result<bool, Strin
     Err(format!("{name}: no free name in the browser's storage"))
 }
 
-/// Is `name` a file Cryolite3D keeps in the browser's storage for itself?
+/// Is `name` a file SolidCraft keeps in the browser's storage for itself?
 fn own_file(name: &str) -> bool {
     [RECOVERY, RECOVERY_META].into_iter().chain(LEGACY_RECOVERY).any(|own| own == name) || crate::keep::parse_name(name).is_some()
 }
@@ -870,7 +881,7 @@ mod tests {
     }
 
     /// Save As into the browser's storage and a design brought in from the computer take their
-    /// name from the design: one the storage can't hold, or one Cryolite3D keeps for its own
+    /// name from the design: one the storage can't hold, or one SolidCraft keeps for its own
     /// files, would fail to save, or be taken for the autosave and deleted with it.
     #[test]
     fn a_design_is_stored_under_a_name_of_its_own() {
@@ -892,6 +903,26 @@ mod tests {
         }
         for own in ["recovery.sc", "recovery.json", "recovery.solidcraft", kept.as_str()] {
             assert!(design_save_route(&format!("{OPFS_PREFIX}{own}")).is_err(), "a design is never saved over {own}");
+        }
+    }
+
+    /// #35267: an export to `/opfs/recovery.sc` replaced the recovered design.
+    #[test]
+    fn a_command_does_not_write_the_files_the_app_keeps_for_itself() {
+        let (kept, kept_meta) = (crate::keep::design_file("p1-a1"), crate::keep::meta_file("p1-a1"));
+        for name in ["recovery.sc", "recovery.json", "recovery.solidcraft", &kept, &kept_meta] {
+            assert!(own_file_refusal(&format!("{OPFS_PREFIX}{name}")).is_some_and(|why| why.contains(name)), "`{name}` is refused");
+        }
+        // Only those names, and only in the browser's storage.
+        for path in [
+            "/opfs/plate.sc",
+            "/opfs/recovery design.sc",
+            "/opfs/keep-notes.sc",
+            "/downloads/recovery.sc",
+            "/upload/recovery.sc",
+            "/disk/18f-2a/recovery.sc",
+        ] {
+            assert_eq!(own_file_refusal(path), None, "{path}");
         }
     }
 
@@ -1142,9 +1173,9 @@ mod tests {
         // A design opened under an older extension keeps it.
         assert_eq!(save_type("Plate.solidcraft").2, ".solidcraft");
         // A linked design file keeps its extension and says what it holds.
-        assert_eq!(save_type("Plate.SCPRT"), ("Cryolite3D Part", "application/octet-stream", ".scprt".to_string()));
-        assert_eq!(save_type("Frame.scasm"), ("Cryolite3D Assembly", "application/octet-stream", ".scasm".to_string()));
-        assert_eq!(save_type("Frame.scdwg"), ("Cryolite3D Drawing", "application/octet-stream", ".scdwg".to_string()));
+        assert_eq!(save_type("Plate.SCPRT"), ("SolidCraft Part", "application/octet-stream", ".scprt".to_string()));
+        assert_eq!(save_type("Frame.scasm"), ("SolidCraft Assembly", "application/octet-stream", ".scasm".to_string()));
+        assert_eq!(save_type("Frame.scdwg"), ("SolidCraft Drawing", "application/octet-stream", ".scdwg".to_string()));
     }
 
     #[test]

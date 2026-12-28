@@ -195,7 +195,9 @@ under (`each_step`, `each_feature` or `off`): a design opened under another mode
 evaluated again. A body made by constant-radius rounds is recorded with the edges they
 rounded and their radii, and the body they were made on (stored like any other body,
 once, though no state holds it): a later round at a corner where those rounds meet
-blends them again with it, in a design opened from the file as in one evaluated anew
+blends them again with it, in a design opened from the file as in one evaluated anew.
+A moved or mirrored copy of such a body is recorded with the body it was moved from
+and the move's matrix, and its rounds are moved again as it is read
 (a thinned cache keeps those bodies with the bodies made from them). States share what they share: a body that
 later features pass through unchanged, its face names and a solved sketch are each
 recorded once. Face names are kept as worked out (saving works out any not asked
@@ -217,7 +219,7 @@ nine gives 1.00 MB and 303 ms for the large design. Every release reads any Defl
 so this is no format change (#19988).
 
 `cache/bodies.bin` holds every distinct body once, in
-[Cryolite3D's native B-rep encoding](native-brep.md), as contiguous slices. The
+[SolidCraft's native B-rep encoding](native-brep.md), as contiguous slices. The
 encoding is exact: a decoded body is the body that was saved, number for number
 (procedural intersection curves, placed revolutions and planes are stored as the
 kernel holds them, never refitted). Identical bodies share one slice (keyed by the
@@ -243,7 +245,16 @@ when the format, the producer, the evaluation source, the platform, the kernel a
 digests match: the same source compiled for the same platform computes the same
 numbers on the same kernel; a design opened on the other kernel is evaluated on it. The application version and the commit are recorded, not compared.
 
-The evaluation source (`CRYOLITE3D_EVALUATION_SOURCE`, `crates/io/build.rs`) is a
+Because the whole of `document.json` is hashed, a tool that edits it in place, even only its
+`metadata` (a PDM or ERP updating a description or a part number), leaves the cache unused: the
+next open evaluates the design again. Where SolidCraft can run, change the properties with it,
+which keeps the cache:
+
+```sh
+solidcraft-cli exec --in part.scprt --save part.scprt document.metadata.set '{"values": {"description": "Bracket"}}'
+```
+
+The evaluation source (`SOLIDCRAFT_EVALUATION_SOURCE`, `apps/solidcraft-cli/evaluation_source.rs`) is a
 digest of the committed source a model is computed from: the `doc` crate and every
 workspace crate it is built from (a test checks the list against their manifests),
 the vendored kernel in `solidcore/` and the patched dependencies in `vendor/` (not the
@@ -301,7 +312,7 @@ resolved and hashed, never parsed. Every feature is up to date, so an edit
 evaluates from the first feature it changes, as after any evaluation: a feature
 appended or edited at the end evaluates from the saved final state, an edit to
 feature k from the saved state before k. Moving the timeline marker, undo and redo
-reuse the saved results whose fingerprints come back. `CRYOLITE3D_NO_MODEL_CACHE`
+reuse the saved results whose fingerprints come back. `SOLIDCRAFT_NO_MODEL_CACHE`
 set evaluates anyway.
 
 A thinned cache is taken the same way, and the features whose state it left out
@@ -359,11 +370,11 @@ The implementation is split into the following review increments after the
 phase-one container PR (#327):
 
 1. Seekable IO and its read-volume/hostile-input tests (the API above).
-2. A versioned Cryolite3D-owned B-rep schema and bounded binary codec, tested without
+2. A versioned SolidCraft-owned B-rep schema and bounded binary codec, tested without
    constructing a kernel body. Topology references, oriented edge uses and face
    loops, geometric domains, analytic/spline curve and surface definitions, units,
    tolerances and orientation must have explicit semantics. Preserve face-source
-   certificates, persistent names and history using Cryolite3D-owned identities.
+   certificates, persistent names and history using SolidCraft-owned identities.
    No kernel serialized structs, memory layouts, pointers or opaque kernel blobs
    form part of the persisted contract. No evaluated STEP round trip is a substitute.
 3. Separate adapters between the neutral schema and supported kernels. Unsupported
@@ -429,7 +440,7 @@ and of its footprint, has dimension and allocation limits. Missing, mismatched,
 truncated or malformed pictures are misses and never prevent authoritative
 document opening.
 
-On macOS, Cryolite3D.app carries two Quick Look extensions (`apps/solidcraft-quicklook`): Finder
+On macOS, SolidCraft.app carries two Quick Look extensions (`apps/solidcraft-quicklook`): Finder
 shows this picture as the design's icon, and Space shows the design's saved display meshes
 (see "Provisional saved display") in a 3D view turned by dragging, panned by Shift-dragging,
 right-dragging or middle-dragging, zoomed by scrolling or pinching, and reset by

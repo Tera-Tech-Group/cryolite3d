@@ -76,8 +76,7 @@ permissions:
 concurrency:
   # A new push to a pull request replaces its old run.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  # `-gh` keeps a push off the group held by the Blacksmith-queued run from 822ff82e (see ci.yml).
-  group: kernel-rig-gh-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
+  group: kernel-rig-${{ github.event_name }}-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -85,7 +84,6 @@ env:
   # The build job keeps target/ on a Blacksmith sticky disk that main's pushes write, as ci.yml's
   # build jobs do (WARM_TARGET there); change it to start the disk afresh.
   WARM_TARGET: target-v2
-  SCCACHE_IDLE_TIMEOUT: "0"
 
 jobs:
   plan:
@@ -216,9 +214,6 @@ jobs:
       tree: ${{ steps.merged.outputs.tree }}
     env:
       CARGO_INCREMENTAL: "0"
-      RUSTC_WRAPPER: sccache
-      SCCACHE_DIR: /home/runner/.cache/sccache
-      SCCACHE_CACHE_SIZE: 10G
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -235,26 +230,18 @@ jobs:
       # has left an index in target/, which the Actions cache restores when it has one.
       - name: Mark what changed since the build directory's tree
         run: python3 -I scripts/ci/warm_target.py prepare --target target ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--writer' || '' }}
-      # Registry and git checkouts. target/ stays out of this cache (it exceeds the Actions cache limit).
+      # The registry and git checkouts only: target/ is on the disk above.
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: ". -> target/not-cached"
           key: kernel-rig
           cache-targets: "false"
           save-if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') }}
-      - name: Set up compiler cache
-        id: sccache
-        uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-        # A failed download of sccache (GitHub release outages answer 504) must not fail the build.
-        continue-on-error: true
-      - name: Build without the compiler cache if it could not be set up
-        if: steps.sccache.outcome == 'failure'
-        run: echo "RUSTC_WRAPPER=" >> "$GITHUB_ENV"
       # The profiling profile is the release profile without LTO: the same opt-level 3 code, and
       # the thin-LTO link alone took about 11 minutes and 10.8 GB (#25070). On all 1044 cases the
       # results were the same as the release build's, with 2 percent more instructions.
+      # Without sccache: target/ is warm, so it never hit, and Cargo then starts a crate only when the ones
+      # it needs are compiled to the end. 11.2 minutes without it, 15.0 with it, after a kernel change.
       - name: "Build the CLI (profiling: release without LTO) and the rig's runner"
         run: |
           cargo build --profile profiling --locked -p solidcraft-cli
@@ -377,7 +364,7 @@ jobs:
       # job of this workflow.
       # Every registry command is used by a case or listed in tests/kernel-cases/EXEMPT.
       - name: Every command has a case
-        run: target/debug/xtask kernel-cases --coverage --cli target/profiling/cryolite3d-cli
+        run: target/debug/xtask kernel-cases --coverage --cli target/profiling/solidcraft-cli
       - name: Seal the build directory
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python3 -I scripts/ci/warm_target.py seal --target target
@@ -385,7 +372,11 @@ jobs:
       - name: Pack the binaries
         if: needs.plan.outputs.shards != '[]'
         run: |
-          tar -cf "$RUNNER_TEMP/kernel-rig-bin.tar" -C target profiling/cryolite3d-cli debug/xtask
+          # What the CLI was built from, beside it: the commit, then the binary's SHA-256. On a pull
+          # request the commit is the merge onto main (merge-main), not the pull request's head.
+          git rev-parse HEAD > target/profiling/solidcraft-cli.commit
+          sha256sum target/profiling/solidcraft-cli | cut -d' ' -f1 >> target/profiling/solidcraft-cli.commit
+          tar -cf "$RUNNER_TEMP/kernel-rig-bin.tar" -C target profiling/solidcraft-cli profiling/solidcraft-cli.commit debug/xtask
           # Main's recorded results for the result-number check, when fetched: target/base/.
           if [ -d "$RUNNER_TEMP/bin/base" ]; then tar -rf "$RUNNER_TEMP/kernel-rig-bin.tar" -C "$RUNNER_TEMP/bin" base; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -394,9 +385,6 @@ jobs:
           name: kernel-rig-bin
           path: ${{ runner.temp }}/kernel-rig-bin.tar
           retention-days: 1
-      - name: Compiler cache statistics
-        if: always()
-        run: if command -v sccache >/dev/null; then sccache --show-stats; else echo "sccache was not set up; built without it"; fi
 
   shard:
     name: Kernel rig (${{ matrix.group.name }})
@@ -457,7 +445,7 @@ jobs:
             else
               set -- --area "$area" --known-failing "tests/kernel-cases/$area/KNOWN_FAILING"
             fi
-            target/debug/xtask kernel-cases "$@" --cli target/profiling/cryolite3d-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-rig/$area" \
+            target/debug/xtask kernel-cases "$@" --cli target/profiling/solidcraft-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-rig/$area" \
               || failed="$failed $area"
             echo "::endgroup::"
           done

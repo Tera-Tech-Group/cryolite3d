@@ -1,8 +1,9 @@
-//! Cryolite3D headless command line.
+//! SolidCraft headless command line.
 //!
 //! ```text
 //! solidcraft-cli run <script.json|-|design.sc|part.step|mesh.3mf> [--in design|part.step|mesh.3mf] [--out FILE]... [--save FILE] [--quiet] [--results] [--timings] [--profile] [--json-out FILE] [--allow-errors] [--fail-on-import-warnings] [--fail-on-missing-fonts]
-//!                    [--param-check off|warn|strict] [--quality standard|fine|finest | --chord MM] [--flat-faces shaped|compact] [--curved-faces shaped|chord] [--script-relative]
+//!                    [--param-check off|warn|strict] [--quality standard|fine|finest | --chord MM] [--flat-faces shaped|compact] [--curved-faces shaped|chord]
+//!                    [--purpose interchange|distribution] [--script-relative]
 //!                    [--param NAME=EXPR]... [--params-file FILE.json]
 //! solidcraft-cli eval <script.json|design.sc|part.step> [--in design.sc|part.step] [--json-out FILE] [--allow-errors] [--fail-on-import-warnings] [--fail-on-missing-fonts] (alias: inspect) measurements as JSON
 //! solidcraft-cli check <design.sc|script.json> [--drawing ID|NAME] [--sheet ID|NAME] [--json-out FILE] Check Drawing on its drawings; exit 1 on findings
@@ -15,7 +16,7 @@
 //! solidcraft-cli bench-assistant --connect 127.0.0.1:PORT [--token T] --base-url URL --model NAME [--tasks 1,2,5] [--repeat N]
 //!                                 [--timeout-s 300] [--json out.json] [--markdown out.md]
 //!                                                             the standard Assistant model test (#4851) on a running app
-//! solidcraft-cli snapshot <script.json|design> [--in design|part.step] --out shot.png [--width W] [--height H] [--view iso|front|top|…|NAME | --camera JSON] [--no-grid] [--no-axes] [--transparent] [--labels bodies] [--quality LEVEL] [--supersample 1|2]
+//! solidcraft-cli snapshot <script.json|design> [--in design|part.step] --out shot.png [--width W] [--height H] [--view iso|front|top|…|NAME | --camera JSON] [--no-grid] [--no-axes] [--threads] [--transparent] [--labels bodies] [--quality LEVEL] [--supersample 1|2]
 //!                                                             [--body NAME:opacity=0.3,color=#rrggbb]... [--tool NAME]... [--section z=27] [--param NAME=EXPR]... [--params-file FILE.json]
 //! solidcraft-cli thumbnail <design.sc> --out picture.png      the preview picture saved in the design, without opening it
 //! solidcraft-cli exec [--in design.sc|part.step] [--save FILE] <command> [json-params] run one command on an empty design or --in
@@ -30,13 +31,13 @@
 //! solidcraft-cli mcp setup [--dry-run] [--client NAME] [--live] (alias: mcp install) add it to OpenCode, Claude Desktop, Claude Code, Cursor
 //! solidcraft-cli plugin check <folder|plugin.zip> [--json]    what Install and a call would refuse, with fixes
 //! solidcraft-cli plugin test <folder|plugin.zip> [--json] [--out DIR] [--require-cases]  run the plugin's tests/*.json on the real host
-//! solidcraft-cli licences                                     Cryolite3D's licence and the third-party licences
+//! solidcraft-cli licences                                     SolidCraft's licence and the third-party licences
 //! solidcraft-cli icon --out F.png|F.ico [--size N]             the app icon (packaging; drawn, not a file)
 //!
 //! --plugin-limits FILE.json (local sessions only)              user plugin resource ceilings; connected desktops use their own preferences
 //! --plugins-dir DIR (local sessions only)                     installed plugins (default: the app's own)
 //! --keep-plugin-approvals (local sessions only)               keep plugin approvals between runs, in the plugins folder's grant store
-//! --debug (with any command)                                  Cryolite3D's debug log on stderr (or RUST_LOG=LEVEL)
+//! --debug (with any command)                                  SolidCraft's debug log on stderr (or RUST_LOG=LEVEL)
 //! --max-file-size SIZE (with any command)                     read STEP and design files up to SIZE (2GB, 1500MB; at most 16GB)
 //! ```
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -46,6 +47,12 @@ mod bench_agent;
 mod bench_assistant;
 mod check;
 mod crashes;
+#[cfg(all(test, not(target_arch = "wasm32")))]
+#[allow(dead_code)]
+#[path = "../evaluation_source.rs"]
+mod evaluation_source_script;
+#[cfg(test)]
+mod evaluation_source_tests;
 mod fuzz;
 // The kernel rig's cases and the STEP oracle run and trace the kernel's own calls: a build with no
 // kernel (`kernel-stub`) has none to run, and answers both commands with that.
@@ -84,7 +91,7 @@ struct Command {
 }
 
 /// `run`'s lines in the usage.
-const USAGE_RUN: &str = "  solidcraft-cli run <script.json|-|design.sc|part.step> [--in design.sc|part.step] [--out FILE]... [--save FILE] [--quiet] [--results] [--timings] [--profile] [--profile-out trace.json] [--json-out FILE] [--allow-errors] [--fail-on-import-warnings] [--fail-on-missing-fonts] [--validation each_step|each_feature|off]\n                     [--param-check off|warn|strict] [--quality standard|fine|finest | --chord MM] [--flat-faces shaped|compact] [--curved-faces shaped|chord] [--script-relative]\n                     [--param NAME=EXPR]... [--params-file FILE.json]\n  solidcraft-cli run --in <design.sc|part.step> [--out FILE]...\n      (missing sketch fonts warn on stderr; --fail-on-missing-fonts exits 1 before --out or --save, even with --allow-errors)\n      (--fail-on-import-warnings exits 1 on any STEP, mesh or point cloud input warning before running a script\n       or writing the design, exports or report, even with --allow-errors)\n      (a timeline feature that fails fails the run and nothing is written; --allow-errors writes anyway)\n      (a body the kernel cannot measure is left out of the totals, so they are not the whole part: the run names it\n       on stderr and fails, as a failed feature does; --allow-errors exits 0 anyway)\n      (a step of the script that fails stops the run, with --allow-errors too: nothing is written, and --results\n       gives {results: those of the steps before it, error: {step, command, error}}, to --json-out FILE as well)\n      (-: read the command script or recipe as JSON from stdin)\n      (--quality: how closely an STL, OBJ or 3MF --out follows curved faces, as file.export's quality: a chord of\n       2e-4, 5e-5 or 1e-5 of each body's size, never under 1 µm, default standard)\n      (--chord MM: instead of --quality, one chord tolerance in mm (0.001 to 1000) for every body in a mesh --out;\n       refused with --quality)\n      (--flat-faces compact: the faces on a plane of an STL, OBJ or 3MF --out meshed from their boundary alone, so a box is 12\n       triangles; --curved-faces chord: the curved faces refined to the chord alone, not shaped to a 25° smallest angle; as\n       file.export's flat_faces and curved_faces, default shaped for both; a --out in another format is written as before,\n       and with no mesh --out at all either is refused)\n      (--validation: when SMLib's full check runs on the features computed (diagnostics.validation), default each_feature)\n      (--param-check checks each step against its command's contract: warn reports on stderr, strict stops the run)\n      (--param NAME=EXPR sets an existing parameter as parameters.change does, before the script's own commands run and without\n       touching the file; repeat it to set several, applied in the order given. --params-file FILE.json holds {\"NAME\": \"EXPR\", ...},\n       applied before any --param. The first step that sets a parameter the script adds itself (parameters.add) takes the value\n       given instead, so a script can be a template; its later parameters.change steps still apply. A script given as --in is\n       refused. An unknown name, a missing `=` or a bad expression fails the run. Also taken by eval and snapshot)\n      (--script-relative runs command file paths from the positional script's folder; command-line file paths\n       stay relative to the caller's folder, which remains the default for scripts without this option)\n      (--timings prints {timings: [{index, command, ms}], total_ms} for a script, with --results its results too;\n       --profile adds each command's profile: {boolean_ms, tessellate_ms, other_ms}, the kernel's share)\n      (--profile also records where the time goes, SMLib's calls, kernel operations, features, commands and import stages,\n       and prints the table to stderr: count, total, self time and longest per span; --profile-out FILE writes the spans\n       as a Chrome trace for chrome://tracing or ui.perfetto.dev; CRYOLITE3D_PROFILE=1 does the same for any command)\n";
+const USAGE_RUN: &str = "  solidcraft-cli run <script.json|-|design.sc|part.step> [--in design.sc|part.step] [--out FILE]... [--save FILE] [--quiet] [--results] [--timings] [--profile] [--profile-out trace.json] [--json-out FILE] [--allow-errors] [--fail-on-import-warnings] [--fail-on-missing-fonts] [--validation each_step|each_feature|off]\n                     [--param-check off|warn|strict] [--quality standard|fine|finest | --chord MM] [--flat-faces shaped|compact] [--curved-faces shaped|chord]\n                     [--purpose interchange|distribution] [--script-relative]\n                     [--param NAME=EXPR]... [--params-file FILE.json]\n  solidcraft-cli run --in <design.sc|part.step> [--out FILE]...\n      (missing sketch fonts warn on stderr; --fail-on-missing-fonts exits 1 before --out or --save, even with --allow-errors)\n      (--fail-on-import-warnings exits 1 on any STEP, mesh or point cloud input warning before running a script\n       or writing the design, exports or report, even with --allow-errors)\n      (a timeline feature that fails fails the run and nothing is written; --allow-errors writes anyway)\n      (a body the kernel cannot measure is left out of the totals, so they are not the whole part: the run names it\n       on stderr and fails, as a failed feature does; --allow-errors exits 0 anyway)\n      (a step of the script that fails stops the run, with --allow-errors too: nothing is written, and --results\n       gives {results: those of the steps before it, error: {step, command, error}}, to --json-out FILE as well)\n      (-: read the command script or recipe as JSON from stdin)\n      (--quality: how closely an STL, OBJ or 3MF --out follows curved faces, as file.export's quality: a chord of\n       2e-4, 5e-5 or 1e-5 of each body's size, never under 1 µm, default standard)\n      (--chord MM: instead of --quality, one chord tolerance in mm (0.001 to 1000) for every body in a mesh --out;\n       refused with --quality)\n      (--flat-faces compact: the faces on a plane of an STL, OBJ or 3MF --out meshed from their boundary alone, so a box is 12\n       triangles; --curved-faces chord: the curved faces refined to the chord alone, not shaped to a 25° smallest angle; as\n       file.export's flat_faces and curved_faces, default shaped for both; a --out in another format is written as before,\n       and with no mesh --out at all either is refused)\n      (--purpose distribution: an OpenUSD --out for viewers, such as a .usdz for AR Quick Look on an iPhone: meshes only,\n       the pictures shown on the model, Y up; interchange, the default, is for CAD: exact shapes beside the meshes, Z up;\n       as file.export's purpose; refused when no --out is OpenUSD)\n      (--validation: when SMLib's full check runs on the features computed (diagnostics.validation), default each_feature)\n      (--param-check checks each step against its command's contract: warn reports on stderr, strict stops the run)\n      (--param NAME=EXPR sets an existing parameter as parameters.change does, before the script's own commands run and without\n       touching the file; repeat it to set several, applied in the order given. --params-file FILE.json holds {\"NAME\": \"EXPR\", ...},\n       applied before any --param. The first step that sets a parameter the script adds itself (parameters.add) takes the value\n       given instead, so a script can be a template; its later parameters.change steps still apply. A script given as --in is\n       refused. An unknown name, a missing `=` or a bad expression fails the run. Also taken by eval and snapshot)\n      (--script-relative runs command file paths from the positional script's folder; command-line file paths\n       stay relative to the caller's folder, which remains the default for scripts without this option)\n      (--timings prints {timings: [{index, command, ms}], total_ms} for a script, with --results its results too;\n       --profile adds each command's profile: {boolean_ms, tessellate_ms, other_ms}, the kernel's share)\n      (--profile also records where the time goes, SMLib's calls, kernel operations, features, commands and import stages,\n       and prints the table to stderr: count, total, self time and longest per span; --profile-out FILE writes the spans\n       as a Chrome trace for chrome://tracing or ui.perfetto.dev; SOLIDCRAFT_PROFILE=1 does the same for any command)\n";
 /// `eval`'s lines in the usage.
 const USAGE_SKILL: &str = "  solidcraft-cli skill [NAME [FILE]]\n      (the guides for AI agents that ship in this build, the ones the MCP server's skill_reference serves. An agent that\n       writes command scripts for run reads the solidcraft-modeling guide and its reference.md before its first command.\n       Alone: each guide, when to use it and its files. NAME prints that guide's SKILL.md; FILE names another of its\n       files, such as reference.md)\n";
 
@@ -104,7 +111,7 @@ const USAGE_BENCH_AGENT: &str = "  solidcraft-cli bench-agent [--scale F] [--sav
 /// `bench-assistant`'s lines in the usage.
 const USAGE_BENCH_ASSISTANT: &str = "  solidcraft-cli bench-assistant --connect 127.0.0.1:PORT [--token T] --base-url URL --model NAME [--tasks 1,2,5] [--repeat N] [--timeout-s 300] [--json out.json] [--markdown out.md]\n";
 /// `snapshot`'s lines in the usage.
-const USAGE_SNAPSHOT: &str = "  solidcraft-cli snapshot <script.json|design> [--in design.sc|part.step] --out shot.png [--width W] [--height H] [--view NAME | --camera JSON] [--no-grid] [--no-axes] [--transparent] [--labels bodies]\n      [--body NAME:opacity=0.3,color=#rrggbb]... [--tool NAME]... [--section z=27] [--quality coarse|normal|fine|ultra] [--supersample 1|2]\n      [--param NAME=EXPR]... [--params-file FILE.json]\n  solidcraft-cli snapshot --in <design.sc|part.step> --out shot.png ...\n      (as with run, --in starts from a design and the script runs on top of it; an option snapshot doesn't take is an error;\n       --param NAME=EXPR and --params-file FILE.json override existing parameters of the design before any script runs, without\n       touching the file, as in run and eval;\n       --view: iso, front, back, top, bottom, left, right, or the name of a view saved in the design with view.save;\n       --camera: {target: [x,y,z], yaw, pitch, distance, fov?} in mm and radians, as the MCP screenshot takes it (docs/mcp.md);\n       --no-grid and --no-axes leave the ground grid (on Z 0) and the origin's axes out of the picture;\n       --transparent: a transparent background instead of the gradient: alpha 0 where nothing is drawn,\n         the model opaque, its anti-aliased edges and see-through bodies partly so; drawn twice (over black\n         and over white), so it takes about twice as long; the grid and the axes stay unless left out;\n       --labels bodies: put body names or numbers on the model and list labelled, unlabelled and hidden bodies in the JSON reply;\n       --body: how one body is drawn, as appearance.assign takes it: opacity 0-1 (below 1 is see-through, so what is inside\n         it shows) and color #rrggbb, either or both, once per body;\n       --tool: draw this body solid in the tool colour and every other body see-through, so a cut's or a join's tool body\n         is visible inside the material it meets; NAME may also be a part inserted by parts.insert or file.insert_step, or\n         one of its placements, by the name it was given: the bodies inside it are drawn; a later --body overrides it;\n       --section: cut the model as inspect.section does, so the inside shows: z=27 (the plane through that world\n         coordinate, keeping the smaller side), add ,flip to keep the other side, or XY, XZ, YZ, or its own JSON;\n       --quality: the display quality the bodies are meshed at, as the app's setting (default normal);\n       --supersample: on a GPU, draw the picture this many times larger each way and filter it down, as the app's\n         Supersampling (default 2 on a hardware GPU, 1 on a software one; pictures use the GPU's best anti-aliasing, up to 8x))\n";
+const USAGE_SNAPSHOT: &str = "  solidcraft-cli snapshot <script.json|design> [--in design.sc|part.step] --out shot.png [--width W] [--height H] [--view NAME | --camera JSON] [--no-grid] [--no-axes] [--threads] [--transparent] [--labels bodies]\n      [--body NAME:opacity=0.3,color=#rrggbb]... [--tool NAME]... [--section z=27] [--quality coarse|normal|fine|ultra] [--supersample 1|2]\n      [--param NAME=EXPR]... [--params-file FILE.json]\n  solidcraft-cli snapshot --in <design.sc|part.step> --out shot.png ...\n      (as with run, --in starts from a design and the script runs on top of it; an option snapshot doesn't take is an error;\n       --param NAME=EXPR and --params-file FILE.json override existing parameters of the design before any script runs, without\n       touching the file, as in run and eval;\n       --view: iso, front, back, top, bottom, left, right, or the name of a view saved in the design with view.save;\n       --camera: {target: [x,y,z], yaw, pitch, distance, fov?} in mm and radians, as the MCP screenshot takes it (docs/mcp.md);\n       --no-grid and --no-axes leave the ground grid (on Z 0) and the origin's axes out of the picture;\n       --threads: draw the marks of cosmetic threads, as the app does (left out by default);\n       --transparent: a transparent background instead of the gradient: alpha 0 where nothing is drawn,\n         the model opaque, its anti-aliased edges and see-through bodies partly so; drawn twice (over black\n         and over white), so it takes about twice as long; the grid and the axes stay unless left out;\n       --labels bodies: put body names or numbers on the model and list labelled, unlabelled and hidden bodies in the JSON reply;\n       --body: how one body is drawn, as appearance.assign takes it: opacity 0-1 (below 1 is see-through, so what is inside\n         it shows) and color #rrggbb, either or both, once per body;\n       --tool: draw this body solid in the tool colour and every other body see-through, so a cut's or a join's tool body\n         is visible inside the material it meets; NAME may also be a part inserted by parts.insert or file.insert_step, or\n         one of its placements, by the name it was given: the bodies inside it are drawn; a later --body overrides it;\n       --section: cut the model as inspect.section does, so the inside shows: z=27 (the plane through that world\n         coordinate, keeping the smaller side), add ,flip to keep the other side, or XY, XZ, YZ, or its own JSON;\n       --quality: the display quality the bodies are meshed at, as the app's setting (default normal);\n       --supersample: on a GPU, draw the picture this many times larger each way and filter it down, as the app's\n         Supersampling (default 2 on a hardware GPU, 1 on a software one; pictures use the GPU's best anti-aliasing, up to 8x))\n";
 /// `thumbnail`'s lines in the usage.
 const USAGE_THUMBNAIL: &str = "  solidcraft-cli thumbnail <design.sc> --out picture.png\n      (writes the preview picture a save keeps in the design, without opening the design or drawing it again;\n       a design with no saved picture is an error; snapshot draws a new picture)\n";
 /// `render`'s lines in the usage.
@@ -123,7 +130,7 @@ const USAGE_KERNEL_CASES: &str = "  solidcraft-cli kernel-cases <case-dir>... [-
 const USAGE_FUZZ: &str =
     "  solidcraft-cli fuzz [--from N] [--count N] [--jobs J] [--timeout S] [--steps N] [--minimise] [--out DIR] [--report FILE]\n";
 /// `mcp`'s lines in the usage.
-const USAGE_MCP: &str = "  solidcraft-cli mcp [--headless] [--in design.sc|script.json] [--connect 127.0.0.1:PORT [--token T]] [--allow-path DIR]... [--allow-any-path] [--require-allow-path]\n                     [--param-check off|warn|strict] [--render-gpu] [--compact] [--structured] [--all-tools] [--step-mode] [--step-log FILE] [--conjure [--conjure-text-only]]\n                     [--http 127.0.0.1:PORT [--http-token-file FILE] [--http-info-file FILE] [--http-session-designs]]\n      (--http ADDR: serve MCP Streamable HTTP on a loopback address (127.0.0.1:PORT, 127.0.0.1:0, or [::1]:PORT;\n       non-loopback addresses are refused) so local clients share one warm session by default; requires Authorization:\n       Bearer <token> supplied via --http-token-file / CRYOLITE3D_MCP_TOKEN, or generated from OS entropy and\n       written to --http-info-file FILE as {\"url\", \"token\", \"pid\"} (0600 on Unix; on Windows place it in a\n       user-private directory); generated tokens are never printed to stderr)\n      (--http-session-designs with --http and --headless: start each session with a blank design, up to 8.\n       Save before closing the session or leaving it idle for an hour. Cannot use --in or --connect.)\n      (--compact, CRYOLITE3D_MCP_COMPACT=1 or the app's Preferences › AI (with --connect): compact tool output for\n       agents: inspect_design summarises sketches and takes `sketches` by name and a `bodies` filter, and tool JSON\n       is not pretty-printed; off by default)\n      (--structured: every tool result also carries its reply as data, structuredContent {result, notes?}, for\n       programs that call the tools, such as a Python client; chat clients leave it off; off by default)\n      (tools/list gives the core tools: find_commands and call_command, which reach every command, with batch, measure,\n       inspect_design, body_topology, screenshot, conjure_mode, skill_reference and pending (plus the six assistant_* tools when connected to the\n       desktop app for external clients); every other tool still answers by name. --all-tools or\n       CRYOLITE3D_MCP_ALL_TOOLS=1 lists them all)\n      (--step-mode or CRYOLITE3D_MCP_STEP_MODE=1: execute, call_command and batch add `delta`, what each command did\n       to the design, unless a call says delta: false; for local models, where checking every step costs time, not\n       tokens; off by default)\n      (--conjure: start in Conjure mode with automatic step deltas, isometric model\n       screenshots, invalid-solid rollback, and Conjure tools; add --conjure-text-only\n       alongside --conjure to omit automatic per-step screenshots)\n      (--step-log FILE or CRYOLITE3D_MCP_STEP_LOG=FILE: append one JSON line per step that gets a delta, or that is\n       refused while one was asked: {tool, index?, command, params, delta or error, expect?, expectation?}; local only)\n  solidcraft-cli mcp setup [--dry-run] [--client opencode|claude-desktop|claude-code|cursor] [--live]\n      (adds a `solidcraft` server, with this program's path, to each installed AI client; --live adds `solidcraft-live` for the running app; alias: mcp install)\n";
+const USAGE_MCP: &str = "  solidcraft-cli mcp [--headless] [--in design.sc|script.json] [--connect 127.0.0.1:PORT [--token T]] [--allow-path DIR]... [--allow-any-path] [--require-allow-path]\n                     [--param-check off|warn|strict] [--render-gpu] [--compact] [--structured] [--all-tools] [--step-mode] [--step-log FILE] [--conjure [--conjure-text-only]]\n                     [--http 127.0.0.1:PORT [--http-token-file FILE] [--http-info-file FILE] [--http-session-designs]]\n      (--http ADDR: serve MCP Streamable HTTP on a loopback address (127.0.0.1:PORT, 127.0.0.1:0, or [::1]:PORT;\n       non-loopback addresses are refused) so local clients share one warm session by default; requires Authorization:\n       Bearer <token> supplied via --http-token-file / SOLIDCRAFT_MCP_TOKEN, or generated from OS entropy and\n       written to --http-info-file FILE as {\"url\", \"token\", \"pid\"} (0600 on Unix; on Windows place it in a\n       user-private directory); generated tokens are never printed to stderr)\n      (--http-session-designs with --http and --headless: start each session with a blank design, up to 8.\n       Save before closing the session or leaving it idle for an hour. Cannot use --in or --connect.)\n      (--compact, SOLIDCRAFT_MCP_COMPACT=1 or the app's Preferences › AI (with --connect): compact tool output for\n       agents: inspect_design summarises sketches and takes `sketches` by name and a `bodies` filter, and tool JSON\n       is not pretty-printed; off by default)\n      (--structured: every tool result also carries its reply as data, structuredContent {result, notes?}, for\n       programs that call the tools, such as a Python client; chat clients leave it off; off by default)\n      (tools/list gives the core tools: find_commands and call_command, which reach every command, with batch, measure,\n       inspect_design, body_topology, screenshot, conjure_mode, skill_reference and pending (plus the six assistant_* tools when connected to the\n       desktop app for external clients); every other tool still answers by name. --all-tools or\n       SOLIDCRAFT_MCP_ALL_TOOLS=1 lists them all)\n      (--step-mode or SOLIDCRAFT_MCP_STEP_MODE=1: execute, call_command and batch add `delta`, what each command did\n       to the design, unless a call says delta: false; for local models, where checking every step costs time, not\n       tokens; off by default)\n      (--conjure: start in Conjure mode with automatic step deltas, isometric model\n       screenshots, invalid-solid rollback, and Conjure tools; add --conjure-text-only\n       alongside --conjure to omit automatic per-step screenshots)\n      (--step-log FILE or SOLIDCRAFT_MCP_STEP_LOG=FILE: append one JSON line per step that gets a delta, or that is\n       refused while one was asked: {tool, index?, command, params, delta or error, expect?, expectation?}; local only)\n  solidcraft-cli mcp setup [--dry-run] [--client opencode|claude-desktop|claude-code|cursor] [--live]\n      (adds a `solidcraft` server, with this program's path, to each installed AI client; --live adds `solidcraft-live` for the running app; alias: mcp install)\n";
 /// The plugin operations' lines in the usage. The macro holds one text for each operation, so
 /// `plugin --help` prints both and an operation's own `--help` prints its own lines alone
 /// (#19237): what the operation does, its arguments and its exit codes.
@@ -150,7 +157,7 @@ const USAGE_CRASHES: &str = "  solidcraft-cli crashes [list [--json] | show <id>
 /// `licences`'s lines in the usage.
 const USAGE_LICENCES: &str = "  solidcraft-cli licences\n";
 /// `gpu`'s lines in the usage.
-const USAGE_GPU: &str = "  solidcraft-cli gpu [--policy auto|hardware|software|cpu]\n      (the GPU adapters a headless render can open, best first, the one the policy picks and the tier it\n       lands on: gpu, gpu-software, or the CPU rasterizer (auto with no adapter, or cpu); the policy defaults\n       to CRYOLITE3D_GPU, else auto; exits with an error when hardware or software finds no such adapter)\n";
+const USAGE_GPU: &str = "  solidcraft-cli gpu [--policy auto|hardware|software|cpu]\n      (the GPU adapters a headless render can open, best first, the one the policy picks and the tier it\n       lands on: gpu, gpu-software, or the CPU rasterizer (auto with no adapter, or cpu); the policy defaults\n       to SOLIDCRAFT_GPU, else auto; exits with an error when hardware or software finds no such adapter)\n";
 /// `icon`'s lines in the usage.
 const USAGE_ICON: &str = "  solidcraft-cli icon --out icon.png [--size 256] | --out icon.ico\n";
 /// `fuzz-one`'s lines in the usage: a seed and the flags of one fuzz run.
@@ -160,7 +167,7 @@ const USAGE_BENCH_EDIT: &str = "  solidcraft-cli bench-edit <script.json|recipe.
 /// `save-stress`'s lines in the usage: the file saved over and over.
 const USAGE_SAVE_STRESS: &str = "  solidcraft-cli save-stress <path> <rounds>\n";
 /// The flags every command takes, at the end of the top-level usage.
-const USAGE_DEBUG: &str = "  --debug, with any command: what Cryolite3D logs (why a body has no display plan, why a save left its\n      model cache out), on stderr; RUST_LOG=error|warn|info|debug|trace sets one level for every crate\n  --max-file-size SIZE, with any command: read STEP and import files and design files up to SIZE for this run\n      (for example 2GB or 1500MB; at most 16GB; the defaults are 512 MB and 256 MB, and a smaller SIZE keeps them)\n";
+const USAGE_DEBUG: &str = "  --debug, with any command: what SolidCraft logs (why a body has no display plan, why a save left its\n      model cache out), on stderr; RUST_LOG=error|warn|info|debug|trace sets one level for every crate\n  --max-file-size SIZE, with any command: read STEP and import files and design files up to SIZE for this run\n      (for example 2GB or 1500MB; at most 16GB; the defaults are 512 MB and 256 MB, and a smaller SIZE keeps them)\n";
 
 const USAGE_PLUGIN_LIMITS: &str = "  --plugin-limits FILE.json, with local commands: user ceilings {max_fuel, max_memory_mib, max_host_calls, max_deadline_ms}; defaults 100000000000 / 128 MiB / 256 calls / 30000 ms, invocation defaults remain 10000000 / 64 MiB / 256 calls / 5000 ms of guest time. With mcp use --headless; connected desktops keep their own preferences.\n";
 
@@ -203,9 +210,9 @@ const COMMANDS: &[Command] = &[
 
 /// Whether this process should run the CLI rather than a window.
 ///
-/// Cryolite3D.app ships one engine binary under two names: its `Contents/MacOS/cryolite3d-cli`
+/// SolidCraft.app ships one engine binary under two names: its `Contents/MacOS/solidcraft-cli`
 /// starts the same executable with `--cli` (packaging/macos/package.sh). A process started under
-/// the CLI's own name runs the CLI too, as the standalone `cryolite3d-cli` binary does.
+/// the CLI's own name runs the CLI too, as the standalone `solidcraft-cli` binary does.
 pub fn invoked_as_cli() -> bool {
     let mut args = std::env::args_os();
     let program = args.next();
@@ -215,15 +222,15 @@ pub fn invoked_as_cli() -> bool {
 /// The path that runs this CLI again: what `mcp setup` writes into clients' settings, and what
 /// `fuzz` starts its children with.
 ///
-/// The macOS app bundle's `cryolite3d-cli` starts the app's own executable with `--cli`; there the
+/// The macOS app bundle's `solidcraft-cli` starts the app's own executable with `--cli`; there the
 /// path to run again is that launcher beside the app, not the app's executable, which would open
 /// the window.
 pub fn program() -> Result<std::path::PathBuf, String> {
     /// The launcher each package installs beside the app.
     #[cfg(windows)]
-    const LAUNCHER: &str = "cryolite3d-cli.exe";
+    const LAUNCHER: &str = "solidcraft-cli.exe";
     #[cfg(not(windows))]
-    const LAUNCHER: &str = "cryolite3d-cli";
+    const LAUNCHER: &str = "solidcraft-cli";
 
     let exe = std::env::current_exe().map_err(|e| format!("cannot find this executable: {e}"))?;
     // A direct CLI invocation is already the program to run again. `--cli` means a launcher started
@@ -238,9 +245,9 @@ pub fn program() -> Result<std::path::PathBuf, String> {
     }
 }
 
-/// Whether `program` is the CLI's own name, `cryolite3d-cli` (or `cryolite3d-cli.exe`).
+/// Whether `program` is the CLI's own name, `solidcraft-cli` (or `solidcraft-cli.exe`).
 fn is_cli_name(program: &std::ffi::OsStr) -> bool {
-    std::path::Path::new(program).file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("cryolite3d-cli"))
+    std::path::Path::new(program).file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("solidcraft-cli"))
 }
 
 /// A kernel handed to the router: [`compiled_kernels`]'s element type.
@@ -254,7 +261,7 @@ static REGISTERED: std::sync::Mutex<Vec<Kernel>> = std::sync::Mutex::new(Vec::ne
 static INSTALLED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Adds `kernel` to the kernels this binary is built with ([`compiled_kernels`]), for
-/// `CRYOLITE3D_KERNEL`, `--kernel` and `--kernel-route` to choose by its name. This is the hook for
+/// `SOLIDCRAFT_KERNEL`, `--kernel` and `--kernel-route` to choose by its name. This is the hook for
 /// a kernel whose adapter lives outside this tree (built against `solidcraft-kernel-api` alone,
 /// like `crates/kernel-probe`): its own binary registers the kernel, then runs this crate.
 ///
@@ -290,7 +297,7 @@ pub fn register_kernel(kernel: Kernel) -> Result<(), String> {
     Ok(())
 }
 
-/// The kernels besides solidcore this binary is built with, for `CRYOLITE3D_KERNEL` to choose
+/// The kernels besides solidcore this binary is built with, for `SOLIDCRAFT_KERNEL` to choose
 /// from: the composition root's list (`docs/design/kernel-layer.md` §3, "Only the composition root
 /// names a kernel"), for the window and the CLI alike. None in the builds we ship; the probe
 /// kernel with the `kernel-probe` feature, for testing the seam; and any kernel a binary wrapping
@@ -310,7 +317,7 @@ fn kernels_to_install() -> Vec<Kernel> {
     compiled_kernels()
 }
 
-/// Registers the kernel `CRYOLITE3D_KERNEL` names, of [`compiled_kernels`]: the one place a
+/// Registers the kernel `SOLIDCRAFT_KERNEL` names, of [`compiled_kernels`]: the one place a
 /// binary picks its kernel. Called once at start by the window and the CLI.
 pub fn install_kernel() -> Option<&'static str> {
     solidcraft_engine::kernel::held_kernel::install(kernels_to_install())
@@ -319,7 +326,7 @@ pub fn install_kernel() -> Option<&'static str> {
 /// The CLI's leading `--kernel NAME`, `--kernel-route SPEC` and `--kernel-fallback
 /// solidcore|refuse` (before the command), taken out of `args`: the kernel asked first, the
 /// route and what happens to an operation the routed kernel does not make, over
-/// `CRYOLITE3D_KERNEL`, `CRYOLITE3D_KERNEL_ROUTE` and `CRYOLITE3D_KERNEL_FALLBACK`
+/// `SOLIDCRAFT_KERNEL`, `SOLIDCRAFT_KERNEL_ROUTE` and `SOLIDCRAFT_KERNEL_FALLBACK`
 /// (`docs/design/kernel-layer.md` §8). A command's own `--kernel` (the rig's) comes after the
 /// command and is left alone.
 fn kernel_flags(args: &mut Vec<String>) -> Result<KernelFlags, String> {
@@ -373,11 +380,14 @@ fn report_kernel(kernel: &str) {
 }
 
 /// The commit this program was built from, `"unknown"` without Git (build_stamp.rs).
-pub const COMMIT: &str = env!("CRYOLITE3D_COMMIT");
+pub const COMMIT: &str = env!("SOLIDCRAFT_COMMIT");
 /// The short commit, with `+` when the tree had uncommitted changes (build_stamp.rs).
-pub const SHORT_COMMIT: &str = env!("CRYOLITE3D_SHORT_COMMIT");
+pub const SHORT_COMMIT: &str = env!("SOLIDCRAFT_SHORT_COMMIT");
 /// The UTC build date, `YYYY-MM-DD` (build_stamp.rs).
-pub const BUILD_DATE: &str = env!("CRYOLITE3D_BUILD_DATE");
+pub const BUILD_DATE: &str = env!("SOLIDCRAFT_BUILD_DATE");
+/// The digest of the source that computes models, `"unknown"` when it could not be hashed
+/// (evaluation_source.rs).
+pub const EVALUATION_SOURCE: &str = env!("SOLIDCRAFT_EVALUATION_SOURCE");
 
 /// A program's arguments as text, or why one can't be: an argument that is not valid Unicode (a
 /// file name in an older encoding on Linux, a lone UTF-16 surrogate on Windows) is refused, where
@@ -398,6 +408,7 @@ pub fn run() -> ExitCode {
     // The command families that live in crates of their own, before the first command lookup.
     solidcraft_engine_app::install();
     solidcraft_engine::io::set_source_commit(COMMIT);
+    solidcraft_engine::io::set_evaluation_source(EVALUATION_SOURCE);
     let mut args: Vec<String> = match text_arguments(std::env::args_os().skip(1)) {
         Ok(args) => args,
         Err(e) => {
@@ -436,7 +447,7 @@ pub fn run() -> ExitCode {
     if args.first().map(String::as_str) != Some("kernel-cases") {
         solidcraft_engine::use_step_import_store();
     }
-    // `--profile` / `--profile-out` (run, eval, bench-open) or CRYOLITE3D_PROFILE (any command):
+    // `--profile` / `--profile-out` (run, eval, bench-open) or SOLIDCRAFT_PROFILE (any command):
     // record from here, and print the table when the command ends.
     let profiling = match args.first().map(String::as_str) {
         Some("run" | "eval" | "inspect" | "bench-open") => profiling::start(&args[1..]),
@@ -466,7 +477,7 @@ pub fn run() -> ExitCode {
     // The command, wrapped in solidcore-ops' per-call kernel profiler when a kernel profile
     // file is named (feature `solidcore-profile`).
     #[cfg(feature = "solidcore-profile")]
-    let (r, ops_call_profiles) = if std::env::var_os("CRYOLITE3D_KERNEL_PROFILE").is_some() {
+    let (r, ops_call_profiles) = if std::env::var_os("SOLIDCRAFT_KERNEL_PROFILE").is_some() {
         let (r, profiles) = solidcraft_engine::kernel::profiled(|| run_command(&args));
         (r, Some(profiles))
     } else {
@@ -487,7 +498,7 @@ pub fn run() -> ExitCode {
     // Solidcore's own profiler too (feature `solidcore-profile`), when a file is named: the
     // kernel's scopes and counted work of this run, as JSON Lines, failing runs included.
     #[cfg(feature = "solidcore-profile")]
-    if let Ok(path) = std::env::var("CRYOLITE3D_KERNEL_PROFILE") {
+    if let Ok(path) = std::env::var("SOLIDCRAFT_KERNEL_PROFILE") {
         match std::fs::File::create(&path) {
             Ok(mut file) => {
                 use std::io::Write as _;
@@ -501,7 +512,7 @@ pub fn run() -> ExitCode {
                 }
             }
             Err(e) => {
-                solidcraft_engine::note!("warning: CRYOLITE3D_KERNEL_PROFILE {path}: not written: {e}");
+                solidcraft_engine::note!("warning: SOLIDCRAFT_KERNEL_PROFILE {path}: not written: {e}");
             }
         }
     }
@@ -543,10 +554,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
         Some("gpu") => cmd_gpu(&args[1..]),
         Some("commands") => cmd_commands(&args[1..]),
         Some("skill") => cmd_skill(&args[1..]),
-        Some("recipe") => args.get(1).ok_or_else(usage).and_then(|p| {
-            let v = read_json(p)?;
-            recipe::to_script(&v).and_then(|s| print_line(&pretty(&s)))
-        }),
+        Some("recipe") => cmd_recipe(&args[1..]),
         #[cfg(feature = "solidcore")]
         Some("oracle") => oracle::run(&args[1..]),
         #[cfg(feature = "solidcore")]
@@ -782,7 +790,7 @@ fn script_path(path: &str) -> Result<(), String> {
     if ext.eq_ignore_ascii_case("json") {
         Ok(())
     } else if ext.eq_ignore_ascii_case("sc") || ext.eq_ignore_ascii_case("solidcraft") {
-        Err(format!("{path}: not a Cryolite3D design (a command script or recipe runs only from a .json file)"))
+        Err(format!("{path}: not a SolidCraft design (a command script or recipe runs only from a .json file)"))
     } else {
         Err(format!("{path}: neither a design nor a .json command script or recipe"))
     }
@@ -843,7 +851,7 @@ fn load_with(path: &str, options: InputOptions, next: Next) -> Result<(Session, 
         return Err(import_warnings_stop(path));
     }
     // After the checks: a part one healed is another body, and the one the command goes on with.
-    let differs = other_build.map(|saved| note_rebuilt_differently(path, &s, &saved)).unwrap_or_default();
+    let differs = other_build.map(|saved| note_rebuilt_differently(path, &mut s, &saved)).unwrap_or_default();
     Ok((s, differs))
 }
 
@@ -890,9 +898,11 @@ fn read_session(
 /// Say on stderr, one line each, what came out differently in the design `s` as this build
 /// rebuilt it, against `saved`, the model another build saved in its file at `path`, and return
 /// the lines (#36738). `doc.open` keeps the bodies as they were saved and says so; the command
-/// line goes on with the rebuilt ones.
-fn note_rebuilt_differently(path: &str, s: &Session, saved: &solidcraft_engine::doc::SavedModel) -> Vec<String> {
-    let lines = s.rebuilt_differently(saved);
+/// line goes on with the rebuilt ones. A body an older version kept because it could not read its
+/// feature is left there once (#38762), which is said too.
+fn note_rebuilt_differently(path: &str, s: &mut Session, saved: &solidcraft_engine::doc::SavedModel) -> Vec<String> {
+    let mut lines = s.leave_out_doubled(saved);
+    lines.extend(s.rebuilt_differently(saved));
     for line in &lines {
         solidcraft_engine::note!("{path}: warning: {line}");
     }
@@ -923,12 +933,18 @@ fn read_input(
     s.param_check = check;
     s.set_validation(validation);
     if is_import_file(path) {
+        // The caller waits for the check of the parts ([`settle_import_checks_before`]), measuring
+        // them meanwhile.
+        s.set_answers_import_checks(false);
         let opened = s.execute("doc.open", &json!({"path": path})).map_err(|e| e.to_string())?;
         let warned = print_file_warnings(path, &opened);
         if warned && fail_on_import_warnings {
             return Err(import_warnings_stop(path));
         }
         return Ok((s, None));
+    }
+    if let Some(why) = solidcraft_engine::io::step_package::unread_kind(path) {
+        return Err(format!("{path}: {why}"));
     }
     let bytes = solidcraft_engine::io::limits::read(path, solidcraft_engine::io::limits::Kind::Design).map_err(|e| format!("{path}: {e}"))?;
     if solidcraft_engine::io::is_design_container(&bytes) {
@@ -946,6 +962,7 @@ fn read_input(
         return Ok((session, solidcraft_engine::io::read_stale_model(&bytes)));
     }
     if says_design(&bytes).map_err(|e| format!("{path}: {e}"))? {
+        s.set_answers_import_checks(false);
         let opened = s.execute("doc.open", &json!({"path": path})).map_err(|e| e.to_string())?;
         for warning in opened["warnings"].as_array().into_iter().flatten().filter_map(Value::as_str) {
             warn(warning);
@@ -964,14 +981,14 @@ fn script_of(v: Value) -> Result<Value, String> {
     if v.get("features").is_some() && v.get("commands").is_none() { recipe::to_script(&v) } else { Ok(v) }
 }
 
-/// `run --save FILE` over a design another Cryolite3D has open (a fresh lock beside it, #16199):
+/// `run --save FILE` over a design another SolidCraft has open (a fresh lock beside it, #16199):
 /// the save goes ahead as before, and stderr says who has it open, since that app goes on
 /// showing the design it opened and its next `file.save` is refused.
 fn warn_if_open_elsewhere(path: &str) {
     use solidcraft_engine::io::design_lock;
     if let Some(lock) = design_lock::held_elsewhere(std::path::Path::new(path), design_lock::now_secs()) {
         solidcraft_engine::note!(
-            "{path}: warning: open in Cryolite3D {} by {} on {}; saved all the same, and that window still shows the design it opened",
+            "{path}: warning: open in SolidCraft {} by {} on {}; saved all the same, and that window still shows the design it opened",
             lock.app,
             lock.user,
             lock.host
@@ -1014,8 +1031,8 @@ fn print_import_check_warnings(path: &str, s: &Session) -> bool {
     warned
 }
 
-/// Run `script`, read from `path`, on `s`. At the warn level each step's `param_warnings` go to
-/// stderr as the step completes, even when a later step fails (stdout stays the caller's).
+/// Run `script`, read from `path`, on `s`. Each step's warnings go to stderr as the step
+/// completes (its `param_warnings` at the warn level), even when a later step fails (stdout stays the caller's).
 fn run_script_warning(s: &mut Session, path: &str, script: &Value) -> Result<Vec<Value>, String> {
     run_script_noting(s, path, script, &mut Vec::new())
 }
@@ -1045,7 +1062,7 @@ fn run_script_noting(s: &mut Session, path: &str, script: &Value, lost: &mut Vec
     }
     let result = s
         .run_script_each(script, &mut |step, r| {
-            print_param_warnings(path, step, r);
+            print_step_warnings(path, step, r);
             note_lost_references(r, lost);
         })
         .map_err(|e| e.to_string());
@@ -1056,17 +1073,39 @@ fn run_script_noting(s: &mut Session, path: &str, script: &Value, lost: &mut Vec
 /// The warnings of a `component.update_links` result that updated something, added to `lost`.
 /// Such a result says which timeline features the update left failing, each as
 /// `<feature>: <error>`; any other result adds nothing.
+/// Each link the result could not update is named on stderr, since the step itself succeeds.
 fn note_lost_references(r: &Value, lost: &mut Vec<String>) {
+    // Said whatever --quiet says: the design keeps that component's old bodies.
+    for f in r.get("failed").and_then(Value::as_array).into_iter().flatten() {
+        if let (Some(name), Some(error)) = (f.get("name").and_then(Value::as_str), f.get("error").and_then(Value::as_str))
+            && r.get("unchanged").is_some_and(Value::is_array)
+        {
+            solidcraft_engine::note!("warning: component.update_links: {name} keeps its bodies: {error}");
+        }
+    }
     let updated = r.get("updated").and_then(Value::as_array).is_some_and(|u| !u.is_empty());
     if updated && r.get("unchanged").is_some_and(Value::is_array) {
         lost.extend(r.get("warnings").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).map(str::to_string));
     }
 }
 
-/// Step `step`'s `param_warnings` and plugin warnings on stderr, one per line, named after the script at `path`.
-fn print_param_warnings(path: &str, step: usize, r: &Value) {
+/// Step `step`'s warnings on stderr, one per line, named after the script at `path`: its
+/// `param_warnings`, what the command itself warns of (`warning`, `warnings`: a point on two
+/// touching parts and the one that was changed, #40867; a feature that a changed parameter gives a
+/// warning, by its name), and a plugin's.
+fn print_step_warnings(path: &str, step: usize, r: &Value) {
     for w in r.get("param_warnings").and_then(Value::as_array).into_iter().flatten() {
         solidcraft_engine::note!("{path}: step {}: {}", step + 1, w.as_str().unwrap_or_default());
+    }
+    let own = r.get("warnings").and_then(Value::as_array).into_iter().flatten().chain(r.get("warning"));
+    for w in own {
+        // `parameters.change` lists each feature it gives a warning as `{feature, warning}`.
+        let feature = w.get("feature").and_then(Value::as_str);
+        let text = w.as_str().or_else(|| feature.and(w.get("warning")).and_then(Value::as_str)).unwrap_or_default();
+        if !text.is_empty() {
+            let of = feature.map(|name| format!("{name}: ")).unwrap_or_default();
+            solidcraft_engine::note!("{path}: step {}: warning: {of}{text}", step + 1);
+        }
     }
     for m in r.get("messages").and_then(Value::as_array).into_iter().flatten() {
         let level = m.get("level").and_then(Value::as_str).unwrap_or("info");
@@ -1118,6 +1157,7 @@ fn positional_index(args: &[String]) -> Option<usize> {
                     | "--fail-on-missing-fonts"
                     | "--no-grid"
                     | "--no-axes"
+                    | "--threads"
                     | "--schemas"
                     | "--script-relative"
                     | "--transparent"
@@ -1249,10 +1289,23 @@ fn print_json(v: &Value, file: Option<&str>) -> Result<(), String> {
         Some(file) => {
             let mut text = pretty(v);
             text.push('\n');
-            std::fs::write(file, text).map_err(|e| format!("{file}: {e}"))
+            write_report(file, text.as_bytes()).map_err(|e| format!("{file}: {e}"))
         }
         None => print_line(&pretty(v)),
     }
+}
+
+/// Write `--json-out`'s file through the atomic writer, so a full disk or a crash leaves the
+/// report that was there whole. Anything but a new name or a regular file the caller can write is
+/// written as it is: replacing the name would take a pipe from its reader or a link from its
+/// place (`/dev/stdout` is one), or get past a file's protection.
+fn write_report(file: &str, bytes: &[u8]) -> std::io::Result<()> {
+    let replaceable = match std::fs::symlink_metadata(file) {
+        // Opening to write, without truncating, asks whether the caller may write it.
+        Ok(there) => there.is_file() && std::fs::OpenOptions::new().write(true).open(file).is_ok(),
+        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
+    };
+    if replaceable { solidcraft_engine::io::write_atomic(std::path::Path::new(file), bytes, false) } else { std::fs::write(file, bytes) }
 }
 
 /// `text` and a newline on stdout. A reader that stops early (`| head`) is not a failure, but any
@@ -1286,6 +1339,7 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
             "--chord",
             "--flat-faces",
             "--curved-faces",
+            "--purpose",
             "--param",
             "--params-file",
         ],
@@ -1309,6 +1363,7 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
         return Err("run: give --quality or --chord, not both: --chord sets the tolerance --quality would".into());
     }
     let face_modes = export_face_modes("run", args)?;
+    let purpose = export_purpose("run", args)?;
     // The file check comes before `--params-file` is read, so a second file is named, not a read error.
     let path = one_positional("run", "one script or design", SCRIPT_ON_A_DESIGN, args)?;
     let overrides = param_overrides("run", args)?;
@@ -1355,7 +1410,7 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
         }
         let run = s
             .run_script_kept(&v, timings.then_some(profile), &mut |step, r| {
-                print_param_warnings(script, step, r);
+                print_step_warnings(script, step, r);
                 note_lost_references(r, &mut lost);
             })
             .map_err(|e| e.to_string());
@@ -1393,7 +1448,7 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
     // A feature that fails leaves the bodies as they were before it (a parameter change can
     // break a feature without failing the command that made it): writing them would hand out
     // the wrong part with success, so fail the run unless asked to write it anyway.
-    // A feature only a newer Cryolite3D can build isn't a broken design: saving the design keeps it
+    // A feature only a newer SolidCraft can build isn't a broken design: saving the design keeps it
     // and hands out no part. Exporting bodies without it would, so that still stops. Likewise a
     // feature whose reference `component.update_links` just lost: the design keeps it, failed, so
     // it can be reselected there (the update warned about it), while body files are not written.
@@ -1416,6 +1471,11 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
             for (key, mode) in &face_modes {
                 params[*key] = json!(mode);
             }
+        }
+        if let Some(purpose) = purpose
+            && solidcraft_engine::io::is_usd_path(out)
+        {
+            params["purpose"] = json!(purpose);
         }
         let reply = s.execute("file.export", &params).map_err(|e| e.to_string())?;
         // What the export noted (a mesh that is not a clean closed surface, a face short of its
@@ -1759,6 +1819,20 @@ fn export_face_modes<'a>(cmd: &str, args: &'a [String]) -> Result<Vec<(&'static 
     Ok(modes)
 }
 
+/// `--purpose interchange|distribution`: what the OpenUSD files `--out` writes are for, as
+/// `file.export`'s `purpose` (#33370). Checked before anything runs. A `--out` in another format is
+/// written as before; with no OpenUSD `--out` at all it is refused, since it would change nothing.
+fn export_purpose<'a>(cmd: &str, args: &'a [String]) -> Result<Option<&'a str>, String> {
+    let Some(purpose) = flag(args, "--purpose") else { return Ok(None) };
+    if !matches!(purpose, "interchange" | "distribution") {
+        return Err(format!("{cmd}: --purpose must be interchange or distribution, not `{purpose}`"));
+    }
+    if !flags(args, "--out").iter().any(|out| solidcraft_engine::io::is_usd_path(out)) {
+        return Err(format!("{cmd}: --purpose is for an OpenUSD --out (.usd, .usda, .usdc or .usdz), and no --out here writes one"));
+    }
+    Ok(Some(purpose))
+}
+
 /// Whether `file.export` writes `out` as a triangle mesh it meshes itself (STL, OBJ, 3MF), the
 /// files `flat_faces` and `curved_faces` apply to.
 fn writes_mesh(out: &str) -> bool {
@@ -1794,7 +1868,9 @@ fn known_args(cmd: &str, args: &[String], valued: &[&str], switches: &[&str], po
         } else if switches.contains(&a.as_str()) {
             i += 1;
         } else if a.starts_with("--") || !positionals {
-            return Err(format!("{cmd} doesn't take {a} (it takes {})", [valued, switches].concat().join(", ")));
+            let taken = [valued, switches].concat().join(", ");
+            let takes = if taken.is_empty() { String::new() } else { format!(" (it takes {taken})") };
+            return Err(format!("{cmd} doesn't take {a}{takes}"));
         } else {
             i += 1;
         }
@@ -1814,9 +1890,13 @@ fn lost_text(name: &str, error: &str) -> String {
     if error.starts_with(&format!("{name}: ")) { error.to_string() } else { format!("{name}: {error}") }
 }
 
+fn failed_features(s: &Session) -> impl Iterator<Item = (&solidcraft_engine::doc::FeatureResult, &str)> {
+    s.model.results.iter().filter_map(|r| r.error.as_deref().map(|error| (r, error)))
+}
+
 /// Every failing timeline feature, one per line, as an error that says `what_now` (what the
 /// command did about it); Ok when none fails. `run` and `eval` fail on this one rule (#11225).
-/// With `skip_newer_features`, a feature from a newer Cryolite3D that this build can't rebuild
+/// With `skip_newer_features`, a feature from a newer SolidCraft that this build can't rebuild
 /// doesn't count.
 fn timeline_ok(s: &Session, skip_newer_features: bool, lost: &[String], what_now: &str) -> Result<(), String> {
     let newer = |id: u64| {
@@ -1824,9 +1904,10 @@ fn timeline_ok(s: &Session, skip_newer_features: bool, lost: &[String], what_now
     };
     // A feature `component.update_links` left failing, with the very error it warned about, is not
     // skipped when the error has changed since: that failure is a different one.
-    let skipped = |r: &solidcraft_engine::doc::FeatureResult| newer(r.id) || r.error.as_ref().is_some_and(|e| lost.contains(&lost_text(&r.name, e)));
-    let failed: Vec<String> =
-        s.model.results.iter().filter(|r| !skipped(r)).filter_map(|r| r.error.as_ref().map(|e| format!("  {}: {e}", r.name))).collect();
+    let failed: Vec<String> = failed_features(s)
+        .filter(|(r, error)| !newer(r.id) && (lost.is_empty() || !lost.contains(&lost_text(&r.name, error))))
+        .map(|(r, error)| format!("  {}: {error}", r.name))
+        .collect();
     if failed.is_empty() {
         return Ok(());
     }
@@ -2070,6 +2151,14 @@ fn eval_problems(s: &Session, m: &Value) -> Vec<String> {
     .collect()
 }
 
+/// `recipe`: a recipe written out as the command script it stands for.
+fn cmd_recipe(args: &[String]) -> Result<(), String> {
+    known_args("recipe", args, &[], &[], true)?;
+    let path = one_positional("recipe", "one recipe", "", args)?.ok_or_else(usage)?;
+    let script = recipe::to_script(&read_json(path)?)?;
+    print_line(&pretty(&script))
+}
+
 /// A design's history as a command script (`timeline.export_script`): printed, or written to
 /// `--out`; what the script leaves out goes to stderr.
 fn cmd_script(args: &[String]) -> Result<(), String> {
@@ -2183,7 +2272,7 @@ fn cmd_gpu(args: &[String]) -> Result<(), String> {
 }
 
 /// Draw this process's pictures (snapshots, MCP screenshots, saved thumbnails) on the GPU with the
-/// viewport's pipelines: the headless device the `CRYOLITE3D_GPU` policy picks, opened on the first
+/// viewport's pipelines: the headless device the `SOLIDCRAFT_GPU` policy picks, opened on the first
 /// picture; under `auto` with no qualifying adapter (or `cpu`), the CPU rasterizer, and the
 /// picture says so. Under `hardware` or `software` with no such adapter a picture fails with an
 /// error that names the policy.
@@ -2238,7 +2327,7 @@ fn cmd_snapshot(args: &[String]) -> Result<(), String> {
             "--labels",
             "--supersample",
         ],
-        &["--no-grid", "--no-axes", "--transparent"],
+        &["--no-grid", "--no-axes", "--threads", "--transparent"],
         true,
     )?;
     let path = one_positional("snapshot", "one script or design", SCRIPT_ON_A_DESIGN, args)?;
@@ -2318,7 +2407,16 @@ fn cmd_snapshot(args: &[String]) -> Result<(), String> {
         viewport_height_px: h,
         ladder: solidcraft_engine::view::GridLadder::DEFAULT,
     };
-    let mut scene = solidcraft_engine::view::scene_with_guides(&s, &cam, &s.section, guides).map_err(|e| e.to_string())?;
+    let mut scene = solidcraft_engine::view::scene_with_thread_markings(
+        &s,
+        &cam,
+        &s.section,
+        solidcraft_engine::view::world_curve_parts,
+        &solidcraft_engine::view::Palette::DEFAULT,
+        guides,
+        args.iter().any(|a| a == "--threads"),
+    )
+    .map_err(|e| e.to_string())?;
     scene.supersample = supersample;
     let transparent = args.iter().any(|a| a == "--transparent");
     let (png, labels) = if label_bodies {
@@ -2338,6 +2436,25 @@ fn cmd_snapshot(args: &[String]) -> Result<(), String> {
         solidcraft_engine::note!("warning: {w}");
         reply["warning"] = json!(w);
     }
+    print_picture_reply(&s, reply)
+}
+
+/// Keep untrusted model text within one terminal/log diagnostic. The JSON reply keeps it verbatim.
+fn picture_diagnostic(name: &str, error: &str) -> String {
+    lost_text(name, error).escape_debug().to_string()
+}
+
+/// Like a body export, a picture can omit even a feature from a newer version. Report every
+/// failure, but keep a successful image write successful for scripts that inspect broken parts.
+fn print_picture_reply(s: &Session, mut reply: Value) -> Result<(), String> {
+    let mut failed = Vec::new();
+    for (feature, error) in failed_features(s) {
+        solidcraft_engine::note!("warning: timeline feature failed: {}", picture_diagnostic(&feature.name, error));
+        failed.push(json!({"id": feature.id, "name": feature.name, "error": error}));
+    }
+    if !failed.is_empty() {
+        reply["failed_features"] = Value::Array(failed);
+    }
     print_line(&pretty(&reply))
 }
 
@@ -2352,9 +2469,10 @@ fn write_picture(out: &str, bytes: &[u8]) -> Result<(), String> {
 const ICON_MIN_SIZE: usize = 8;
 const ICON_MAX_SIZE: usize = 2048;
 
-/// The app icon: the Cryolite3D logo, drawn in code on a transparent background
+/// The app icon: the SolidCraft logo, drawn in code on a transparent background
 /// (so packages need no committed image). `.ico` holds the Windows sizes as PNGs.
 fn cmd_icon(args: &[String]) -> Result<(), String> {
+    known_args("icon", args, &["--out", "--size"], &[], false)?;
     let out = flag(args, "--out").ok_or("icon needs --out FILE.png or FILE.ico")?;
     let size: usize = match flag(args, "--size") {
         Some(raw) => raw
@@ -2668,8 +2786,8 @@ fn cmd_mcp(args: &[String]) -> Result<(), String> {
             let mut remote = solidcraft_mcp::Remote::new(addr, flag(args, "--token")).with_param_check(param_check);
             if let Err(e) = remote.try_connect() {
                 solidcraft_engine::note!(
-                    "solidcraft mcp: no Cryolite3D app at {addr} yet ({e}); start it with `cryolite3d --control {port}` \
-                     (or CRYOLITE3D_CONTROL_PORT={port}), tool calls connect once it runs"
+                    "solidcraft mcp: no SolidCraft app at {addr} yet ({e}); start it with `solidcraft --control {port}` \
+                     (or SOLIDCRAFT_CONTROL_PORT={port}), tool calls connect once it runs"
                 );
             }
             Box::new(remote)
@@ -2719,6 +2837,16 @@ fn serve_mcp(
     options: solidcraft_mcp::Options,
     step_log: Option<solidcraft_mcp::StepLog>,
 ) -> Result<(), String> {
+    // The design is loaded: from here this process serves its AI app, which starts it again when
+    // it needs it. It says whether it is answering a call or holds work, and stops when asked only
+    // if it does neither, so the app, quitting or updating, frees the installation without
+    // losing anything (solidcraft_io::at_work). A server on --http is someone's service, not an
+    // AI app's: it says nothing, so it counts as at work and is only ended when the user says so.
+    let _at_work = solidcraft_engine::io::at_work::report(solidcraft_engine::io::at_work::Server {
+        calls: solidcraft_mcp::requests_in_progress,
+        holds_work: || solidcraft_mcp::servers_holding_work() > 0,
+        stop_when_idle: solidcraft_mcp::stop_when_idle,
+    });
     // Not the locked handles: the server reads stdin on a thread of its own (#14007).
     let stdin = std::io::BufReader::new(std::io::stdin());
     let stdout = std::io::stdout();
@@ -2886,7 +3014,7 @@ pub(crate) fn cmd_bench_open(args: &[String]) -> Result<(), String> {
     let t = std::time::Instant::now();
     let s = Session::opened_at(doc, saved.as_ref(), (!step).then_some(path.as_str()));
     drop(read);
-    // Taken from the file: nothing evaluated (CRYOLITE3D_NO_MODEL_CACHE evaluates anyway), or
+    // Taken from the file: nothing evaluated (SOLIDCRAFT_NO_MODEL_CACHE evaluates anyway), or
     // only the features whose state a thinned file left out.
     let adopted = saved.is_some() && s.model.last_recomputed == 0;
     print_line(
@@ -3000,9 +3128,15 @@ mod tests {
     use solidcraft_engine::Session;
 
     use super::{
-        MCP_SWITCH_FLAGS, MCP_VALUED_FLAGS, SCRIPT_ON_A_DESIGN, eval_problems, export_chord, known_args, measure_ok, one_positional, parse_exec_args,
-        parse_mcp_http_args, read_session, says_design, skipped_body_lines,
+        MCP_SWITCH_FLAGS, MCP_VALUED_FLAGS, SCRIPT_ON_A_DESIGN, eval_problems, export_chord, export_purpose, known_args, measure_ok, one_positional,
+        parse_exec_args, parse_mcp_http_args, read_session, says_design, skipped_body_lines,
     };
+
+    #[test]
+    fn picture_diagnostic_escapes_control_characters() {
+        assert_eq!(super::picture_diagnostic("Fillet1\n\u{1b}[31m", "bad\r\nerror"), r"Fillet1\n\u{1b}[31m: bad\r\nerror");
+        assert_eq!(super::picture_diagnostic("Échanfrein", "failed"), "Échanfrein: failed");
+    }
 
     /// A file is a design by its own `format` alone, wherever that stands in it, and is read to its
     /// end: a cut-off file or one with text after it is neither a design nor a script.
@@ -3090,6 +3224,7 @@ mod tests {
     /// does, instead of evaluating its timeline again; the design is the one saved.
     #[test]
     fn a_design_saved_with_its_model_is_opened_without_evaluating() {
+        solidcraft_engine::io::set_evaluation_source(super::EVALUATION_SOURCE);
         // The profiler is process-wide and kernel-case tests switch it on: hold it for this test.
         #[cfg(feature = "solidcore")]
         let _profiler = super::kernel_cases::profiler_lock();
@@ -3126,6 +3261,7 @@ mod tests {
     /// `doc.open` can take that evaluation without changing the source file (#29965).
     #[test]
     fn a_design_without_a_model_reuses_the_cli_rebuild() {
+        solidcraft_engine::io::set_evaluation_source(super::EVALUATION_SOURCE);
         #[cfg(feature = "solidcore")]
         let _profiler = super::kernel_cases::profiler_lock();
         solidcraft_engine::use_import_cache_dir(std::env::temp_dir().join(format!("solidcraft-cli-test-imports-{}", std::process::id())));
@@ -3176,6 +3312,29 @@ mod tests {
         loading.join().unwrap();
     }
 
+    /// A packed STEP file is an input as the file inside it is, and a kind of STEP package that is
+    /// not read says so, instead of failing as a damaged design or a script that is no JSON.
+    #[test]
+    fn a_packed_step_file_is_an_input() {
+        solidcraft_engine::use_import_cache_dir(std::env::temp_dir().join(format!("solidcraft-cli-test-imports-{}", std::process::id())));
+        let file = |ending: &str| Temp(std::env::temp_dir().join(format!("solidcraft-packed-input-{}.{ending}", std::process::id())));
+        let (plain, packed) = (file("step"), file("stpZ"));
+        let mut built = solidcraft_engine_app::session();
+        built.execute("solid.box", &json!({"length": 10, "width": 20, "height": 30})).unwrap();
+        built.execute("file.export", &json!({"path": plain.0.to_string_lossy()})).unwrap();
+        let archive = solidcraft_engine::io::safe_zip::write(&[("part.stp", &std::fs::read(&plain.0).unwrap())]).unwrap();
+        std::fs::write(&packed.0, &archive).unwrap();
+        let s = super::load(&packed.0.to_string_lossy()).unwrap();
+        let volume = solidcraft_engine::kernel::measure(&s.model.state().bodies[0].body).unwrap().volume;
+        assert!((volume - 6000.0).abs() < 1e-6, "{volume}");
+        for (ending, reason) in [("stpA", "holds several STEP files"), ("stpx", "holds STEP data as XML")] {
+            let unread = file(ending);
+            std::fs::write(&unread.0, &archive).unwrap();
+            let said = super::load(&unread.0.to_string_lossy()).err().unwrap();
+            assert!(said.contains(reason), "{said}");
+        }
+    }
+
     /// `eval` measures a STEP file's bodies while SMLib's check of its parts runs, as 0.52 did
     /// beside the check, instead of on one thread after it: the load still ends with the check
     /// ended, and measures the same as a load that measures after it.
@@ -3221,6 +3380,7 @@ mod tests {
     /// the design they save does not rebuild in full every time it opens.
     #[test]
     fn a_design_saved_after_a_step_insert_waits_for_its_check_and_keeps_its_model() {
+        solidcraft_engine::io::set_evaluation_source(super::EVALUATION_SOURCE);
         let step = Temp(std::env::temp_dir().join(format!("solidcraft-save-checked-{}.step", std::process::id())));
         let design = Temp(std::env::temp_dir().join(format!("solidcraft-save-checked-{}.{}", std::process::id(), solidcraft_engine::io::DESIGN_EXT)));
         // A cached import would come back checked: this insert must make its own check.
@@ -3434,6 +3594,18 @@ mod tests {
     }
 
     #[test]
+    fn export_purpose_takes_its_two_words_and_needs_an_openusd_out() {
+        assert_eq!(export_purpose("run", &strs(&["--out", "a.stl"])).unwrap(), None);
+        for purpose in ["interchange", "distribution"] {
+            assert_eq!(export_purpose("run", &strs(&["--out", "a.stl", "--out", "a.USDZ", "--purpose", purpose])).unwrap(), Some(purpose));
+        }
+        let bad = export_purpose("run", &strs(&["--out", "a.usdz", "--purpose", "print"])).unwrap_err();
+        assert!(bad.contains("--purpose must be interchange or distribution, not `print`"), "{bad}");
+        let none = export_purpose("run", &strs(&["--out", "a.stl", "--purpose", "distribution"])).unwrap_err();
+        assert!(none.contains("no --out here writes one"), "{none}");
+    }
+
+    #[test]
     fn parse_exec_args_handles_optional_in_and_save_flags() {
         assert_eq!(parse_exec_args(&strs(&["file.new"])).unwrap(), (None, None, "file.new", None));
         assert_eq!(parse_exec_args(&strs(&["solid.box", r#"{"length":1}"#])).unwrap(), (None, None, "solid.box", Some(r#"{"length":1}"#)));
@@ -3488,15 +3660,15 @@ mod dispatch_tests {
 
     #[test]
     fn the_cli_answers_to_its_own_name() {
-        assert!(is_cli_name(OsStr::new("cryolite3d-cli")));
-        assert!(is_cli_name(OsStr::new("/Applications/Cryolite3D.app/Contents/MacOS/cryolite3d-cli")));
-        assert!(is_cli_name(OsStr::new("cryolite3d-cli.exe")));
+        assert!(is_cli_name(OsStr::new("solidcraft-cli")));
+        assert!(is_cli_name(OsStr::new("/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli")));
+        assert!(is_cli_name(OsStr::new("solidcraft-cli.exe")));
     }
 
     #[test]
     fn the_window_is_not_the_cli() {
-        assert!(!is_cli_name(OsStr::new("cryolite3d")));
-        assert!(!is_cli_name(OsStr::new("Cryolite3D")));
+        assert!(!is_cli_name(OsStr::new("solidcraft")));
+        assert!(!is_cli_name(OsStr::new("SolidCraft")));
         assert!(!is_cli_name(OsStr::new("")));
     }
 

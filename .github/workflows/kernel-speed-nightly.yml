@@ -33,9 +33,9 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # The rig's build directory key. GitHub-hosted runners do not mount a sticky disk.
+  # The rig's build directory on a Blacksmith sticky disk, which main's rig pushes write
+  # (kernel-rig.yml); mounted read-only here.
   WARM_TARGET: target-v2
-  SCCACHE_IDLE_TIMEOUT: "0"
   # The runner the cases run on, the same type as the rig's shards. Both builds run on it, side by
   # side; last night's CLI is compared only when it was recorded for the same type.
   RUNNER_TYPE: ubuntu-24.04
@@ -57,9 +57,6 @@ jobs:
       groups: ${{ steps.groups.outputs.groups }}
     env:
       CARGO_INCREMENTAL: "0"
-      RUSTC_WRAPPER: sccache
-      SCCACHE_DIR: /home/runner/.cache/sccache
-      SCCACHE_CACHE_SIZE: 10G
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -147,16 +144,6 @@ jobs:
           key: kernel-rig
           cache-targets: "false"
           save-if: "false"
-      - name: Set up compiler cache
-        id: sccache
-        if: steps.base.outputs.run == 'true'
-        uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-        continue-on-error: true
-      - name: Build without the compiler cache if it could not be set up
-        if: steps.base.outputs.run == 'true' && steps.sccache.outcome == 'failure'
-        run: echo "RUSTC_WRAPPER=" >> "$GITHUB_ENV"
       # The profiling profile, as the rig builds it: release without LTO.
       - name: "Build the CLI (profiling: release without LTO) and the rig's runner"
         if: steps.base.outputs.run == 'true'
@@ -168,12 +155,12 @@ jobs:
         run: |
           # Tonight's CLI for the next night, with its commit and runner type.
           mkdir -p "$RUNNER_TEMP/keep/profiling"
-          cp target/profiling/cryolite3d-cli "$RUNNER_TEMP/keep/profiling/"
+          cp target/profiling/solidcraft-cli "$RUNNER_TEMP/keep/profiling/"
           git rev-parse HEAD > "$RUNNER_TEMP/keep/SHA"
           echo "$RUNNER_TYPE" > "$RUNNER_TEMP/keep/RUNNER"
           tar -cf "$RUNNER_TEMP/kernel-speed-cli.tar" -C "$RUNNER_TEMP/keep" profiling SHA RUNNER
           # The shards' binaries: tonight's CLI and the runner, and last night's in base/ when found.
-          tar -cf "$RUNNER_TEMP/kernel-speed-bin.tar" -C target profiling/cryolite3d-cli debug/xtask
+          tar -cf "$RUNNER_TEMP/kernel-speed-bin.tar" -C target profiling/solidcraft-cli debug/xtask
           if [ -d "$RUNNER_TEMP/bin/base" ]; then tar -rf "$RUNNER_TEMP/kernel-speed-bin.tar" -C "$RUNNER_TEMP/bin" base; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.base.outputs.run == 'true'
@@ -216,8 +203,8 @@ jobs:
         run: |
           failed=
           perf=()
-          if [ -x target/base/profiling/cryolite3d-cli ]; then
-            perf=(--base-cli target/base/profiling/cryolite3d-cli --accepted-base target/base/SLOWDOWNS_ACCEPTED)
+          if [ -x target/base/profiling/solidcraft-cli ]; then
+            perf=(--base-cli target/base/profiling/solidcraft-cli --accepted-base target/base/SLOWDOWNS_ACCEPTED)
             # last night's main commit: a finding's annotation says how to compare with it locally
             KERNEL_PERF_BASE_SHA=$(cat target/base/SHA 2>/dev/null || true)
             export KERNEL_PERF_BASE_SHA
@@ -231,7 +218,7 @@ jobs:
             else
               set -- --area "$area" --known-failing "tests/kernel-cases/$area/KNOWN_FAILING"
             fi
-            target/debug/xtask kernel-cases "$@" --cli target/profiling/cryolite3d-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-speed/$area" \
+            target/debug/xtask kernel-cases "$@" --cli target/profiling/solidcraft-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-speed/$area" \
               || failed="$failed $area"
             echo "::endgroup::"
           done

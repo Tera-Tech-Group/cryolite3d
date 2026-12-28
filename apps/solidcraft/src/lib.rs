@@ -1,16 +1,16 @@
-//! Cryolite3D desktop app.
+//! SolidCraft desktop app.
 //!
 //! Usage: `solidcraft [--control <port>] [--sample] [--crash-log] [--safe-mode] [--read-only] [design.sc | part.step]`
 //!
-//! `--safe-mode` (or `CRYOLITE3D_SAFE_MODE=1`) starts with default settings, no recovery offer and
+//! `--safe-mode` (or `SOLIDCRAFT_SAFE_MODE=1`) starts with default settings, no recovery offer and
 //! the software renderer; see `startup` and docs/book/src/guide/troubleshooting.md.
 //!
 //! A `.step`/`.stp` file opens as a new design holding the file's bodies (an Import feature); a
 //! `.3mf`/`.stl`/`.obj`/`.glb`/`.gltf` or OpenUSD (`.usd`/`.usda`/`.usdc`/`.usdz`) file as a new
 //! design holding mesh bodies.
 //!
-//! `CRYOLITE3D_SETTINGS_DIR` selects an explicit absolute settings directory without legacy adoption.
-//! `--control <port>` (or `CRYOLITE3D_CONTROL_PORT`) starts a localhost JSON-lines control
+//! `SOLIDCRAFT_SETTINGS_DIR` selects an explicit absolute settings directory without legacy adoption.
+//! `--control <port>` (or `SOLIDCRAFT_CONTROL_PORT`) starts a localhost JSON-lines control
 //! server: `{"id":1,"method":"engine.execute","params":{"command":"solid.box","params":{…}}}`.
 //! Without them the channel still opens, on the default port, unless Preferences turns it off.
 //! See `solidcraft_ui_egui::control` and docs/control-protocol.md.
@@ -69,7 +69,9 @@ mod winit_pointers;
 mod x11_pointers;
 
 use solidcraft_engine::{Session, io};
+use solidcraft_ui_egui::recovery_ui::Startup;
 use solidcraft_ui_egui::save_job::SaveAsEnd;
+use solidcraft_ui_egui::starting::{Poll, Worker};
 use solidcraft_ui_egui::{OpenFilter, Services, SolveApp};
 
 /// Windows: put the restored window back inside the monitor's work area if it is out of reach
@@ -98,7 +100,7 @@ fn fit_window_to_work_area(ctx: &egui::Context, window: &dyn raw_window_handle::
     }
 }
 
-/// `CRYOLITE3D_PROFILE_STARTUP=1` prints the time since launch at each startup step.
+/// `SOLIDCRAFT_PROFILE_STARTUP=1` prints the time since launch at each startup step.
 fn mark(step: &str) {
     static START: std::sync::OnceLock<(std::time::Instant, bool)> = std::sync::OnceLock::new();
     let (start, on) = START.get_or_init(|| (std::time::Instant::now(), solidcraft_engine::geom::env::var_os("PROFILE_STARTUP").is_some()));
@@ -312,7 +314,7 @@ impl eframe::App for App {
         // Before the starting page returns, so a signal during the setup closes the app too.
         #[cfg(unix)]
         if system_quit::requested() {
-            self.solve.quit_requested = true;
+            self.solve.force_close();
         }
         #[cfg(target_os = "windows")]
         self.reconcile_gl_titlebar(ctx);
@@ -380,18 +382,12 @@ impl eframe::App for App {
         self.pointers.attach_x11(window, move || wake.request_repaint());
         self.solve.desktop_pen_reader = self.pointers.reads_pens();
         #[cfg(target_os = "macos")]
-        for f in if self.solve.file_picker_busy() { Vec::new() } else { open_documents::take() } {
-            self.solve.open_chosen_file(&f);
+        if !self.solve.file_picker_busy() {
+            self.solve.open_handed_files(open_documents::take().into_iter().map(|f| (f, false)));
         }
         // Files other launches handed over (single_instance.rs).
         if !self.solve.file_picker_busy() {
-            for (f, read_only) in single_instance::take() {
-                if read_only {
-                    self.solve.open_chosen_file_read_only(&f);
-                } else {
-                    self.solve.open_chosen_file(&f);
-                }
-            }
+            self.solve.open_handed_files(single_instance::take());
             // Workshop links: from this launch's command line, another launch or macOS.
             for link in single_instance::take_links() {
                 solidcraft_ui_egui::workshop::open_link(&mut self.solve, ctx, &link);
@@ -447,12 +443,17 @@ impl eframe::App for App {
         #[cfg(target_os = "windows")]
         {
             let now = raw.time.unwrap_or_else(|| ctx.input(|i| i.time));
-            if let Some(delay) = self.wheel_gestures.update(raw, now, solidcraft_ui_egui::prefs::BrowserScrollWheel::Automatic) {
+            if let Some(delay) = self.wheel_gestures.update(raw, now, self.solve.preferences.browser_scroll_wheel) {
                 ctx.request_repaint_after(delay);
             }
         }
         // Wayland shows the last program's cursor until the window sets its own again (#16581).
         solidcraft_ui_egui::window_chrome::reapply_cursor_on_return(ctx, raw);
+        // The user may have adjusted the speed in System Settings while we were inactive.
+        #[cfg(target_os = "macos")]
+        if raw.events.contains(&egui::Event::WindowFocused(true)) {
+            macos_double_click_interval(ctx, objc2_app_kit::NSEvent::doubleClickInterval());
+        }
         #[cfg(target_os = "macos")]
         if let Some(menu) = &mut self.native_menu {
             menu.raw_input_hook(&mut self.solve, ctx, raw);
@@ -558,6 +559,7 @@ impl eframe::App for App {
         // backend retry), and a new graphics API is confirmed only once it drew the view.
         if !self.up && self.frames >= 2 && self.setup.settled() {
             self.up = true;
+            solidcraft_ui_egui::recovery_ui::app_up(&mut self.solve);
             mark("app up (3D view ready)");
             solidcraft_engine::crash::phase(solidcraft_engine::crash::RUNNING);
             if let Some((path, attempt)) = self.backend_attempt.take()
@@ -604,6 +606,9 @@ impl eframe::App for App {
     fn on_exit(&mut self) {
         // The quit is under way: a crash from here on (a driver tearing down) starts nothing again.
         watchdog::leaving();
+        // Before the picture captures close below: a recent design whose build then finds no renderer is one cut off,
+        // not one without a picture. The mark it leaves has until `start_next` to go.
+        self.solve.stop_home_pictures(std::time::Duration::ZERO);
         // Closed from the start page before the 3D view was ready: as a close from the starting
         // page, a close the user asked for is no failed start (#1210), nor is an OOM loss (#23651).
         if let Some(dir) = self.starting.take() {
@@ -642,7 +647,7 @@ impl eframe::App for App {
         self.unkept = solidcraft_ui_egui::recovery_ui::close(&mut self.solve);
         for design in &self.unkept {
             log::error!("recovery: unsaved changes not kept: {design}");
-            solidcraft_engine::note!("Cryolite3D: unsaved changes not kept for recovery: {design}");
+            solidcraft_engine::note!("SolidCraft: unsaved changes not kept for recovery: {design}");
         }
         // A GPU path tracer setup still running did not stop the app (#9236), and a GPU path
         // render ends before the GPU is torn down (#26384).
@@ -657,6 +662,11 @@ impl eframe::App for App {
             let _ = handle.join();
         }
         for handle in agent_waits {
+            let _ = handle.join();
+        }
+        // The background programs quitting ended, so that an update can replace the
+        // installation (update::at_quit): gone before the next start begins.
+        if let Some(handle) = solidcraft_ui_egui::update::at_quit::take_ending(&mut self.solve) {
             let _ = handle.join();
         }
         // Before a restart (`App::start_next`) starts the next instance, which would otherwise get
@@ -691,6 +701,7 @@ impl App {
 
     /// The next start, after a lost device or into an update or a graphics restart, if one is due.
     fn start_next(&mut self) {
+        self.solve.stop_home_pictures(std::time::Duration::from_millis(500));
         // A successor started below with design files would otherwise hand them back to this
         // closing window and end (#19340).
         single_instance::stop();
@@ -863,7 +874,7 @@ impl App {
         if self.up && self.recovery.available() {
             let software = self.recovery.lost();
             log::error!("graphics: the device was lost ({reason}); making a new one (loss {} this session)", self.recovery.losses);
-            solidcraft_engine::note!("Cryolite3D graphics: the device was lost ({reason}); making a new one, software requested {software}");
+            solidcraft_engine::note!("SolidCraft graphics: the device was lost ({reason}); making a new one, software requested {software}");
             // No crash: the session goes on and nothing closed. The loss is still kept, as a report
             // of its own kind (`device_lost_recovered`, with the renderer), so it can be counted.
             solidcraft_engine::crash::device_lost_recovered(&reason);
@@ -883,14 +894,14 @@ impl App {
             return;
         }
         log::error!("graphics: the device was lost ({reason}); closing to start again");
-        solidcraft_engine::note!("Cryolite3D graphics: the device was lost ({reason}); starting again");
+        solidcraft_engine::note!("SolidCraft graphics: the device was lost ({reason}); starting again");
         // A report the next start offers, as it does a crash's, with this run's renderer and log
         // (before the step below, which would read as a startup step in it).
         solidcraft_engine::crash::device_lost(&reason);
         solidcraft_engine::crash::phase(&format!("graphics device lost: {reason}"));
         gpu.lost_at = Some(device_lost::now_secs());
         gpu.reason = reason;
-        self.solve.quit_requested = true;
+        self.solve.force_close();
         // A full-graphics launch that lost its device to a driver reset failed, even after it
         // proved itself. An out-of-memory loss is not a driver failure: clear the trial flag
         // instead of forcing the next launch onto software rendering (#23651).
@@ -907,7 +918,7 @@ impl App {
     pub(crate) fn device_recreated(&mut self, render_state: Option<&eframe::egui_wgpu::RenderState>) {
         let Some(rs) = render_state else {
             log::error!("graphics: no new device could be made; closing to start again");
-            solidcraft_engine::note!("Cryolite3D graphics: no new device could be made; starting again");
+            solidcraft_engine::note!("SolidCraft graphics: no new device could be made; starting again");
             if let Some(lost) = self.recovery.lost.take() {
                 lost.lost.mark("no new device could be made");
                 self.gpu = Some(lost);
@@ -958,7 +969,7 @@ impl App {
                 native_frame::uninstall(window.as_ref());
             }
             ctx.send_viewport_cmd(egui::ViewportCommand::Decorations(true));
-            solidcraft_engine::note!("Cryolite3D window: OpenGL child surface unavailable; using the system title bar");
+            solidcraft_engine::note!("SolidCraft window: OpenGL child surface unavailable; using the system title bar");
         }
     }
 
@@ -1176,6 +1187,21 @@ fn dialog_patterns(ext: &str) -> Vec<String> {
     if cfg!(target_os = "macos") { io::dialog_last_extensions(ext) } else { io::dialog_patterns(ext) }
 }
 
+/// The filters a file dialog is given. macOS's panel (`one_list`) allows the extensions of all of
+/// them together, and takes a folder ending in one (`spring_1.17x0.47`) for a file, which cannot
+/// be browsed. So where they hold a bare number, a Creo file's version, it is given none: every
+/// file can be picked, and opening one says what it is not.
+fn dialog_filters(filters: Vec<(String, Vec<String>)>, one_list: bool) -> Vec<(String, Vec<String>)> {
+    let version = |ext: &String| !ext.is_empty() && ext.bytes().all(|b| b.is_ascii_digit());
+    if one_list && filters.iter().any(|(_, exts)| exts.iter().any(version)) { Vec::new() } else { filters }
+}
+
+/// The dialog with [`dialog_filters`] for this system.
+fn add_dialog_filters(dialog: rfd::AsyncFileDialog, filters: Vec<(String, Vec<String>)>) -> rfd::AsyncFileDialog {
+    let filters = dialog_filters(filters, cfg!(target_os = "macos"));
+    filters.into_iter().fold(dialog, |dialog, (label, exts)| dialog.add_filter(label, &exts))
+}
+
 /// Extensions as given and in lower and upper case, each once (Linux dialogs match case).
 fn any_case(exts: &[&str]) -> Vec<String> {
     let mut all: Vec<String> = Vec::new();
@@ -1190,13 +1216,16 @@ fn any_case(exts: &[&str]) -> Vec<String> {
 }
 
 /// Linux file dialogs match patterns by case, so each extension goes in as lower and upper
-/// case, plus FreeCAD's own mixed casing.
+/// case, plus the mixed casing FreeCAD and packed STEP files (`.stpZ`) use.
 fn case_variants(exts: &[&str]) -> Vec<String> {
     let mut all: Vec<String> = Vec::new();
     for e in exts {
         let mut forms: Vec<String> = dialog_patterns(e).iter().flat_map(|p| [p.to_ascii_lowercase(), p.to_ascii_uppercase()]).collect();
         if e.eq_ignore_ascii_case("fcstd") {
             forms.push("FCStd".into());
+        }
+        if let Some(step @ ("stp" | "step")) = e.strip_suffix('z') {
+            forms.push(format!("{step}Z"));
         }
         for v in forms {
             if !all.contains(&v) {
@@ -1208,7 +1237,8 @@ fn case_variants(exts: &[&str]) -> Vec<String> {
 }
 
 /// The open dialog's filters: the command's groups first, then everything the app opens.
-fn with_open_filters(mut dialog: rfd::AsyncFileDialog, filters: &[solidcraft_ui_egui::OpenFilter]) -> rfd::AsyncFileDialog {
+fn with_open_filters(dialog: rfd::AsyncFileDialog, filters: &[solidcraft_ui_egui::OpenFilter]) -> rfd::AsyncFileDialog {
+    let mut offered: Vec<(String, Vec<String>)> = Vec::new();
     for filter in filters {
         let extensions: Vec<&str> = filter.extensions.iter().map(String::as_str).collect();
         let label = if filter.label.is_empty() {
@@ -1216,7 +1246,7 @@ fn with_open_filters(mut dialog: rfd::AsyncFileDialog, filters: &[solidcraft_ui_
         } else {
             filter.label.clone()
         };
-        dialog = dialog.add_filter(label, &case_variants(&extensions));
+        offered.push((label, case_variants(&extensions)));
     }
     // The groups come from the format registry, so a new format joins this dialog by itself.
     // Installed importer plugins read more kinds of file: they join "everything" and add
@@ -1226,15 +1256,16 @@ fn with_open_filters(mut dialog: rfd::AsyncFileDialog, filters: &[solidcraft_ui_
     for (_, exts) in &plugins {
         everything.extend(exts.iter().map(String::as_str).filter(|e| !io::formats::open_extensions(true).contains(e)));
     }
-    dialog = dialog.add_filter(solidcraft_ui_egui::tr!("file.open.drawing_filter"), &case_variants(&everything));
+    offered.push((solidcraft_ui_egui::tr!("file.open.drawing_filter").to_string(), case_variants(&everything)));
     for (label, exts) in io::formats::import_filters(true) {
-        dialog = dialog.add_filter(label, &case_variants(&exts));
+        offered.push((label.to_string(), case_variants(&exts)));
     }
     for (label, exts) in &plugins {
         let exts: Vec<&str> = exts.iter().map(String::as_str).collect();
-        dialog = dialog.add_filter(label.as_str(), &case_variants(&exts));
+        offered.push((label.clone(), case_variants(&exts)));
     }
-    dialog.add_filter("All files", &["*"])
+    offered.push(("All files".to_string(), vec!["*".to_string()]));
+    add_dialog_filters(dialog, offered)
 }
 
 /// egui's root Ui spans the whole viewport, including native safe areas. Lay out the app
@@ -1244,6 +1275,14 @@ fn content_ui(app: &mut SolveApp, ui: &mut egui::Ui) {
     let above = egui::Rect::from_min_max(ui.max_rect().min, egui::pos2(ui.max_rect().right(), content.top()));
     ui.painter().rect_filled(above, 0.0, solidcraft_theme::Tokens::get().app_bar);
     ui.scope_builder(egui::UiBuilder::new().max_rect(content), |ui| app.ui(ui));
+}
+
+/// AppKit can return zero without a window server. Keep egui's current interval in that case.
+#[cfg(target_os = "macos")]
+fn macos_double_click_interval(ctx: &egui::Context, seconds: f64) {
+    if seconds.is_finite() && seconds > 0.0 {
+        ctx.options_mut(|o| o.input_options.max_double_click_delay = seconds);
+    }
 }
 
 /// macOS full screen: AppKit moves the title bar (the traffic lights) into a window of its own
@@ -1333,12 +1372,12 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
             Box::pin(async move { folder.answer_all(future.await) })
         })),
         // One kind of file (the agent chat's attachments): only the types it names, as given and in
-        // lower and upper case (Linux dialogs match case; macOS allows just the listed types).
+        // lower and upper case (Linux dialogs match case; macOS allows just the listed types, unless
+        // they hold Creo versions: see `dialog_filters`).
         pick_file: Some(Box::new(move |label: &str, exts: &[&str]| {
-            let all = any_case(exts);
-            let all: Vec<&str> = all.iter().map(String::as_str).collect();
             // Any other file attaches by reference, so the list is not the only choice.
-            let future = file_folder.start(DialogKind::Open, file_parent.clone()).add_filter(label, &all).add_filter("All files", &["*"]).pick_file();
+            let filters = vec![(label.to_string(), any_case(exts)), ("All files".to_string(), vec!["*".to_string()])];
+            let future = add_dialog_filters(file_folder.start(DialogKind::Open, file_parent.clone()), filters).pick_file();
             let folder = file_folder.clone();
             Box::pin(async move { folder.answer(DialogKind::Open, future.await) })
         })),
@@ -1348,9 +1387,7 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
         pick_files: Some(Box::new(move |label: &str, exts: &[&str]| {
             let mut dialog = files_folder.start(DialogKind::Open, files_parent.clone());
             if !exts.is_empty() {
-                let all = any_case(exts);
-                let all: Vec<&str> = all.iter().map(String::as_str).collect();
-                dialog = dialog.add_filter(label, &all);
+                dialog = add_dialog_filters(dialog, vec![(label.to_string(), any_case(exts))]);
             }
             let future = dialog.pick_files();
             let folder = files_folder.clone();
@@ -1450,33 +1487,12 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
         browser_files: None,
         agent_http: Some(std::sync::Arc::new(agent_http)),
         agent_http_stream: Some(std::sync::Arc::new(agent_http_stream)),
-        secrets: Some(std::sync::Arc::new(Keychain("Cryolite3D agent chat"))),
+        secrets: Some(std::sync::Arc::new(Keychain("SolidCraft agent chat"))),
         tickets_http: Some(std::sync::Arc::new(tickets_http)),
         #[cfg(feature = "usage-stats")]
         usage_http: Some(std::sync::Arc::new(usage_http)),
-        ticket_secrets: Some(std::sync::Arc::new(Keychain("Cryolite3D tickets"))),
-        show_in_folder: Some(Box::new(|path| {
-            let folder = std::path::Path::new(path).parent().unwrap_or_else(|| std::path::Path::new("."));
-            let mut command = std::process::Command::new(if cfg!(target_os = "windows") {
-                "explorer"
-            } else if cfg!(target_os = "macos") {
-                "open"
-            } else {
-                "xdg-open"
-            });
-            command.arg(folder);
-            #[cfg(target_os = "windows")]
-            {
-                use std::os::windows::process::CommandExt;
-                command.creation_flags(0x08000000);
-            }
-            if let Ok(mut child) = command.spawn() {
-                // The folder is open either way; a reaper thread the system refuses must not crash the app.
-                let _ = std::thread::Builder::new().name("show in folder reaper".into()).spawn(move || {
-                    let _ = child.wait();
-                });
-            }
-        })),
+        ticket_secrets: Some(std::sync::Arc::new(Keychain("SolidCraft tickets"))),
+        show_in_folder: Some(Box::new(open_with::show_in_folder)),
         open_path: Some(Box::new(open_with::open_with_default_app)),
         open_bytes: None,
         workshop_get: Some(std::sync::Arc::new(workshop_get)),
@@ -1512,7 +1528,7 @@ fn workshop_get(url: &str) -> Result<solidcraft_ui_egui::workshop::Signed, Strin
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(30)))
         .timeout_connect(Some(Duration::from_secs(10)))
-        .user_agent("Cryolite3D")
+        .user_agent("SolidCraft")
         .max_redirects(0)
         .build()
         .into();
@@ -1539,9 +1555,9 @@ fn agent_http_response(r: &solidcraft_ui_egui::agent_chat::backend::HttpRequest)
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .tls_config(tls)
         .http_status_as_error(false)
-        .timeout_global(Some(Duration::from_secs(r.timeout_s.clamp(1, 3600))))
+        .timeout_global(Some(Duration::from_secs(r.timeout_s.clamp(1, 86_400))))
         .timeout_connect(Some(Duration::from_secs(10)))
-        .user_agent("Cryolite3D")
+        .user_agent("SolidCraft")
         .max_redirects(0)
         .build()
         .into();
@@ -1630,8 +1646,8 @@ fn easyprint_upload(name: &str, bytes: Vec<u8>, done: std::sync::mpsc::Sender<Re
     }
 }
 
-/// Secrets in the system keychain: API keys (service "Cryolite3D agent chat", one entry per
-/// agent) and the ticket server's sign-in (service "Cryolite3D tickets").
+/// Secrets in the system keychain: API keys (service "SolidCraft agent chat", one entry per
+/// agent) and the ticket server's sign-in (service "SolidCraft tickets").
 struct Keychain(&'static str);
 
 impl Keychain {
@@ -1715,9 +1731,9 @@ fn tickets_call(r: &solidcraft_ui_egui::agent_chat::backend::HttpRequest) -> Res
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .tls_config(tls)
         .http_status_as_error(false)
-        .timeout_global(Some(Duration::from_secs(r.timeout_s.clamp(1, 3600))))
+        .timeout_global(Some(Duration::from_secs(r.timeout_s.clamp(1, 86_400))))
         .timeout_connect(Some(Duration::from_secs(10)))
-        .user_agent(concat!("Cryolite3D/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("SolidCraft/", env!("CARGO_PKG_VERSION")))
         .max_redirects(0)
         .build()
         .into();
@@ -1770,8 +1786,8 @@ impl solidcraft_ui_egui::agent_chat::backend::Secrets for Keychain {
 
 /// The per-user settings folder: eframe's storage (`app.ron`) and the anti-aliasing preference.
 fn settings_dir() -> Result<Option<std::path::PathBuf>, String> {
-    let selected = std::env::var_os("CRYOLITE3D_SETTINGS_DIR");
-    startup::settings_directory(selected.as_deref(), eframe::storage_dir("Cryolite3D"))
+    let selected = std::env::var_os("SOLIDCRAFT_SETTINGS_DIR");
+    startup::settings_directory(selected.as_deref(), eframe::storage_dir("SolidCraft"))
 }
 
 /// The anti-aliasing preference, kept next to eframe's storage (it is needed before the
@@ -1893,7 +1909,7 @@ fn app_titlebar_wanted() -> bool {
     titlebar_choice(solidcraft_engine::geom::env::var("TITLEBAR").as_deref(), setting.as_deref())
 }
 
-/// Linux: whether the application bar is the title bar. `CRYOLITE3D_TITLEBAR` (else
+/// Linux: whether the application bar is the title bar. `SOLIDCRAFT_TITLEBAR` (else
 /// `graphics.json`'s `titlebar`) set to `system` gives the window the desktop's own title bar and
 /// buttons; `app` (or anything else, or nothing) keeps the application bar as the title bar.
 fn titlebar_choice(env: Option<&str>, setting: Option<&str>) -> bool {
@@ -1919,7 +1935,7 @@ fn app_viewport(custom_titlebar: bool) -> Result<egui::ViewportBuilder, eframe::
     #[cfg(not(target_os = "macos"))]
     let icon =
         egui::IconData { rgba: app_icon::rgba(64).map_err(|e| eframe::Error::AppCreation(std::io::Error::other(e).into()))?, width: 64, height: 64 };
-    Ok(solidcraft_ui_egui::window_chrome::viewport("Cryolite3D", APP_ID, custom_titlebar).with_icon(icon))
+    Ok(solidcraft_ui_egui::window_chrome::viewport("SolidCraft", APP_ID, custom_titlebar).with_icon(icon))
 }
 
 /// The window's app id: it names the desktop entry, so it is the packages' reverse-DNS id.
@@ -1959,7 +1975,7 @@ fn end_process() -> ! {
     std::process::exit(0)
 }
 
-/// A kernel built outside this tree, added before [`run`] for `CRYOLITE3D_KERNEL`, `--kernel` and
+/// A kernel built outside this tree, added before [`run`] for `SOLIDCRAFT_KERNEL`, `--kernel` and
 /// `--kernel-route` to choose by name, in the window and in the CLI this binary also is
 /// ([`solidcraft_cli::register_kernel`], `docs/design/kernel-layer.md` §3).
 pub use solidcraft_cli::register_kernel;
@@ -1969,9 +1985,11 @@ pub use solidcraft_cli::register_kernel;
 pub fn run() -> eframe::Result {
     // The command families that live in crates of their own, before the first command lookup.
     solidcraft_engine_app::install();
-    // The commit and build date, stamped in the CLI crate (its build_stamp.rs), not in the library
-    // crates, so a new commit rebuilds only the programs.
+    // The commit, build date and evaluation source, stamped in the CLI crate (its build_stamp.rs
+    // and evaluation_source.rs), not in the library crates, so a new commit or modelling edit
+    // rebuilds only the programs.
     solidcraft_engine::io::set_source_commit(solidcraft_cli::COMMIT);
+    solidcraft_engine::io::set_evaluation_source(solidcraft_cli::EVALUATION_SOURCE);
     solidcraft_ui_egui::help::set_build(solidcraft_cli::SHORT_COMMIT, solidcraft_cli::BUILD_DATE);
     // `solidcraft --gpu-probe <api>`: the graphics start-up test's child (`gpu_probe`). It runs
     // before anything else: no window, no crash handler, nothing written.
@@ -2006,14 +2024,14 @@ pub fn run() -> eframe::Result {
     // A start after a crash: open what the crashed run had open.
     let restart = watchdog::claim().flatten();
     #[cfg(target_os = "macos")]
-    objc2_foundation::NSProcessInfo::processInfo().setProcessName(objc2_foundation::ns_string!("Cryolite3D"));
+    objc2_foundation::NSProcessInfo::processInfo().setProcessName(objc2_foundation::ns_string!("SolidCraft"));
     mark("main");
     // The kernel's fix set, named to solidcore-ops before any call runs on it.
     solidcraft_engine::kernel::start();
     // Each design's work runs with its own "Certify geometry" (tests and the rig, which never
     // ask, always certify).
     solidcraft_engine::kernel::rigor::follow_designs();
-    // The kernel CRYOLITE3D_KERNEL names, of those this build has (none in shipped builds).
+    // The kernel SOLIDCRAFT_KERNEL names, of those this build has (none in shipped builds).
     solidcraft_cli::install_kernel();
     // Designs that hold STEP files open from the converted imports this build kept.
     solidcraft_engine::use_step_import_store();
@@ -2033,13 +2051,13 @@ pub fn run() -> eframe::Result {
     if let Err(e) = startup::relaunch_with_version_compat() {
         log::warn!("startup: OCLP check failed (continuing normally): {e}");
     }
-    // CRYOLITE3D_PROFILE=1: the profiler records from the start (diagnostics.profile reads it).
+    // SOLIDCRAFT_PROFILE=1: the profiler records from the start (diagnostics.profile reads it).
     solidcraft_engine::timing::profile_from_env();
     // Validate before legacy adoption, crash markers or any user preference read.
     let settings = settings_dir().map_err(|error| eframe::Error::AppCreation(error.into()))?;
     // The Mac App Store build reopens files through bookmarks kept here; elsewhere a no-op.
     solidcraft_bookmarks::init(settings.as_ref().map(|d| d.join("bookmarks")));
-    if std::env::var_os("CRYOLITE3D_SETTINGS_DIR").is_none() {
+    if std::env::var_os("SOLIDCRAFT_SETTINGS_DIR").is_none() {
         adopt_legacy_settings();
     }
     let mut safe_mode = startup::env_on(std::env::var(startup::SAFE_MODE_ENV).ok().as_deref());
@@ -2049,7 +2067,7 @@ pub fn run() -> eframe::Result {
     // `--theme-file PATH`: follow that theme file for this run without saving it (#7573).
     let mut theme_file: Option<String> = None;
     let mut max_file_size = None;
-    // `--new-instance`: open this launch as its own app even when Cryolite3D already runs.
+    // `--new-instance`: open this launch as its own app even when SolidCraft already runs.
     let mut new_instance = false;
     // `--read-only`: the files named open read-only (Save asks for a new file), here or in the
     // window they are handed to.
@@ -2057,7 +2075,7 @@ pub fn run() -> eframe::Result {
     // An option that shapes the window this launch opens (`--theme-file`, `--view`, ...): such a
     // launch is not a bare launcher click, so it never asks a running window to come forward.
     let mut per_run = false;
-    // `--open-url solidcraft://workshop/…`: a Workshop page's Open in Cryolite3D link, which the
+    // `--open-url solidcraft://workshop/…`: a Workshop page's Open in SolidCraft link, which the
     // system hands over (docs/workshop-links.md). Looked up and asked about in the window.
     // The link is the one argument read then: whatever else the command line holds (text a
     // crafted link may have split into more arguments) is ignored, never taken as options or files.
@@ -2141,7 +2159,7 @@ pub fn run() -> eframe::Result {
     if restart.is_some() {
         links.clear();
     }
-    // Files given while Cryolite3D already runs open in that window, and this launch ends (#18055).
+    // Files given while SolidCraft already runs open in that window, and this launch ends (#18055).
     // A launch with neither a file nor a link, which is what a taskbar or dock icon runs, asks the
     // running window to come forward and ends the same way (#25693). Not with a control port, the
     // sample or safe mode, which want a window of their own; no answer within a moment starts
@@ -2197,7 +2215,7 @@ pub fn run() -> eframe::Result {
             log::warn!("policy: LogFolder {} can't be written; the log stays in the data folder", folder.display());
         }
     }
-    log::info!("Cryolite3D {} ({}) started", solidcraft_ui_egui::help::VERSION, solidcraft_ui_egui::help::commit());
+    log::info!("SolidCraft {} ({}) started", solidcraft_ui_egui::help::VERSION, solidcraft_ui_egui::help::commit());
     if let Some(why) = ignored_command_line {
         log::warn!("startup: {why}; the command line is ignored");
     }
@@ -2205,7 +2223,7 @@ pub fn run() -> eframe::Result {
     if let Some(value) = max_file_size {
         let applied = startup::max_file_size(value.as_deref()).and_then(|bytes| solidcraft_engine::io::limits::set_override(Some(bytes)));
         if let Err(error) = applied {
-            solidcraft_engine::note!("Cryolite3D: {error}");
+            solidcraft_engine::note!("SolidCraft: {error}");
             return Err(eframe::Error::AppCreation(std::io::Error::other(error).into()));
         }
     }
@@ -2221,7 +2239,7 @@ pub fn run() -> eframe::Result {
         safe_mode = true;
         notes.push(format!("The last {failed_starts} launches stopped before the window opened, so this one is in safe mode."));
     }
-    // The software renderer: safe mode, CRYOLITE3D_RENDERER, or the `cpu` backend in Graphics,
+    // The software renderer: safe mode, SOLIDCRAFT_RENDERER, or the `cpu` backend in Graphics,
     // which no pending Preferences choice then overrides.
     let mut cpu_renderer = safe_mode
         || startup::cpu_renderer_env(std::env::var(startup::RENDERER_ENV).ok().as_deref())
@@ -2297,7 +2315,7 @@ pub fn run() -> eframe::Result {
         None => safe_mode.then_some(startup::SafeGraphicsReason::Asked),
     };
     if let Some(reason) = safe_graphics {
-        solidcraft_engine::note!("Cryolite3D graphics: safe graphics mode ({reason:?})");
+        solidcraft_engine::note!("SolidCraft graphics: safe graphics mode ({reason:?})");
     }
     let safe = safe_graphics.is_some();
     if safe_mode {
@@ -2306,7 +2324,7 @@ pub fn run() -> eframe::Result {
     let fallback_note = std::env::var(startup::FALLBACK_NOTE_ENV).ok().map(|s| s.chars().take(4096).collect::<String>()).or(backend_note);
     if let Some(note) = &fallback_note {
         log::warn!("{note}");
-        solidcraft_engine::note!("Cryolite3D: {note}");
+        solidcraft_engine::note!("SolidCraft: {note}");
         notes.push(note.clone());
     }
     let saved_samples = if safe_mode { None } else { msaa() };
@@ -2331,7 +2349,7 @@ pub fn run() -> eframe::Result {
         let choice = gpu_probe::run_for_launch(settings.as_deref(), backend_launch.backend.as_deref(), adapter.as_deref(), &build, previous_failed);
         mark("graphics start-up test");
         if !choice.waited.is_zero() {
-            solidcraft_engine::note!("Cryolite3D graphics: start-up test took {:.0} ms", choice.waited.as_secs_f64() * 1000.0);
+            solidcraft_engine::note!("SolidCraft graphics: start-up test took {:.0} ms", choice.waited.as_secs_f64() * 1000.0);
         }
         choice
     };
@@ -2339,7 +2357,7 @@ pub fn run() -> eframe::Result {
     if probe.software {
         let why = probe.why.as_deref().unwrap_or_default();
         log::warn!("graphics: the start-up test failed ({why}); using the software renderer");
-        solidcraft_engine::note!("Cryolite3D graphics: start-up test failed ({why}); using the software renderer");
+        solidcraft_engine::note!("SolidCraft graphics: start-up test failed ({why}); using the software renderer");
         cpu_renderer = true;
         // A newly chosen API that failed the test goes back to the one before; it is not
         // confirmed by a launch that ran on the software renderer.
@@ -2458,10 +2476,10 @@ pub fn run() -> eframe::Result {
     // starts, so the control server serves requests without waiting for a GUI frame.
     let wake = control_server::Wake::default();
     if solidcraft_engine::geom::env::var_os("WINDOW_RUNNER").is_some() {
-        let note = "CRYOLITE3D_WINDOW_RUNNER is no longer used and is ignored: every start runs on the app's own window runner";
+        let note = "SOLIDCRAFT_WINDOW_RUNNER is no longer used and is ignored: every start runs on the app's own window runner";
         // The log file, and stderr for a start from a terminal.
         log::warn!("{note}");
-        solidcraft_engine::note!("Cryolite3D: {note}");
+        solidcraft_engine::note!("SolidCraft: {note}");
     }
     let options = own_runner::Options {
         viewport: app_viewport(custom_titlebar)?,
@@ -2480,7 +2498,7 @@ pub fn run() -> eframe::Result {
     };
     #[cfg(all(unix, not(target_os = "macos")))]
     let x11 = {
-        // CRYOLITE3D_WAYLAND wins over Preferences › Graphics › Window system (#3083).
+        // SOLIDCRAFT_WAYLAND wins over Preferences › Graphics › Window system (#3083).
         let environment = solidcraft_engine::geom::env::var("WAYLAND");
         let preference = window_system_preference();
         let wayland_override = environment.as_deref().or(window_system_override(preference.as_deref()));
@@ -2535,6 +2553,8 @@ pub fn run() -> eframe::Result {
         solidcraft_engine::crash::phase("app setup");
         mark("window and device ready");
         solidcraft_ui_egui::install_logic_input_guard(&cc.egui_ctx);
+        #[cfg(target_os = "macos")]
+        macos_double_click_interval(&cc.egui_ctx, objc2_app_kit::NSEvent::doubleClickInterval());
         #[cfg(target_os = "windows")]
         solidcraft_ui_egui::revision_dialog::set_local_offset_source(local_zone::offset_seconds);
         solidcraft_ui_egui::fonts::setup_bundled_fonts(&cc.egui_ctx);
@@ -2559,7 +2579,7 @@ pub fn run() -> eframe::Result {
         let custom_titlebar = custom_titlebar && !opengl_window;
         if switch_to_system {
             cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::Decorations(true));
-            solidcraft_engine::note!("Cryolite3D window: OpenGL adapter; using the system title bar");
+            solidcraft_engine::note!("SolidCraft window: OpenGL adapter; using the system title bar");
         }
         app.custom_titlebar = custom_titlebar;
         #[cfg(target_os = "windows")]
@@ -2567,22 +2587,22 @@ pub fn run() -> eframe::Result {
             // Windows: the taskbar button shows the mark even when slow first frames keep the
             // taskbar waiting for the window's icon.
             if !native_frame::set_class_icon(creation_window) {
-                solidcraft_engine::note!("Cryolite3D window: no class icon; the taskbar may show a generic one");
+                solidcraft_engine::note!("SolidCraft window: no class icon; the taskbar may show a generic one");
             }
-            // Every window that draws Cryolite3D's title bar hands it to Windows: the main
+            // Every window that draws SolidCraft's title bar hands it to Windows: the main
             // window here, a pop-out when it first draws its bar (#13996).
             native_frame::register(&cc.egui_ctx);
             // The OS hit test offers the resize border, at the window's DPI, from the first
             // message (#1381).
             app.native_resize_border = custom_titlebar && native_frame::install(creation_window);
             if custom_titlebar && !app.native_resize_border {
-                solidcraft_engine::note!("Cryolite3D window: no native resize border; egui edge zones instead");
+                solidcraft_engine::note!("SolidCraft window: no native resize border; egui edge zones instead");
             }
         }
         // macOS: AppKit must not move the window from a press on a tab or a bar button (#13005).
         #[cfg(target_os = "macos")]
         if !native_titlebar_macos::install(creation_window) {
-            solidcraft_engine::note!("Cryolite3D window: could not stop native title bar drags; tabs may move the window");
+            solidcraft_engine::note!("SolidCraft window: could not stop native title bar drags; tabs may move the window");
         }
         app.integrated_titlebar = cfg!(target_os = "macos");
         app.cpu_meshing = safe_mode || safe;
@@ -2733,6 +2753,7 @@ pub fn run() -> eframe::Result {
                 setup = setup.beside(move |a: &mut App, ctx| view_step(a, ctx, &gpu_setup));
             }
         }
+        let mut scan = None;
         let setup = setup
             .then(if opening { "starting.design" } else { "" }, move |a: &mut App, _ctx| {
                 solidcraft_engine::crash::phase("design");
@@ -2752,14 +2773,8 @@ pub fn run() -> eframe::Result {
                 // Lock files next to open designs: a design open on another computer says so (#5467),
                 // the files given at launch included.
                 solidcraft_ui_egui::open_elsewhere::start(app);
-                for (i, f) in files.iter().enumerate() {
-                    // After a crash, the files the first start opened read-only open read-only again.
-                    if i < read_only_count || launch_read_only.contains(f) {
-                        app.open_chosen_file_read_only(f);
-                    } else {
-                        app.open_chosen_file(f);
-                    }
-                }
+                // After a crash, the files the first start opened read-only open read-only again.
+                app.open_handed_files(files.iter().enumerate().map(|(i, f)| (f.clone(), i < read_only_count || launch_read_only.contains(f))));
                 // No file and no sample: the empty design takes Units of new designs (#1205).
                 // An opened file and the sample part keep the units they were saved or built with.
                 if files.is_empty() && !sample {
@@ -2772,18 +2787,30 @@ pub fn run() -> eframe::Result {
                     app.home.show(rev);
                 }
             })
-            .then("starting.recovery", move |a: &mut App, _ctx| {
+            .until("starting.recovery", move |a: &mut App, _ctx| {
                 solidcraft_engine::crash::phase("recovery");
                 let app = &mut a.solve;
                 // Autosave, and offer what crashed sessions left behind.
                 if let Some(dir) = recovery_dir.as_ref() {
-                    solidcraft_ui_egui::recovery_ui::start(app, dir, std::time::Duration::MAX);
+                    // Keep drawing the starting page during folder I/O. No autosave or
+                    // restore runs against a partial scan, even on a slow drive.
+                    if scan.is_none() {
+                        match spawn_recovery_scan(dir.clone(), _ctx.clone(), wake.clone()) {
+                            Ok(worker) => scan = Some(worker),
+                            Err(error) => log::warn!("recovery: scanning on the window thread: {error}"),
+                        }
+                    }
+                    let startup = match scan.as_ref().map(Worker::poll) {
+                        Some(Poll::Running) => return false,
+                        Some(Poll::Done(result)) => result,
+                        Some(Poll::Failed) | None => Startup::scan(dir),
+                    };
+                    startup.install(app, std::time::Duration::MAX);
                     solidcraft_ui_egui::prefs::set_autosave(app);
                     // The copies follow every change, so a start after a crash loses nothing.
                     if let Some(autosave) = app.autosave.as_mut() {
                         autosave.keep_current = true;
                     }
-                    solidcraft_engine::recovery::prune_open_designs(dir);
                     // After a crash: its unsaved designs come back without asking.
                     if let Some(runs) = &restore {
                         solidcraft_ui_egui::recovery_ui::restore_after_crash(app, runs);
@@ -2821,6 +2848,7 @@ pub fn run() -> eframe::Result {
                 }
                 mark("app created");
                 solidcraft_engine::crash::phase("first frame");
+                true
             });
         Ok(App {
             // Before `app` moves: the settings as read, already on disk.
@@ -2888,6 +2916,30 @@ pub fn run() -> eframe::Result {
     }
 }
 
+fn spawn_recovery_scan(folder: std::path::PathBuf, ctx: egui::Context, wake: control_server::Wake) -> std::io::Result<Worker<Startup>> {
+    Worker::spawn_with_wake(
+        "recovery scan",
+        move || {
+            // A control request can arrive while setup still blocks app logic. A covered
+            // window may get no frame for a repaint, so resume logic directly too.
+            wake.run_logic_now();
+            ctx.request_repaint();
+        },
+        move || Startup::scan(&folder),
+    )
+}
+
+#[test]
+fn recovery_scan_wakes_logic_with_the_result_ready_without_a_frame() {
+    let h = solidcraft_ui_egui::scenario::Harness::new();
+    let wake = control_server::Wake::default();
+    let (tx, woken) = std::sync::mpsc::channel();
+    wake.set(move || tx.send(()).unwrap());
+    let scan = spawn_recovery_scan(h.dir.join("recovery"), h.ctx.clone(), wake).unwrap();
+    woken.recv_timeout(std::time::Duration::from_secs(60)).unwrap();
+    assert!(matches!(scan.poll(), Poll::Done(_)));
+}
+
 /// What the 3D view's setup step needs from the window's graphics device.
 struct GpuSetup {
     rs: eframe::egui_wgpu::RenderState,
@@ -2929,7 +2981,7 @@ fn gpu_setup(app: &mut SolveApp, rs: &eframe::egui_wgpu::RenderState, saved_samp
     };
     if !app.preferences.graphics_adapter.is_empty() && !solidcraft_ui_egui::prefs::same_graphics_card(&app.preferences.graphics_adapter, &info.name) {
         solidcraft_engine::note!(
-            "Cryolite3D graphics: preferred adapter {:?} was not used; using {:?} instead",
+            "SolidCraft graphics: preferred adapter {:?} was not used; using {:?} instead",
             app.preferences.graphics_adapter,
             info.name
         );
@@ -2964,7 +3016,6 @@ fn compile_pipelines_off_thread(backend: eframe::wgpu::Backend) -> bool {
 ///
 /// [`Worker`]: solidcraft_ui_egui::starting::Worker
 fn view_step(a: &mut App, ctx: &egui::Context, gpu: &GpuSetup) -> bool {
-    use solidcraft_ui_egui::starting::{Poll, Worker};
     let gpu_meshing = !a.solve.cpu_meshing;
     let (scene_samples, depth_bits) = (gpu.scene_samples, gpu.depth_bits);
     let build = move |rs: &eframe::egui_wgpu::RenderState| {
@@ -2975,7 +3026,7 @@ fn view_step(a: &mut App, ctx: &egui::Context, gpu: &GpuSetup) -> bool {
     let Some(job) = &a.gpu_job else {
         let info = gpu.rs.adapter.get_info();
         solidcraft_engine::note!(
-            "Cryolite3D graphics: {:?}, MSAA {scene_samples}x (requested {}x), {} ({:?})",
+            "SolidCraft graphics: {:?}, MSAA {scene_samples}x (requested {}x), {} ({:?})",
             info.backend,
             gpu.samples,
             info.name,
@@ -3059,7 +3110,7 @@ fn software_wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
 /// - `preference` (`graphics.json`'s `backend`, Preferences › Graphics › Graphics API: `dx12`,
 ///   `vulkan`, `gl` or a comma list) starts those backends, unless `WGPU_BACKEND` names others;
 ///   Preferences' adapter (or `WGPU_ADAPTER_NAME`) is taken when it is there.
-/// - `cpu`, the software renderer (safe mode, `CRYOLITE3D_RENDERER=cpu`, the `cpu` backend, or the
+/// - `cpu`, the software renderer (safe mode, `SOLIDCRAFT_RENDERER=cpu`, the `cpu` backend, or the
 ///   launch after one that failed): wgpu's fallback adapter (WARP, lavapipe, llvmpipe). On
 ///   Windows it starts D3D12 alone, WARP's API, so no other graphics driver is loaded beside it:
 ///   a driver that crashes the process can't stop the window from opening.
@@ -3074,7 +3125,7 @@ fn wgpu_options(cpu: bool, preference: Option<&str>) -> eframe::egui_wgpu::WgpuC
         setup.instance_descriptor.backend_options.gl.fence_behavior = setup.instance_descriptor.backend_options.gl.fence_behavior.with_env();
         let env_set = std::env::var(startup::WGPU_BACKEND_ENV).is_ok_and(|v| !v.trim().is_empty());
         if let Some(backends) = startup::window_backends(cfg!(target_os = "windows"), env_set, cpu, preference) {
-            solidcraft_engine::note!("Cryolite3D graphics: starting {backends:?}");
+            solidcraft_engine::note!("SolidCraft graphics: starting {backends:?}");
             setup.instance_descriptor.backends = backends;
         }
         let environment = std::env::var("WGPU_ADAPTER_NAME").ok();
@@ -3099,7 +3150,7 @@ fn no_window(
     backend_attempt: Option<&(std::path::PathBuf, startup::BackendAttempt)>,
 ) -> eframe::Result {
     log::error!("the window could not open: {error}");
-    solidcraft_engine::note!("Cryolite3D: the window could not open: {error}");
+    solidcraft_engine::note!("SolidCraft: the window could not open: {error}");
     // This failure was handled, so neither the marker nor the journal should call it a crash.
     if let Some(dir) = settings {
         startup::started(dir);
@@ -3132,7 +3183,7 @@ fn no_window(
         let previous = std::env::var(startup::FALLBACK_NOTE_ENV).unwrap_or_default();
         let note = startup::fallback_note(&previous, &error.to_string());
         log::warn!("{note}");
-        solidcraft_engine::note!("Cryolite3D: {note}");
+        solidcraft_engine::note!("SolidCraft: {note}");
         let mut command = std::process::Command::new(exe);
         command
             .args(std::env::args_os().skip(1))
@@ -3148,7 +3199,7 @@ fn no_window(
     }
     let system = std::env::var("PROCESSOR_ARCHITEW6432").ok();
     let message = if explicit {
-        format!("Cryolite3D could not open its window with WGPU_BACKEND.\n\n{error}\n\nChange or remove WGPU_BACKEND to try another graphics API.")
+        format!("SolidCraft could not open its window with WGPU_BACKEND.\n\n{error}\n\nChange or remove WGPU_BACKEND to try another graphics API.")
     } else if let Some(message) = startup::needs_64_bit_message(&error.to_string(), startup::PROGRAM_32_BIT, system.as_deref()) {
         message
     } else {
@@ -3156,7 +3207,7 @@ fn no_window(
     };
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("Cryolite3D could not start")
+        .set_title("SolidCraft could not start")
         .set_description(message)
         .set_buttons(rfd::MessageButtons::Ok)
         .show();
@@ -3182,7 +3233,7 @@ fn window_system_preference() -> Option<String> {
     graphics().and_then(|v| v.get("window_system").and_then(serde_json::Value::as_str).map(str::to_string))
 }
 
-/// The window system preference as the `CRYOLITE3D_WAYLAND` value it stands for: `wayland` is
+/// The window system preference as the `SOLIDCRAFT_WAYLAND` value it stands for: `wayland` is
 /// `1`, `x11` is `0`, and `auto` (or anything else) leaves the choice to [`prefer_x11`].
 #[cfg(all(unix, not(target_os = "macos")))]
 fn window_system_override(preference: Option<&str>) -> Option<&'static str> {
@@ -3198,8 +3249,8 @@ fn window_system_override(preference: Option<&str>) -> Option<&'static str> {
 /// XWayland when it's there. Except on compositors where XWayland is a worse default: niri
 /// (xwayland-satellite breaks maximize/restore) and Hyprland (fractional scale with
 /// `force_zero_scaling` plus `GDK_SCALE` makes the UI ~2.5× oversized, #10480). Those stay on
-/// native Wayland and give up file drops. `CRYOLITE3D_WAYLAND=1` keeps native Wayland,
-/// `CRYOLITE3D_WAYLAND=0` forces XWayland.
+/// native Wayland and give up file drops. `SOLIDCRAFT_WAYLAND=1` keeps native Wayland,
+/// `SOLIDCRAFT_WAYLAND=0` forces XWayland.
 #[cfg(all(unix, not(target_os = "macos")))]
 fn prefer_x11(display: bool, wayland_display: bool, desktop: Option<&str>, wayland_override: Option<&str>) -> bool {
     match wayland_override.map(str::trim) {
@@ -3231,7 +3282,7 @@ const CHOOSER_XWAYLAND: &str = "file.open.portal_fallback.xwayland";
 /// Whether the chooser that opens is NOT the desktop's own, and why.
 ///
 /// `rfd` opens the file chooser through the XDG desktop portal; when the portal is not there it
-/// falls back to zenity, which opens a window that does not belong to Cryolite3D and that the
+/// falls back to zenity, which opens a window that does not belong to SolidCraft and that the
 /// application never mentions. The application has to know that: this decision is what the warning
 /// is built on.
 ///
@@ -3280,7 +3331,7 @@ mod backend_tests {
         // Without a Wayland socket (nested X session) still uses X11.
         assert!(prefer_x11(true, false, Some("niri"), None));
         assert!(prefer_x11(true, false, Some("Hyprland"), None));
-        // CRYOLITE3D_WAYLAND: anything but 0 keeps Wayland, 0 forces XWayland (when present).
+        // SOLIDCRAFT_WAYLAND: anything but 0 keeps Wayland, 0 forces XWayland (when present).
         assert!(!prefer_x11(true, true, Some("GNOME"), Some("1")));
         assert!(!prefer_x11(true, true, Some("GNOME"), Some("")));
         assert!(prefer_x11(true, true, Some("niri"), Some("0")));
@@ -3333,7 +3384,7 @@ mod backend_tests {
         // graphics.json's `titlebar`.
         assert!(!titlebar_choice(None, Some("system")));
         assert!(titlebar_choice(None, Some("app")));
-        // CRYOLITE3D_TITLEBAR wins over the file; empty counts as unset; case and spaces don't matter.
+        // SOLIDCRAFT_TITLEBAR wins over the file; empty counts as unset; case and spaces don't matter.
         assert!(!titlebar_choice(Some(" System "), Some("app")));
         assert!(titlebar_choice(Some("app"), Some("system")));
         assert!(!titlebar_choice(Some(""), Some("system")));
@@ -3399,7 +3450,7 @@ mod end_process_tests {
     use std::path::PathBuf;
 
     /// The file the process that ends writes to, and whether this is that process.
-    const MARKER_ENV: &str = "CRYOLITE3D_END_PROCESS_TEST";
+    const MARKER_ENV: &str = "SOLIDCRAFT_END_PROCESS_TEST";
 
     /// Memory a thread holds, which says when it is freed.
     struct Held(PathBuf);
@@ -3504,7 +3555,7 @@ mod prefs_writer_tests {
         call(&mut b, "agent_cursor", json!({"show": true, "speed": "instant", "follow_camera": true}), false);
         assert!(b.0.app.ui.agent_cursor.show && b.0.app.ui.agent_cursor.follow_camera);
         assert_eq!(b.0.call("ui.agent_cursor", json!({}))["result"]["speed"], "instant");
-        if let Ok(dir) = std::env::var("CRYOLITE3D_APP_TOOLS_EVIDENCE") {
+        if let Ok(dir) = std::env::var("SOLIDCRAFT_APP_TOOLS_EVIDENCE") {
             // Real egui UI paint, not a native-window or geometry-rendering claim.
             let ctx = egui::Context::default();
             solidcraft_ui_egui::fonts::setup_bundled_fonts(&ctx);
@@ -3673,7 +3724,7 @@ mod prefs_writer_tests {
         let now = Instant::now();
         assert_eq!(writer.store(&mut disk, app.prefs(), now), None);
         assert_eq!(disk.flushes, 0, "the settings read at start are not written again");
-        app.preferences.navigator_style = NavigatorStyle::Custom;
+        app.preferences.navigation.navigator_style = NavigatorStyle::Custom;
         app.preferences.display_quality = "fine".into();
         assert!(writer.due(true, now), "a frame with input is checked");
         assert_eq!(writer.store(&mut disk, app.prefs(), now), None);
@@ -3685,7 +3736,7 @@ mod prefs_writer_tests {
         let mut next = new_app();
         let stored = solidcraft_ui_egui::prefs::stored(|k| disk.flushed.get(k).cloned()).expect("settings on disk");
         next.load_prefs(&stored);
-        assert_eq!(next.preferences.navigator_style, NavigatorStyle::Custom);
+        assert_eq!(next.preferences.navigation.navigator_style, NavigatorStyle::Custom);
         assert_eq!(next.preferences.display_quality, "fine");
         assert!(disk.flushed.contains_key(STORAGE_KEY));
     }
@@ -3828,7 +3879,21 @@ mod dialog_folder_tests {
         }
         assert_eq!(creo.first().map(String::as_str), Some("prt"), "the plain extension comes first");
         assert_eq!(super::case_variants(&["step"]), ["step", "STEP"]);
+        assert_eq!(super::case_variants(&["stpz"]), ["stpz", "STPZ", "stpZ"]);
         assert!(super::any_case(&["prt"]).contains(&"prt.1*".to_string()), "the assistant's file picker too");
+    }
+
+    /// #37777: macOS's panel took a folder such as `spring_1.17x0.47` for a file, `47` being one
+    /// of Creo's version numbers among the allowed extensions. It is given no list then.
+    #[test]
+    fn the_macos_dialog_gets_no_list_that_would_close_numbered_folders() {
+        let filters = |ext: &str| vec![("Parts".to_string(), vec!["step".to_string()]), ("Creo".to_string(), vec![ext.to_string()])];
+        assert!(super::dialog_filters(filters("47"), true).is_empty(), "one number anywhere closes folders");
+        assert_eq!(super::dialog_filters(filters("47"), false), filters("47"), "other systems keep their list");
+        // A digit among letters is no version number.
+        for ext in ["3mf", "*", "prt.1*", ""] {
+            assert_eq!(super::dialog_filters(filters(ext), true), filters(ext), "{ext:?}");
+        }
     }
 
     /// #7756: a file dialog opens where the last one left off, not in the home folder.
@@ -3967,6 +4032,18 @@ mod dialog_folder_tests {
 
 #[cfg(test)]
 mod viewport_tests {
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn macos_uses_the_system_double_click_interval_when_available() {
+        let ctx = eframe::egui::Context::default();
+        for seconds in [0.15, 0.5] {
+            super::macos_double_click_interval(&ctx, seconds);
+            assert_eq!(ctx.options(|o| o.input_options.max_double_click_delay), seconds);
+        }
+        super::macos_double_click_interval(&ctx, 0.0);
+        assert_eq!(ctx.options(|o| o.input_options.max_double_click_delay), 0.5);
+    }
+
     #[cfg(target_os = "macos")]
     #[test]
     fn macos_preserves_the_bundle_icon_instead_of_setting_a_runtime_bitmap() {

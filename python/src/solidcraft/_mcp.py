@@ -22,7 +22,11 @@ _PINNED_CLI_VALUES = frozenset({"pinned", "package"})
 
 
 class SolidCraftError(RuntimeError):
-    """A tool or command that Cryolite3D refused or that failed; the message is Cryolite3D's."""
+    """A tool or command that SolidCraft refused or that failed; the message is SolidCraft's."""
+
+
+class ServerExited(SolidCraftError):
+    """The MCP server closed its output before replying."""
 
 
 def _version_tuple(text: str) -> tuple[int, int] | None:
@@ -47,45 +51,45 @@ def path_cli_ok(path: str, version: str, where: str = "found on PATH") -> tuple[
 
 
 def installed_app_clis() -> list[str]:
-    """Where an installed Cryolite3D app keeps its ``solidcraft-cli``, best first. That file is a
-    small launcher beside the app that runs the app itself as the CLI (``Cryolite3D --cli``), so an
+    """Where an installed SolidCraft app keeps its ``solidcraft-cli``, best first. That file is a
+    small launcher beside the app that runs the app itself as the CLI (``SolidCraft --cli``), so an
     installed app needs no second copy.
     Places a package puts on ``PATH`` anyway (``/usr/bin``) are listed too, for a ``PATH`` that
     lacks them (a launcher started from a desktop menu)."""
     home = os.path.expanduser("~")
     if os.name == "nt":
         roots = [os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA") and os.path.join(os.environ["LOCALAPPDATA"], "Programs")]
-        return [os.path.join(r, "Cryolite3D", _download.EXE) for r in roots if r]
+        return [os.path.join(r, "SolidCraft", _download.EXE) for r in roots if r]
     if sys.platform == "darwin":
-        bundle = os.path.join("Cryolite3D.app", "Contents", "MacOS", "cryolite3d-cli")
+        bundle = os.path.join("SolidCraft.app", "Contents", "MacOS", "solidcraft-cli")
         return [os.path.join("/Applications", bundle), os.path.join(home, "Applications", bundle)]
     # The deb, rpm and Arch packages; the Snap's command; the AppImage's wrapper; Nix; FreeBSD.
     return [
-        "/usr/bin/cryolite3d-cli",
-        "/usr/local/bin/cryolite3d-cli",
-        "/snap/bin/cryolite3d.cli",
-        os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "cryolite3d-cli"),
-        os.path.join(home, ".nix-profile", "bin", "cryolite3d-cli"),
+        "/usr/bin/solidcraft-cli",
+        "/usr/local/bin/solidcraft-cli",
+        "/snap/bin/solidcraft.cli",
+        os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "solidcraft-cli"),
+        os.path.join(home, ".nix-profile", "bin", "solidcraft-cli"),
     ]
 
 
 def locate_cli(pinned: bool = False) -> tuple[str, str]:
     """``(path, where it came from)`` of the ``solidcraft-cli`` to run.
 
-    By default (``pinned=False``), this checks ``$CRYOLITE3D_CLI``, one bundled in the package,
+    By default (``pinned=False``), this checks ``$SOLIDCRAFT_CLI``, one bundled in the package,
     the one downloaded earlier for this version, one on ``PATH`` of the same minor version or
-    newer, the installed Cryolite3D app's of the same minor version or newer
+    newer, the installed SolidCraft app's of the same minor version or newer
     (``installed_app_clis``), and then downloads this version's own (``_download``).
 
-    With ``pinned=True`` (or ``CRYOLITE3D_CLI=package`` / ``CRYOLITE3D_CLI=pinned``), only this
+    With ``pinned=True`` (or ``SOLIDCRAFT_CLI=package`` / ``SOLIDCRAFT_CLI=pinned``), only this
     package's own version is used: bundled, cached for this version, or downloaded, skipping any
-    ``PATH`` or installed-app binary (and ignoring ``$CRYOLITE3D_CLI`` when ``pinned=True``)."""
+    ``PATH`` or installed-app binary (and ignoring ``$SOLIDCRAFT_CLI`` when ``pinned=True``)."""
     if not pinned:
-        env = os.environ.get("CRYOLITE3D_CLI")
+        env = os.environ.get("SOLIDCRAFT_CLI")
         if env in _PINNED_CLI_VALUES:
             pinned = True
         elif env:
-            return env, "CRYOLITE3D_CLI"
+            return env, "SOLIDCRAFT_CLI"
     bundled = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", _download.EXE)
     if os.path.isfile(bundled):
         return bundled, "bundled in this package"
@@ -102,9 +106,9 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
                 return found, "found on PATH"
         for app in installed_app_clis():
             if os.path.isfile(app) and os.access(app, os.X_OK) and app != found:
-                ok, why = path_cli_ok(app, version, "the installed Cryolite3D app")
+                ok, why = path_cli_ok(app, version, "the installed SolidCraft app")
                 if ok:
-                    return app, "the installed Cryolite3D app"
+                    return app, "the installed SolidCraft app"
                 skipped = f"{skipped}; {why}" if skipped else why
     if not version:
         if pinned:
@@ -115,10 +119,10 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
     if _download.disabled():
         if pinned:
             raise SolidCraftError(
-                f"solidcraft-cli {version} is not cached and CRYOLITE3D_NO_DOWNLOAD is set; {_download.HINT}"
+                f"solidcraft-cli {version} is not cached and SOLIDCRAFT_NO_DOWNLOAD is set; {_download.HINT}"
             )
         raise SolidCraftError(
-            f"solidcraft-cli not found and CRYOLITE3D_NO_DOWNLOAD is set; {skipped + '; ' if skipped else ''}{_download.HINT}"
+            f"solidcraft-cli not found and SOLIDCRAFT_NO_DOWNLOAD is set; {skipped + '; ' if skipped else ''}{_download.HINT}"
         )
     try:
         return _download.download(version), "downloaded for this version"
@@ -128,7 +132,7 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
 
 def find_cli(pinned: bool = False) -> str:
     """The ``solidcraft-cli`` to run (``locate_cli``'s order); may download it the first time.
-    A bare ``CRYOLITE3D_CLI`` command name is returned as set (resolve it with ``shutil.which``
+    A bare ``SOLIDCRAFT_CLI`` command name is returned as set (resolve it with ``shutil.which``
     before opening or statting it). Pass ``pinned=True`` to always return the file path of this
     package's own version."""
     return locate_cli(pinned=pinned)[0]
@@ -169,9 +173,12 @@ class Client:
                 self.close()
             raise
 
+    def is_running(self) -> bool:
+        return self._p.poll() is None
+
     def _send(self, msg: dict) -> None:
         if self._p.stdin is None:
-            raise SolidCraftError("the Cryolite3D MCP server has no input")
+            raise SolidCraftError("the SolidCraft MCP server has no input")
         self._p.stdin.write(json.dumps(msg) + "\n")
         self._p.stdin.flush()
 
@@ -183,7 +190,7 @@ class Client:
             while True:
                 line = self._p.stdout.readline() if self._p.stdout else ""
                 if not line:
-                    raise SolidCraftError("the Cryolite3D MCP server exited")
+                    raise ServerExited("the SolidCraft MCP server exited")
                 msg = json.loads(line)
                 if msg.get("id") != n:
                     continue
@@ -197,8 +204,8 @@ class Client:
         r = self._rpc("tools/call", {"name": name, "arguments": arguments})
         if "structuredContent" not in r and not r.get("isError"):
             raise SolidCraftError(
-                f"solidcraft-cli {self.server_version} sends no structured results (`mcp --structured` needs a newer Cryolite3D); "
-                "set CRYOLITE3D_CLI to a newer solidcraft-cli"
+                f"solidcraft-cli {self.server_version} sends no structured results (`mcp --structured` needs a newer SolidCraft); "
+                "set SOLIDCRAFT_CLI to a newer solidcraft-cli"
             )
         data = r.get("structuredContent") or {}
         result = data.get("result")

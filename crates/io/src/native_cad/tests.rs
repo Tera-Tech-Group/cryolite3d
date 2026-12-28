@@ -38,11 +38,18 @@ const KNOB_FCSTD: &[u8] = include_bytes!("fixtures/knob.FCStd");
 /// FreeCAD 26.3).
 const PLATE_FCSTD: &[u8] = include_bytes!("fixtures/plate.FCStd");
 
+/// Two PartDesign bodies that each start from a BaseFeature, a copy of a Part box, saved from
+/// FreeCAD's window: "Bracket" copies the hidden 40 × 20 × 10 mm box "Blank", with a 10 × 10 mm
+/// square padded 25 mm through the base and a 6 mm circle pocketed 4 mm into its top; "Stock"
+/// holds only its BaseFeature, a copy of the shown 10 × 10 × 30 mm box "Bar"
+/// (`fixtures/make_based_fcstd.py`, FreeCAD 1.0.0).
+const BASED_FCSTD: &[u8] = include_bytes!("fixtures/based.FCStd");
+
 /// STEP text, which these importers refuse.
 const STEP_TEXT: &str = "ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\nENDSEC;\nEND-ISO-10303-21;\n";
 
 /// Both readers of a FreeCAD or Rhino file: the STEP route (the default) and the records.
-const READERS: [crate::StepReader; 2] = [crate::StepReader::Cryolite3D, crate::StepReader::Cadmpeg];
+const READERS: [crate::StepReader; 2] = [crate::StepReader::SolidCraft, crate::StepReader::Cadmpeg];
 
 /// `bytes` (a file called `file`) read into an Import feature by `reader`.
 fn read(bytes: &[u8], file: &str, reader: crate::StepReader) -> crate::StepFeature {
@@ -66,7 +73,7 @@ fn imports_the_block(bytes: &[u8], file: &str) {
         let solidcraft_doc::FeatureKind::Import { file: held, step, records, .. } = &sf.kind else { panic!("not an Import feature") };
         assert_eq!(held, file);
         match reader {
-            crate::StepReader::Cryolite3D => {
+            crate::StepReader::SolidCraft => {
                 assert!(step.contains("MANIFOLD_SOLID_BREP"), "{file}: the feature keeps the restated STEP");
                 assert!(!step.contains("cadmpeg_model"), "{file}");
                 assert!(records.is_none(), "{file}: no records on the STEP route");
@@ -123,7 +130,7 @@ fn a_creo_assembly_reads_its_parts_from_its_folder() {
     }
     std::fs::write(dir.join("Bracket.PRT.10"), TETRA_PRT).unwrap();
     let file = dir.join("top.asm.4").to_string_lossy().to_string();
-    for reader in [crate::StepReader::Cryolite3D, crate::StepReader::Cadmpeg] {
+    for reader in [crate::StepReader::SolidCraft, crate::StepReader::Cadmpeg] {
         let sf =
             crate::step_import_feature_read(MEMBERS_ASM, &file, crate::StepNames::default(), reader).unwrap_or_else(|e| panic!("{reader:?}: {e}"));
         assert_eq!(sf.import.bodies.len(), 2, "{reader:?}: {:?}", sf.warnings);
@@ -176,7 +183,7 @@ fn a_creo_assembly_reads_no_part_outside_the_callers_folders() {
 /// A Creo part is read whatever its version number, and a cut one is refused naming the file.
 #[test]
 fn a_creo_part_imports_and_a_cut_one_is_refused() {
-    let sf = crate::step_import_feature_read(TETRA_PRT, "tetra.prt.7", crate::StepNames::default(), crate::StepReader::Cryolite3D).unwrap();
+    let sf = crate::step_import_feature_read(TETRA_PRT, "tetra.prt.7", crate::StepNames::default(), crate::StepReader::SolidCraft).unwrap();
     assert_eq!(sf.import.bodies.len(), 1);
     assert_eq!(sf.name, "tetra");
     // The file states no unit: that is the first thing the import says, before cadmpeg's notes.
@@ -207,7 +214,7 @@ fn surfaces_of_revolution_and_extrusion_keep_their_faces() {
     for entity in ["SURFACE_OF_REVOLUTION", "SURFACE_OF_LINEAR_EXTRUSION", "SURFACE_REPLICA"] {
         assert!(step.contains(entity), "no {entity}");
     }
-    let sf = read(SWEPT_FCSTD, "dir/swept.FCStd", crate::StepReader::Cryolite3D);
+    let sf = read(SWEPT_FCSTD, "dir/swept.FCStd", crate::StepReader::SolidCraft);
     assert!(sf.warnings.iter().all(|w| !w.contains("left out") && !w.contains("open")), "{:?}", sf.warnings);
     assert_eq!(sf.import.bodies.len(), 4, "{:?}", sf.warnings);
     let mut volumes: Vec<f64> =
@@ -330,13 +337,13 @@ fn decoding_is_capped() {
     assert_eq!(solidcraft_cadmpeg::DEFAULT_MAX_BYTES, crate::MAX_STEP_BYTES as u64);
 }
 
-/// A raised "Largest file to open" limit is the limit cadmpeg reads with on every route
+/// A raised "File size limits" limit is the limit cadmpeg reads with on every route
 /// ([`cadmpeg_limit`]), which raises every decode cap in proportion (`crates/cadmpeg`'s tests), not
 /// only the input size.
 #[test]
 fn a_raised_limit_raises_the_decode_caps() {
     const TEST: &str = "native_cad::tests::a_raised_limit_raises_the_decode_caps";
-    const CHILD: &str = "CRYOLITE3D_IO_RAISED_LIMIT_CHILD";
+    const CHILD: &str = "SOLIDCRAFT_IO_RAISED_LIMIT_CHILD";
     // The limit is process-wide, so it is raised in a child process of its own.
     if std::env::var_os(CHILD).is_none() {
         let output = std::process::Command::new(std::env::current_exe().unwrap())
@@ -481,6 +488,53 @@ fn freecad_hole_on_a_face_keeps_the_saved_solid() {
     assert!(history.features.iter().any(|f| f.pointer("/definition/operation/kind").is_some_and(|k| k == "hole")));
 }
 
+/// #37556: a file with two drawing views of its Body ([`crate::bracket_with_drawing_views`]). The
+/// Body comes in as it does without them, with a warning about the drawings.
+#[test]
+fn a_freecad_file_with_a_drawing_of_its_body_opens() {
+    let bytes = crate::bracket_with_drawing_views();
+    let warned = |sf: &crate::StepFeature| sf.warnings.iter().any(|w| w.contains("drawings are not imported"));
+    for reader in READERS {
+        let plain = read(BRACKET_FCSTD, "bracket.FCStd", reader);
+        // Under the same file name: a lone body is named after its file.
+        let drawn = read(&bytes, "bracket.FCStd", reader);
+        assert_eq!((plain.import.bodies.len(), drawn.import.bodies.len()), (1, 1), "{reader:?}");
+        assert_eq!(drawn.import.bodies[0].name, plain.import.bodies[0].name, "{reader:?}");
+        let volume = solidcraft_kernel::measure(&drawn.import.bodies[0].body).unwrap().volume;
+        assert!((volume - (7840.0 - 50.0 * std::f64::consts::PI)).abs() < 0.05, "{reader:?}: volume {volume}");
+        assert_eq!((warned(&plain), warned(&drawn)), (false, true), "{reader:?}: {:?}", drawn.warnings);
+    }
+    // Its history comes over too.
+    let d = native_cad_design(&bytes, "drawn.FCStd").unwrap();
+    assert_eq!(types(&d), ["Sketch", "ExtrudeFeature", "Sketch", "ExtrudeFeature", "FilletFeature"]);
+    let notes = |d: &NativeDesign| d.warnings.iter().filter(|w| w.contains("drawings are not imported")).count();
+    assert_eq!(notes(&d), 1, "{:?}", d.warnings);
+    assert_eq!(notes(&native_cad_design(BRACKET_FCSTD, "bracket.FCStd").unwrap()), 0);
+}
+
+/// The window names only an import's first warning, so the note about the drawings comes before
+/// the others: beside loose edges that were left out, and beside a sketch's constraint that was.
+#[test]
+fn the_note_about_freecad_drawings_comes_first() {
+    let first = |warnings: &[String], other: &str| {
+        assert!(warnings.iter().any(|w| w.contains(other)), "no other warning to come before: {warnings:?}");
+        assert!(warnings[0].contains("drawings are not imported"), "{warnings:?}");
+    };
+    let loose = crate::with_drawing_views(LOOSE_BLOCK_FCSTD, "LooseBlock");
+    first(&native_cad_to_step(&loose, "loose.FCStd").unwrap().1, "2 loose edges and points");
+    for reader in READERS {
+        first(&read(&loose, "loose.FCStd", reader).warnings, "2 loose edges and points");
+    }
+    // The profile's first vertical line called horizontal: the others hold the outline as it is, so
+    // that constraint is left out.
+    let odd = crate::with_document_xml(&crate::bracket_with_drawing_views(), |xml| {
+        assert!(xml.contains(r#"MetaData="" Type="3""#));
+        xml.replacen(r#"MetaData="" Type="3""#, r#"MetaData="" Type="2""#, 1)
+    });
+    let design = native_cad_design(&odd, "bracket.FCStd").unwrap();
+    first(&design.warnings, "5 of its 6 constraints came over");
+}
+
 /// A PartDesign file's solids are its bodies' own shapes: FreeCAD keeps each pad's, pocket's and
 /// tool's shape hidden in the file, and those are not imported (they were before).
 #[test]
@@ -566,7 +620,7 @@ fn detects_freecad_from_contents() {
 /// The history rebuild reads hostile files without a panic.
 #[test]
 fn hostile_freecad_history_never_panics() {
-    for good in [BRACKET_FCSTD, KNOB_FCSTD] {
+    for good in [BRACKET_FCSTD, KNOB_FCSTD, BASED_FCSTD] {
         for i in (0..good.len()).step_by((good.len() / 40).max(1)) {
             let mut b = good.to_vec();
             b[i] ^= 0x5a;
@@ -591,6 +645,136 @@ fn freecad_patterns_and_mirrors_rebuild() {
     let m = measured(&d);
     assert_eq!(m.len(), 1);
     assert!((m[0].volume - 7818.009).abs() < 0.05, "volume {}", m[0].volume);
+}
+
+/// `m` has `volume` (mm³) and the bounding box from `lo` to `hi` (mm).
+fn measures(m: &solidcraft_kernel::BodyMeasure, volume: f64, lo: [f64; 3], hi: [f64; 3]) -> bool {
+    let (a, b) = (m.bbox.min, m.bbox.max);
+    (m.volume - volume).abs() < 0.05 && [a.x, a.y, a.z, b.x, b.y, b.z].iter().zip(lo.iter().chain(&hi)).all(|(got, want)| (got - want).abs() < 1e-6)
+}
+
+/// A body that starts from a BaseFeature: the base comes in as the solid the file stores for it,
+/// an Import feature, and the pad and the pocket after it are rebuilt on that solid. "Bracket"
+/// has the volume FreeCAD built (8000 + 1500 − 36π mm³) where FreeCAD puts it, 30 mm along y.
+/// "Stock", whose BaseFeature is its last feature, is the 3000 mm³ copy of "Bar" at (60, 30, 0),
+/// beside "Bar" itself. The hidden box "Blank", which "Bracket" copies, is left out with a
+/// warning, as the file's solids come in without it.
+#[test]
+fn freecad_features_rebuild_on_a_base_feature() {
+    let d = native_cad_design(BASED_FCSTD, "based.FCStd").unwrap();
+    let names: Vec<&str> = d.doc.features.iter().map(|f| f.name.as_str()).collect();
+    assert_eq!(names, ["BaseFeature", "PostSketch", "Pad", "HoleSketch", "Pocket", "BaseFeature001", "Bar"]);
+    assert_eq!(types(&d), ["BaseFeature", "Sketch", "ExtrudeFeature", "Sketch", "ExtrudeFeature", "BaseFeature", "BoxFeature"]);
+    assert_eq!(d.doc.features[0].body_names, ["Bracket"], "the base makes the body FreeCAD calls Bracket");
+    assert_eq!(d.doc.features[5].body_names, ["Stock"]);
+    assert!(matches!(&d.doc.features[0].kind, solidcraft_doc::FeatureKind::Import { file, records: Some(_), .. } if file == "based.FCStd"));
+    assert_eq!(d.warnings, ["Blank: hidden in FreeCAD, where a body starts from a copy of it; left out"]);
+    // The base alone is the box the BaseFeature copies, where the body puts it: not the body's
+    // finished shape, which the pad and the pocket would leave as it is.
+    let mut alone = d.doc.clone();
+    for f in alone.features.iter_mut().skip(1) {
+        f.suppressed = true;
+    }
+    let base = design::evaluate(&alone).unwrap();
+    assert_eq!(base.len(), 1);
+    let base = solidcraft_kernel::measure(&base[0]).unwrap();
+    assert!(measures(&base, 8000.0, [0.0, 30.0, 0.0], [40.0, 50.0, 10.0]), "{base:?}");
+    let m = measured(&d);
+    assert_eq!(m.len(), 3, "{m:?}");
+    let bracket = 9500.0 - 36.0 * std::f64::consts::PI;
+    assert!(m.iter().any(|b| measures(b, bracket, [0.0, 30.0, 0.0], [40.0, 50.0, 25.0])), "Bracket: {m:?}");
+    assert!(m.iter().any(|b| measures(b, 3000.0, [60.0, 30.0, 0.0], [70.0, 40.0, 30.0])), "Stock: {m:?}");
+    assert!(m.iter().any(|b| measures(b, 3000.0, [60.0, 0.0, 0.0], [70.0, 10.0, 30.0])), "Bar: {m:?}");
+}
+
+/// A history that cannot be rebuilt says every feature type that stops it, each with its
+/// features, not only the first: here two types that are not rebuilt, and then a pad with no
+/// profile before one of them, which stops the rebuild first.
+#[test]
+fn every_feature_type_that_is_not_rebuilt_is_named() {
+    let feature = |name: &str, kind: &str| {
+        let id = format!("fcstd:design:feature#{name}");
+        serde_json::json!({"id": id, "name": name, "definition": {"operation": {"kind": kind, "value": {}}}})
+    };
+    let bracket = convert::history("bracket.FCStd", BRACKET_FCSTD).unwrap();
+    let mut history = bracket.clone();
+    for (name, kind, tag) in [
+        ("Hole", "hole", "PartDesign::Hole"),
+        ("Shell", "shell", "PartDesign::Thickness"),
+        ("Hole001", "hole", "PartDesign::Hole"),
+        ("Hole002", "hole", "PartDesign::Hole"),
+    ] {
+        history.features.push(feature(name, kind));
+        history.types.insert(format!("fcstd:design:feature#{name}"), tag.to_string());
+    }
+    let e = design::rebuild(&history, "bracket.FCStd").err().unwrap();
+    assert_eq!(
+        e,
+        "Hole, Hole001 and Hole002: FreeCAD PartDesign::Hole (hole) is not rebuilt yet; Shell: FreeCAD PartDesign::Thickness (shell) is not rebuilt yet"
+    );
+    history.features.push(feature("Hole003", "hole"));
+    history.types.insert("fcstd:design:feature#Hole003".to_string(), "PartDesign::Hole".to_string());
+    let e = design::rebuild(&history, "bracket.FCStd").err().unwrap();
+    assert!(e.starts_with("Hole, Hole001 and 2 more: FreeCAD PartDesign::Hole (hole) is not rebuilt yet; "), "{e}");
+    // A feature of a type that is rebuilt stops it first; the types after it are still named.
+    let mut history = bracket;
+    history.features.extend([feature("Pad001", "extrude"), feature("Hole", "hole"), feature("Pad002", "extrude")]);
+    let e = design::rebuild(&history, "bracket.FCStd").err().unwrap();
+    assert_eq!(e, "Pad001: no profile; Hole: FreeCAD feature (hole) is not rebuilt yet");
+    // A feature that is not rebuilt after a base feature that is.
+    let mut history = convert::history("based.FCStd", BASED_FCSTD).unwrap();
+    history.features.push(feature("Hole", "hole"));
+    let e = design::rebuild(&history, "based.FCStd").err().unwrap();
+    assert_eq!(e, "Hole: FreeCAD feature (hole) is not rebuilt yet");
+}
+
+/// A body starts from its base only when the file stores one solid for the base, and the base is
+/// the body's first solid. What else is refused, saying why.
+#[test]
+fn a_base_feature_that_cannot_start_a_body_is_refused_with_why() {
+    let based = convert::history("based.FCStd", BASED_FCSTD).unwrap();
+    let solid = based.stored.after("fcstd:design:feature#BaseFeature").unwrap().unwrap();
+    assert_eq!(design::one_solid("Base", &solid), Ok(()));
+    let mut none = solid.clone();
+    none.bodies.clear();
+    assert_eq!(design::one_solid("Base", &none).unwrap_err(), "Base: its stored shape could not be read");
+    let mut two = solid.clone();
+    two.bodies.extend(solid.bodies.first().cloned());
+    assert_eq!(design::one_solid("Base", &two).unwrap_err(), "Base: a copied shape of 2 bodies is not rebuilt yet");
+    let mut open = solid.clone();
+    open.bodies[0].sheet = true;
+    assert_eq!(design::one_solid("Base", &open).unwrap_err(), "Base: a copied shape that is not a solid is not rebuilt yet");
+
+    let copy = |name: &str| {
+        let id = format!("fcstd:design:feature#{name}");
+        serde_json::json!({"id": id, "name": name, "definition": {"operation": {"kind": "extract", "value": {}}}})
+    };
+    // A second copy in the body, after the base.
+    let mut history = based.clone();
+    history.features.insert(1, copy("Later"));
+    history.bodies.insert("fcstd:design:feature#Later".to_string(), ("Bracket".to_string(), "Body".to_string()));
+    let e = design::rebuild(&history, "based.FCStd").err().unwrap();
+    assert_eq!(e, "Later: a copied shape after its body's first solid is not rebuilt yet");
+    // The hidden object a body copies is left out whatever its type; a shown one of a type that
+    // is not rebuilt stops the rebuild, named.
+    let retyped = |object: &str| {
+        let mut history = based.clone();
+        let id = format!("fcstd:design:feature#{object}");
+        for f in history.features.iter_mut().filter(|f| f["id"] == id.as_str()) {
+            f["definition"]["operation"] = serde_json::json!({"kind": "stored", "value": {}});
+        }
+        history
+    };
+    let d = design::rebuild(&retyped("Blank"), "based.FCStd").unwrap();
+    assert_eq!(d.warnings, ["Blank: hidden in FreeCAD, where a body starts from a copy of it; left out"]);
+    let e = design::rebuild(&retyped("Bar"), "based.FCStd").err().unwrap();
+    assert_eq!(e, "Bar: FreeCAD feature (stored) is not rebuilt yet");
+    // A copy that starts another body, for which the file stores no shape.
+    let mut history = based;
+    history.features.push(copy("Lone"));
+    history.bodies.insert("fcstd:design:feature#Lone".to_string(), ("Other".to_string(), "Other".to_string()));
+    let e = design::rebuild(&history, "based.FCStd").err().unwrap();
+    assert_eq!(e, "Lone: the file stores no shape for it");
 }
 
 /// In a file saved from FreeCAD's window the tip feature's shape is shown, and so is a binder;
@@ -642,7 +826,7 @@ fn same_bodies(a: &[(bool, usize, f64, [f64; 6])], b: &[(bool, usize, f64, [f64;
         })
 }
 
-/// An IGES file read by either reader: by Cryolite3D's the Import feature keeps the file restated
+/// An IGES file read by either reader: by SolidCraft's the Import feature keeps the file restated
 /// as STEP text, by cadmpeg's (its IGES decoder) the records the neutral model was read into,
 /// with no STEP text in between, as a STEP file read by cadmpeg is kept.
 fn read_iges(bytes: &[u8], file: &str, reader: crate::StepReader) -> crate::StepFeature {
@@ -650,9 +834,9 @@ fn read_iges(bytes: &[u8], file: &str, reader: crate::StepReader) -> crate::Step
     let solidcraft_doc::FeatureKind::Import { file: held, step, records, .. } = &sf.kind else { panic!("{file}: not an Import feature") };
     assert_eq!(held, std::path::Path::new(file).file_name().unwrap().to_str().unwrap());
     match reader {
-        crate::StepReader::Cryolite3D => {
+        crate::StepReader::SolidCraft => {
             assert!(step.starts_with("ISO-10303-21"), "{file}: the feature keeps the IGES file restated as STEP");
-            assert!(records.is_none(), "{file}: no records with Cryolite3D's reader");
+            assert!(records.is_none(), "{file}: no records with SolidCraft's reader");
         }
         crate::StepReader::Cadmpeg => {
             assert!(step.is_empty(), "{file}: no STEP text in between");
@@ -672,11 +856,11 @@ struct KnownSolid {
 }
 
 /// Three manifold solid B-reps (186) of known size, each with its name and the first two with a
-/// colour (314), as Cryolite3D's IGES export writes them: a 10 × 20 × 30 mm box (V = 6000,
+/// colour (314), as SolidCraft's IGES export writes them: a 10 × 20 × 30 mm box (V = 6000,
 /// A = 2(200 + 300 + 600) = 2200), a cylinder of radius 5 and height 12 on the XY plane
 /// (V = 300π, A = 2π·5·12 + 2·25π = 170π) and a ball of radius 10 at (50, 0, 0) (V = 4000π/3,
 /// A = 400π). Each colour definition is made as IGES 5.3 (4.77) has it, which cadmpeg's decoder
-/// requires and Cryolite3D's export does not yet write: its status a definition (use flag 02),
+/// requires and SolidCraft's export does not yet write: its status a definition (use flag 02),
 /// and its empty name left out rather than written as a zero-length Hollerith string (`0H`).
 fn known_solids_iges() -> (String, [KnownSolid; 3]) {
     use cad_values::Vec3;
@@ -715,7 +899,7 @@ fn known_solids_iges() -> (String, [KnownSolid; 3]) {
 }
 
 /// IGES solids come in with their names, colours, volumes, areas and boxes through either reader,
-/// the reader chosen as for STEP: Cryolite3D's keeps the STEP it restates the file as, cadmpeg's
+/// the reader chosen as for STEP: SolidCraft's keeps the STEP it restates the file as, cadmpeg's
 /// IGES decoder the records.
 #[test]
 fn iges_solids_keep_their_names_colours_and_sizes_with_either_reader() {
@@ -752,21 +936,22 @@ const IGES_CASES: [&str; 7] = [
     "3972-iges-two-separate-closed-boxes",
 ];
 
-/// Each IGES kernel case read by Cryolite3D's reader builds what the case expects (its bodies,
-/// faces, area, volume and, where given, box). cadmpeg's IGES decoder (0.7.0) projects none of
-/// these hand-written trimmed surfaces (144): it takes a composite curve's pieces and a trimmed
-/// surface's carrier only when their directory entries mark them physically dependent, and does
-/// not sew trimmed surfaces into a solid, so with the cadmpeg reader the file is refused with a
-/// message naming it, never imported as something else; should cadmpeg read one, it must build
-/// the same bodies.
+/// Each IGES kernel case read by SolidCraft's reader builds what the case expects (its bodies,
+/// faces, area, volume and, where given, box). cadmpeg's IGES decoder (0.7.12) reads trimmed
+/// surfaces (144), but these files are written by hand, with numbers that run from one card on to
+/// the next, which IGES does not allow: it leaves each such surface out with a warning naming it.
+/// With the cadmpeg reader a file is therefore refused with a message naming it, read in part
+/// with every missing face named, or read whole as the same bodies; never imported as something
+/// else without saying so.
 #[test]
 fn iges_kernel_cases_with_either_reader() {
+    const UNREAD: &str = "iges/parameter.data-quarantined";
     let cases = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/kernel-cases/import");
     for c in IGES_CASES {
         let expected: serde_json::Value = serde_json::from_slice(&std::fs::read(cases.join(c).join("expected.json")).unwrap()).unwrap();
         let bytes = std::fs::read(cases.join(c).join("input.igs")).unwrap();
         let file = format!("dir/{c}.igs");
-        let sf = read_iges(&bytes, &file, crate::StepReader::Cryolite3D);
+        let sf = read_iges(&bytes, &file, crate::StepReader::SolidCraft);
         let measured: Vec<_> = sf.import.bodies.iter().map(|b| solidcraft_kernel::measure(&b.body).unwrap()).collect();
         let what = format!("{c}: {:?}", sf.warnings);
         assert_eq!(measured.len() as u64, expected["body_count"].as_u64().unwrap(), "{what}");
@@ -786,6 +971,12 @@ fn iges_kernel_cases_with_either_reader() {
         }
         match crate::step_import_feature_read(&bytes, &file, crate::StepNames::default(), crate::StepReader::Cadmpeg) {
             Err(e) => assert!(e.to_string().contains(&format!("{c}.igs")), "{c}: the message names the file: {e}"),
+            Ok(theirs) if theirs.warnings.iter().any(|w| w.contains(UNREAD)) => {
+                // Read in part: the faces that came in and the ones named as unread are all of them.
+                let read: usize = built(&theirs.import).iter().map(|b| b.1).sum();
+                let unread = theirs.warnings.iter().filter(|w| w.contains(UNREAD)).count();
+                assert_eq!((read + unread) as u64, expected["faces"].as_u64().unwrap(), "{c}: {:?}", theirs.warnings);
+            }
             Ok(theirs) => assert!(same_bodies(&built(&theirs.import), &built(&sf.import)), "{c}: cadmpeg built different bodies"),
         }
     }
@@ -798,7 +989,7 @@ fn a_byte_counted_legacy_file_name_preserves_the_iges_producer_and_solid() {
     let mut bytes = box_iges("Example CAD").into_bytes();
     let start = bytes.windows(9).position(|w| w == b"7Hbox.igs").unwrap() + 2;
     bytes[start..start + 7].copy_from_slice(&[0xa5, 0x44, 0xb6, 0x62, b'.', b'i', b'g']);
-    let feature = read_iges(&bytes, "box.igs", crate::StepReader::Cryolite3D);
+    let feature = read_iges(&bytes, "box.igs", crate::StepReader::SolidCraft);
     assert_eq!(feature.import.bodies.len(), 1);
     assert_eq!(feature.import.system, "Example CAD");
 }
@@ -813,7 +1004,7 @@ fn an_iges_body_keeps_a_utf8_character_split_between_parameter_cards() {
     let next = cards.next().unwrap();
     assert_eq!(next[0], b'X');
     next[0] = 0xa9;
-    let feature = read_iges(&bytes, "box.igs", crate::StepReader::Cryolite3D);
+    let feature = read_iges(&bytes, "box.igs", crate::StepReader::SolidCraft);
     assert_eq!(feature.body_names, [format!("{prefix}é end")]);
 }
 
@@ -830,13 +1021,13 @@ fn the_cadmpeg_iges_reader_refuses_what_is_not_iges() {
     assert!(cadmpeg_step_records(iges.as_bytes(), "solids.step").is_err(), "IGES contents are not STEP");
 }
 
-/// A 10 × 20 × 30 mm box as Cryolite3D's STEP export writes it, its header saying it is from
+/// A 10 × 20 × 30 mm box as SolidCraft's STEP export writes it, its header saying it is from
 /// `description` (FILE_DESCRIPTION), `preprocessor` and `system` (FILE_NAME's preprocessor version
 /// and originating system), each written as it stands between the quotes.
 fn box_step(description: &str, preprocessor: &str, system: &str) -> String {
     let block = solidcraft_kernel::box_solid(cad_values::Vec3::ZERO, cad_values::Vec3::new(10.0, 20.0, 30.0)).unwrap();
     let text = solidcraft_kernel::step_export(&[&block], "").unwrap();
-    let (described, named) = ("FILE_DESCRIPTION(('Cryolite3D model')", "'Cryolite3D','Cryolite3D'");
+    let (described, named) = ("FILE_DESCRIPTION(('SolidCraft model')", "'SolidCraft','SolidCraft'");
     assert!(text.contains(described) && text.contains(named), "{text}");
     text.replacen(described, &format!("FILE_DESCRIPTION(('{description}')"), 1).replacen(named, &format!("'{preprocessor}','{system}'"), 1)
 }
@@ -848,7 +1039,7 @@ fn named_box_iges(name: &str) -> String {
     solidcraft_kernel::iges_export_bodies(&[body], &header).unwrap()
 }
 
-/// The same box as Cryolite3D's IGES export writes it, its global section's native system ID
+/// The same box as SolidCraft's IGES export writes it, its global section's native system ID
 /// (field 5) `native` as a Hollerith string (left out when empty). The global section is
 /// rewritten whole: its fields run on from line to line, 72 columns each.
 fn box_iges(native: &str) -> String {
@@ -856,7 +1047,7 @@ fn box_iges(native: &str) -> String {
     let section = |l: &str| l.get(72..73).unwrap_or("").to_string();
     let global: String = text.lines().filter(|l| section(l) == "G").map(|l| l[..72].trim_end()).collect();
     // Field 4 (the file name) then field 5 (the native system ID) then 6 (the preprocessor).
-    let field = "7Hbox.igs,10HCryolite3D,19H";
+    let field = "7Hbox.igs,10HSolidCraft,19H";
     assert!(global.contains(field), "{global}");
     let holl = if native.is_empty() { String::new() } else { format!("{}H{native}", native.len()) };
     let global: Vec<char> = global.replacen(field, &format!("7Hbox.igs,{holl},19H"), 1).chars().collect();
@@ -878,14 +1069,14 @@ fn box_iges(native: &str) -> String {
     out
 }
 
-/// The program that wrote a STEP file is read by the cadmpeg route as Cryolite3D's reader reads
+/// The program that wrote a STEP file is read by the cadmpeg route as SolidCraft's reader reads
 /// it, so a file from a Y-up program is offered the same stand-up: the originating system and
 /// preprocessor version of FILE_NAME and the FILE_DESCRIPTION text, from the headers written here,
 /// a doubled quote, an escaped character and an `ENDSEC;` inside a string included.
 #[test]
 fn both_readers_name_the_program_that_wrote_a_step_file() {
     let cases = [
-        (("Cryolite3D model", "Cryolite3D", "Cryolite3D"), ("Cryolite3D model", "Cryolite3D", "Cryolite3D")),
+        (("SolidCraft model", "SolidCraft", "SolidCraft"), ("SolidCraft model", "SolidCraft", "SolidCraft")),
         (("Part", "SwSTEP 2.0", "SolidWorks 2021"), ("Part", "SwSTEP 2.0", "SolidWorks 2021")),
         (("SolidWorks export", "Example CAD", "Example CAD"), ("SolidWorks export", "Example CAD", "Example CAD")),
         (("Part", "Example CAD", "Example CAD"), ("Part", "Example CAD", "Example CAD")),
@@ -927,7 +1118,7 @@ fn keyword_text_in_a_header_comment_does_not_hide_the_header_end() {
 }
 
 /// Every STEP file of the conformance set and the import kernel cases: its header read alone is
-/// the header Cryolite3D's parser reads with the whole file.
+/// the header SolidCraft's parser reads with the whole file.
 #[test]
 fn a_step_header_read_alone_is_the_whole_files() {
     let mut files: Vec<std::path::PathBuf> = Vec::new();
@@ -952,7 +1143,7 @@ fn a_step_header_read_alone_is_the_whole_files() {
 }
 
 /// The program that wrote an IGES file (its global section's native system ID) is read by the
-/// cadmpeg route, from the cards cadmpeg keeps, as Cryolite3D's reader reads it: a Y-up program,
+/// cadmpeg route, from the cards cadmpeg keeps, as SolidCraft's reader reads it: a Y-up program,
 /// another one, a name with a backslash and spaces around it (ASCII without control characters, a
 /// backslash a space, trimmed), one that runs on to the next line, and none.
 #[test]
@@ -997,7 +1188,7 @@ fn hostile_headers_never_panic_either_reader() {
     let header = |i: &solidcraft_kernel::StepImport| (i.system.clone(), i.preprocessor.clone(), i.description.clone());
     for b in &steps {
         let _ = super::step_producer(b);
-        let ours = crate::step_import_feature_read(b, "x.step", crate::StepNames::default(), crate::StepReader::Cryolite3D);
+        let ours = crate::step_import_feature_read(b, "x.step", crate::StepNames::default(), crate::StepReader::SolidCraft);
         let theirs = crate::step_import_feature_read(b, "x.step", crate::StepNames::default(), crate::StepReader::Cadmpeg);
         if let (Ok(o), Ok(t)) = (ours, theirs) {
             assert_eq!(header(&o.import), header(&t.import));
@@ -1008,7 +1199,7 @@ fn hostile_headers_never_panic_either_reader() {
     igs.push(no_global);
     for text in &igs {
         let _ = solidcraft_kernel::iges_native_system(text);
-        let ours = crate::step_import_feature_read(text.as_bytes(), "x.igs", crate::StepNames::default(), crate::StepReader::Cryolite3D);
+        let ours = crate::step_import_feature_read(text.as_bytes(), "x.igs", crate::StepNames::default(), crate::StepReader::SolidCraft);
         let theirs = crate::step_import_feature_read(text.as_bytes(), "x.igs", crate::StepNames::default(), crate::StepReader::Cadmpeg);
         if let (Ok(o), Ok(t)) = (ours, theirs) {
             assert_eq!(o.import.system, t.import.system);
@@ -1022,7 +1213,7 @@ fn hostile_headers_never_panic_either_reader() {
 
 /// A header followed by one line longer than the bytes read for it (a file written without line
 /// breaks after its first) is read, and so is one where the limit splits a UTF-8 character: the
-/// program is the one Cryolite3D's reader names from the whole file.
+/// program is the one SolidCraft's reader names from the whole file.
 #[test]
 fn a_step_header_before_a_long_line_is_read() {
     let text = box_step("Part", "SwSTEP 2.0", "SolidWorks 2021");
@@ -1141,7 +1332,7 @@ fn a_placed_parts_centre_is_checked_in_its_own_coordinates() {
 }
 
 // Export through cadmpeg. Expected boxes, volumes, names and colours come from the designs'
-// own dimensions and looks; nothing is taken from Cryolite3D's output.
+// own dimensions and looks; nothing is taken from SolidCraft's output.
 
 /// A box `size` with its corner at `at`, as a new body in component `component`.
 fn add_box(doc: &mut solidcraft_doc::Document, at: cad_values::Vec3, size: [f64; 3], component: u64) {
@@ -1259,7 +1450,7 @@ fn galvanometer_solids() -> Vec<(i64, [i64; 6])> {
 }
 
 /// A 10 × 20 × 30 mm box exports to Rhino as an exact solid, named after the body, and reads back
-/// through both of Cryolite3D's Rhino readers as that box, with nothing reported lost.
+/// through both of SolidCraft's Rhino readers as that box, with nothing reported lost.
 #[test]
 fn a_box_exports_to_rhino_and_reads_back() {
     let mut doc = solidcraft_doc::Document::new("Block");
@@ -1281,7 +1472,7 @@ fn a_box_exports_to_rhino_and_reads_back() {
     }
 }
 
-/// A body's look is its colour in the Rhino file, sRGB as Cryolite3D keeps it (a Rhino colour is
+/// A body's look is its colour in the Rhino file, sRGB as SolidCraft keeps it (a Rhino colour is
 /// the bytes themselves); a sphere, whose round faces cadmpeg's Rhino writer cannot write
 /// exactly yet, is written as its mesh, with warnings naming it, and that mesh spans the
 /// sphere: radius 6 mm, at x = 80 mm.
@@ -1297,7 +1488,7 @@ fn rhino_export_keeps_colours_and_writes_a_sphere_as_its_mesh() {
     let sphere = &names[1];
     assert!(warnings.iter().any(|w| w.starts_with(&format!("{sphere}: written as its mesh only"))), "{warnings:?}");
     assert!(warnings.iter().any(|w| w.starts_with(&format!("{sphere}: written as a mesh without its name or colour"))), "{warnings:?}");
-    // The box reads back through Cryolite3D's readers. The mesh is not a solid: Cryolite3D's own
+    // The box reads back through SolidCraft's readers. The mesh is not a solid: SolidCraft's own
     // Rhino reader leaves it out, and cadmpeg's brings it in as a mesh body spanning the sphere.
     for reader in READERS {
         let sf = read(&bytes, "parts.3dm", reader);
@@ -1416,9 +1607,9 @@ fn box_and_cylinder() -> (solidcraft_doc::Document, Vec<(i64, [i64; 6])>) {
     (doc, want)
 }
 
-/// cadmpeg writes STEP (AP242 edition 1, as Cryolite3D's own writer declares) and IGES 5.3 from
+/// cadmpeg writes STEP (AP242 edition 1, as SolidCraft's own writer declares) and IGES 5.3 from
 /// the design: a box with a coloured cylinder, and the galvanometer (a part placed twice). Each
-/// file reads back through Cryolite3D's own reader and through cadmpeg's, every solid with the
+/// file reads back through SolidCraft's own reader and through cadmpeg's, every solid with the
 /// volume and box the design's dimensions give, the cylinder in its colour. STEP keeps the
 /// assembly: each needle under Galvanometer › Frame › Needle; IGES has none here, so its bodies
 /// are where the design shows them, with a warning.
@@ -1436,8 +1627,8 @@ fn cadmpeg_writes_step_and_iges_that_both_readers_read_back() {
             let unnamed = warnings.iter().any(|w| w.contains("the bodies' names are not written"));
             assert_eq!(unnamed, format == crate::Format::STEP, "{label} {file}: {warnings:?}");
             assert_eq!(warnings.len(), usize::from(flattened) + usize::from(unnamed), "{label} {file}: {warnings:?}");
-            let ours = crate::step_import_feature_read(&bytes, file, crate::StepNames::default(), crate::StepReader::Cryolite3D).unwrap();
-            assert_eq!(solids(&ours), want, "{label} {file}: Cryolite3D's reader");
+            let ours = crate::step_import_feature_read(&bytes, file, crate::StepNames::default(), crate::StepReader::SolidCraft).unwrap();
+            assert_eq!(solids(&ours), want, "{label} {file}: SolidCraft's reader");
             let theirs = if format == crate::Format::STEP {
                 crate::step_import_feature_read(&bytes, file, crate::StepNames::default(), crate::StepReader::Cadmpeg).unwrap()
             } else {
@@ -1449,7 +1640,7 @@ fn cadmpeg_writes_step_and_iges_that_both_readers_read_back() {
                 assert!(ours.import.schema.contains("AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF"), "{}", ours.import.schema);
             }
             let ours: Vec<_> = ours.import.bodies.iter().map(|b| (colour_of(b), b.path.clone(), body_box(b))).collect();
-            for (reader, bodies) in [("Cryolite3D", ours), ("cadmpeg", theirs)] {
+            for (reader, bodies) in [("SolidCraft", ours), ("cadmpeg", theirs)] {
                 if !assembly {
                     // Names need not survive a writer: the cylinder is the body with its box.
                     let cylinder = bodies
@@ -1493,7 +1684,7 @@ fn cadmpeg_step_keeps_a_faces_own_colour() {
     });
     let (bytes, warnings) = exported(&doc, "x.step", crate::Format::STEP).unwrap();
     assert!(warnings.iter().all(|w| w.contains("the bodies' names are not written")), "{warnings:?}");
-    for reader in [crate::StepReader::Cryolite3D, crate::StepReader::Cadmpeg] {
+    for reader in [crate::StepReader::SolidCraft, crate::StepReader::Cadmpeg] {
         let read = crate::step_import_feature_read(&bytes, "x.step", crate::StepNames::default(), reader).unwrap();
         let [b] = read.import.bodies.as_slice() else { panic!("{reader:?}: one body") };
         let faces = &b.body.paint().unwrap_or_else(|| panic!("{reader:?}: no paint")).faces;
@@ -1557,7 +1748,7 @@ fn a_broken_mesh_record_is_left_out_with_why() {
 }
 
 /// A part on a layer the file hides (INVISIBILITY naming a PRESENTATION_LAYER_ASSIGNMENT) comes in
-/// hidden, as with Cryolite3D's reader; on a layer that is not hidden it comes in shown.
+/// hidden, as with SolidCraft's reader; on a layer that is not hidden it comes in shown.
 #[test]
 fn a_part_on_a_hidden_layer_comes_in_hidden() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/step-conformance");
@@ -1583,7 +1774,7 @@ fn box_step_with_schema(file_schema_stmt: &str) -> String {
 }
 
 /// cadmpeg's STEP reader accepts STEP files whose `FILE_SCHEMA` header carries a non-OID `{...}`
-/// suffix such as `{UNKNOWN IMPLEMENTATION LEVEL}`, matching Cryolite3D's own STEP reader: single
+/// suffix such as `{UNKNOWN IMPLEMENTATION LEVEL}`, matching SolidCraft's own STEP reader: single
 /// entries (`AUTOMOTIVE_DESIGN`, `CONFIG_CONTROL_DESIGN`), multiple entries, lowercase keywords,
 /// comments and multiline headers.
 #[test]
@@ -1717,4 +1908,5 @@ fn a_dialog_that_goes_by_the_last_extension_lists_creo_versions() {
         assert!(!listed(name), "{name}");
     }
     assert_eq!(dialog_last_extensions("step"), ["step"]);
+    assert_eq!(dialog_last_extensions("step.gz"), ["gz"], "all such a dialog sees of part.step.gz");
 }

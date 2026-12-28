@@ -23,6 +23,9 @@
 // clippy.toml `allow-print-in-tests` covers only #[test] functions.
 #![allow(clippy::print_stderr)]
 
+#[path = "support/cli.rs"]
+mod cli_support;
+
 use solidcraft_engine::geom::prelude::*;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -82,7 +85,7 @@ fn designs() -> Vec<(String, Source)> {
 /// Builds a design. A design file (also a design saved as JSON) is opened, and a script is run. A
 /// `.sc` file (or one of an older extension) is opened whether it holds a container or JSON.
 fn load(source: &Source) -> Result<Session, String> {
-    let mut s = solidcraft_engine_app::session();
+    let mut s = crate::cli_support::session();
     let script = match source {
         Source::Sample(script) => script(),
         Source::File(path) if solidcraft_engine::io::is_design_container_path(path) => {
@@ -92,7 +95,7 @@ fn load(source: &Source) -> Result<Session, String> {
             return Ok(s);
         }
         Source::File(path) if path.file_name().is_some_and(|n| n == "recipe.json") => {
-            let out = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).arg("recipe").arg(path).output().map_err(|e| e.to_string())?;
+            let out = crate::cli_support::command().arg("recipe").arg(path).output().map_err(|e| e.to_string())?;
             if !out.status.success() {
                 return Err(format!("recipe: {}", String::from_utf8_lossy(&out.stderr).trim()));
             }
@@ -250,7 +253,9 @@ fn record_refs(out: &mut Vec<(String, bool)>, s: &Session, f: &Feature) {
     let explicit_emboss = matches!(&f.kind, FeatureKind::Emboss { face: Some(_), .. });
     if f.face_names.iter().any(|n| !n.is_empty()) {
         let fst = solidcraft_engine::doc::face_point_state(doc, &before, &f.kind, f.component).unwrap();
-        for (k, (p, n)) in f.kind.face_points().into_iter().zip(&f.face_names).enumerate() {
+        let points = f.kind.face_points();
+        let saved = points.len();
+        for (k, (p, n)) in points.into_iter().zip(&f.face_names).enumerate() {
             if n.is_empty() {
                 continue;
             }
@@ -259,10 +264,20 @@ fn record_refs(out: &mut Vec<(String, bool)>, s: &Session, f: &Feature) {
             } else {
                 match naming::locate_face_on_body(&fst, f.kind.face_body(), n, p) {
                     Some(hit) => (format!("{}{}", face_label(&fst, hit.body, hit.face), flags(&[(!hit.verified, "geometric")])), true),
-                    None => ("gone".into(), false),
+                    // Delete Face then takes the one face its saved point lies on (#14206).
+                    None => match solidcraft_engine::doc::deleted_face_at_point(&fst, &f.kind, p) {
+                        Some((body, face)) => (format!("{} [by its point]", face_label(&fst, body, face)), true),
+                        None => ("gone".into(), false),
+                    },
                 }
             };
             out.push((format!("{who} face {k} `{n}` -> {found}"), ok));
+        }
+        // A deleted face's name with no point saved beside it finds nothing.
+        if matches!(f.kind, FeatureKind::DeleteFace { .. }) {
+            for (k, n) in f.face_names.iter().enumerate().skip(saved).filter(|(_, n)| !n.is_empty()) {
+                out.push((format!("{who} face {k} `{n}` -> gone"), false));
+            }
         }
     }
     // Edges a feature picks by point and stores by name.
@@ -444,7 +459,7 @@ fn dump_lines(name: &str, got: &Result<(Build, Build), String>) -> Vec<String> {
 
 /// With `NAMING_CORPUS_DUMP=<file>`, every design's first build written to that file
 /// ([`dump_lines`]), one per line in the corpus's order. Two runs (say on solidcore and with
-/// `CRYOLITE3D_KERNEL=loopback`) compare with `diff`, or in one run with `NAMING_CORPUS_KERNEL`.
+/// `SOLIDCRAFT_KERNEL=loopback`) compare with `diff`, or in one run with `NAMING_CORPUS_KERNEL`.
 /// An error that says where the dump could not be written.
 fn dump(results: &[(String, Result<(Build, Build), String>)]) -> Result<(), String> {
     let Some(path) = std::env::var_os("NAMING_CORPUS_DUMP") else { return Ok(()) };
@@ -576,7 +591,7 @@ fn t4812_builds_side_by_side_place_alike_to_the_bit() {
     }
 }
 
-/// With `NAMING_CORPUS_KERNEL=<name>`: the corpus built again with `CRYOLITE3D_KERNEL=<name>` (a
+/// With `NAMING_CORPUS_KERNEL=<name>`: the corpus built again with `SOLIDCRAFT_KERNEL=<name>` (a
 /// run of this test in a child process, so nothing a build caches crosses between the kernels),
 /// and each design's first build there compared with solidcore's here ([`compare`]). The report:
 /// a count of each outcome, then every design that is not identical with its differences.
@@ -587,7 +602,7 @@ fn kernel_report(results: &[(String, Result<(Build, Build), String>)]) -> Option
     let kernel = std::env::var("NAMING_CORPUS_KERNEL").ok().filter(|k| !k.trim().is_empty())?;
     let kernel = kernel.trim();
     // `NAMING_CORPUS_KERNEL_ROUTE=fillet=<name>`: only the operations the route names on the
-    // kernel (`CRYOLITE3D_KERNEL_ROUTE`), every other one on solidcore; several routes apart
+    // kernel (`SOLIDCRAFT_KERNEL_ROUTE`), every other one on solidcore; several routes apart
     // (`fillet=<name>;boolean=<name>`) are a run each, all against this one solidcore build.
     let routes: Vec<Option<String>> = match std::env::var("NAMING_CORPUS_KERNEL_ROUTE") {
         Ok(spec) if !spec.trim().is_empty() => spec.split(';').map(str::trim).filter(|r| !r.is_empty()).map(|r| Some(r.to_owned())).collect(),
@@ -645,8 +660,8 @@ fn kernel_run(results: &[(String, Result<(Build, Build), String>)], kernel: &str
     // With a route, solidcore makes every body the route does not send to the kernel, and the
     // kernel takes only the operations the route names (importing their operands).
     match route {
-        Some(route) => child.env_remove("CRYOLITE3D_KERNEL").env("CRYOLITE3D_KERNEL_ROUTE", route),
-        None => child.env("CRYOLITE3D_KERNEL", kernel),
+        Some(route) => child.env_remove("SOLIDCRAFT_KERNEL").env("SOLIDCRAFT_KERNEL_ROUTE", route),
+        None => child.env("SOLIDCRAFT_KERNEL", kernel),
     };
     let run = child.output().map_err(|e| format!("NAMING_CORPUS_KERNEL: the run on {on} did not start: {e}"))?;
     let text = std::fs::read_to_string(&other_dump)
@@ -680,7 +695,7 @@ fn kernel_run(results: &[(String, Result<(Build, Build), String>)], kernel: &str
     Ok((report, results.len() - counts.get(&Compared::Identical).copied().unwrap_or(0)))
 }
 
-/// When another kernel held bodies in this run (`CRYOLITE3D_KERNEL=loopback`, say), where their
+/// When another kernel held bodies in this run (`SOLIDCRAFT_KERNEL=loopback`, say), where their
 /// records were still read: the lines that make the record of a held body, most first. `None`
 /// when no record of a held body was read.
 fn record_reads_report() -> Option<String> {
@@ -767,18 +782,11 @@ const UNSTABLE: [(&str, &str); 1] = [(
 /// printed, not failed on. Any other problem fails the test, of these designs too, and so does a
 /// line here whose problem is gone. It is kept here and not in `tests/KNOWN_FAILING_TESTS`, which
 /// lists whole tests: there, one design that fails hid every design that failed after it.
-const KNOWN: [(&str, &str, &str); 2] = [
-    (
-        "regressions/ball_pieces_join_3",
-        "does not load: step 28 (solid.combine): ",
-        "#37410: joining pieces of turned balls is refused in some cases; this one never built, and its own test takes the refusal (#38360)",
-    ),
-    (
-        "regressions/fuzz_seed_158_shell",
-        "does not load: step 8 (solid.shell): SMLib shell: operation: the offset is refused at face 7: a bridge across a gap",
-        "#24551: two cylinders cross under the open face, and the gap in the offset's loops there cannot be bridged (solidcore#3454); never built",
-    ),
-];
+const KNOWN: [(&str, &str, &str); 1] = [(
+    "regressions/fuzz_seed_158_shell",
+    "does not load: step 8 (solid.shell): ",
+    "#24551: two cylinders cross under the open face, and the gap in the offset's loops there cannot be bridged (solidcore#3454); never built",
+)];
 
 /// Of `problems` (design, what is wrong), those `known` does not list, then the lines of `known`
 /// whose design is one of `designs` but whose problem is gone.
@@ -790,6 +798,50 @@ fn not_known(problems: &[(String, String)], designs: &[&str], known: &[(&str, &s
         .filter(|k| designs.contains(&k.0) && !problems.iter().any(|p| is(k, p)))
         .map(|(design, starts, _)| format!("{design}: KNOWN lists a problem it no longer has, remove it: {starts}"));
     new.chain(gone).collect()
+}
+
+/// Of the names that find nothing, only a Delete Face's whose saved point lies on one face counts
+/// as found, as the feature finds it (#14206, #41683). One whose point lies on no face or on an
+/// edge between two, one with no point, and another feature's are each still gone.
+#[test]
+fn only_a_deleted_face_is_found_by_its_point() {
+    let h = 5.0 * std::f64::consts::FRAC_1_SQRT_2;
+    let on_the_round = Vec3::new(35.0 + h, 15.0, 15.0 + h);
+    let refs = |command: &str, params: Value, change: &dyn Fn(&mut Feature)| {
+        let mut s = crate::cli_support::session();
+        s.execute("solid.box", &json!({"length": 40, "width": 30, "height": 20, "body_name": "B"})).unwrap();
+        s.execute("solid.fillet", &json!({"edges": [[40, 15, 20]], "radius": 5})).unwrap();
+        s.execute(command, &params).unwrap();
+        let mut f = s.doc.features.last().unwrap().clone();
+        assert!(!f.face_names[0].is_empty(), "{command} saves its face's name");
+        f.face_names[0] = "F99:side:l9".into();
+        change(&mut f);
+        let mut out = Vec::new();
+        record_refs(&mut out, &s, &f);
+        out
+    };
+    let delete = |change: &dyn Fn(&mut Feature)| refs("face.delete", json!({"faces": [[on_the_round.x, on_the_round.y, on_the_round.z]]}), change);
+    let moved = |p: Vec3| {
+        delete(&move |f| {
+            for q in f.kind.face_points_mut() {
+                *q = p;
+            }
+        })
+    };
+    let found = |out: &[(String, bool)]| out.iter().map(|(_, ok)| *ok).collect::<Vec<_>>();
+
+    let by_point = delete(&|_| {});
+    assert_eq!(found(&by_point), [true], "{by_point:?}");
+    assert!(by_point[0].0.contains("B face F2:blend") && by_point[0].0.ends_with("[by its point]"), "{by_point:?}");
+    let in_the_air = moved(Vec3::new(20.0, 15.0, 60.0));
+    assert_eq!(found(&in_the_air), [false], "{in_the_air:?}");
+    let on_an_edge = moved(Vec3::new(35.0, 15.0, 20.0));
+    assert_eq!(found(&on_an_edge), [false], "{on_an_edge:?}");
+    let no_point = delete(&|f| f.face_names.push("F98:side:l9".into()));
+    assert_eq!(found(&no_point), [true, false], "{no_point:?}");
+    // A Shell's open face, its point on the top and nowhere else.
+    let shell = refs("solid.shell", json!({"faces": [[10, 15, 20]], "thickness": 2}), &|_| {});
+    assert_eq!(found(&shell), [false], "{shell:?}");
 }
 
 /// A problem [`KNOWN`] lists hides neither another design's problem nor another one of its own
@@ -874,14 +926,53 @@ fn a_sample_of_the_corpus_names_alike_every_build_and_fails_where_a_reference_is
     check(designs, false);
 }
 
-/// The whole corpus. Nightly only (`.config/nextest.toml`); every merge checks [`SAMPLE`].
+/// The designs of `corpus` whose files `paths` lists (from the repository's root, separated by
+/// spaces). A listed file that is not there is passed over: the change deleted it. One that is
+/// there but that the corpus does not read is an error.
+fn only_listed(corpus: Vec<(String, Source)>, paths: &str) -> Vec<(String, Source)> {
+    let root = root();
+    let mut listed: Vec<PathBuf> = paths.split_whitespace().map(|p| root.join(p)).filter(|p| p.exists()).collect();
+    let found: Vec<(String, Source)> = corpus
+        .into_iter()
+        .filter(|(_, source)| match source {
+            Source::File(path) => listed.iter().position(|p| p == path).map(|i| listed.swap_remove(i)).is_some(),
+            Source::Sample(_) => false,
+        })
+        .collect();
+    assert!(listed.is_empty(), "NAMING_CORPUS_DESIGNS lists files the corpus does not read: {listed:?}");
+    found
+}
+
+/// A list of design files picks those designs and no others, and a deleted one is passed over.
+#[test]
+fn a_list_of_files_picks_their_designs() {
+    let names = |paths: &str| only_listed(designs(), paths).into_iter().map(|(name, _)| name).collect::<Vec<_>>();
+    assert_eq!(
+        names("tests/oracle/73-sm-hem/recipe.json examples/deleted.json examples/acceptance/sensor_enclosure.json "),
+        ["examples/sensor_enclosure", "oracle/73-sm-hem"]
+    );
+    assert!(names("examples/deleted.json").is_empty());
+    assert!(std::panic::catch_unwind(|| names("Cargo.toml")).is_err(), "a file the corpus does not read is an error");
+}
+
+/// The whole corpus. Nightly (`.config/nextest.toml`) and in a merge batch that changes an example
+/// design or this file (`naming_corpus_paths` in `.github/workflows/ci.yml`); every merge checks
+/// [`SAMPLE`]. A pull request that adds or changes designs checks those alone:
+/// `NAMING_CORPUS_DESIGNS` lists their files (`naming_design_paths` there).
 #[test]
 fn corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone() {
     let designs = designs();
     for heavy in HEAVIEST {
         assert!(designs.iter().any(|(name, _)| name == heavy), "HEAVIEST lists `{heavy}`, which is not in the corpus any more");
     }
-    check(designs, true);
+    match std::env::var("NAMING_CORPUS_DESIGNS") {
+        Ok(paths) if !paths.trim().is_empty() => {
+            let designs = only_listed(designs, &paths);
+            eprintln!("NAMING_CORPUS_DESIGNS: {} design(s) checked", designs.len());
+            check(designs, false);
+        }
+        _ => check(designs, true),
+    }
 }
 
 /// Every design of `designs` loads, two builds name it alike and its stored names find what they
@@ -889,13 +980,13 @@ fn corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone() {
 /// `NAMING_CORPUS_KERNEL`.
 fn check(designs: Vec<(String, Source)>, whole: bool) {
     // Comparing with another kernel (`NAMING_CORPUS_KERNEL`), this run is the reference: solidcore.
-    let asked = std::env::var("CRYOLITE3D_KERNEL").unwrap_or_default();
+    let asked = std::env::var("SOLIDCRAFT_KERNEL").unwrap_or_default();
     assert!(
         std::env::var_os("NAMING_CORPUS_KERNEL").is_none() || ["", "solidcore"].contains(&asked.trim()),
-        "NAMING_CORPUS_KERNEL compares with solidcore: unset CRYOLITE3D_KERNEL (it is `{asked}`)"
+        "NAMING_CORPUS_KERNEL compares with solidcore: unset SOLIDCRAFT_KERNEL (it is `{asked}`)"
     );
-    // The kernel `CRYOLITE3D_KERNEL` names, as the CLI registers it (none by default, and none for
-    // the loopback, which the router handles itself, unless `CRYOLITE3D_LOOPBACK_OPERATIONS=1`
+    // The kernel `SOLIDCRAFT_KERNEL` names, as the CLI registers it (none by default, and none for
+    // the loopback, which the router handles itself, unless `SOLIDCRAFT_LOOPBACK_OPERATIONS=1`
     // registers its operations).
     let registered = solidcraft_cli::install_kernel();
     // Every design is built twice, as two jobs: (design, which build). The heaviest go first.

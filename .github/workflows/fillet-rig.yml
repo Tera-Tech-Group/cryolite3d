@@ -1,6 +1,6 @@
 # The fillet rig as a regression gate: a pull request that touches fillet code (the paths below)
-# runs every case in tests/kernel-cases/fillets/ through one release build of
-# solidcraft-cli, and fails on a regression (a case that fails and
+# runs, once, in its full run (the approved-for-ci label added to the reviewed head, see ci.yml), every case
+# in tests/kernel-cases/fillets/ through one release build of solidcraft-cli, and fails on a regression (a case that fails and
 # tests/kernel-cases/fillets/KNOWN_FAILING does not list) or on a listed case that now passes
 # (it is fixed: remove its line, so the list only shrinks). See tests/kernel-cases/README.md.
 #
@@ -12,7 +12,8 @@ name: Fillet rig
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # A push starts nothing: it only stops the rig of the commit before it.
+    types: [synchronize, labeled]
     paths:
       - "crates/kernel-solidcore/src/blend*.rs"
       - "crates/kernel-solidcore/src/fillet*.rs"
@@ -48,8 +49,9 @@ permissions:
   contents: read
 
 concurrency:
+  # A label other than approved-for-ci, or approved-for-ci added by anyone but the two accounts below, starts a run
+  # that does nothing, in a group of its own.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  # `-gh` keeps a push off the group held by the Blacksmith-queued run from 822ff82e (see ci.yml).
   group: fillet-rig-gh-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -76,6 +78,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.99.1
       # Only main and develop commit the cache; pull requests and forks mount a clone and never
       # write back.
+      - name: Mount the compiler cache
+        uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
+        continue-on-error: true
+        with:
+          key: ${{ github.repository }}-sccache-fillet-rig
+          path: /home/runner/.cache/sccache
+          commit: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && 'on-change' || 'false' }}
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           key: fillet-rig
@@ -95,7 +104,7 @@ jobs:
       - name: Run the fillet cases against the known-failing list
         run: >-
           cargo run -q --locked -p xtask -- kernel-cases --area fillets
-          --cli target/release/cryolite3d-cli --out "$RUNNER_TEMP/fillet-rig"
+          --cli target/release/solidcraft-cli --out "$RUNNER_TEMP/fillet-rig"
           --known-failing tests/kernel-cases/fillets/KNOWN_FAILING
       - name: Keep the results
         if: always()

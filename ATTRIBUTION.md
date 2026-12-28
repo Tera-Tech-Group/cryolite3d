@@ -1133,7 +1133,7 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/czech-translation-completion-5.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | MIT OR Apache-2.0 |
 | assets/locales/pending/dogbone.json | SolidCraft contributors | Original Dogbone command strings and translations | MIT OR Apache-2.0 |
-| crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, three-glyph subset U+21A7, U+2334 and U+2335, renamed for drawing text | SIL OFL 1.1 |
+| crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, subset U+21A7, U+2334 and U+2335 renamed for drawing text, with an original Cryolite3D diameter sign U+2300 | SIL OFL 1.1 |
 | crates/sketch/assets/fonts/drawing-symbols/OFL.txt | The Adwaita Fonts authors | Unmodified accompanying licence from https://github.com/GNOME/adwaita-fonts/blob/51.0/LICENSE | SIL OFL 1.1 |
 | assets/locales/pending/forms-support-repair.json | SolidCraft contributors | Original retained Forms support repair labels, help and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/forms-boundary-collapse.json | SolidCraft contributors | Original Forms boundary Collapse messages and translations | MIT OR Apache-2.0 |
@@ -1250,6 +1250,13 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/weld_type_stake.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/view_back.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_bottom.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_front.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_iso.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_left.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_right.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_top.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop | SolidCraft contributors | Written for Cryolite3D | Apache-2.0 |
 
 ## Code adapted from sibling projects

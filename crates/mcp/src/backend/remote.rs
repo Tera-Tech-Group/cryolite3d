@@ -16,7 +16,7 @@ use solidcraft_engine::panels::commands::LayoutCatalogue;
 use solidcraft_engine::schema::ParamCheck;
 use solidcraft_mcp_server::ProgressReporter;
 
-use super::{Backend, BatchCallError, ChangeEvent, DesignState, Headless, SubscribeOutcome, step_command};
+use super::{Backend, BatchCallError, ChangeEvent, DesignState, Headless, Revisions, SubscribeOutcome, step_command};
 
 /// How long the app may take to answer `mcp.options`: the window answers it within a frame, so a
 /// longer wait means the app is busy and the server asks again on a later call.
@@ -42,8 +42,16 @@ fn echoed(v: &Value) -> Option<ParamCheck> {
     v.get("param_check").and_then(Value::as_str).and_then(ParamCheck::parse)
 }
 
-/// A running Cryolite3D app reached through its loopback control port
-/// (`cryolite3d --control PORT`): the shared control client ([`Connection`]), with the agent's
+/// The design's revisions around a command, from its reply; `resent` when it was sent twice.
+fn revisions(reply: &Value, resent: bool) -> Revisions {
+    match (reply["revisions"]["before"].as_u64(), reply["revisions"]["after"].as_u64()) {
+        (Some(before), Some(after)) => Revisions::Said { before: (!resent).then_some(before), after },
+        _ => Revisions::Unsaid,
+    }
+}
+
+/// A running SolidCraft app reached through its loopback control port
+/// (`solidcraft --control PORT`): the shared control client ([`Connection`]), with the agent's
 /// folders on every request and the calls checked against their commands' contracts.
 pub struct Remote {
     conn: Connection,
@@ -60,6 +68,8 @@ pub struct Remote {
     optional_capabilities: Option<(u64, OptionalCapabilities)>,
     /// The level the app said it checked the last reply at (`param_check` beside `ok`).
     echoed: Option<ParamCheck>,
+    /// The design's revisions around the last command, as its reply said them.
+    revisions: Revisions,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -68,13 +78,15 @@ struct OptionalCapabilities {
     body_labels: bool,
     /// `ui.render` takes `isolate`, `hide` and `opacity` for that one picture.
     picture_shown: bool,
+    /// `ui.render` takes `threads`.
+    threads: bool,
     /// `ui.render` takes `transparent`.
     transparent: bool,
 }
 
 /// Whether `method` with `params` is a lightweight metadata/status read-only query that may run on
 /// the same connection without waiting behind an earlier pending request. Matches
-/// `Cryolite3D::is_read_only` on the control server; design-content inspections (`document.inspect`,
+/// `SolidCraft::is_read_only` on the control server; design-content inspections (`document.inspect`,
 /// `inspect.measure`, etc.) still wait for an earlier request on the same connection and only run
 /// concurrently when dispatched over a separate `server::side_call` connection.
 pub(crate) fn is_read_only_query(method: &str, params: &Value) -> bool {
@@ -97,7 +109,7 @@ fn note(message: &str) {
 
 impl Remote {
     /// Connect to the app at `addr`, with its control token found the usual way
-    /// (`CRYOLITE3D_CONTROL_TOKEN`, else the app's token file for that port).
+    /// (`SOLIDCRAFT_CONTROL_TOKEN`, else the app's token file for that port).
     pub fn connect(addr: &str) -> std::io::Result<Self> {
         Self::connect_with_token(addr, None)
     }
@@ -129,6 +141,7 @@ impl Remote {
             app_checks: None,
             optional_capabilities: None,
             echoed: None,
+            revisions: Revisions::NoReply,
         }
     }
 
@@ -201,6 +214,7 @@ impl Remote {
 
     fn call_once_raw(&mut self, method: &str, params: Value, retry_busy: bool) -> Result<Value, CallError> {
         self.echoed = None;
+        self.revisions = Revisions::NoReply;
         let body_labels = method == "ui.render" && params.get("labels").and_then(Value::as_str) == Some("bodies");
         if body_labels && !self.optional_capabilities()?.body_labels {
             return Err(CallError::Refused(super::BODY_LABELS_NOT_ADVERTISED.into()));
@@ -209,6 +223,11 @@ impl Remote {
         let picture_shown = method == "ui.render" && solidcraft_engine::view::picture_shown_asked(&params);
         if picture_shown && !self.optional_capabilities()?.picture_shown {
             return Err(CallError::Refused(super::PICTURE_SHOWN_NOT_ADVERTISED.into()));
+        }
+        // An older app ignores `threads` and draws the marks, so only leaving them out needs it.
+        let no_threads = method == "ui.render" && params.get("threads").and_then(Value::as_bool) == Some(false);
+        if no_threads && !self.optional_capabilities()?.threads {
+            return Err(CallError::Refused(super::THREADS_NOT_ADVERTISED.into()));
         }
         // An older app ignores it and would answer with a background.
         let transparent = method == "ui.render" && params.get("transparent") == Some(&Value::Bool(true));
@@ -238,7 +257,7 @@ impl Remote {
             params: Self::scoped(params),
         };
         // Sent on the connection whose app said it takes them, never on a new one to another app.
-        let reply = if body_labels || picture_shown || transparent {
+        let reply = if body_labels || picture_shown || no_threads || transparent {
             self.conn.exchange_on_current(request, retry_busy)?
         } else {
             self.conn.exchange_with_timeout(request, retry_busy, read_timeout)?
@@ -246,10 +265,19 @@ impl Remote {
         // Every connection the app serves is taken (#10967): it ran nothing and closed this one.
         if reply.get("error").and_then(Value::as_str) == Some(solidcraft_control::auth::TOO_MANY_CONNECTIONS) {
             self.conn.disconnect();
+            // Sent twice, its first run may still be changing the design.
+            if !self.conn.resent() {
+                self.revisions = Revisions::Unsaid;
+            }
             return Err(CallError::Refused(format_too_many_connections(self.conn.addr(), &reply)));
         }
         self.echoed = echoed(&reply);
-        self.conn.outcome(&reply)
+        let out = self.conn.outcome(&reply);
+        self.revisions = match &out {
+            Ok(_) | Err(CallError::Refused(_)) => revisions(&reply, self.conn.resent()),
+            Err(_) => Revisions::NoReply,
+        };
+        out
     }
 }
 
@@ -324,6 +352,8 @@ impl Remote {
     /// `strict` refuses a call that breaks its command's contract without sending it, and `warn`
     /// sends it and adds the issues to the app's reply.
     fn execute_checked(&mut self, params: Value) -> Result<Value, String> {
+        // Until it is sent: the last command's are not this one's.
+        self.revisions = Revisions::Unsaid;
         if let Some(id) = step_command(&params).filter(|id| solidcraft_engine::panels::commands::is_command(id)) {
             let empty = json!({});
             solidcraft_engine::panels::commands::parse_command(id, params.get("params").filter(|p| !p.is_null()).unwrap_or(&empty))
@@ -401,6 +431,7 @@ impl Remote {
                 picture_shown: c["screenshot_shown"]
                     .as_array()
                     .is_some_and(|keys| solidcraft_engine::view::PICTURE_SHOWN_KEYS.iter().all(|k| keys.iter().any(|key| key == k))),
+                threads: c["screenshot_threads"] == true,
                 transparent: c["screenshot_transparent"] == true,
             },
             Err(CallError::Refused(e)) if e.starts_with("unknown method") => OptionalCapabilities::default(),
@@ -445,6 +476,9 @@ impl Backend for Remote {
             CallError::Refused(m) | CallError::NotRunning(m) | CallError::StillRunning(m) => BatchCallError::AppRefused(m),
             CallError::Lost(m) | CallError::BadReply(m) => BatchCallError::Transport(m),
         })
+    }
+    fn last_revisions(&self) -> Revisions {
+        self.revisions
     }
     fn param_check(&self) -> ParamCheck {
         self.param_check
@@ -493,12 +527,12 @@ impl Backend for Remote {
     }
     fn describe(&self) -> String {
         if self.conn.is_connected() {
-            format!("connected to the Cryolite3D app at {} (the user watches the viewport)", self.conn.addr())
+            format!("connected to the SolidCraft app at {} (the user watches the viewport)", self.conn.addr())
         } else {
-            // Still "connected to the Cryolite3D app": the skills tell bridged from headless by it.
+            // Still "connected to the SolidCraft app": the skills tell bridged from headless by it.
             format!(
-                "connected to the Cryolite3D app at {} once it runs (the user watches the viewport). It was not running \
-                 when this server started; until it is (`cryolite3d --control {}`), tool calls say so",
+                "connected to the SolidCraft app at {} once it runs (the user watches the viewport). It was not running \
+                 when this server started; until it is (`solidcraft --control {}`), tool calls say so",
                 self.conn.addr(),
                 self.conn.port()
             )
@@ -537,7 +571,7 @@ fn parse_subscription_event(msg: &Value) -> Option<ChangeEvent> {
 /// holding the current seats when the app reports them (#32652).
 fn format_too_many_connections(addr: &str, reply: &Value) -> String {
     let base = format!(
-        "the Cryolite3D app at {addr} {}: it is serving as many connections as it takes (each \
+        "the SolidCraft app at {addr} {}: it is serving as many connections as it takes (each \
          MCP server, CLI run or script connected to it holds one)",
         super::REFUSED_UNRUN
     );
@@ -682,8 +716,8 @@ impl Auto {
         if self.had_work || self.headless.as_ref().is_some_and(Self::headless_has_work) {
             "This session stays headless to keep the work started here. The user cannot see it in the app"
         } else {
-            "The user cannot see this headless session in the app. No Cryolite3D control channel was found. \
-             To connect, ask the user to open Cryolite3D if needed and enable Preferences > Assistant > Agents through MCP > Let AI agents connect. \
+            "The user cannot see this headless session in the app. No SolidCraft control channel was found. \
+             To connect, ask the user to open SolidCraft if needed and enable Preferences > Assistant > Agents through MCP > Let AI agents connect. \
              The next call can connect while no work has started here"
         }
     }
@@ -728,7 +762,7 @@ impl Auto {
             return;
         }
         if let Some(port) = (self.discover)() {
-            solidcraft_engine::note!("solidcraft mcp: the Cryolite3D app is running now; bridged to 127.0.0.1:{port}");
+            solidcraft_engine::note!("solidcraft mcp: the SolidCraft app is running now; bridged to 127.0.0.1:{port}");
             if self.render_gpu {
                 solidcraft_engine::note!("solidcraft mcp: --render-gpu is ignored while bridged to the running app");
             }
@@ -752,7 +786,7 @@ impl Auto {
         let Some(old) = self.remote.as_ref().map(Remote::port) else { return false };
         match (self.discover)() {
             Some(port) if port != old => {
-                solidcraft_engine::note!("solidcraft mcp: the Cryolite3D app moved from port {old} to {port}; bridged there");
+                solidcraft_engine::note!("solidcraft mcp: the SolidCraft app moved from port {old} to {port}; bridged there");
                 self.bridge(port);
                 true
             }
@@ -762,6 +796,10 @@ impl Auto {
 }
 
 impl Backend for Auto {
+    /// The session of its own, if it has one, holds the design until the app takes over.
+    fn holds_work(&self) -> bool {
+        self.headless.as_ref().is_some_and(Backend::holds_work)
+    }
     fn batch_backend(&mut self) -> Option<&mut dyn Backend> {
         if self.remote.is_none() {
             self.look_for_app();
@@ -875,6 +913,9 @@ impl Backend for Auto {
             (None, Some(h)) => h.step_state(),
             _ => None,
         }
+    }
+    fn last_revisions(&self) -> Revisions {
+        self.remote.as_ref().map(Remote::last_revisions).unwrap_or_default()
     }
     fn param_check(&self) -> ParamCheck {
         match (&self.remote, &self.headless) {

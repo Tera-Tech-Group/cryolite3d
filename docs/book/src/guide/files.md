@@ -16,13 +16,14 @@ design · **3** Save · **4** Export: meshes, STEP, a DXF of the view, URDF, JSO
 | `.scdwg` drawing file (a drawing beside the design it draws) | yes | yes |
 | `.json` (self-contained plain JSON design) | yes | yes |
 | STEP (AP203, AP214, AP242) | solids, assemblies, units, names, colours, layers (as body folders) | AP242 with names, colours, the component tree and body folders (as layers) |
+| Packed STEP (`.stpZ`, `.step.gz`) | as STEP: the one STEP file inside, packed with ZIP or GZip | |
 | IGES 5.3 | manifold solids, or trimmed surfaces sewn into solids | manifold solids with names and colours |
-| FreeCAD `.FCStd` | sketches and features (Pad, Pocket, Revolution, Groove, Fillet, Chamfer, primitives, Mirrored, patterns), else solids and sketches, through cadmpeg | |
+| FreeCAD `.FCStd` | sketches and features (Pad, Pocket, Revolution, Groove, Fillet, Chamfer, primitives, Mirrored, patterns, a body's BaseFeature as its solid), else solids and sketches, through cadmpeg | |
 | Rhino `.3dm` | solids, through cadmpeg | Rhino 8, through cadmpeg: bodies with flat faces and straight edges exact, others as meshes; names and colours (desktop only) |
 | Creo `.prt` part, `.asm` assembly (also versioned, `part.prt.3`) | solids cadmpeg can read, through cadmpeg; an assembly's parts and subassemblies from the files beside it, each where the assembly places it (desktop and CLI; the browser reads parts only) | |
 | 3MF, STL, OBJ | mesh bodies | yes |
 | glTF 2.0 (`.glb`, `.gltf` with its `.bin` files) | mesh bodies in the node tree's components, materials as appearances | `.glb`: placed bodies with their colours, metallic and roughness, in metres with Y up |
-| OpenUSD (`.usd`, `.usda`, `.usdc`, `.usdz`), through cadmpeg | mesh bodies in the prim tree's components, materials as appearances; with `geometry: "exact"`, its B-reps as B-rep bodies | each body's mesh, named, with its exact B-rep where cadmpeg's model holds it; looks with metallic, roughness and opacity; the component tree; in metres with Z up |
+| OpenUSD (`.usd`, `.usda`, `.usdc`, `.usdz`), through cadmpeg | mesh bodies in the prim tree's components, materials as appearances; with `geometry: "exact"`, its B-reps as B-rep bodies | each body's mesh, named, with its exact B-rep where cadmpeg's model holds it; looks with metallic, roughness and opacity; the component tree; in metres with Z up, or meshes only with Y up for viewers (`purpose: distribution`) |
 | 3MF with face tags | as 3MF | each triangle tagged with its B-rep face, exact coordinates |
 | URDF | | the assembly as a robot: links with meshes, mass and inertia, joints from the assembly's joints |
 | DXF, SVG | into a sketch | sketches and flat patterns as DXF |
@@ -40,25 +41,60 @@ wrongly; leave such a body out with `bodies`. A refused export leaves a file alr
 **File → Export OpenUSD…** (`file.export` with a `.usd`, `.usda`, `.usdc` or `.usdz` path) writes an
 OpenUSD stage for NVIDIA Omniverse and Isaac Sim, Blender, Apple's tools and other USD viewers. The
 extension picks the encoding: `.usda` is text, `.usdc` and `.usd` are binary, and `.usdz` is a package of
-one binary file. The design is written straight into cadmpeg's model, which cadmpeg writes as USD. With
+one text file with its images. The design is written straight into cadmpeg's model, which cadmpeg writes as USD. With
 no bodies chosen, each component placement is an `Xform` prim named after the occurrence, holding its
 component's bodies; a component placed more than once is written once, under the abstract `Prototypes`
 prim, and referenced at each placement. Chosen bodies are written where the design shows them, under one
 prim named after the design. Each body is a prim named after it, holding its exact B-rep (a `BrepArray`
-prim) and the mesh Cryolite3D draws it with, made at the export's Mesh quality (`quality`: standard, fine
+prim) and the mesh SolidCraft draws it with, made at the export's Mesh quality (`quality`: standard, fine
 or finest, as for STL). A mesh body has its mesh alone, and so has a body whose shape cadmpeg's model
 cannot hold exactly yet, with a warning naming it. Looks become `UsdPreviewSurface` materials named after them, with their colour,
 opacity (a transparent look stays transparent), metallic, roughness and index of refraction; a face with a
 look of its own gets that material. The stage is in metres with Z up and says so in its metadata.
+With `purpose: distribution`, the file is for a viewer or a game engine rather than a CAD program: each
+body is its mesh alone, the pictures shown on the model go into a `.usdz` package, and the stage has Y up,
+the whole design turned to stand in it under one prim. A body with no colour gets a grey material, the
+app's own default body colour, as a viewer may show a body without one in a look of its own. Use it for a
+`.usdz` to send to an iPhone or iPad, whose AR Quick Look shows the part at true size. On the command line
+it is `solidcraft-cli run --in part.sc --out part.usdz --purpose distribution`. File → Export OpenUSD writes the file for CAD. An export that
+writes physics keeps Z up whatever its purpose. An export that asks for `physics` but cannot write it
+(it names `bodies`, or the design has no components placed rigidly) writes no physics, says so in a warning
+and follows its purpose.
 With `physics: true`, an export of the whole design also writes OpenUSD physics for a simulator: its
 rigid, revolute, slider, cylindrical, planar and ball joints (revolute and slider joints keep their limits;
 the others are written without them, with a warning), each grounded placement fixed to the world, each
 placement of a component as a rigid body, each component's mass, centre of mass and principal inertia from
 its bodies' materials, and a physics scene. Gears between two revolute joints and a rack and pinion become
-PhysX gear and rack-and-pinion joints that couple the two joints. PhysX's gears turn opposite ways and its
-rack moves with the pinion's turn, so gears that turn the same way (an internal gear, or reversed
-gears), a rack that moves against the pinion's turn, other joint kinds, suppressed joints, screws, cams
-and other motion links are left out with a warning. With bodies chosen, or a placement that is not rigid, no physics is written, and a
+PhysX gear and rack-and-pinion joints beside the articulation, which Newton does not read. With
+`couplings: mimic`, each motion link between revolute or slider joints (gears, a rack and pinion, a screw)
+becomes instead a mimic constraint on the joint it drives, inside the articulation, which Newton and Isaac
+Sim both read: the driven joint's value is the ratio times its driver's, with the ratio's sign. Between two
+joints of one kind it is written both as PhysX's mimic and as Newton's (`NewtonMimicAPI`), with MuJoCo's
+equality parameters (`MjcEqualityJointAPI`'s `solref` 0.005 s, critically damped, and a nearly hard
+`solimp`), so a coupling carrying load holds in Newton's MuJoCo solver. A chain of
+links is coupled to its farthest written driver. A driven joint without limits gets its driver's range
+through the link, which PhysX needs before it applies a mimic; `follower_margin` (degrees, or mm for a
+slider) widens it so the driver's own limit stops the pair first. A link whose driver has no limits, or
+whose joints are not in one articulation (PhysX applies a mimic only within one), stays a PhysX coupling
+joint, with a warning. Cams, suppressed joints and links of other joint kinds are left out with a warning.
+For a robot a simulator loads as it is: `floating_base: true` leaves the grounded placements free instead
+of fixed to the world (the articulation stays rooted there); `physics_scene: false` leaves the scene out,
+for an asset loaded into a simulator's own scene; `name` names the root prim; and
+`link_names: component` names each part placed once after its component (`Arm`, not `Arm_1`). The joints
+keep their names. Each revolute or slider joint's saved dynamics (`joint.dynamics`) go with it: a
+position drive as a `UsdPhysics` drive limited by the effort, the armature and speed limit as
+PhysX joint attributes, and the friction as PhysX's per-axis friction effort; Newton, which reads its own
+attributes, gets the armature, passive damping, friction and speed limit as `NewtonJointAPI`'s;
+`self_collision: false` (or `true`) turns an articulation's
+self-collision off (or on). Each body collides as `body.collision` says: `auto` and `mesh` as its
+mesh's convex hull, `box` and `sphere` as its bounding box or sphere (`cylinder` as the hull, with a
+warning) and `none` not at all; a body whose material has contact properties (`material.contact`:
+static and dynamic friction, restitution) has them bound to its collider as a physics material. They
+come along when a design is inserted into another or pasted there; a built-in material keeps the
+values this design gives it, if any.
+An open surface has no collision unless `box`, `sphere` or `cylinder` is
+chosen for it, and a warning says so. A cylindrical, planar or ball joint is written without its saved
+drive and dynamics, with a warning. With bodies chosen, or a placement that is not rigid, no physics is written, and a
 warning says why. With `render_setup: <name>` and a `.usdz` path, the images that render setup gives the
 bodies (base colour, roughness, metallic, and a normal map the file can show as the renderer does) go
 into the package, on each body's mesh; a `.usda` or `.usdc` file is written without them, with a warning.
@@ -69,7 +105,6 @@ written; a `.usda` or `.usdc` file, or an export of chosen bodies, leaves the pi
 With `render_setup`, a body the setup gives optics is written as glass, in every encoding: the setup's
 index of refraction, and full transmission on the MaterialX OpenPBR shader with the colour 1 mm of the
 absorption leaves (a reader of the preview surface alone shows it opaque, and a warning says so).
-Collision shapes are not written yet.
 
 **File → Export Rhino…** (`file.export` with a `.3dm` path) writes a Rhino 8 file through cadmpeg, from
 the design directly. cadmpeg's Rhino writer does not write assemblies yet, so every body is written where
@@ -80,13 +115,27 @@ colour. A face's own colour is not written. The reply's warnings name each body 
 FreeCAD files cannot be exported yet: cadmpeg only writes back a FreeCAD file it read. Rhino export is
 not available in the browser yet.
 
-STEP and IGES are written by Cryolite3D's own writers. To compare them with cadmpeg's, turn on
+An IGES file can hold only ASCII characters in names. In a body name, any other character, such as `ä` or
+`板`, is written as `_`, and a number is added when another body already has that name in the file: `底板` and
+`盖板` become `__` and `__ (2)`. The reply's warnings give the old and the new name of each body this changes.
+STEP keeps such names as they are.
+
+STEP and IGES are written by SolidCraft's own writers. To compare them with cadmpeg's, turn on
 Preferences › General › Export STEP and IGES with cadmpeg (off by default), or pass `writer: "cadmpeg"`
 to `file.export` (`writer` applies to STEP and IGES only). cadmpeg then writes the file from the design:
-STEP AP242 (edition 1, as Cryolite3D's writer declares) with the components and placements, each
+STEP AP242 (edition 1, as SolidCraft's writer declares) with the components and placements, each
 body's colour and each face's own colour, but without the bodies' names, and IGES 5.3 with each body where the design shows it,
 named and in its colour, as cadmpeg's IGES writer writes no assemblies. The reply's warnings say what
 the file leaves out.
+
+A STEP file says which edition of AP242 it follows, and SolidCraft writes Edition 1 (2014). When the
+receiver asks for a later one, choose Edition 3 (2022) or 4 (2025) under File › Export › CAD & 2D ›
+STEP options, or pass `"ap242_edition": 3` or `4` to `file.export_step`. SolidCraft's own writer then
+writes the file, with the same model and PMI: only the schema identifier and year it declares change.
+
+A STEP export by SolidCraft's own writer warns about each body with edges shorter than 0.001 mm. The file
+holds the exact shape, but a slicer that meshes it may leave gaps beside edges that short. For 3D
+printing, export the body as 3MF.
 
 When you insert a STEP assembly with `file.insert_step`, the file becomes a component in the
 design. Exporting the whole design adds a level above that component. To keep the same assembly
@@ -115,18 +164,35 @@ outline and its holes at real size in millimetres, seen from outside the body, a
 added to the design. Curved faces, surface bodies and mesh bodies do not offer it.
 **File → Export Current View as DXF…** instead writes a projected drawing made of straight
 segments, so circles and arcs become segmented curves. See
-[view DXF export](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/view-dxf.md)
+[view DXF export](https://github.com/tangency-labs/solidcraft/blob/main/docs/view-dxf.md)
 for projection and tolerance settings.
 
 Opening a STEP, IGES, FreeCAD, Rhino or Creo file creates a design with the file's bodies as a base feature, and
 inserting one adds them to the current design. Later features build on them. A FreeCAD file's
-sketches and features are rebuilt as Cryolite3D features instead, so its dimensions can be edited;
+sketches and features are rebuilt as SolidCraft features instead, so its dimensions can be edited;
 when one cannot be, its bodies come in as a base feature with its sketches beside them, and a
-warning says why (Preferences ›
-General › FreeCAD files turns the rebuild off). Preferences › General › Import with cadmpeg (off
+warning says why, naming every feature type that is not rebuilt (Preferences ›
+General › FreeCAD files turns the rebuild off). A FreeCAD body that starts from a copy of another
+object's shape (its BaseFeature) keeps that shape as a base feature when the file stores it as one
+solid, and the features after it are rebuilt on it. A copied object outside a PartDesign body is
+left out, with a warning, when FreeCAD hides it, whatever its type. A copied object that FreeCAD
+shows comes in as its own feature when its type is rebuilt (a Part box, for one); when its type is
+not rebuilt (a solid read from a STEP file, for one), the file's bodies come in as a base feature
+as before. Preferences › General › Import with cadmpeg (off
 by default) reads STEP, IGES, FreeCAD and Rhino files with cadmpeg straight into B-rep instead of
-through Cryolite3D's own STEP and IGES readers, to compare the two. Mesh bodies render,
+through SolidCraft's own STEP and IGES readers, to compare the two. Mesh bodies render,
 measure, move and export, but solid features need B-rep bodies.
+
+A **packed STEP file** (`.stpZ`, `.stepZ`, `.step.gz` or `.stp.gz`) opens and inserts like the
+STEP file inside it, with the same bodies, names, colours and PMI. SolidCraft tells ZIP, GZip and
+plain STEP text apart by the file's first bytes, so a file with the wrong one of these endings, or a
+packed file named `.step`, opens too. A ZIP archive must hold exactly one STEP file. One with
+several is refused with their names: unpack it and open the one you need. An archive with a password,
+or with a path that leads out of its folder, is refused as well. The file is unpacked in memory and
+never changed, and nothing keeps a link to it. As with any STEP file, opening it makes a new,
+unsaved design, and inserting it adds its bodies to the current design. With **Save as separate
+files**, the parts are written as `.sc` designs, and the top one of these is opened or inserted.
+STEP packages (`.stpA`) and STEP XML (`.stpx`, `.stpxZ`) are not read.
 
 A FreeCAD or Rhino object whose shape lists loose edges or points beside its faces (a compound
 made from a vendor STEP often holds the solids' own edges a second time) comes in as its solids:
@@ -153,7 +219,7 @@ keyed by the file's SHA-256, import options and application build. It uses the s
 validated model cache as saved designs; a missing, damaged or incompatible entry imports
 again. Later edits and stand-up rotations are never stored in it, and your remembered
 stand-up answer still applies when you reopen. The cache keeps at most 512 MiB and 500 entries,
-removing the oldest first, in Cryolite3D's data folder across updates. Preferences › Design ›
+removing the oldest first, in SolidCraft's data folder across updates. Preferences › Design ›
 **Reuse imports I've opened before** is on by default; turn it off to import every time,
 or use **Clear** beside it to remove cached imports without forgetting stand-up answers.
 
@@ -202,7 +268,7 @@ and references to other files are left out with a warning.
 With the `geometry: "exact"` parameter (on the `doc.open` and `file.insert_mesh` commands, and the
 MCP tools that call them), an OpenUSD file comes in by its exact geometry instead, as a FreeCAD or
 Rhino file read with cadmpeg does: each B-rep (a `BrepArray` prim's solids and shells, such as
-Cryolite3D's own exports carry) becomes a B-rep body of one Import feature, with exact faces and edges
+SolidCraft's own exports carry) becomes a B-rep body of one Import feature, with exact faces and edges
 to pick, fillet and measure, and only a mesh with no B-rep beside it becomes a mesh body of that
 feature. A mesh that only shows a B-rep (its fallback mesh) is not read a second time, unless that
 B-rep cannot be built: the body then comes in as its fallback mesh, with a warning saying why. A
@@ -237,23 +303,34 @@ bodies as one 3MF object whose parts are those bodies. PrusaSlicer, OrcaSlicer, 
 Cura then load it as one object with a part per body, and each part can take its own filament. The
 design's own bodies, and a component with a single body, stay objects of their own.
 
+A part placed many times is written once in a 3MF: each other placement is an object of its own
+name that places the same mesh, so the file grows with the number of different parts. A placement
+in another colour, a mirrored body, an imported mesh, a body laid on its print face, and every body
+of a 3MF with face tags or a file sent with **Send to Slicer** keep a mesh of their own.
+
 **File → Send to Slicer** (also on the Insert tab's Files panel, and in the right-click menu of a
 body) is the short way: it saves the selected bodies as a 3MF in millimetres, without face tags,
 and sends it to a slicer. It always asks which one and pre-selects the slicer you used last time,
 so the usual case is one click or Enter. The list shows the slicers found on the computer with their
 icons; **Custom…** adds any other program to the top of the list (kept between runs; hover an entry
 you added and press Delete to remove it). On Linux only, a program whose desktop entry says it opens
-3MF or STL files is listed even if Cryolite3D doesn't know it by name. Windows and macOS list the
+3MF or STL files is listed even if SolidCraft doesn't know it by name. Windows and macOS list the
 known slicers only, found in the usual program folders and on `PATH`. It falls back to an STL if the
 3MF can't be written. Scripts and the control channel use `file.send_to_slicer`
 with a `slicer`, which sends without a dialog. They can start only the slicers in the
 list and programs you added under **Custom…**; any other program path is refused, and an AI agent's
 request to save a mesh or send it to a slicer asks first and names the slicer.
 
+The bodies of one placed component go to the slicer as one object, each body a part of it, so a
+print-in-place design keeps its parts where they are. Tick **Each body as its own object** (3MF only)
+to send every body as an object of its own instead, laid on its own print face, which the slicer can
+then move, turn and arrange apart. The window remembers it for the next send. Scripts pass
+`objects: "body"` to `file.send_to_slicer`.
+
 **The Linux Flatpak can't open slicers installed on your computer.** It runs in a sandbox, and a
 program added with **Custom…** is started inside that sandbox too. An AppImage slicer doesn't open
-there, because the sandbox has no FUSE, even though Cryolite3D says the file was sent
-([#30786](https://github.com/Tera-Tech-Group/cryolite3d/issues/30786)). Save the file with
+there, because the sandbox has no FUSE, even though SolidCraft says the file was sent
+([#30786](https://github.com/tangency-labs/solidcraft/issues/30786)). Save the file with
 **File → Export 3MF…** instead, and open it from your slicer. Export 3MF saves each body as it
 lies, not turned onto its print face (below), so orient those bodies in the slicer.
 
@@ -277,24 +354,24 @@ marked, as no sketch can be attached to one either; this needs kernel work in so
 The list also has a plain **EasyPrint (Printables, in the browser)** row, and it is the one entry
 that works in the browser build too. EasyPrint is Printables' slicer, so choosing it uploads the
 selected bodies (a 3MF, 100 MB at most) to Printables' servers and opens the model there in your
-browser. The link expires after 30 minutes, and you need to be signed in to Printables. Cryolite3D
+browser. The link expires after 30 minutes, and you need to be signed in to Printables. SolidCraft
 asks once before the first upload and remembers that you agreed. Nothing is uploaded unless you pick
-this row. Cryolite3D isn't affiliated with Printables. Scripts use `file.open_in_easyprint`, which refuses unless it gets `consent: true`,
+this row. SolidCraft isn't affiliated with Printables. Scripts use `file.open_in_easyprint`, which refuses unless it gets `consent: true`,
 and an AI agent's request to use it asks first.
 
 Files sent to a slicer go to a folder only you can
-read: `~/.cache/solidcraft/slicer` on Linux, `~/Library/Caches/Cryolite3D/slicer` on macOS and
-`%LOCALAPPDATA%\Cryolite3D\slicer` on Windows. The name stays the same for the same design and
+read: `~/.cache/solidcraft/slicer` on Linux, `~/Library/Caches/SolidCraft/slicer` on macOS and
+`%LOCALAPPDATA%\SolidCraft\slicer` on Windows. The name stays the same for the same design and
 the same bodies, so sending again **replaces the file the slicer has open**: use the slicer's
 Reload from disk to pick it up. If Windows won't let the file be replaced because the slicer holds
 it, the new copy gets a number (`name-2.3mf`) and the status line says so. Files older than seven days are
-deleted the next time Cryolite3D starts.
+deleted the next time SolidCraft starts.
 
 To keep the file with your other parts instead, tick **Keep in a folder** in the Send
 window (the desktop app only) and **Choose…** a folder. The file is then saved there, named after the
 design with the next free version (`Mount plate-v1.3mf`, `Mount plate-v2.3mf`, …), and the slicer
 opens that file. Tick **Replace file** to keep one file (`Mount plate.3mf`)
-instead. Cryolite3D remembers the folder for each saved design (a design that was never saved asks again), so the next send of it starts with
+instead. SolidCraft remembers the folder for each saved design (a design that was never saved asks again), so the next send of it starts with
 the folder already chosen; untick the box to go back to the slicer folder. Scripts pass `copy_to`
 (the folder) and, to replace the file, `copy_overwrite: true` to `file.send_to_slicer`; the reply has
 `copy: true` and the `version`.
@@ -306,10 +383,10 @@ second window. You can turn this off in
 Preferences → General, except for PrusaSlicer 3.0, whose launcher can't hand a file to a running
 window without it. Scripts pass `single_instance: false` to `file.send_to_slicer` or `file.save_mesh`.
 
-PrusaSlicer 2 and 3 behave differently, so Cryolite3D reads which one an install is from the
+PrusaSlicer 2 and 3 behave differently, so SolidCraft reads which one an install is from the
 version in its installed metadata (a Flatpak's own files, or the `metainfo` file of a package); it
 never runs the program to ask. PrusaSlicer 2 is sent the file with `--single-instance`. PrusaSlicer 3
-is started on its own first, Cryolite3D waits up to ten seconds for it to be ready, and then sends the
+is started on its own first, SolidCraft waits up to ten seconds for it to be ready, and then sends the
 file. If the version can't be read, the command decides: the `slic3r-app-launcher` launcher is
 treated as PrusaSlicer 3, and any other entry is left as it is.
 
@@ -318,7 +395,7 @@ treated as PrusaSlicer 3, and any other entry is left as it is.
 **Insert → Files → Send to App** sends the
 design to any program you add, in a format that program takes. Unlike Send to Slicer, the list is
 yours: choose **Add app…**, pick the program, give it a name, and say which formats it takes (3MF,
-3MF with face tags, STEP, STL, or **Cryolite3D design (.sc)**, a copy of the whole design) and which
+3MF with face tags, STEP, STL, or **SolidCraft design (.sc)**, a copy of the whole design) and which
 is the default. The window shows the command with sample values before you add it, and every send
 shows the real command in the status line. **Remove** takes an app off the list and leaves the program
 alone. The desktop app only: a browser can't start a program, so there Send to App says so and you
@@ -348,14 +425,14 @@ program path is refused as `target`. An agent's request asks first and shows the
 would start. The reply can include the full `command` even if the program failed to start.
 
 For example, if you added an STL checker called **Plate check**, select the bodies and call
-`file.send_to_app` with `{"target":"Plate check","format":"stl","wait":3000}`. Cryolite3D waits up
+`file.send_to_app` with `{"target":"Plate check","format":"stl","wait":3000}`. SolidCraft waits up
 to three seconds. The default is `0` (return immediately) and the most you can ask for is `10000` ms.
 
 Check `app_error` first. It reports a failure to start, a non-zero exit code or a program stopped
-without an exit code. If the wait runs out, Cryolite3D leaves the program running and omits
+without an exit code. If the wait runs out, SolidCraft leaves the program running and omits
 `exited` and `exit_code`.
 
-These fields describe the process Cryolite3D started. If you selected the checker executable
+These fields describe the process SolidCraft started. If you selected the checker executable
 itself and it returns zero on success, proceed only with `exited: true` and `exit_code: 0`.
 On macOS, selecting an `.app` bundle starts `open -a`. Its exit code tells you whether the
 launcher succeeded. The checker may still be running. Read the result for this export from
@@ -380,6 +457,10 @@ body; a mesh of several separate bodies is refused. The painting and fitting com
 runs: holes filled over their own corners, doubled, flipped and stray facets put right. A mesh
 the repair cannot close is refused, naming the edges left.
 
+**Replace source mesh** is on by default: the solid takes the mesh body's place and name. Untick
+it (`replace_source: false`) to keep the mesh and add the solid beside it as `<mesh> Solid`, where
+the mesh shows: a placement of the mesh is built into the new solid.
+
 To convert a standalone STL file without adding it to the open design, use
 `file.stl_to_step` with `input` and `output` paths. It imports the STL into a temporary design,
 converts each mesh body using the same rules as `mesh.convert`, then writes a STEP solid.
@@ -401,9 +482,14 @@ creases sharper than 30° stay in place. The reduced body inherits the source bo
 and placement and preserves per-corner normal seams. Reduction does not repair the source.
 Smaller targets can remove more detail: the triangle count is not a geometric tolerance.
 The reduced body can be selected for Convert Mesh, which still requires a closed mesh within its
-triangle limit. The reported count describes the body in the design: mesh exporters that weld
+triangle limit. Tick **Replace source mesh** (`replace_source: true`) to have the reduced mesh
+take the source body's place and name instead of sitting beside it, keeping its placement and
+component: the browser then lists one body, the reduced one, the full mesh stays in the timeline,
+and undo or rolling back brings it back. The reported count describes the body in the design: mesh exporters that weld
 nearby vertices can write a different count. Scripts can call `mesh.reduce` with `body` and
-exactly one of `percentage` or `triangle_count`; an optional `name` names the history feature.
+exactly one of `percentage` or `triangle_count`, an optional `replace_source`, and an optional
+`name` for the history feature. Without `replace_source` the reply's `created_bodies` names the reduced copy; with it the reduced
+mesh keeps the source's name.
 
 The **Mesh** section also contains **Convert Mesh**, **Insert Mesh**, and **Save As Mesh**.
 To restore the previous Surface toolbar, enable **Use legacy Surface toolbar** in Layout preferences.
@@ -424,17 +510,17 @@ folder, and one Undo removes them all.
 ordinary 3MF in which every triangle also names the B-rep face it lies on and every coordinate
 is the tessellation's own double-precision value. Meshing and analysis tools can use the tags to
 keep a model's faces (for loads, boundary conditions or feature edges); other 3MF readers ignore
-them. The format is specified in [`docs/formats/3mf-face-tags.md`](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/formats/3mf-face-tags.md).
+them. The format is specified in [`docs/formats/3mf-face-tags.md`](https://github.com/tangency-labs/solidcraft/blob/main/docs/formats/3mf-face-tags.md).
 
 `file.export` with `format: "stla"` (or `file.export_stl` with `ascii: true`) and `solids: "face"` writes an ASCII STL with
 one named `solid` block per B-rep face, named by the face's persistent name, so CFD meshers such as snappyHexMesh and
 cfMesh make a boundary patch of each. It is command-only for now. The naming rule is in
-[`docs/formats/stl-face-solids.md`](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/formats/stl-face-solids.md).
+[`docs/formats/stl-face-solids.md`](https://github.com/tangency-labs/solidcraft/blob/main/docs/formats/stl-face-solids.md).
 
 **File → Export URDF…** (`file.export` with a `.urdf` path) writes the assembly for robot
 simulators and ROS: a link per component placement with its mesh, mass and inertia, and the
-assembly's joints, so the parts move in the simulator as they do in Cryolite3D. The meshes are
-written as STL files next to the `.urdf`. See [`docs/urdf.md`](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/urdf.md).
+assembly's joints, so the parts move in the simulator as they do in SolidCraft. The meshes are
+written as STL files next to the `.urdf`. See [`docs/urdf.md`](https://github.com/tangency-labs/solidcraft/blob/main/docs/urdf.md).
 
 Saves are atomic: a crash at any moment leaves either the old file or the new one, and the
 replaced version is kept as `<file>.bak`. A save keeps the file's permissions, and a design
@@ -443,6 +529,12 @@ link points to, so the link stays. Unsaved changes in every open tab are autosav
 entries in a recovery folder, and the next launch offers to recover each design. Saving or
 closing one tab removes only its recovery entry. Older design files are upgraded on open, and files
 from a newer version open with a warning.
+
+Some shared folders on Windows let you change a file but not delete it, so a new file can't take the
+old one's place. There SolidCraft copies the old version to `<file>.bak`, then writes the design in
+place. A crash during that write can leave the design incomplete. To recover the previous version,
+copy `<file>.bak` to a new name ending in `.sc`. An export has no backup, so SolidCraft does not
+replace an existing export in such a folder: export under another name.
 
 **Save** writes a container by default; files named `.json` keep JSON on subsequent saves.
 **Save As** offers a container or plain JSON on
@@ -467,13 +559,13 @@ with `preview: true`. Unsupported or mismatched caches are ignored. Browser open
 still rebuilds synchronously.
 A save also includes a picture of the design, from the window, the command line or a script. It
 travels with the file, so Home and the parts library can show the design without rebuilding it.
-It shows the model alone from the isometric view. Cryolite3D draws a grid under it in your theme's
+It shows the model alone from the isometric view. SolidCraft draws a grid under it in your theme's
 3D view colours, and the model lifts off the grid while the pointer is on its card. If your system
 turns animations off, it stays still. A missing picture is drawn again, and saving with
 `cache: false` omits it.
 The repository's `docs/design-container.md` describes limits and encoding details.
 
-Designs are saved in the newest format this version of Cryolite3D knows (`"format": "solidcraft/N"`
+Designs are saved in the newest format this version of SolidCraft knows (`"format": "solidcraft/N"`
 in the file). It opens designs of every older format and upgrades them as they open. A design
 from a newer version opens too, with a notice saying so: what this version can read is read, and
 a feature it can't read stays on the timeline with an error saying so, so you can see what is
@@ -531,7 +623,7 @@ points up (+Z), a positive angle lowers the leading edge: the usual washout at t
 There are two ways of working, and they mix freely:
 
 - **Unified design:** one `.sc` file holds everything, its parts, assemblies and drawings. This is
-  the default, and how Cryolite3D has always saved.
+  the default, and how SolidCraft has always saved.
 - **Linked design:** parts, assemblies and drawings are files of their own that link each other. A
   part is saved as `.scprt`, an assembly as `.scasm`, and a drawing as `.scdwg`.
 
@@ -549,14 +641,16 @@ A `.scdwg` drawing file keeps one drawing beside the part or assembly it draws, 
 relative to its own folder. Opening it (File > Open, a double-click, dragging it in, `solidcraft
 bracket.scdwg` or `doc.open`) opens the design it draws, in the tab that already has it open if there
 is one, with the drawing open in Drawing. Saving the design then writes the drawing back to its
-`.scdwg`, not into the design's own file. In Drawing, **Save As** writes the drawing to a new
+`.scdwg`, not into the design's own file. Saving the design to another file (**Save As** outside
+Drawing, or **Save a Copy**) does not change the `.scdwg`, which still draws the original: the new
+file holds the drawing itself. In Drawing, **Save As** writes the drawing to a new
 `.scdwg`. `drawing.save_file` moves a drawing of a design into a `.scdwg` of its own; the design's
 file leaves it out from its next save. In the web app a drawing opened from a `.scdwg` is saved with
 its design.
 
-## Opening a file while Cryolite3D runs
+## Opening a file while SolidCraft runs
 
-Opening a design from your file manager, or with `solidcraft part.sc`, while Cryolite3D is already
+Opening a design from your file manager, or with `solidcraft part.sc`, while SolidCraft is already
 running opens it in that window, as File > Open does, and no second app starts. The two launches
 talk through a socket in your settings folder (a named pipe on Windows) that only you can reach;
 nothing listens on the network, and only file paths are sent, with whether they open read-only.
@@ -566,22 +660,26 @@ If the running window does not answer within a moment, the new launch starts nor
 `solidcraft --read-only part.sc` opens the design read-only, as **Open Read-Only** does (see
 [Designs in shared or synced folders](#designs-in-shared-or-synced-folders)): you can change it,
 and Save asks for a new file. It covers every file named on that command line, in a new window or
-in the running one. A design that another Cryolite3D has open opens without asking. A Cryolite3D
+in the running one. A design that another SolidCraft has open opens without asking. A SolidCraft
 from before this option doesn't take read-only files from a new launch; that launch opens them in
 a window of its own. STEP, mesh and other imported files always open as new, unsaved designs, so
 the option changes nothing for them. Without a file it does nothing.
 
 ## Large files
 
-Cryolite3D opens STEP, IGES and the other CAD files it imports up to **512 MB**, and design files
+SolidCraft opens STEP, IGES and the other CAD files it imports up to **512 MB**, and design files
 up to **256 MB**. Mesh files (3MF, STL, OBJ, PLY) and point cloud files (PLY, PCD, E57, XYZ, PTS,
 ASC) follow the limit for import files: a point cloud file is read up to 1 GB, and more when that
 limit is raised.
-A larger file is refused before it is read, and the message says how to raise the limit. In the
+A larger file is refused before it is read, and the message says how to raise the limit. For a
+packed STEP file (`.stpZ`, `.step.gz`) the limit counts what it unpacks to. In the
 desktop app you can raise both:
 
-- **Preferences › General › Largest file to open** sets each limit in MB, from its default up to
-  16 GB (16384 MB). It is kept between runs; Restore page defaults on the General page puts back 512 MB
+- **Preferences › General › File size limits** sets each limit in MB, from its default up to
+  16 GB (16384 MB). **STEP and import** also controls how much data the FreeCAD reader can
+  keep while opening a file. Even a small compressed file can reach that limit. When you
+  can raise it, **Open import settings** in the error takes you to the highlighted field.
+  The setting is kept between runs; Restore page defaults on the General page puts back 512 MB
   and 256 MB.
 - **`--max-file-size SIZE`** at launch (`solidcraft --max-file-size 2GB big-assembly.step`) raises
   both limits for that run only, over the preference, without saving anything. SIZE is a number
@@ -652,11 +750,13 @@ STEP**. The choice is per design: it is saved in the design file, so it travels 
 and other designs are not affected. A design starts with all three off, and designs saved before
 this option existed open with them off.
 
-With one ticked, each time that design is saved to its file (Save, Save As or Save All) Cryolite3D
+With one ticked, each time that design is saved to its file (Save, Save As or Save All) SolidCraft
 also exports the whole design in that format to the same folder with the same name: saving
 `Bracket.sc` also writes `Bracket.stl`, `Bracket.3mf` or `Bracket.step`. Each file is what **File →
-Export** writes with nothing selected and its default options; STEP uses the cadmpeg writer while
-**Export STEP and IGES with cadmpeg** is on.
+Export** writes with nothing selected and its default options, with two exceptions. STEP uses the
+cadmpeg writer while **Export STEP and IGES with cadmpeg** is on. STL and 3MF follow the **Flat
+faces** choice last used in **Save As Mesh**: **Shaped** (the default) or **Compact**, which writes
+far fewer triangles for flat faces.
 
 - **A file already there with that name is overwritten.** Each is written to a temporary file
   first and then replaces the old one in one step, so a failed export never leaves a half-written
@@ -672,7 +772,8 @@ Export** writes with nothing selected and its default options; STEP uses the cad
 Scripts and agents set the choice with `document.metadata.set {"key": "also_export", "value":
 ["stl", "step"]}` (an empty list turns it off). `file.save` and `file.save_as` follow it, and take
 `also_export` to choose for one save (`[]` for none); the reply's `also_exported` lists each file
-and any error.
+and any error. A save that names its own `also_export`, or runs without the window, writes shaped
+flat faces; `file.export` and `file.save_mesh` take `flat_faces: compact`.
 
 ## Default folders
 
@@ -682,7 +783,7 @@ in the folder of the open design.
 
 - **Designs folder**: **Save** and **Save As** open here for a design that has never been saved.
   **Save As** for a design that is already saved still opens in that design's folder.
-- **Exports folder**: **File → Export**, **Save As Mesh**, drawings and the other files Cryolite3D
+- **Exports folder**: **File → Export**, **Save As Mesh**, drawings and the other files SolidCraft
   saves open here. When you choose another folder in one of these dialogs, the next one opens in
   that folder until you quit or change the setting.
 
@@ -692,7 +793,7 @@ browser, so it has no folder settings. The control channel sets them with
 `ui.prefs {"designs_folder": "/home/sam/Designs", "exports_folder": "/home/sam/Prints"}`.
 
 When **Save As** can't write to the folder you chose, the message names another one to try: your
-Designs folder, or your home folder. Cryolite3D doesn't remember the folder that refused the save.
+Designs folder, or your home folder. SolidCraft doesn't remember the folder that refused the save.
 
 ## Design properties
 
@@ -732,8 +833,8 @@ none, and is saved exactly as before:
 }
 ```
 
-- **Cryolite3D's keys are unprefixed** and hold text. Every other unprefixed key is reserved for
-  later Cryolite3D versions.
+- **SolidCraft's keys are unprefixed** and hold text. Every other unprefixed key is reserved for
+  later SolidCraft versions.
 - **`cache_level`** is the one key that holds a number, 1 to 9: how hard a save of this design
   compresses its saved model (1 is the fastest save, 9 the smallest file), unless that save is
   given a `cache_level` of its own. Without it a save from the window does as Preferences says,
@@ -742,7 +843,7 @@ none, and is saved exactly as before:
 - **Other tools keep their data under one reverse-DNS key** of their own (`com.example.tool`:
   two or more dot-separated labels of letters, digits, `-` and `_`), holding an object. A tool
   writes only under its own key and leaves the others alone.
-- **Cryolite3D keeps every key as it is** through open, edit and save, in both the container
+- **SolidCraft keeps every key as it is** through open, edit and save, in both the container
   and plain JSON, and never checks what another tool wrote: a well-known key holding something
   other than text (`"author": 42`) is kept, reads as absent, and never stops the design from
   opening. Typing over it in Design Properties replaces it.
@@ -773,9 +874,9 @@ says so in its reply, and a linked design's files stay in that design's file.
 A design kept on a network share or in a synced folder (Dropbox, OneDrive, Syncthing, Google
 Drive) can be open on two computers at once. The desktop app watches for two writers:
 
-- **Open elsewhere.** While a design is open, Cryolite3D keeps a small lock file next to it,
-  `.~<file>.lock` (computer, user, Cryolite3D version, when it was opened), refreshes it every
-  minute and removes it when the design closes. Opening a design that another Cryolite3D has open
+- **Open elsewhere.** While a design is open, SolidCraft keeps a small lock file next to it,
+  `.~<file>.lock` (computer, user, SolidCraft version, when it was opened), refreshes it every
+  minute and removes it when the design closes. Opening a design that another SolidCraft has open
   says so: **Open Read-Only** (look at it; Save asks for a new file), **Open Anyway** or
   **Cancel**. A lock not refreshed for three minutes (left by a crash or a lost connection) is
   ignored (unless it is this computer's and user's and its process is still the one running: it
@@ -789,11 +890,11 @@ Drive) can be open on two computers at once. The desktop app watches for two wri
   user's); with `prune_stale: true` it deletes the stale ones only.
 - **Read-only on disk.** A design whose file is read-only on disk (a PDM marks a checked-in file
   that way: no write permission on Linux and macOS, the read-only attribute on Windows) opens
-  read-only, the same as **Open Read-Only** and `solidcraft --read-only`, and Cryolite3D says
+  read-only, the same as **Open Read-Only** and `solidcraft --read-only`, and SolidCraft says
   why. Save asks for a new file, and nothing replaces the read-only one. If the file becomes
   read-only after you opened it, Save stops before writing anything and says so: use **Save As**
   to keep your changes in another file.
-- **Changed on disk.** If a sync service changes only the file's modification time, Cryolite3D
+- **Changed on disk.** If a sync service changes only the file's modification time, SolidCraft
   checks the contents and saves normally when they match. If another program edits the file,
   Save offers **Save a Copy** (the default), **Overwrite** and **Cancel**.
 
@@ -804,7 +905,7 @@ read-only on disk opens read-only too, with `read_only_on_disk: true` in the res
 `overwrite: true`. `file.save` and `file.save_as` never replace a file that is read-only on disk.
 
 `solidcraft-cli run SCRIPT --save FILE` still saves when a fresh lock shows the design is open
-in another Cryolite3D window. It prints a warning to standard error, even with `--quiet`.
+in another SolidCraft window. It prints a warning to standard error, even with `--quiet`.
 The other window keeps showing the design it opened. Its next save uses the changed-on-disk
 check described above.
 
@@ -841,7 +942,7 @@ git config --global diff.solidcraft.textconv "solidcraft-cli textconv"
 Git never runs a program that a repository names, which is why the second step is needed on each
 computer. If `solidcraft-cli` is not on your `PATH`, put its full path in the quotes, with forward
 slashes. A path with a space needs single quotes of its own inside the double quotes, for example
-`"'C:/Program Files/Cryolite3D/solidcraft-cli.exe' textconv"`. `git diff --no-textconv` shows the
+`"'C:/Program Files/SolidCraft/solidcraft-cli.exe' textconv"`. `git diff --no-textconv` shows the
 raw change again. The Snap and Flatpak builds can't read the files Git hands to textconv, so use
 the AppImage, a `.deb` or `.rpm` package, or a release download for this.
 
@@ -881,15 +982,15 @@ downloaded.
 
 By default, closing or reloading the tab while a design has unsaved changes shows your browser's
 own "Leave site?" box. To keep your work instead, turn on **Preferences → General → Saving →
-Keep unsaved work in this browser**. Cryolite3D then keeps a copy of each open design's unsaved
+Keep unsaved work in this browser**. SolidCraft then keeps a copy of each open design's unsaved
 changes in this browser's private storage, updated about a second after each change and again
 when the tab is hidden. Turning it on alone doesn't skip the box: it is skipped only when **Still
 ask when the tab closes** is also off and every kept copy is current. A change made in the last
 moment before closing can still bring the box up while its copy is written. On your next visit,
-Cryolite3D asks **Restore unsaved design: <name>, changed <time>?** (one window lists them all when
+SolidCraft asks **Restore unsaved design: <name>, changed <time>?** (one window lists them all when
 there are several). **Restore** opens the design with its changes, still unsaved, **Open saved
 version** opens its file as last saved, and **Discard** drops the copy. A copy older than the
-design's last save isn't offered. Closing a design inside Cryolite3D (its tab's ×, **File → Close**
+design's last save isn't offered. Closing a design inside SolidCraft (its tab's ×, **File → Close**
 or Ctrl+W) still asks **Save changes to <name>?**, and **Don't Save** drops its copy.
 
 ## Reference images (canvases)

@@ -122,7 +122,7 @@ fn a_place_or_library_that_cannot_be_read_stays_listed_with_its_reason() {
     assert_eq!(reason("newer-field"), Reason::NewerFormat);
 }
 
-/// A folder can't stand in for Cryolite3D's own library, wherever it sits in the list.
+/// A folder can't stand in for SolidCraft's own library, wherever it sits in the list.
 #[test]
 fn a_library_folder_cannot_take_solidcrafts_own_ids() {
     let dir = tempfile::tempdir().unwrap();
@@ -166,7 +166,28 @@ fn a_bad_entry_stays_listed_as_refused_and_the_rest_of_the_library_reads() {
     assert_eq!(set.entries().filter(|(_, l)| l.entry().is_ok()).count(), 3);
 }
 
-/// A field a newer Cryolite3D added deep inside an entry (here in a material card, whose reader
+/// An editor that saves UTF-8 with a byte order mark (Windows Notepad) does not spoil a library's
+/// manifest or an entry.
+#[test]
+fn a_manifest_and_an_entry_with_a_byte_order_mark_read() {
+    let dir = tempfile::tempdir().unwrap();
+    shop(dir.path(), ID);
+    for name in ["Shop.sclibrary.json", "materials/PLA.json", "appearances/Blue.json"] {
+        let file = dir.path().join(name);
+        let marked = [b"\xEF\xBB\xBF".as_slice(), &std::fs::read(&file).unwrap()].concat();
+        put(&file, marked);
+    }
+    // A refused entry that has the mark is still known by its id.
+    put(&dir.path().join("materials/newer.json"), "\u{feff}{\"id\":\"user.shop/newer\",\"added_later\":1}");
+    let library = library_at(dir.path());
+    assert_eq!(library.status(), &Status::Available);
+    assert_eq!(library.entries().iter().filter(|l| l.entry().is_ok()).count(), 3);
+    assert_eq!(refused(&library, "newer.json"), &Reason::NewerFormat);
+    let newer = library.entries().iter().find(|l| l.label() == "newer.json").unwrap();
+    assert_eq!(newer.named.as_deref(), Some("user.shop/newer"));
+}
+
+/// A field a newer SolidCraft added deep inside an entry (here in a material card, whose reader
 /// puts its own words before serde's) still reads as newer, not as damage.
 #[test]
 fn an_unknown_field_inside_a_material_card_reads_as_newer() {
@@ -190,7 +211,7 @@ fn an_unknown_field_inside_a_material_card_reads_as_newer() {
 }
 
 /// An entry's schema 2 card reads. A hardness scale this build doesn't know reads as newer, as a
-/// field a newer Cryolite3D added does.
+/// field a newer SolidCraft added does.
 #[test]
 fn a_version_2_card_reads_and_an_unknown_hardness_scale_reads_as_newer() {
     let dir = tempfile::tempdir().unwrap();
@@ -1198,7 +1219,7 @@ fn hostile_place_lists_and_library_files_are_refused_with_a_reason() {
             assert!(found.libraries().is_empty(), "{place:?}");
         }
     }
-    // Never read from wherever Cryolite3D started: an empty or relative folder is refused by its text.
+    // Never read from wherever SolidCraft started: an empty or relative folder is refused by its text.
     for folder in ["", "relative/lib"] {
         let why = Reason::Unreadable("a library place needs an absolute path".into());
         assert_eq!(unavailable(scan(&Place::Library(folder.into())).status()), why, "{folder:?}");
@@ -1477,6 +1498,20 @@ fn a_card_file_in_a_library_folder_is_an_entry_like_any_other() {
     assert_eq!(read.entries().iter().find(|l| l.label() == "2024.json").unwrap().entry().unwrap(), entry);
 }
 
+/// A card file saved with a byte order mark is the entry it is without one, revision included.
+#[test]
+fn a_card_file_with_a_byte_order_mark_reads() {
+    let dir = tempfile::tempdir().unwrap();
+    shop(dir.path(), ID);
+    let file = dir.path().join("materials/Card.json");
+    let read = || library_at(dir.path()).entries().iter().find(|l| l.label() == "Card.json").unwrap().entry().cloned().map_err(Reason::clone);
+    put_json(&file, &card_file("card", None));
+    let plain = read().unwrap();
+    let marked = [b"\xEF\xBB\xBF".as_slice(), &std::fs::read(&file).unwrap()].concat();
+    put(&file, marked);
+    assert_eq!(read(), Ok(plain));
+}
+
 /// A card names an appearance of its own library first, then a built-in one.
 #[test]
 fn a_card_file_looks_like_its_librarys_own_appearance_before_a_built_in_one() {
@@ -1516,7 +1551,7 @@ fn a_card_file_is_refused_with_its_librarys_own_appearance() {
     };
     let satin = serde_json::to_value(look(ID, "appearance-aluminum-satin", "Shop satin")).unwrap();
     let unusable = Reason::Invalid("this library's appearance appearance-aluminum-satin can't be used".into());
-    // Damaged by hand, made by a newer Cryolite3D, and refused because a material has its id.
+    // Damaged by hand, made by a newer SolidCraft, and refused because a material has its id.
     let mut stale = satin.clone();
     stale["definition"]["value"]["opacity"] = json!(0.5);
     assert_eq!(reason(stale, None), unusable);
@@ -1717,7 +1752,7 @@ fn a_write_takes_its_id_and_size_from_the_library_on_disk_now() {
 }
 
 /// A refused file still names its id: a new entry takes another one. Two files a sync tool left
-/// with one id are both refused; a third would be refused with them. A file a newer Cryolite3D
+/// with one id are both refused; a third would be refused with them. A file a newer SolidCraft
 /// made reads there as the entry it names, so a second entry with that id would lose both.
 #[test]
 fn a_new_entry_leaves_the_ids_of_refused_files_alone() {
@@ -1795,7 +1830,7 @@ fn library_writes_refuse_a_linked_folder_as_the_scan_does() {
     assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 0, "nothing made where the links point");
 }
 
-/// A new file's name works on every system Cryolite3D runs on, hides no format character, and is
+/// A new file's name works on every system SolidCraft runs on, hides no format character, and is
 /// never one the folder has, whatever the case.
 #[test]
 fn a_new_files_name_is_safe_on_every_system_and_never_one_already_there() {

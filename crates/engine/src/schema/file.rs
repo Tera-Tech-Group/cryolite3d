@@ -13,6 +13,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
 use solidcraft_doc::point_cloud::{MAX_POINTS, UNITS};
 use solidcraft_io::Format;
+use solidcraft_kernel::Ap242Edition;
 
 use super::check::whole;
 use super::sketch_import::{AngleDegrees, DrawingAlign};
@@ -70,7 +71,7 @@ pub enum ObjectsParam {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]
 pub enum ExportWriter {
-    /// Cryolite3D's own STEP and IGES writers (the default).
+    /// SolidCraft's own STEP and IGES writers (the default).
     Solidcraft,
     /// cadmpeg's, from the design written into its neutral model.
     Cadmpeg,
@@ -83,7 +84,8 @@ pub enum UsdPurpose {
     /// For another CAD program: each body's exact shape beside its mesh (the default).
     #[default]
     Interchange,
-    /// For a viewer, a game engine or a store: meshes only, with the pictures shown on the model.
+    /// For a viewer (an iPhone's AR Quick Look among them), a game engine or a store: meshes only,
+    /// with the pictures shown on the model, and Y up (Z up when `physics` is written).
     Distribution,
 }
 
@@ -102,7 +104,23 @@ pub(crate) fn usd_purpose(value: Option<&Value>, format: Format) -> Result<Optio
     Ok(Some(purpose))
 }
 
-/// `writer` as `file.export` reads it for `format`: `None` when left out (Cryolite3D's own writer);
+/// How an OpenUSD physics export writes motion links ([`ExportParams::couplings`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum UsdCouplings {
+    Mimic,
+    Joints,
+}
+
+/// How an OpenUSD export names placements ([`ExportParams::link_names`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum UsdLinkNames {
+    Occurrence,
+    Component,
+}
+
+/// `writer` as `file.export` reads it for `format`: `None` when left out (SolidCraft's own writer);
 /// refused for a format other than STEP and IGES, and for any other word.
 pub(crate) fn export_writer(value: Option<&Value>, format: Format) -> Result<Option<ExportWriter>, String> {
     let writer = match value {
@@ -130,8 +148,9 @@ pub enum StepStructureParam {
     Products,
 }
 
-/// Export bodies as a STEP file. By default a design with components and no `bodies` selection
-/// exports as an assembly, otherwise as one product. The file is STEP whatever the path's extension.
+/// Export bodies as a STEP file. By default a design with components exports as an assembly, with
+/// `bodies` only of the components those are in, and a design without as one product. The file is
+/// STEP whatever the path's extension; `.stpx`, STEP written as XML, is refused.
 #[derive(Debug, Deserialize, JsonSchema)]
 #[schemars(deny_unknown_fields)]
 pub struct ExportStepParams {
@@ -159,8 +178,9 @@ pub struct ExportStepParams {
     /// `file.verify_export`. Default: false, the header as before.
     #[serde(default)]
     pub stamp: Option<bool>,
-    /// Write the model annotations' datums, geometric tolerances and dimensions as AP242 semantic
-    /// PMI on the faces and edges they control (a flat export: an assembly needs `bodies`). What can't be written yet is
+    /// Write the model annotations' datums, geometric tolerances and dimensions, and the sketch
+    /// dimensions that have a tolerance or are exact, as AP242 semantic PMI on the faces and edges
+    /// they control (a flat export: an assembly needs `bodies`). What can't be written yet is
     /// listed in the reply's `pmi.not_written`. Default: false, no PMI.
     #[serde(default)]
     pub pmi: Option<bool>,
@@ -176,6 +196,47 @@ pub struct ExportStepParams {
     /// `false` strips the trailing `:n` suffix to preserve clean base names (#31153). Default: true.
     #[serde(default)]
     pub instance_suffix: Option<bool>,
+    /// The edition of AP242 the file declares, for a receiver that asks for a later one. The model
+    /// and PMI records are the same in each. Default: 1.
+    #[serde(default)]
+    pub ap242_edition: Option<StepEditionParam>,
+}
+
+/// The AP242 edition a STEP export declares, by its number.
+#[derive(Clone, Copy, Debug)]
+pub struct StepEditionParam(pub Ap242Edition);
+
+impl<'de> Deserialize<'de> for StepEditionParam {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let edition = step_edition(Some(&Value::deserialize(d)?)).map_err(refuse::<D::Error>)?;
+        Ok(StepEditionParam(edition.unwrap_or_default()))
+    }
+}
+
+impl JsonSchema for StepEditionParam {
+    fn schema_name() -> Cow<'static, str> {
+        "StepEditionParam".into()
+    }
+    fn json_schema(_: &mut SchemaGenerator) -> Schema {
+        json_schema!({
+            "description": "1 (ISO 10303-242:2014, the default), 3 (2022) or 4 (2025)",
+            "type": "integer",
+            "enum": [1, 3, 4]
+        })
+    }
+}
+
+/// `ap242_edition` as `file.export_step` reads it: `None` when left out (Edition 1).
+pub(crate) fn step_edition(value: Option<&Value>) -> Result<Option<Ap242Edition>, String> {
+    match value {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => match v.as_u64() {
+            Some(1) => Ok(Some(Ap242Edition::First)),
+            Some(3) => Ok(Some(Ap242Edition::Third)),
+            Some(4) => Ok(Some(Ap242Edition::Fourth)),
+            _ => Err(format!("`ap242_edition` must be 1, 3 or 4, not {v}")),
+        },
+    }
 }
 
 /// What `file.export_step` with `pmi: true` wrote as semantic PMI.
@@ -603,10 +664,10 @@ pub struct ExportParams {
     /// The format: stl, stla, obj, osd, step, 3mf, 3mf-tagged, glb, usd, 3dm, urdf, mjcf, sdf or json,
     /// or a file name whose extension names it (a `.xml` path alone is not MJCF), or an installed
     /// exporter plugin as `plugin_id.entry` (`plugin.list`'s `exporters`). Default: from the path's
-    /// extension; an extension Cryolite3D does not write goes to the exporter plugin that claims it.
+    /// extension; an extension SolidCraft does not write goes to the exporter plugin that claims it.
     #[serde(default)]
     pub format: Option<String>,
-    /// An exporter plugin's options, as its slot declares them. Refused for Cryolite3D's own
+    /// An exporter plugin's options, as its slot declares them. Refused for SolidCraft's own
     /// formats. Default: the slot's defaults.
     #[serde(default)]
     pub options: Option<serde_json::Map<String, Value>>,
@@ -617,8 +678,9 @@ pub struct ExportParams {
     /// complete design, so they refuse a list.
     #[serde(default)]
     pub bodies: Option<StringList>,
-    /// True writes only the bodies the view shows, leaving hidden bodies out; when a body is
-    /// hidden, a design with components is written flat, as with `bodies`. Refused with a
+    /// True writes only the bodies the view shows, leaving hidden bodies out. When a body is
+    /// hidden, STEP by SolidCraft's own writer keeps the components of the bodies shown, and the
+    /// other formats write those bodies as they write a list of `bodies`. Refused with a
     /// non-empty `bodies`, when no body is visible, for an exporter plugin, and for design JSON,
     /// URDF, MJCF and SDF. Default: false, every body.
     #[serde(default)]
@@ -673,7 +735,7 @@ pub struct ExportParams {
     /// GLB only: true writes each component occurrence as a node named after it, holding its
     /// part's bodies in the part's frame, so a viewer can move each part on its own; false writes
     /// every body directly under the root in world coordinates, named as the model names it (as
-    /// Cryolite3D 0.40 did). Default: true. Not read for the other formats.
+    /// SolidCraft 0.40 did). Default: true. Not read for the other formats.
     #[serde(default)]
     pub hierarchy: Option<bool>,
     /// STEP assembly only: true, the default, keeps the `:1`, `:2`, ... occurrence index suffix on
@@ -690,26 +752,56 @@ pub struct ExportParams {
     #[serde(default)]
     pub physics: Option<bool>,
     /// OpenUSD only: what the file is for. `interchange` (for another CAD program: each body's
-    /// exact shape beside its mesh) or `distribution` (for a viewer or a game engine: meshes only,
-    /// with the pictures shown on the model). `exact_brep` and `images` override it. Default:
-    /// interchange.
+    /// exact shape beside its mesh, Z up) or `distribution` (for a viewer, such as AR Quick Look on
+    /// an iPhone, or a game engine: meshes only, with the pictures shown on the model, a grey
+    /// material on each body with no colour, Y up unless `physics` is written). `exact_brep` and
+    /// `images` override what it holds. Default: interchange.
     #[serde(default)]
     pub purpose: Option<UsdPurpose>,
     /// OpenUSD only: write each body's exact shape (B-rep) beside its mesh. Default: from
     /// `purpose` (true for interchange, false for distribution).
     #[serde(default)]
     pub exact_brep: Option<bool>,
+    /// OpenUSD physics only: leave each grounded placement free rather than fixed to the world, so
+    /// a robot floats; its articulation stays rooted there. Default: false.
+    #[serde(default)]
+    pub floating_base: Option<bool>,
+    /// OpenUSD physics only: write a `PhysicsScene` (gravity) into the file. An asset loaded into
+    /// a simulator's own scene leaves it out (false). Default: true.
+    #[serde(default)]
+    pub physics_scene: Option<bool>,
+    /// OpenUSD physics only: how motion links are written. `joints`: PhysX gear and
+    /// rack-and-pinion joints beside the articulation, which Newton does not read; `mimic`: a mimic
+    /// constraint on the follower joint (`PhysxMimicJointAPI`), inside the articulation, read by
+    /// Newton and PhysX (a link whose driver has no limits, or whose joints are in different
+    /// articulations, stays a joint, with a warning). Default: joints.
+    #[serde(default)]
+    pub couplings: Option<UsdCouplings>,
+    /// OpenUSD physics only: how far past its leader's range a follower without limits of its own
+    /// may move (degrees for a revolute follower, mm for a slider), so that the leader's limit
+    /// stops the pair first. Default: 0.
+    #[serde(default)]
+    pub follower_margin: Option<f64>,
+    /// OpenUSD physics only: whether an articulation's links collide with each other
+    /// (`physxArticulation:enabledSelfCollisions`). Default: not written, the simulator decides.
+    #[serde(default)]
+    pub self_collision: Option<bool>,
+    /// OpenUSD only: `occurrence` names each placement as the design does (`Arm_1`); `component`
+    /// names a component placed once after the component (`Arm`). Default: occurrence.
+    #[serde(default)]
+    pub link_names: Option<UsdLinkNames>,
     /// OpenUSD only: the saved render setup whose image textures a `.usdz` package holds.
     /// Default: none, each body written with its look.
     #[serde(default)]
     pub render_setup: Option<String>,
-    /// STEP and IGES only: which program writes the file. Default: solidcraft, Cryolite3D's own
+    /// STEP and IGES only: which program writes the file. Default: solidcraft, SolidCraft's own
     /// writers; cadmpeg writes it from the design through cadmpeg's neutral model (STEP AP242 with
     /// the components, IGES 5.3 with each body where the design shows it), with warnings for what
     /// it leaves out. Refused for the other formats.
     #[serde(default)]
     pub writer: Option<ExportWriter>,
-    /// SDF only: the model's name. Default: the folder's name.
+    /// SDF and OpenUSD only: the model's name (OpenUSD: the root prim's). Default: the folder's
+    /// name (SDF); the design's name (OpenUSD).
     #[serde(default)]
     pub name: Option<String>,
     /// SDF only: true for scenery Gazebo never moves, false gives the link its mass. Default: true.
@@ -749,7 +841,7 @@ pub struct ExportParams {
     #[serde(default)]
     #[schemars(schema_with = "tendons_schema")]
     pub tendons: Option<Value>,
-    /// STEP (Cryolite3D's own writer) only: add the design's provenance stamp to the header's
+    /// STEP (SolidCraft's own writer) only: add the design's provenance stamp to the header's
     /// FILE_DESCRIPTION, for `file.verify_export`. Default: false, the header as before; refused
     /// for the other formats.
     #[serde(default)]
@@ -833,13 +925,13 @@ fn export_required(schema: &mut Schema) {
     super::motion::require(schema, "path");
 }
 
-/// `stamp` as `file.export` reads it: STEP with Cryolite3D's own writer only.
+/// `stamp` as `file.export` reads it: STEP with SolidCraft's own writer only.
 pub(crate) fn step_stamp(value: Option<&Value>, format: Format, writer: Option<ExportWriter>) -> Result<Option<bool>, String> {
     match value {
         None | Some(Value::Null) => Ok(None),
         Some(Value::Bool(false)) => Ok(Some(false)),
         Some(Value::Bool(true)) if format.takes("stamp") && writer != Some(ExportWriter::Cadmpeg) => Ok(Some(true)),
-        Some(Value::Bool(true)) if format.takes("stamp") => Err("`stamp` is for Cryolite3D's own STEP writer, not cadmpeg's".into()),
+        Some(Value::Bool(true)) if format.takes("stamp") => Err("`stamp` is for SolidCraft's own STEP writer, not cadmpeg's".into()),
         Some(Value::Bool(true)) => Err("`stamp` is for STEP here; a drawing's PDF, SVG and PNG take it in drawing.export".into()),
         Some(_) => Err("`stamp` must be true or false".into()),
     }
@@ -959,6 +1051,12 @@ impl<'de> Deserialize<'de> for ExportParams {
             render_setup: None,
             purpose: None,
             exact_brep: None,
+            floating_base: None,
+            physics_scene: None,
+            couplings: None,
+            follower_margin: None,
+            link_names: None,
+            self_collision: None,
             writer: None,
             name: None,
             is_static: None,
@@ -1044,6 +1142,31 @@ impl<'de> Deserialize<'de> for ExportParams {
             Some(Value::Bool(_)) => return Err(refuse("`exact_brep` is for OpenUSD: other formats written here choose their own")),
             Some(_) => return Err(refuse("`exact_brep` must be true or false")),
         };
+        // OpenUSD's simulation keys, which the handler checks against `physics` and the format.
+        let usd_key = |key: &str| {
+            m.get(key)
+                .filter(|v| !v.is_null())
+                .map(|v| format.takes(key).then_some(v).ok_or_else(|| refuse::<D::Error>(format!("`{key}` is for OpenUSD"))))
+                .transpose()
+        };
+        let usd_flag = |key: &str| -> Result<Option<bool>, D::Error> {
+            usd_key(key)?.map(|v| v.as_bool().ok_or_else(|| refuse(format!("`{key}` must be true or false")))).transpose()
+        };
+        out.floating_base = usd_flag("floating_base")?;
+        out.physics_scene = usd_flag("physics_scene")?;
+        out.self_collision = usd_flag("self_collision")?;
+        out.couplings =
+            usd_key("couplings")?.map(|v| UsdCouplings::deserialize(v).map_err(|_| refuse("`couplings` must be mimic or joints"))).transpose()?;
+        out.follower_margin = usd_key("follower_margin")?
+            .map(|v| {
+                v.as_f64()
+                    .filter(|m| m.is_finite() && (0.0..=360.0).contains(m))
+                    .ok_or_else(|| refuse("`follower_margin` must be a number from 0 to 360"))
+            })
+            .transpose()?;
+        out.link_names = usd_key("link_names")?
+            .map(|v| UsdLinkNames::deserialize(v).map_err(|_| refuse("`link_names` must be occurrence or component")))
+            .transpose()?;
         out.writer = export_writer(m.get("writer"), format).map_err(refuse::<D::Error>)?;
         out.stamp = step_stamp(m.get("stamp"), format, out.writer).map_err(refuse::<D::Error>)?;
         // Read before MJCF, URDF and SDF return, so none of them takes `chord` silently, as the
@@ -1126,6 +1249,10 @@ impl<'de> Deserialize<'de> for ExportParams {
                 _ => return Err(refuse(format!("`objects` must be body or component, not {v}"))),
             },
         };
+        if format.takes("name") {
+            // The root prim's name.
+            out.name = text::<D::Error>(&m, "name")?;
+        }
         if format.takes("images") {
             out.images = match m.get("images") {
                 None | Some(Value::Null) => None,
@@ -1193,6 +1320,9 @@ pub struct ExportResult {
     /// STEP with `stamp: true`: the provenance stamp its header carries.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stamp: Option<super::export_stamp::StampReport>,
+    /// STEP with `ap242_edition`: the edition the file declares.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ap242_edition: Option<u8>,
     /// STEP with `pmi: true`: the semantic PMI written and what was not.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pmi: Option<PmiWritten>,
@@ -1443,7 +1573,7 @@ pub enum HistoryParam {
 }
 
 /// `reader` of `doc.open` and `file.insert_step`: which reader reads a STEP, IGES, FreeCAD or
-/// Rhino file, `solidcraft` (Cryolite3D's own STEP or IGES reader, which keeps the STEP text; a
+/// Rhino file, `solidcraft` (SolidCraft's own STEP or IGES reader, which keeps the STEP text; a
 /// FreeCAD or Rhino file restated as STEP by cadmpeg's writer first) or `cadmpeg` (cadmpeg's
 /// model read straight into B-rep records: a STEP or IGES file decoded by cadmpeg's STEP or IGES
 /// decoder), read as the handler reads it.
@@ -1466,7 +1596,7 @@ impl JsonSchema for ReaderParam {
     }
     fn json_schema(_: &mut SchemaGenerator) -> Schema {
         json_schema!({
-            "description": "solidcraft (the default) is Cryolite3D's own STEP or IGES reader, which keeps the STEP text (an IGES file is restated as STEP; a FreeCAD or Rhino file is restated as STEP by cadmpeg's STEP writer first); cadmpeg reads cadmpeg's model straight into B-rep records, with no STEP text in between (a STEP or IGES file decoded by cadmpeg's STEP or IGES decoder), to compare the two. A Creo file is always read by cadmpeg straight into B-rep records. Matching ignores case and surrounding spaces.",
+            "description": "solidcraft (the default) is SolidCraft's own STEP or IGES reader, which keeps the STEP text (an IGES file is restated as STEP; a FreeCAD or Rhino file is restated as STEP by cadmpeg's STEP writer first); cadmpeg reads cadmpeg's model straight into B-rep records, with no STEP text in between (a STEP or IGES file decoded by cadmpeg's STEP or IGES decoder), to compare the two. A Creo file is always read by cadmpeg straight into B-rep records. Matching ignores case and surrounding spaces.",
             "type": "string",
             "enum": ["solidcraft", "cadmpeg"]
         })
@@ -1554,7 +1684,7 @@ fn kicad_representation_schema(_: &mut SchemaGenerator) -> Schema {
     kicad_option_schema("representation")
 }
 
-/// Open a file as the design: a Cryolite3D design (`.sc`, or a `.solidcraft` design from an
+/// Open a file as the design: a SolidCraft design (`.sc`, or a `.solidcraft` design from an
 /// earlier release), a `.dxf` or `.svg` drawing (a new, unsaved design with an XY sketch, with
 /// the units and defaults of `sketch.insert_dxf` and `sketch.insert_svg`), a STEP, IGES,
 /// FreeCAD, Rhino, 3MF, STL, OBJ, SprutCAM OSD or glTF file (a new design holding the file as a component
@@ -1569,7 +1699,7 @@ fn kicad_representation_schema(_: &mut SchemaGenerator) -> Schema {
 pub struct OpenParams {
     /// The file to open; the kind of file is read from its extension.
     pub path: OpenPath,
-    /// For an SVG opened with Cryolite3D's reader: placement in the new XY sketch.
+    /// For an SVG opened with SolidCraft's reader: placement in the new XY sketch.
     #[serde(default)]
     pub svg_placement: Option<SvgPlacement>,
     /// true opens the file in a tab of its own, after the active one, and shows it, even when the
@@ -1594,7 +1724,7 @@ pub struct OpenParams {
     #[serde(default)]
     pub folder: Option<bool>,
     /// For a FreeCAD file only (ignored for other files): its sketches and features rebuilt as
-    /// Cryolite3D features, or only its solids as one Import feature. Default: features.
+    /// SolidCraft features, or only its solids as one Import feature. Default: features.
     #[serde(default)]
     pub history: Option<HistoryParam>,
     /// For a STEP (`.step`, `.stp`), IGES (`.igs`, `.iges`), FreeCAD or Rhino file (ignored for
@@ -1602,13 +1732,13 @@ pub struct OpenParams {
     /// Default: solidcraft.
     #[serde(default)]
     pub reader: Option<ReaderParam>,
-    /// For a STEP file (`.step`, `.stp`) read by Cryolite3D's own reader: import only the body
+    /// For a STEP file (`.step`, `.stp`) read by SolidCraft's own reader: import only the body
     /// occurrence with this zero-based index, in the reader's order. A body that cannot be read
     /// keeps its index, and each placement of a repeated part has an index of its own. An index
     /// past the last, or a file or reader that cannot select, is refused. Default: every body.
     #[serde(default)]
     pub body_index: Option<usize>,
-    /// For a STEP file (`.step`, `.stp`) read by Cryolite3D's own reader (ignored for other files):
+    /// For a STEP file (`.step`, `.stp`) read by SolidCraft's own reader (ignored for other files):
     /// true brings in its semantic PMI, datums and geometric tolerances, as model annotations on a
     /// new annotation plane, as `file.insert_step` does. Default: false.
     #[serde(default)]
@@ -1660,7 +1790,7 @@ pub struct OpenParams {
     #[serde(default)]
     pub verify: Option<bool>,
     /// An installed importer plugin to open the file with, as `plugin_id.entry` (see `plugin.list`'s
-    /// `importers`). Default: Cryolite3D's own reader when it reads the file, else the installed
+    /// `importers`). Default: SolidCraft's own reader when it reads the file, else the installed
     /// importer that claims its extension.
     #[serde(default)]
     pub format: Option<String>,
@@ -1743,14 +1873,14 @@ pub struct SvgPlacement {
     pub simplify: Option<f64>,
 }
 
-/// Another Cryolite3D that has the design open, from its lock file.
+/// Another SolidCraft that has the design open, from its lock file.
 #[derive(Debug, Serialize, JsonSchema)]
 pub struct OpenElsewhere {
     /// The computer's name.
     pub host: String,
     /// The user's name.
     pub user: String,
-    /// The Cryolite3D version that holds the lock.
+    /// The SolidCraft version that holds the lock.
     pub app: String,
     /// When it opened the design (Unix seconds).
     pub opened: u64,
@@ -1800,10 +1930,10 @@ pub struct OpenedDesign {
     /// checked in, mode 444, or the read-only attribute on Windows): true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub read_only_on_disk: Option<bool>,
-    /// Only when another Cryolite3D has the design open (its lock file is fresh).
+    /// Only when another SolidCraft has the design open (its lock file is fresh).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub open_elsewhere: Option<OpenElsewhere>,
-    /// Only when a newer Cryolite3D saved the design: it opened all the same, and what this
+    /// Only when a newer SolidCraft saved the design: it opened all the same, and what this
     /// version can't read is named here and kept by saving.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub newer_file: Option<NewerFileReport>,
@@ -1914,7 +2044,7 @@ pub struct GpgKeyInfo {
     pub on_card: bool,
 }
 
-/// What `doc.open` says about a design a newer Cryolite3D saved.
+/// What `doc.open` says about a design a newer SolidCraft saved.
 #[derive(Debug, Serialize, JsonSchema)]
 pub struct NewerFileReport {
     /// The design file format it was saved in.
@@ -1992,7 +2122,8 @@ pub struct OpenedFile {
     pub errors: usize,
     /// The bodies the file made, by name.
     pub bodies: Vec<String>,
-    /// What the reading could not carry over.
+    /// What the reading could not carry over, then each part SMLib's check of the parts finds
+    /// needs repair (when the session waits for that check).
     pub warnings: Vec<String>,
     /// The component made for the file (its id); it is the one being worked in.
     pub component: u64,
@@ -2057,7 +2188,7 @@ pub struct OpenedFile {
 #[derive(Debug, Serialize, JsonSchema)]
 #[serde(untagged)]
 pub enum OpenResult {
-    /// A Cryolite3D design.
+    /// A SolidCraft design.
     Design(OpenedDesign),
     /// The desktop window reused the design already open in a tab.
     Reused(ReusedDesign),

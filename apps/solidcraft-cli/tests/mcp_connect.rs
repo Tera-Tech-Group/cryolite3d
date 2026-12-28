@@ -22,10 +22,10 @@ fn mcp_connect_serves_before_the_app_runs_and_reaches_it_once_it_does() {
     let addr = format!("127.0.0.1:{port}");
     let control_dir = std::env::temp_dir().join(format!("solidcraft-mcp-connect-{}-{port}", std::process::id()));
     std::fs::create_dir_all(&control_dir).unwrap();
-    let mut child = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+    let mut child = crate::cli_support::command()
         .args(["mcp", "--connect", &addr, "--allow-any-path"])
-        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
-        .env_remove("CRYOLITE3D_CONTROL_TOKEN")
+        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
+        .env_remove("SOLIDCRAFT_CONTROL_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -52,7 +52,7 @@ fn mcp_connect_serves_before_the_app_runs_and_reaches_it_once_it_does() {
     // A tool call says the app is not running and how to start it.
     let r = ask(3, "tools/call", measure.clone());
     assert_eq!(r["result"]["isError"], true, "{r}");
-    assert!(text(&r).contains("not running") && text(&r).contains(&format!("cryolite3d --control {port}")), "{r}");
+    assert!(text(&r).contains("not running") && text(&r).contains(&format!("solidcraft --control {port}")), "{r}");
 
     // The app starts: a token file for this launch, and its control port.
     let token = "0123456789abcdef".repeat(4);
@@ -93,7 +93,7 @@ fn mcp_connect_serves_before_the_app_runs_and_reaches_it_once_it_does() {
 #[test]
 fn mcp_connect_without_a_port_is_refused_at_start() {
     for addr in ["localhost", "127.0.0.1:0"] {
-        let output = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).args(["mcp", "--connect", addr]).stdin(Stdio::null()).output().unwrap();
+        let output = crate::cli_support::command().args(["mcp", "--connect", addr]).stdin(Stdio::null()).output().unwrap();
         let stderr = String::from_utf8_lossy(&output.stderr);
         assert!(!output.status.success(), "{addr}: {stderr}");
         assert!(stderr.contains("HOST:PORT"), "{addr}: {stderr}");
@@ -137,10 +137,10 @@ fn mcp_without_arguments_finds_the_running_app() {
             lines.read_line(&mut line).unwrap();
         }
     });
-    let mut child = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+    let mut child = crate::cli_support::command()
         .args(["mcp", "--allow-any-path"])
-        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
-        .env_remove("CRYOLITE3D_CONTROL_TOKEN")
+        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
+        .env_remove("SOLIDCRAFT_CONTROL_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -163,9 +163,9 @@ fn mcp_without_arguments_finds_the_running_app() {
     let dead = closed.local_addr().unwrap().port();
     drop(closed);
     std::fs::write(control_dir.join("current.port"), format!("{dead}\n")).unwrap();
-    let out = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+    let out = crate::cli_support::command()
         .args(["mcp", "--allow-any-path"])
-        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
+        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
         .stdin(Stdio::null())
         .output()
         .unwrap();
@@ -177,7 +177,6 @@ fn mcp_without_arguments_finds_the_running_app() {
 mod setup {
     use serde_json::{Value, json};
     use std::path::{Path, PathBuf};
-    use std::process::Command;
 
     fn home(name: &str) -> PathBuf {
         let h = std::env::temp_dir().join(format!("solidcraft-mcp-setup-{name}-{}", std::process::id()));
@@ -187,7 +186,7 @@ mod setup {
     }
 
     fn run(home: &Path, args: &[&str]) -> std::process::Output {
-        Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+        crate::cli_support::command()
             .args(["mcp", "setup"])
             .args(args)
             .env_clear()
@@ -206,7 +205,7 @@ mod setup {
     }
 
     fn exe() -> String {
-        let p = Path::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).canonicalize().unwrap();
+        let p = Path::new(env!("CARGO_BIN_EXE_solidcraft-cli")).canonicalize().unwrap();
         p.to_string_lossy().trim_start_matches(r"\\?\").to_owned()
     }
 
@@ -319,13 +318,13 @@ mod scratch_cleanup {
     fn command(case: &str) -> (PathBuf, Command) {
         let dir = std::env::temp_dir().join(format!("solidcraft-mcp-lifecycle-{case}-{}", std::process::id()));
         std::fs::create_dir(&dir).unwrap();
-        let mut command = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"));
+        let mut command = crate::cli_support::command();
         command
             .args(["mcp", "--headless"])
             .env("TMPDIR", &dir)
             .env("TMP", &dir)
             .env("TEMP", &dir)
-            .env("CRYOLITE3D_RECOVERY_DIR", dir.join("recovery"))
+            .env("SOLIDCRAFT_RECOVERY_DIR", dir.join("recovery"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());

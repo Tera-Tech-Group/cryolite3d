@@ -90,7 +90,7 @@ pub(crate) fn build_cli(root: &Path) -> Result<PathBuf, String> {
     build.args(["build", "-q", "--profile", "ci", "-p", "solidcraft-cli"]);
     crate::run(build, "cargo build --profile ci -p solidcraft-cli")?;
     let target = std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(|| root.join("target"));
-    Ok(target.join("ci").join(if cfg!(windows) { "cryolite3d-cli.exe" } else { "cryolite3d-cli" }))
+    Ok(target.join("ci").join(if cfg!(windows) { "solidcraft-cli.exe" } else { "solidcraft-cli" }))
 }
 
 pub(crate) fn cli_json(cli: &Path, args: &[&str]) -> Result<Value, String> {
@@ -214,8 +214,7 @@ fn typed(t: &str, s: &Value, defs: &Value, depth: u32) -> String {
     }
 }
 
-/// `A | B`, without `None` (every optional parameter defaults to `None` anyway) and without
-/// repeats; `Any` when it would say nothing useful.
+/// `A | B`, without repeats. The method adds `None` according to the parameter's schema.
 fn union(parts: impl Iterator<Item = String>) -> String {
     let mut seen: Vec<String> = Vec::new();
     for p in parts {
@@ -241,12 +240,61 @@ fn py_value(v: &Value) -> String {
     }
 }
 
+/// Test just JSON null against the input schemas. An unconstrained JSON value (e.g. a
+/// sheet's title block) accepts null too. Bound recursion through local references.
+fn accepts_null(s: &Value, root: &Value, depth: u32) -> bool {
+    if !s.is_object() {
+        return s == true;
+    }
+    if depth > 16 {
+        return false;
+    }
+    let accepts = |v: &Value| accepts_null(v, root, depth + 1);
+    s["$ref"].as_str().is_none_or(|r| r.strip_prefix('#').and_then(|path| root.pointer(path)).is_some_and(accepts))
+        && s.get("type").is_none_or(|t| t == "null" || t.as_array().is_some_and(|ts| ts.iter().any(|t| t == "null")))
+        && s.get("const").is_none_or(Value::is_null)
+        && s["enum"].as_array().is_none_or(|values| values.iter().any(Value::is_null))
+        && s["anyOf"].as_array().is_none_or(|alts| alts.iter().any(accepts))
+        && s["oneOf"].as_array().is_none_or(|alts| alts.iter().filter(|a| accepts(a)).count() == 1)
+        && s["allOf"].as_array().is_none_or(|alts| alts.iter().all(accepts))
+        && !s.get("not").is_some_and(accepts)
+}
+
+/// Raw calls use the same nullability as typed methods, keyed by the original wire names.
+fn nullable_entry(id: &str, input: &Value) -> String {
+    let mut keys = BTreeSet::new();
+    nullable_fields(input, input, 0, &mut keys);
+    let keys: Vec<_> = keys.into_iter().map(lit).collect();
+    if keys.is_empty() { String::new() } else { format!("    {}: {{{}}},\n", lit(id), keys.join(", ")) }
+}
+
+/// A whole-object alternative can introduce nullable fields passed through **extra. Preserve
+/// their explicit null even when another alternative rejects it; the command validates which
+/// alternative its other arguments select.
+fn nullable_fields<'a>(s: &'a Value, root: &'a Value, depth: u32, keys: &mut BTreeSet<&'a str>) {
+    if depth > 16 {
+        return;
+    }
+    if let Some(props) = s["properties"].as_object() {
+        keys.extend(props.iter().filter(|(_, schema)| accepts_null(schema, root, 0)).map(|(key, _)| key.as_str()));
+    }
+    for alternatives in ["oneOf", "anyOf", "allOf"] {
+        for alternative in s[alternatives].as_array().into_iter().flatten() {
+            nullable_fields(alternative, root, depth + 1, keys);
+        }
+    }
+    if let Some(reference) = s["$ref"].as_str().and_then(|r| r.strip_prefix('#')).and_then(|path| root.pointer(path)) {
+        nullable_fields(reference, root, depth + 1, keys);
+    }
+}
+
 /// One parameter of a generated method.
 struct Param {
     key: String,
     name: String,
     ann: String,
     required: bool,
+    nullable: bool,
     doc: String,
 }
 
@@ -266,7 +314,8 @@ fn params(schema: &Value) -> Result<Vec<Param>, String> {
         }
         let ann = annotation(s, schema.get("$defs").unwrap_or(&Value::Null), 0);
         let doc = s["description"].as_str().unwrap_or_default().split_whitespace().collect::<Vec<_>>().join(" ");
-        out.push(Param { key: key.clone(), name, ann, required: required.contains(key.as_str()) && s.get("default").is_none(), doc });
+        let required = required.contains(key.as_str()) && s.get("default").is_none();
+        out.push(Param { key: key.clone(), name, ann, required, nullable: accepts_null(s, schema, 0), doc });
     }
     out.sort_by_key(|p| !p.required);
     Ok(out)
@@ -284,7 +333,13 @@ fn method(name: &str, id: &str, title: &str, prose: &str, input: &Value, output:
         sig.push("*".into());
     }
     for p in &ps {
-        sig.push(if p.required { format!("{}: {}", p.name, p.ann) } else { format!("{}: {} | None = None", p.name, p.ann) });
+        let none = if (p.nullable || !p.required) && p.ann != "None" { " | None" } else { "" };
+        let default = match (p.required, p.nullable) {
+            (true, _) => "",
+            (false, true) => " = _UNSET",
+            (false, false) => " = None",
+        };
+        sig.push(format!("{}: {}{none}{default}", p.name, p.ann));
     }
     if !closed {
         sig.push("**extra: Any".into());
@@ -349,7 +404,7 @@ fn emit_node(node: &Node, path: &mut Vec<String>, out: &mut Vec<String>) -> Resu
     let mut text = format!(
         "class {name}(_Node):\n    \"\"\"{}\"\"\"\n\n    def __init__(self, send: Any) -> None:\n        self._send = send\n",
         if dotted.is_empty() {
-            "Every Cryolite3D command, by id: `d.cmd.solid.box(...)` runs `solid.box`.".to_string()
+            "Every SolidCraft command, by id: `d.cmd.solid.box(...)` runs `solid.box`.".to_string()
         } else {
             format!("The `{dotted}.*` commands.")
         },
@@ -391,6 +446,7 @@ const HEADER: &str = "# Generated by `cargo xtask python` from the build's comma
 pub fn generate(commands: &[Value], tools: &[Value], version: &str, release: &str) -> Result<Vec<(String, String)>, String> {
     let mut root = Node::default();
     let mut index = Vec::new();
+    let mut nullable_commands = String::new();
     for c in commands.iter().filter(|c| !is_planned(c)) {
         let id = c["id"].as_str().ok_or("python: a command has no id")?;
         let mut node = &mut root;
@@ -398,6 +454,7 @@ pub fn generate(commands: &[Value], tools: &[Value], version: &str, release: &st
             node = node.children.entry(seg.to_string()).or_default();
         }
         node.command = Some(c);
+        nullable_commands += &nullable_entry(id, &c["input"]);
         index.push(format!(
             "    ({}, {}, {}),",
             lit(id),
@@ -408,12 +465,13 @@ pub fn generate(commands: &[Value], tools: &[Value], version: &str, release: &st
     let mut classes = Vec::new();
     emit_node(&root, &mut Vec::new(), &mut classes)?;
     let commands_py = format!(
-        "{HEADER}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom .._types import Angle, Length, Names, Point2, Point3, Vec3, _Node\n\n\n{}\n\n# (id, label, parameters) of every command, for `solidcraft.find`.\nINDEX: list[tuple[str, str, str]] = [\n{}\n]\n",
+        "{HEADER}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom .._types import Angle, Length, Names, Point2, Point3, Vec3, _Node, _UNSET\n\n\n{}\n\nNULLABLE: dict[str, set[str]] = {{\n{nullable_commands}}}\n\n# (id, label, parameters) of every command, for `solidcraft.find`.\nINDEX: list[tuple[str, str, str]] = [\n{}\n]\n",
         classes.join("\n\n"),
         index.join("\n"),
     );
 
     let mut tool_methods = Vec::new();
+    let mut nullable_tools = String::new();
     let mut seen = BTreeSet::new();
     for t in tools {
         let name = t["name"].as_str().ok_or("python: a tool has no name")?;
@@ -422,11 +480,12 @@ pub fn generate(commands: &[Value], tools: &[Value], version: &str, release: &st
             return Err(format!("python: tool `{name}` maps to `{id}`, which is taken"));
         }
         let desc = t["description"].as_str().unwrap_or_default();
+        nullable_tools += &nullable_entry(name, &t["inputSchema"]);
         let (title, rest) = desc.split_once(". ").map_or((desc.to_string(), ""), |(a, b)| (format!("{a}."), b));
         tool_methods.push(method(&id, name, &format!("MCP tool `{name}`: {title}"), rest, &t["inputSchema"], &Value::Null, "self.tool_call")?);
     }
     let tools_py = format!(
-        "{HEADER}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom .._types import Angle, Length, Names, Point2, Point3, Vec3\n\n\nclass Tools:\n    \"\"\"Every tool of Cryolite3D's MCP server, as a method of the session.\"\"\"\n\n    def tool_call(self, name: str, args: dict[str, Any], extra: dict[str, Any]) -> Any:\n        raise NotImplementedError\n\n{}\n\nTOOL_NAMES: list[str] = [{}]\n",
+        "{HEADER}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom .._types import Angle, Length, Names, Point2, Point3, Vec3, _UNSET\n\n\nclass Tools:\n    \"\"\"Every tool of SolidCraft's MCP server, as a method of the session.\"\"\"\n\n    def tool_call(self, name: str, args: dict[str, Any], extra: dict[str, Any]) -> Any:\n        raise NotImplementedError\n\n{}\n\nNULLABLE: dict[str, set[str]] = {{\n{nullable_tools}}}\n\nTOOL_NAMES: list[str] = [{}]\n",
         tool_methods.join("\n"),
         tools.iter().filter_map(|t| t["name"].as_str()).map(lit).collect::<Vec<_>>().join(", "),
     );
@@ -524,8 +583,8 @@ pub fn wheel_entries(root: &Path, version: &str, platform: &str, cli: Option<(&s
     }
     let readme = std::fs::read_to_string(root.join("python/README.md")).map_err(|e| format!("python wheel: python/README.md: {e}"))?;
     let mut metadata = format!(
-        "Metadata-Version: 2.4\nName: solidcraft\nVersion: {version}\nSummary: Drive Cryolite3D, the parametric CAD app, from Python: every command and MCP tool, typed.\n\
-         License-Expression: MIT OR Apache-2.0\nRequires-Python: >=3.10\nProject-URL: Source, https://github.com/Tera-Tech-Group/cryolite3d\n"
+        "Metadata-Version: 2.4\nName: solidcraft\nVersion: {version}\nSummary: Drive SolidCraft, the parametric CAD app, from Python: every command and MCP tool, typed.\n\
+         License-Expression: MIT OR Apache-2.0\nRequires-Python: >=3.10\nProject-URL: Source, https://github.com/tangency-labs/solidcraft\n"
     );
     for l in &licences {
         metadata += &format!("License-File: {l}\n");
@@ -581,7 +640,7 @@ fn wheel(root: &Path, args: &[&str]) -> Result<(), String> {
         (Some(_), "any") => return Err("python wheel: a wheel for any platform carries no binary; leave out --cli".into()),
         (None, p) if p != "any" => return Err(format!("python wheel: a {p} wheel needs --cli, the release's solidcraft-cli for it")),
         (Some(path), _) => {
-            let name = if platform.starts_with("win") { "cryolite3d-cli.exe" } else { "cryolite3d-cli" };
+            let name = if platform.starts_with("win") { "solidcraft-cli.exe" } else { "solidcraft-cli" };
             Some((name, std::fs::read(path).map_err(|e| format!("python wheel: {}: {e}", path.display()))?))
         }
         (None, _) => None,
@@ -627,6 +686,48 @@ mod tests {
         assert_eq!(annotation(&json!({"type": ["string", "null"]}), &defs, 0), "str");
         assert_eq!(annotation(&json!({"type": "array", "items": {"type": "number"}}), &defs, 0), "list[float]");
         assert_eq!(annotation(&json!({"anyOf": [{"type": "number"}, {"type": "string"}, {"type": "null"}]}), &defs, 0), "float | str");
+    }
+
+    #[test]
+    fn nullability_is_independent_of_whether_an_argument_is_required() {
+        let schema = json!({
+            "$defs": {"Group": {"type": ["integer", "null"]}},
+            "properties": {
+                "from": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "group": {"$ref": "#/$defs/Group"},
+                "dpi": {"type": "number", "default": null}
+            },
+            "required": ["group"]
+        });
+        let commands = [json!({"id": "item.set", "input": schema})];
+        let tools = [json!({"name": "set_item", "inputSchema": schema})];
+        let files = generate(&commands, &tools, "1", "1").unwrap();
+        for (source, id) in [(&files[0].1, "item.set"), (&files[1].1, "set_item")] {
+            assert!(source.contains("group: int | None,"), "{source}");
+            assert!(source.contains("from_: str | None = _UNSET"), "{source}");
+            assert!(source.contains("dpi: float | None = None"), "{source}");
+            assert!(source.contains(&format!(r#""{id}": {{"from", "group"}}"#)), "{source}");
+        }
+    }
+
+    #[test]
+    fn only_null_at_the_parameter_level_counts() {
+        let root = json!({"$defs": {"Loop": {"$ref": "#/$defs/Loop"}}});
+        for schema in [json!({"oneOf": [{"type": "string"}, {"const": null}]}), json!({"enum": [1, null]}), json!({"description": "Any JSON"})] {
+            assert!(accepts_null(&schema, &root, 0), "{schema}");
+        }
+        for schema in [json!({"type": "array", "items": {"type": ["number", "null"]}}), json!({"enum": ["null"]}), json!({"$ref": "#/$defs/Loop"})] {
+            assert!(!accepts_null(&schema, &root, 0), "{schema}");
+        }
+    }
+
+    #[test]
+    fn a_whole_object_alternative_can_have_a_nullable_field() {
+        let schema = json!({"oneOf": [
+            {"type": "object", "properties": {"kind": {"const": "nothing"}, "id": {"type": "null"}}},
+            {"type": "object", "properties": {"kind": {"const": "light"}, "id": {"type": "string"}}}
+        ]});
+        assert_eq!(nullable_entry("view.render_select", &schema), "    \"view.render_select\": {\"id\"},\n");
     }
 
     #[test]

@@ -44,7 +44,7 @@ impl Drop for Scratch {
 }
 
 fn cli() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"))
+    crate::cli_support::command()
 }
 
 fn json_output(output: Output) -> Value {
@@ -57,7 +57,7 @@ fn body_count(path: &Path) -> Value {
 }
 
 /// Write to `path` the design of `s` with the model of `built` in it, as another version of
-/// Cryolite3D that built the same features so would have saved it.
+/// SolidCraft that built the same features so would have saved it.
 fn save_as_another_version(path: &Path, s: &solidcraft_engine::Session, built: &solidcraft_engine::Session) {
     use std::io::{Cursor, Read as _, Write as _};
     let saved = built.model.saved(&built.doc).unwrap();
@@ -300,7 +300,7 @@ fn a_profile_names_the_feature_and_step_part_of_each_span() {
         .arg("run")
         .arg(&insert)
         .args(["--profile-out", "trace.json"])
-        .env("CRYOLITE3D_IMPORT_CACHE_DIR", dir.0.join("imports"))
+        .env("SOLIDCRAFT_IMPORT_CACHE_DIR", dir.0.join("imports"))
         .output()
         .unwrap();
     assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -497,11 +497,11 @@ fn unknown_pending_concepts_preserve_the_open_design_and_output_files() {
         {
             let source = dir.0.join(format!("experimental-{version}.{extension}"));
             std::fs::write(&source, &bytes).unwrap();
-            let mut session = solidcraft_engine_app::session();
+            let mut session = crate::cli_support::session();
             // It opens, and the reply says what it is.
             let reply = session.execute("doc.open", &json!({"path": source})).unwrap();
             let notice = reply["newer_file"]["notice"].as_str().unwrap().to_string();
-            assert!(notice.contains("experimental-card") && notice.starts_with("Saved by a newer Cryolite3D"), "{notice}");
+            assert!(notice.contains("experimental-card") && notice.starts_with("Saved by a newer SolidCraft"), "{notice}");
             assert_eq!(reply["warnings"][0], notice.as_str());
             assert_eq!(session.doc.name, "Experimental");
 
@@ -514,7 +514,7 @@ fn unknown_pending_concepts_preserve_the_open_design_and_output_files() {
                 let output = cli().args(["run", "--in"]).arg(&source).arg("--save").arg(&destination).output().unwrap();
                 let error = String::from_utf8_lossy(&output.stderr);
                 assert_eq!(output.status.code(), Some(0), "{error}");
-                assert!(error.contains("warning: Saved by a newer Cryolite3D") && error.contains("experimental-card"), "{error}");
+                assert!(error.contains("warning: Saved by a newer SolidCraft") && error.contains("experimental-card"), "{error}");
                 // Saved, it still says it has the change, and opens the same way.
                 let saved = io::read_design(&std::fs::read(&destination).unwrap()).unwrap();
                 assert!(saved.format_pending.iter().any(|name| name == "experimental-card"));
@@ -535,7 +535,7 @@ fn the_cli_opens_a_newer_design_and_saving_keeps_what_it_cant_read() {
     use solidcraft_engine::{doc, io};
 
     let dir = Scratch::new();
-    let mut session = solidcraft_engine_app::session();
+    let mut session = crate::cli_support::session();
     session.execute("solid.box", &json!({"length": 2, "width": 3, "height": 4})).unwrap();
     let mut file: Value = serde_json::from_slice(&io::write_design(&session.doc).unwrap()).unwrap();
     let newer = doc::format::format_string(doc::format::FORMAT + 1);
@@ -548,11 +548,11 @@ fn the_cli_opens_a_newer_design_and_saving_keeps_what_it_cant_read() {
     let output = cli().args(["eval"]).arg(&source).output().unwrap();
     let error = String::from_utf8_lossy(&output.stderr);
     assert_eq!(output.status.code(), Some(0), "{error}");
-    assert!(error.contains("warning: Saved by a newer Cryolite3D") && error.contains("Lattice1"), "{error}");
+    assert!(error.contains("warning: Saved by a newer SolidCraft") && error.contains("Lattice1"), "{error}");
     let reply: Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(reply["body_count"], 1);
     assert!(reply["newer_file"]["not_understood"][0].as_str().unwrap().contains("gyroid_lattice"), "{reply}");
-    assert!(reply["warnings"][0].as_str().unwrap().starts_with("Saved by a newer Cryolite3D"), "{reply}");
+    assert!(reply["warnings"][0].as_str().unwrap().starts_with("Saved by a newer SolidCraft"), "{reply}");
 
     for extension in ["json", "sc"] {
         let destination = dir.0.join(format!("saved.{extension}"));
@@ -625,6 +625,28 @@ fn results_still_save_and_export_the_script_once() {
         assert!(std::fs::metadata(exported).unwrap().len() > 0);
         assert_eq!(body_count(exported), 1);
     }
+}
+
+/// #33370: `run --out part.usdz --purpose distribution` writes the package a phone's viewer opens,
+/// meshes alone with Y up; without `--purpose` the file is the one for CAD, as before. Beside it, a
+/// `--out` in another format is written as before.
+#[test]
+fn run_writes_a_usdz_for_viewers() {
+    let dir = Scratch::new();
+    let script = dir.script();
+    let export = |name: &str, extra: &[&str]| {
+        let (usdz, stl) = (dir.0.join(name), dir.0.join(format!("{name}.stl")));
+        let output = cli().arg("run").arg(&script).args(["--quiet", "--out"]).arg(&usdz).arg("--out").arg(&stl).args(extra).output().unwrap();
+        assert!(output.status.success(), "{extra:?}: {}", String::from_utf8_lossy(&output.stderr));
+        assert!(stl_triangles(&stl) > 0);
+        assert_eq!(body_count(&usdz), 1);
+        // The package's layer is text, stored uncompressed.
+        String::from_utf8_lossy(&std::fs::read(&usdz).unwrap()).to_string()
+    };
+    let viewer = export("viewer.usdz", &["--purpose", "distribution"]);
+    assert!(viewer.contains("upAxis = \"Y\"") && viewer.contains("def Mesh") && !viewer.contains("BrepArray"), "{viewer}");
+    let cad = export("cad.usdz", &[]);
+    assert!(cad.contains("upAxis = \"Z\"") && cad.contains("BrepArray"), "{cad}");
 }
 
 /// The triangles of a binary STL: the count after its 80-byte header.
@@ -877,7 +899,7 @@ fn snapshot_runs_its_script_on_the_in_design() {
             assert_ne!(alone, on_base, "the script ran on the --in design");
             assert_ne!(base_only, on_base);
         }
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
             eprintln!("pictures left out: {e}")
         }
         Err(e) => panic!("{e}"),
@@ -1045,7 +1067,7 @@ fn render_uses_typed_cpu_setups_from_scripts_and_saved_designs() {
                 .arg(&script)
                 .args(["--setup", "Portable setup", "--out"])
                 .arg(&image)
-                .env("CRYOLITE3D_GPU", "must-not-be-read-for-cpu")
+                .env("SOLIDCRAFT_GPU", "must-not-be-read-for-cpu")
                 .output()
                 .unwrap(),
         );
@@ -1068,7 +1090,7 @@ fn render_uses_typed_cpu_setups_from_scripts_and_saved_designs() {
                 .args(["--setup", "Portable setup", "--out"])
                 .arg(&overridden)
                 .args(["--width", "12", "--height", "8", "--exposure", "1.25", "--legacy-memory-admission"])
-                .env("CRYOLITE3D_GPU", "must-not-be-read-for-cpu")
+                .env("SOLIDCRAFT_GPU", "must-not-be-read-for-cpu")
                 .output()
                 .unwrap(),
         );
@@ -1096,7 +1118,7 @@ fn render_preserves_typed_raster_and_legacy_runtime_controls() {
             .arg(&script)
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
-            .env("CRYOLITE3D_GPU", "must-not-be-read-for-raster");
+            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-raster");
         if job.is_null() {
             command.arg("--transparent");
         }
@@ -1131,7 +1153,7 @@ fn typed_render_rejects_explicit_runtime_flags_before_gpu_or_option_file_reads()
             .arg(&out)
             .arg("--overwrite")
             .args(flags)
-            .env("CRYOLITE3D_GPU", "must-not-be-read-for-conflicts")
+            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-conflicts")
             .output()
             .unwrap();
         assert_eq!(output.status.code(), Some(1));
@@ -1158,14 +1180,14 @@ fn typed_gpu_render_selects_its_host_without_a_progressive_runtime_flag() {
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
             .arg("--legacy-memory-admission")
-            .env("CRYOLITE3D_GPU", "not-a-gpu-policy");
+            .env("SOLIDCRAFT_GPU", "not-a-gpu-policy");
         if job.is_null() {
             command.arg("--progressive");
         }
         let output = command.output().unwrap();
         assert_eq!(output.status.code(), Some(1));
         let error = String::from_utf8_lossy(&output.stderr);
-        assert!(error.contains("CRYOLITE3D_GPU must be auto, hardware, software or cpu"), "{error}");
+        assert!(error.contains("SOLIDCRAFT_GPU must be auto, hardware, software or cpu"), "{error}");
         assert!(!out.exists());
     }
 }
@@ -1188,7 +1210,7 @@ fn render_setup_overrides_obey_shared_validation_before_host_initialization() {
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
             .args(flags)
-            .env("CRYOLITE3D_GPU", "must-not-be-read-for-invalid-settings")
+            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-invalid-settings")
             .output()
             .unwrap();
         assert_eq!(output.status.code(), Some(1));
@@ -1338,7 +1360,7 @@ fn plugin_approvals_are_kept_between_runs_only_when_asked() {
     }
 }
 
-/// `run --save` over a design another Cryolite3D has open (#16199): the save still happens, and
+/// `run --save` over a design another SolidCraft has open (#16199): the save still happens, and
 /// stderr names who has it open. A stale lock (its app is gone) and no lock say nothing.
 #[test]
 fn run_save_warns_when_another_solidcraft_has_the_design_open() {
@@ -1659,4 +1681,66 @@ fn eval_reports_line_contact_notice_for_cylinders_overlapping_by_one_tolerance()
     assert_eq!(row["notice"]["message"], "These bodies only touch along a line, so they were kept as separate bodies.", "{row}");
     assert_eq!(row["notice"]["action"]["params"]["set"], json!({"touching": "one_body"}), "{row}");
     assert!(evaluated["timeline"][0].get("notice").is_none(), "{evaluated}");
+}
+
+/// #40867: a face point on two touching parts changes the first one, and the step's warning says
+/// so on stderr on every path of `run`, not only in the results. Naming the part leaves no warning.
+#[test]
+fn run_prints_a_steps_warning_with_and_without_results() {
+    let scratch = Scratch::new();
+    let script = scratch.0.join("touching.json");
+    let write = |body: Option<&str>| {
+        let mut offset = json!({"faces": [[15, 0, 7.5]], "distance": 2});
+        if let Some(body) = body {
+            offset["body"] = json!(body);
+        }
+        let commands = json!({"commands": [
+            {"command": "solid.box", "params": {"corner": [0, 0, 0], "length": 40, "width": 30, "height": 20, "body_name": "Big"}},
+            {"command": "solid.box", "params": {"corner": [10, -10, 5], "length": 10, "width": 10, "height": 5, "operation": "new", "body_name": "Small"}},
+            {"command": "solid.offset_face", "params": offset}
+        ]});
+        std::fs::write(&script, commands.to_string()).unwrap();
+    };
+    for (body, warned) in [(None, true), (Some("Small"), false)] {
+        write(body);
+        for extra in [&[][..], &["--results"], &["--timings"]] {
+            let output = cli().arg("run").arg(&script).args(extra).output().unwrap();
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            assert!(output.status.success(), "{extra:?}: {stderr}");
+            let line =
+                "touching.json: step 3: warning: the face at [15, 0, 7.5] is on Big and Small, and Big was changed; name one with `body` to choose";
+            assert_eq!(stderr.matches(line).count(), usize::from(warned), "{body:?} {extra:?}: {stderr}");
+            assert_eq!(stderr.matches("warning:").count(), usize::from(warned), "{body:?} {extra:?}: {stderr}");
+            serde_json::from_slice::<Value>(&output.stdout).expect("stdout stays JSON alone");
+        }
+    }
+}
+
+/// A parameter change that gives a feature a warning names the feature and its warning on stderr:
+/// here a notch grows past the bottom of its block, so the outline crosses itself.
+#[test]
+fn run_prints_the_warning_a_parameter_change_gives_a_feature() {
+    let scratch = Scratch::new();
+    let script = scratch.0.join("notched.json");
+    let outline = [[0, 0], [40, 0], [40, 30], [20, 30], [20, 10], [0, 10]];
+    let mut commands = vec![
+        json!({"command": "parameters.add", "params": {"name": "D", "expression": "20 mm"}}),
+        json!({"command": "sketch.create", "params": {"plane": "XY", "name": "Profile"}}),
+        json!({"command": "sketch.line", "params": {"points": outline, "closed": true, "infer": true}}),
+    ];
+    for (line, value) in [("l1", "40 mm"), ("l2", "30 mm"), ("l3", "20 mm"), ("l4", "D")] {
+        commands.push(json!({"command": "sketch.dimension", "params": {"entities": [line], "value": value}}));
+    }
+    commands.push(json!({"command": "sketch.finish"}));
+    commands.push(json!({"command": "solid.extrude", "params": {"distance": 10, "name": "Block"}}));
+    let step = commands.len() + 1;
+    commands.push(json!({"command": "parameters.change", "params": {"name": "D", "expression": "35 mm"}}));
+    std::fs::write(&script, json!({"commands": commands}).to_string()).unwrap();
+    for extra in [&[][..], &["--results"]] {
+        let output = cli().arg("run").arg(&script).args(extra).output().unwrap();
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(output.status.success(), "{extra:?}: {stderr}");
+        assert_eq!(stderr.matches(&format!("notched.json: step {step}: warning: Block: ")).count(), 1, "{extra:?}: {stderr}");
+        assert!(stderr.contains("`l1` and `l4` cross"), "{extra:?}: {stderr}");
+    }
 }
