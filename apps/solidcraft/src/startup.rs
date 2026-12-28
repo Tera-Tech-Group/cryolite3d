@@ -820,7 +820,7 @@ mod tests {
         std::fs::write(sentinel.join("data").join("graphics.json"), b"SENTINEL").unwrap();
         let own = std::env::temp_dir().join(format!("cryolite3d-own-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&own);
-        // No override: the app's own default is used. SolidCraft's variables are not arguments.
+        // No override: the app's own default is used. Cryolite3D's variables are not arguments.
         let chosen = super::settings_directory(None, Some(own.clone())).unwrap();
         assert_eq!(chosen.as_deref(), Some(own.as_path()));
         assert!(!own.exists(), "the selector must not create a folder");

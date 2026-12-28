@@ -519,8 +519,8 @@ fn masters_are_where_they_belong(s: &mut Session) {
 
 /// Which of its two times a process of check 8 builds the parts, [`FLAT_ON`] or [`FLAT_OFF`], and the file it
 /// writes their shapes to.
-const PASS: &str = "SOLIDCRAFT_TEST_FLAT";
-const SHAPES: &str = "SOLIDCRAFT_TEST_SHAPES";
+const PASS: &str = "CRYOLITE3D_TEST_FLAT";
+const SHAPES: &str = "CRYOLITE3D_TEST_SHAPES";
 const FLAT_ON: &str = "on";
 const FLAT_OFF: &str = "off";
 /// The commands that turn the part into its flat or back.

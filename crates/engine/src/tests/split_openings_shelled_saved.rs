@@ -102,7 +102,7 @@ fn a_shell_open_at_a_split_dome_saved_by_0_70_0_gets_its_rim_back() {
     holds(&mut s, "rebuilt", &[("P", PI * (128.0 + 16.0 * 3f64.sqrt()), 6)]);
 }
 
-/// #38184: `shell-loft-seam-at-start-refused-0.69.0.sc`, saved by SolidCraft 0.69.0, is a loft
+/// #38184: `shell-loft-seam-at-start-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a loft
 /// 7.4 high through two closed splines, shelled 1.56 inward and open at its top. A connector put
 /// the loft's seam at 5/6 of both splines, where 0.69.0 built the shell; it was then moved to
 /// their start, where 0.69.0 refused the shell for a vertex beside the seam. So the design holds

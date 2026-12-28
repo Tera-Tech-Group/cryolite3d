@@ -1015,7 +1015,7 @@ fn lofts_saved_by_0_69_0_with_a_section_between_a_rail_s_samples_keep_their_shap
     }
 }
 
-/// `loft-rails-taper-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: a surface loft
+/// `loft-rails-taper-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: a surface loft
 /// ("Loft", body "Skin") through three sections drawn in a 3D sketch, each two lines through three
 /// points, and along three straight rails through those points. The sections are the first one,
 /// (-20, 0, 0), (10, 20, 40), (40, 0, -10), scaled about (10, 0, 100) by 1, 3/4 and 1/2, and the

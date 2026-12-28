@@ -55,7 +55,7 @@ fn iso_7200_drawing() -> (Session, u64) {
     (s, sheet)
 }
 
-/// The design SolidCraft 0.69.0 saved with a drawing of it (`asme-zone-strip-0.69.0.sc`: one box, nobody
+/// The design Cryolite3D 0.69.0 saved with a drawing of it (`asme-zone-strip-0.69.0.sc`: one box, nobody
 /// having named the design, and one sheet with the built-in title block), its file changed by `edit` to
 /// what that release would have saved for another choice, opened with its drawing: the session, the sheet's
 /// id and the drawing as the file has it.
@@ -315,16 +315,16 @@ fn the_material_and_finish_cells_read_the_part_and_a_single_part_designs_own() {
     assert_eq!(text(&mut s, "finish"), json!("Zinc plate"), "the free property still shows");
 }
 
-/// SolidCraft's own materials and finishes print in the drawing's language wherever a sheet shows them
+/// Cryolite3D's own materials and finishes print in the drawing's language wherever a sheet shows them
 /// (#22084): in the title block, in a parts list and in a note, whichever language the finish was picked
 /// in, while the design keeps what it has. A material the design defines and a finish someone typed
-/// print as they are, and no design can define a material by one of SolidCraft's names.
+/// print as they are, and no design can define a material by one of Cryolite3D's names.
 #[test]
 fn library_materials_and_common_finishes_print_in_the_drawings_language_all_over_the_sheet() {
     crate::paper_words::install_test_catalogs();
     let mut s = Session::default();
     run(&mut s, "solid.box", json!({"length": 100, "width": 50, "height": 20, "body_name": "Block"}));
-    assert!(s.execute("material.create", &json!({"name": "Steel", "density_g_cm3": 1})).is_err(), "one of SolidCraft's names");
+    assert!(s.execute("material.create", &json!({"name": "Steel", "density_g_cm3": 1})).is_err(), "one of Cryolite3D's names");
     run(&mut s, "material.create", json!({"name": "Steel 4140", "density_g_cm3": 7.85}));
     let shown = |s: &mut Session, language: &str| {
         run(s, "drawing.set", json!({"language": language}));

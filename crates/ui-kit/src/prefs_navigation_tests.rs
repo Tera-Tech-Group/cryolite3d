@@ -7,7 +7,7 @@ use crate::test_support::pointer;
 use crate::{Icon, settings_search};
 use solidcraft_ui_registry as registry;
 
-/// A host with no SolidCraft code: it keeps the settings and the window's state.
+/// A host with no Cryolite3D code: it keeps the settings and the window's state.
 #[derive(Default)]
 struct NoAppHost {
     navigation: NavigationSettings,

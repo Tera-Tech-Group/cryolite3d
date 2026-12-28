@@ -2350,7 +2350,7 @@ fn a_castellated_pads_copper_stops_at_the_boards_edge() {
                 .filter(|mesh| mesh.name == name || mesh.name.starts_with(&format!("{name} (")))
                 .flat_map(|mesh| mesh.positions.as_chunks::<3>().0.iter().copied())
                 .collect();
-            // The edge pad at (5, 10): the board is SolidCraft's y > −10, and its copper reaches
+            // The edge pad at (5, 10): the board is Cryolite3D's y > −10, and its copper reaches
             // from the edge up to the pad's end at y = −8.5, around the half-hole.
             let edge: Vec<[f64; 3]> = points.iter().copied().filter(|p| (p[0] - 5.0).abs() < 2.0).collect();
             let (y0, y1) = span(&edge, 1);
@@ -2378,7 +2378,7 @@ fn a_castellated_hole_has_the_boards_half_of_its_barrel() {
     let imported = import_copper(source, KicadHoles::All, KicadCopper::Mesh);
     let points = pad_barrel_points(&imported);
     let near = |x: f64, y: f64| -> Vec<[f64; 3]> { points.iter().copied().filter(|p| (p[0] - x).abs() < 1.5 && (p[1] - y).abs() < 1.5).collect() };
-    // The edge pin at (5, 10): the board is KiCad's y < 10, SolidCraft's y > −10.
+    // The edge pin at (5, 10): the board is KiCad's y < 10, Cryolite3D's y > −10.
     let edge = near(5.0, -10.0);
     assert!(!edge.is_empty(), "the castellated hole has a barrel");
     let ((y0, y1), (z0, z1)) = (span(&edge, 1), span(&edge, 2));

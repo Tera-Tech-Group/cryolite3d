@@ -1,6 +1,6 @@
 use super::*;
 
-/// #35578: `rounds-at-chamfer-size-refused-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run
+/// #35578: `rounds-at-chamfer-size-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`), is a 30 x 25 x 15 box with a 2 mm chamfer along one bottom edge and the two
 /// edges that meet the chamfer at a corner rounded 1 mm, the radius then changed to 2 mm. 0.69.0 refused
 /// two rounds as large as the chamfer, so the file keeps the box with its chamfer and no rounds.

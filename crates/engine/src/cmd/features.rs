@@ -11553,7 +11553,7 @@ mod corner_tests {
         assert!((m.volume - want).abs() < 1e-9 * want, "two rounds: {} vs {want}", m.volume);
     }
 
-    /// SolidCraft 0.70.0 saved `offset-face-past-a-keep-edges-round-0.70.0.sc`: the box and round
+    /// Cryolite3D 0.70.0 saved `offset-face-past-a-keep-edges-round-0.70.0.sc`: the box and round
     /// above (keeping edges), then the top offset by -4, which rolled the round past the bottom
     /// edge. This build does the same: opened and rebuilt, the design is as saved, with no notice.
     #[test]

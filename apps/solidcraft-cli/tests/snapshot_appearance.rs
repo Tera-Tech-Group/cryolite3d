@@ -9,7 +9,7 @@
 //! same CLI drew.
 //!
 //! The test that needs a PBR finish is drawn by the GPU alone: the CPU rasterizer draws no
-//! finish, so it skips without an adapter (`SOLIDCRAFT_REQUIRE_GPU=1` makes that a failure).
+//! finish, so it skips without an adapter (`CRYOLITE3D_REQUIRE_GPU=1` makes that a failure).
 // Test helpers outside #[test] functions print what they skip or measure; clippy.toml
 // `allow-print-in-tests` covers only #[test] functions and #[cfg(test)] code.
 #![allow(clippy::print_stderr)]
@@ -25,12 +25,12 @@ static NEXT: AtomicUsize = AtomicUsize::new(0);
 const SIZE: (u32, u32) = (200, 140);
 
 /// Whether pictures can be drawn on the GPU here: the CPU rasterizer draws no finish, so the
-/// test that needs one skips without an adapter (`SOLIDCRAFT_REQUIRE_GPU=1` makes that a
+/// test that needs one skips without an adapter (`CRYOLITE3D_REQUIRE_GPU=1` makes that a
 /// failure).
 fn gpu() -> bool {
     match solidcraft_viewport_gpu::capture::shared(solidcraft_gpu::env::policy().unwrap_or_else(|e| panic!("{e}"))) {
         Ok(_) => true,
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("skipping: {e}");
             false
         }

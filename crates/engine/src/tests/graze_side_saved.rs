@@ -52,7 +52,7 @@ fn combines_touching_a_side_from_outside_saved_by_0_69_0_reopen_as_saved() {
     }
 }
 
-/// #38047: `shallow-crossing-cut-0.69.0.sc`, saved by SolidCraft 0.69.0, is a plate 7.116226 high
+/// #38047: `shallow-crossing-cut-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a plate 7.116226 high
 /// whose lower side is one cubic, cut by a bar whose flat y = 0 touches that side near x = 12.786
 /// and crosses it near x = 13.092 at about 1e-5 rad. 0.69.0 saved the plate uncut, at 527.331574.
 /// Past the crossing the side lies below the flat: that area, the integral of -y from the crossing

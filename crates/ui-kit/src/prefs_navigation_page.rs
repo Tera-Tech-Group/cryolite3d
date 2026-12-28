@@ -19,7 +19,7 @@ pub trait PrefsHost {
     fn heading_tag(&self) -> Option<fn(&mut Ui)> {
         None
     }
-    /// Rows the host draws in the Mouse section, below the mapping's bindings (SolidCraft's mouse
+    /// Rows the host draws in the Mouse section, below the mapping's bindings (Cryolite3D's mouse
     /// gestures). They edit `settings`, the page's draft, so the host's edits and the kit
     /// controls' reach the host in the one write at the end of the frame.
     fn mouse_gesture_rows(&mut self, _settings: &mut NavigationSettings, _ui: &mut Ui) {}
@@ -31,7 +31,7 @@ pub trait PrefsHost {
     /// Customize was clicked: the host opens its editor.
     fn open_radial_menu_editor(&mut self) {}
     /// Rows the host draws at the end of the Orbit style section, below the keys that change an
-    /// orbit drag (SolidCraft's Keep level key, which its command shortcuts can take).
+    /// orbit drag (Cryolite3D's Keep level key, which its command shortcuts can take).
     fn orbit_key_rows(&mut self, _ui: &mut Ui) {}
     /// Whether the platform the host runs on can deliver what `option` needs. An option it can't is
     /// not drawn, so nobody turns on a setting that silently does nothing; the saved value is kept.
@@ -46,7 +46,7 @@ pub trait PrefsHost {
     fn wheel_row_label(&self) -> Option<&'static str> {
         None
     }
-    /// Rows the host draws below the wheel's zoom speed, in the same form (SolidCraft's Scroll
+    /// Rows the host draws below the wheel's zoom speed, in the same form (Cryolite3D's Scroll
     /// wheel choice).
     fn wheel_rows(&mut self, _ui: &mut Ui) {}
 }

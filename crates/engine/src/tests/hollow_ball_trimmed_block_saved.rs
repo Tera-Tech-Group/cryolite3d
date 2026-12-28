@@ -44,7 +44,7 @@ fn a_hollow_refused_by_0_69_0_builds_when_its_design_is_opened() {
     holds(&mut s, "rebuilt", &[("B", saved[0].1 - 52.0 * 32.0 * 17.0, 16)]);
 }
 
-/// #37917: `shell-net-drawn-to-a-point-refused-0.69.0.sc`, saved by SolidCraft 0.69.0, is a prism 8
+/// #37917: `shell-net-drawn-to-a-point-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a prism 8
 /// tall on the triangle (0, 0), (20, 0), (10, 15) whose bottom has a freeform net drawn to a point at
 /// (0, 0), its corner (20, 0) raised 1 mm by an Edit Face that was suppressed while the shell of 1,
 /// open at the top, was added. 0.69.0 refused the shell with the Edit Face back on, and saved

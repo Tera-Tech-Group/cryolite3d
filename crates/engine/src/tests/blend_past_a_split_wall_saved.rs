@@ -1,6 +1,6 @@
 use super::*;
 
-/// #40403: two designs saved by SolidCraft 0.72.0. Each is an L-shaped plate 6 thick, 70 by 40 with
+/// #40403: two designs saved by Cryolite3D 0.72.0. Each is an L-shaped plate 6 thick, 70 by 40 with
 /// a corner of 30 by 20 left out, whose wall beside the inside corner is split 0.91 (and again 1.18)
 /// or 2.77 from the corner, with a chamfer of 3 or a fillet of 4.5 in the corner. 0.72.0 ended the
 /// blend's material at the first split.

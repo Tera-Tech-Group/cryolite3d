@@ -10024,7 +10024,7 @@ mod tests {
         src.run("solid.box", json!({"length": 10, "width": 40, "height": 5})).unwrap();
         src.run("file.export", json!({"path": path})).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
-        std::fs::write(&path, text.replace("'SolidCraft','SolidCraft'", "'SolidCraft','Example CAD'")).unwrap();
+        std::fs::write(&path, text.replace("'Cryolite3D','Cryolite3D'", "'Cryolite3D','Example CAD'")).unwrap();
         let tall = |a: &SolveApp| {
             let b = solidcraft_engine::view::bounds(&a.session).unwrap();
             b.max.z - b.min.z

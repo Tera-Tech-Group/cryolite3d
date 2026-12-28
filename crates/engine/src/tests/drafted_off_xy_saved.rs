@@ -218,7 +218,7 @@ fn a_fillet_lost_with_a_bump_is_suppressed_in_a_design_edited_meanwhile() {
     assert!((volume - (saved + 1.0)).abs() < 1e-6, "{volume} against {saved} and the box");
 }
 
-/// #29743: `draft-leaning-side-refused-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run
+/// #29743: `draft-leaning-side-refused-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --allow-errors --save`), is a 20 mm cube whose +x side is drafted 5° about z = 0 (Lean), then 3°
 /// more (Lean More). Lean More was made while Lean was suppressed, on the upright side. With Lean
 /// back, 0.70.0 refused it because the side already leans, and saved the cube with Lean alone.

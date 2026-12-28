@@ -134,8 +134,8 @@ fn the_mesh_and_part_lists_are_these() {
 fn the_open_dialogs_groups_are_these() {
     let shown = |native: bool| import_filters(native).into_iter().map(|(label, exts)| format!("{label}: {}", exts.join(" "))).collect::<Vec<_>>();
     let all = [
-        "SolidCraft design (container or JSON): sc scprt scasm solidcraft json",
-        "SolidCraft drawing: scdwg",
+        "Cryolite3D design (container or JSON): sc scprt scasm solidcraft json",
+        "Cryolite3D drawing: scdwg",
         "STEP: step stp stpz stepz step.gz stp.gz",
         "IGES: igs iges",
         "FreeCAD and Rhino: fcstd 3dm",
@@ -161,8 +161,8 @@ fn each_format_offers_these_options() {
         })
         .collect();
     let expected = [
-        "design | SolidCraft design | ",
-        "drawing | SolidCraft drawing | ",
+        "design | Cryolite3D design | ",
+        "drawing | Cryolite3D drawing | ",
         "step | STEP | up names pmi split_to_files split_folder structure",
         "iges | IGES | up names",
         "fcstd | FreeCAD | up names history",

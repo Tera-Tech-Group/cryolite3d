@@ -30,7 +30,7 @@ fn a_join_that_lost_a_cylinder_in_0_70_0_says_so_when_opened() {
     }
 }
 
-/// #39345: `touching-solids-cut-open-0.71.0.sc`, saved by SolidCraft 0.71.0: four eight-sided wedges
+/// #39345: `touching-solids-cut-open-0.71.0.sc`, saved by Cryolite3D 0.71.0: four eight-sided wedges
 /// from a STEP file, 25.455962271836 mm³ in all, with whole faces on one another, and a cylinder of
 /// radius `T` cut through one of them, which takes 0.6474276280640786 mm³. 0.71.0 left the body
 /// open. Built again it is closed and lacks that much, and follows a thinner cylinder.
@@ -104,7 +104,7 @@ fn a_rod_joined_to_the_inner_of_three_touching_tubes_leaves_the_others_apart() {
     }
 }
 
-/// #39345: `touching-tubes-rod-offset-0.72.0.sc`, saved by SolidCraft 0.72.0: the three tubes with the
+/// #39345: `touching-tubes-rod-offset-0.72.0.sc`, saved by Cryolite3D 0.72.0: the three tubes with the
 /// rod of radius `T` joined, and an Offset Face on the third body, the inner tube with the rod. Built
 /// again, and with a thinner rod, there are the same three bodies, and the Offset Face finds its own.
 #[test]

@@ -1035,7 +1035,7 @@ fn an_edge_point_that_cannot_be_read_is_refused_not_skipped() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
-/// `surface-extend-curved-split-far-rim-0.69.0.sc` was saved by the SolidCraft 0.69.0 release
+/// `surface-extend-curved-split-far-rim-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release
 /// CLI: a curved half-cylinder (`R = 10, z = 0..10`) sewn along its top rim `z = 10` to two
 /// quarter-cylinders (splitting its far rim into two edges), then extended `5 mm` along its free
 /// bottom rim (`z = 0`), saved at `785.3981633974483 mm²` with 3 faces and 10 edges (#34349).

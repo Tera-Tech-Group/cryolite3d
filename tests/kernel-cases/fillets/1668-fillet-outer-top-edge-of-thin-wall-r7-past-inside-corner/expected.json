@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#1668",
-  "tangency-labs/solidcraft#1080"
+  "Tera-Tech-Group/cryolite3d#1668",
+  "Tera-Tech-Group/cryolite3d#1080"
  ],
  "what": "an R7 round of the outer top edge of a 2 mm wall alone: past the sharp inside corner it would cut through the wall into the hollow, opening a slit along it, so it is refused, naming a radius it builds at: the estimate of the limit less a fit margin of a thousand times the edge's tolerance, 1e-5 now that the shell keeps its exact edges at the body's tolerance (#31774; 6.808444 when the shell doubled them to 2e-5)",
  "source": "analytic",

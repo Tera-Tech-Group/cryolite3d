@@ -1957,7 +1957,7 @@ fn a_spoked_wheel_saved_by_0_69_0_keeps_the_names_it_was_saved_with() {
     assert!((wheel - HUB).abs() < 1e-3 && hub > 8285.0, "rebuilt: Wheel {wheel}, Wheel (1) {hub}");
 }
 
-/// #39228: three cylinders whose whole rim has a smooth variable round, saved by SolidCraft 0.71.0.
+/// #39228: three cylinders whose whole rim has a smooth variable round, saved by Cryolite3D 0.71.0.
 /// This version's check finds a gap of a few thousandths of a millimetre at the round's edge and
 /// refuses to build it. Each still opens with its round, says that it was kept as it was saved, and
 /// is the same when it is saved and opened again.
@@ -2011,7 +2011,7 @@ fn a_smooth_rim_round_an_earlier_version_built_stays_as_saved() {
     }
 }
 
-/// #38620: SolidCraft 0.69.0 and 0.70.0 saved `notch-tip-parted-*.sc`: a 10 x 4 x 3 block with a V notch
+/// #38620: Cryolite3D 0.69.0 and 0.70.0 saved `notch-tip-parted-*.sc`: a 10 x 4 x 3 block with a V notch
 /// whose tip runs along its bottom face and ends inside it at y = 2, then shortened to y < 1,
 /// where the notch runs through. The section left is two of (5 + 3.8) / 2 x 3 = 13.2 mm² that
 /// meet only at the tip, so the block is two bodies of 13.2 mm³. They kept it as one of 26.4.
@@ -2043,7 +2043,7 @@ fn a_block_parted_along_its_notch_tip_is_two_bodies_in_designs_saved_by_0_69_0_a
     }
 }
 
-/// #38620: four more notched blocks SolidCraft 0.70.0 saved, in which the body the notch's tip parts
+/// #38620: four more notched blocks Cryolite3D 0.70.0 saved, in which the body the notch's tip parts
 /// now is not the only one or was worked on since. `beside-another`: a slanted notch leaves `Block`
 /// and `Block (1)`, and the tip parts `Block (1)`, whose second piece is a piece of `Block` by name.
 /// `then-joined`: a box is joined to the parted block, after which its pieces name no body they
@@ -3382,7 +3382,7 @@ fn half_revolve_arc_near_axis_joins_closed_body() {
     assert!(rel(got, want) < 1e-6, "{got} vs {want}");
 }
 
-/// SolidCraft 0.69.0 saved `half-turn-dome-join-0.69.0.sc`: the box and the near-axis dome of
+/// Cryolite3D 0.69.0 saved `half-turn-dome-join-0.69.0.sc`: the box and the near-axis dome of
 /// [`half_revolve_arc_near_axis_joins_closed_body`], the revolve's angle set to 180 degrees by its
 /// parameter `turn`. 0.69.0 refused that Join, so it left the box alone, 32 mm³. This build makes
 /// the exact pole (`make-circular-meridian-poles.txt`): opened, the design is shown as saved, the
@@ -3407,7 +3407,7 @@ fn half_revolve_arc_join_refused_by_0_69_0_is_built_on_reopen() {
 /// (d, 2), (2, 0), (d, -2) give the centre (c, 0) with (c - d)² + 4 = (2 - c)², so
 /// c = -d² / (4 - 2d), about -2.5e-13: on the axis, and the radius is 2 - c. A quarter turn of the
 /// half disk is a quarter of the ball, pi r³ / 3 = 8 pi / 3 mm³. The notch between the two lines and
-/// the axis, two cones of radius d and height 2, is about 1e-12 mm³. SolidCraft 0.69.0 saved
+/// the axis, two cones of radius d and height 2, is about 1e-12 mm³. Cryolite3D 0.69.0 saved
 /// `arc-sphere-turn-0.69.0.sc` from the same commands: opened and rebuilt, it keeps its sphere.
 ///
 /// The second profile has radius 11.181, its ends 1e-5 mm off an axis 1000 mm from the origin. Its
@@ -10133,7 +10133,7 @@ fn components_export_as_step_assembly() {
 }
 
 #[cfg(feature = "solidcore")]
-/// #37706: `.stpx` names STEP's XML encoding, which SolidCraft does not write. A STEP export to such
+/// #37706: `.stpx` names STEP's XML encoding, which Cryolite3D does not write. A STEP export to such
 /// a path is refused before anything is written, rather than holding Part 21 text under an XML name.
 #[test]
 fn a_step_export_to_an_stpx_path_is_refused_and_writes_nothing() {
@@ -13432,7 +13432,7 @@ fn shell_outward_fills_a_gap_as_wide_as_its_walls() {
     }
 }
 
-/// #41893: `shell-outward-wall-missing-0.74.0.sc`, saved by SolidCraft 0.74.0, holds the Shell of
+/// #41893: `shell-outward-wall-missing-0.74.0.sc`, saved by Cryolite3D 0.74.0, holds the Shell of
 /// [`shell_outward_makes_every_wall_of_solids_that_touch`] without the cube's wall round the block. It
 /// opens as saved, then says that the body came out differently and shows it with the wall.
 #[test]
@@ -16280,7 +16280,7 @@ fn default_extrude_profiles_keep_the_piece_between_holes_in_a_plate() {
     }
 }
 
-/// SolidCraft 0.69.0 saved `plate-holes-that-touch-0.69.0.sc` from
+/// Cryolite3D 0.69.0 saved `plate-holes-that-touch-0.69.0.sc` from
 /// `plate_with_four_touching_holes`, without the middle piece: 2500 less the four discs, 100 pi,
 /// and less that piece, (4 - pi) x 25, which is 2400 - 75 pi. This build keeps the piece, a
 /// second body `A (2)`, and the plate `A` comes out the same. So opened, the design is shown as
@@ -16334,7 +16334,7 @@ fn a_block_added_while_a_plate_with_touching_holes_rebuilds_leaves_it_as_saved()
     assert!(rel(total_volume(&opened), expected) < 1e-6, "{} vs {expected}", total_volume(&opened));
 }
 
-/// SolidCraft 0.69.0 saved `plate-with-touching-holes-removed-0.69.0.sc`: the plate of
+/// Cryolite3D 0.69.0 saved `plate-with-touching-holes-removed-0.69.0.sc`: the plate of
 /// `plate_with_four_touching_holes` as `A`, a 10 x 10 x 1 block `B` beside it, and a Remove of
 /// `A`, so only `B` is left, 100. This build also makes the middle piece, `A (2)`, which the
 /// Remove does not name: (4 - pi) x 25. The saved model has nothing of that Extrude, so opened,

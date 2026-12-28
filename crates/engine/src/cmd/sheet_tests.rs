@@ -1868,7 +1868,7 @@ fn a_strip_between_two_bends_may_be_rounded_and_the_width_asked_for_is_enough() 
     }
 }
 
-/// `sheet-flanges-overlap-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the plate of
+/// `sheet-flanges-overlap-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the plate of
 /// [`a_second_bend_that_does_not_fit_past_the_first_is_refused`] with the 7 high flange `First` and
 /// the 20 high `Second` on its far edge, which that release built with the two bends folded through
 /// each other (#28156). Opened now, the user is told the plate came out differently, `Second` says
@@ -13161,7 +13161,7 @@ fn a_refolded_notch_keeps_its_projected_edge_when_its_width_changes() {
     }
 }
 
-/// `sheet-notch-later-sketch-0.69.0.sc` was saved by the released SolidCraft 0.69.0 from the
+/// `sheet-notch-later-sketch-0.69.0.sc` was saved by the released Cryolite3D 0.69.0 from the
 /// script in #33498, with the flange height a parameter `Z` = 30 mm and without the last step, the
 /// change of `N`. Its later sketch holds an edge of a wall that release named by its number in the
 /// body (`F7:face:15`), which stays that wall's former name, so the projection finds it (#33498).
@@ -13183,7 +13183,7 @@ fn a_notch_projection_saved_by_0_69_0_survives_a_change_of_the_flange_height() {
     assert!((exact_volume(&s) - 106850.265).abs() < 1e-2, "{}", exact_volume(&s));
 }
 
-/// `sheet-round-notch-later-sketch-0.70.0.sc` was saved by the released SolidCraft 0.70.0: a
+/// `sheet-round-notch-later-sketch-0.70.0.sc` was saved by the released Cryolite3D 0.70.0: a
 /// 500 × 50 × 2 mm plate with a flange of height `Z` = 30 mm, a round notch of radius 20 cut across
 /// the bend while unfolded, refolded, and a later sketch holding the notch wall's edge. That release
 /// named the wall `F2:top`, which only the plate's top face is named now; the plate's top and bottom
@@ -13207,7 +13207,7 @@ fn a_round_notch_projection_saved_by_0_70_0_survives_a_change_of_the_flange_heig
     assert!((exact_volume(&s) - 83269.263).abs() < 1e-2, "{}", exact_volume(&s));
 }
 
-/// `sheet-round-notch-wide-lower-0.70.0.sc` and `-upper-` were saved by the released SolidCraft
+/// `sheet-round-notch-wide-lower-0.70.0.sc` and `-upper-` were saved by the released Cryolite3D
 /// 0.70.0: a 120 × 78 × 1 mm plate with a flange of height `Z` = 45 mm, a round notch of radius
 /// 24 cut across the bend while unfolded, refolded, and a later sketch holding the lower or upper
 /// edge of the notch's wall. That release named the wall `F2:top`, and the plate's top face after
@@ -18271,7 +18271,7 @@ fn a_hem_closed_almost_flat_builds() {
     }
 }
 
-/// SolidCraft 0.69.0 saved `sheet-tab-on-a-wall-0.69.0.sc` from the box above with no gap and the
+/// Cryolite3D 0.69.0 saved `sheet-tab-on-a-wall-0.69.0.sc` from the box above with no gap and the
 /// hole away from the lap, which there also took the 7.5 x 32.5 x 2.5 mm of wall behind the tab
 /// (45990.335931458656 mm3). Opened, it is shown as saved, the rebuild says the body came out
 /// differently, and Undo shows it with the hole's one sheet of wall gone and no more.
@@ -18292,7 +18292,7 @@ fn a_tab_lying_on_a_wall_saved_by_0_69_0_says_it_came_out_differently() {
     assert!((volume(&mut s) - want).abs() < 0.01, "rebuilt: {} vs {want}", volume(&mut s));
 }
 
-/// SolidCraft 0.70.0 saved both designs from the box above with no gap: one with a 10 mm flange on
+/// Cryolite3D 0.70.0 saved both designs from the box above with no gap: one with a 10 mm flange on
 /// the top of the lapped wall, one with such a flange on the opposite wall too. Built again, each
 /// flange is still on its own wall: it reaches 7.5 mm out from it (x = 105 and x = -5), and adds its
 /// 75 mm bend, pi/2 x 2.5 x 3.75 x 75 mm3 (its leg is as long as the wall is cut back for it). The

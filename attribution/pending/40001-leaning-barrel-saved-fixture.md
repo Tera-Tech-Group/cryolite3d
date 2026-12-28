@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/leaning-barrel-0.73.0.sc` | SolidCraft | made for the test, not from anyone's model: a barrel written to STEP from formulas, its torus leaning 0.00000003 rad off its rims, inserted and saved with SolidCraft 0.73.0 (#40001) | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/leaning-barrel-0.73.0.sc` | Cryolite3D | made for the test, not from anyone's model: a barrel written to STEP from formulas, its torus leaning 0.00000003 rad off its rims, inserted and saved with Cryolite3D 0.73.0 (#40001) | MIT OR Apache-2.0 |

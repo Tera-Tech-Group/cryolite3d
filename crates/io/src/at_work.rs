@@ -1,4 +1,4 @@
-//! Whether SolidCraft's background programs are at work: what lets the app, as it quits or
+//! Whether Cryolite3D's background programs are at work: what lets the app, as it quits or
 //! updates, end the MCP servers that only wait for their next call, and ask before it stops one
 //! that is answering a call.
 //!
@@ -71,14 +71,14 @@ impl Report {
     }
 }
 
-/// The reports' folder: `at-work` in SolidCraft's per-user cache folder (`%LOCALAPPDATA%\SolidCraft`,
-/// `~/Library/Caches/SolidCraft`, or `$XDG_CACHE_HOME/solidcraft`), as `solidcraft_engine::recovery::cache_dir` has it.
+/// The reports' folder: `at-work` in Cryolite3D's per-user cache folder (`%LOCALAPPDATA%\Cryolite3D`,
+/// `~/Library/Caches/Cryolite3D`, or `$XDG_CACHE_HOME/solidcraft`), as `solidcraft_engine::recovery::cache_dir` has it.
 pub fn dir() -> Option<PathBuf> {
     let env = |k: &str| std::env::var_os(k).filter(|d| !d.is_empty()).map(PathBuf::from);
     let cache = if cfg!(windows) {
-        env("LOCALAPPDATA")?.join("SolidCraft")
+        env("LOCALAPPDATA")?.join("Cryolite3D")
     } else if cfg!(target_os = "macos") {
-        env("HOME")?.join("Library/Caches/SolidCraft")
+        env("HOME")?.join("Library/Caches/Cryolite3D")
     } else {
         env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))?.join("solidcraft")
     };

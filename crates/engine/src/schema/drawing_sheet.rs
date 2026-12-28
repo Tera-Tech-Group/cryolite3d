@@ -45,7 +45,7 @@ fn orientation<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Err
 /// The title blocks a sheet takes by name.
 const BLOCKS: [&str; 3] = ["built-in", "iso-7200", "compact"];
 
-/// A title block's definition, as `TitleBlock` reads it, the name of one SolidCraft has ([`BLOCKS`]), or
+/// A title block's definition, as `TitleBlock` reads it, the name of one Cryolite3D has ([`BLOCKS`]), or
 /// `null` for none.
 fn title_block<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Value>, D::Error> {
     let v = Value::deserialize(d)?;

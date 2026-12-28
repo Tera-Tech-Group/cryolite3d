@@ -1,6 +1,6 @@
 use super::*;
 
-/// #35840: `inside-out-cavity-0.69.0.sc`, saved by SolidCraft 0.69.0, is an imported STEP file: a
+/// #35840: `inside-out-cavity-0.69.0.sc`, saved by Cryolite3D 0.69.0, is an imported STEP file: a
 /// block 10 x 40.96 mm under a spline lid of 4097 poles, `z = 10 + 4t(1 - t)` along its length, with
 /// a 4 mm cube cavity whose faces are written pointing out of the cavity. 0.69.0 couldn't settle
 /// which way the outer shell faces, left the cavity as written and added its volume.

@@ -86,7 +86,7 @@ fn a_blend_between_two_blocks_outlines_keeps_building() {
     assert!((1536.0..6144.0).contains(&got), "the blend holds {got}");
 }
 
-/// #38505: `coaxial-rims-blend-refused-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run
+/// #38505: `coaxial-rims-blend-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --allow-errors --save`), holds two upright cylinders on the z axis, Low of radius 4 from z = 0 and
 /// High of radius 18 and height 10 from z = 15, and a stitched G0 Blend Surface (Joint) from Low's top
 /// rim to High's bottom one. Low's height, `Tall`, was 9.9, which built, and then 10, which leaves 5

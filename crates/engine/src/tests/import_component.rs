@@ -3472,7 +3472,7 @@ fn a_packed_step_file_brings_its_pmi() {
 }
 
 /// A packed file that is not one whole STEP file is refused with the reason, opened or inserted,
-/// and the open design stays as it is. So is a kind of STEP package SolidCraft does not read.
+/// and the open design stays as it is. So is a kind of STEP package Cryolite3D does not read.
 #[test]
 fn a_packed_file_without_one_whole_step_file_is_refused() {
     let dir = temp_dir("packed-refused");

@@ -1899,7 +1899,7 @@ fn a_waiting_stand_up_offer_waits_with_its_design_through_a_tab_switch() {
     src.execute("solid.box", &json!({"length": 10, "width": 5, "height": 40})).unwrap();
     src.execute("file.export", &json!({"path": path})).unwrap();
     let text = std::fs::read_to_string(&path).unwrap();
-    std::fs::write(&path, text.replace("'SolidCraft','SolidCraft'", "'SolidCraft','Example CAD'")).unwrap();
+    std::fs::write(&path, text.replace("'Cryolite3D','Cryolite3D'", "'Cryolite3D','Example CAD'")).unwrap();
     let mut w = Win::new();
     let result = w.app.session.execute("file.insert_step", &json!({"path": path})).unwrap();
     crate::open_meshing::start(&mut w.app, None);
@@ -3861,7 +3861,7 @@ fn reload_while_open_meshing_is_active_keeps_remember_and_tab_switch_does_not_le
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A file named from the folder SolidCraft was started in (`solidcraft part.sc`) is kept by its
+/// A file named from the folder Cryolite3D was started in (`solidcraft part.sc`) is kept by its
 /// whole path: the recent list, the designs reopened at the next start and recovery are read
 /// from whatever folder that start has.
 #[test]

@@ -20,7 +20,7 @@ fn is_chamfered(s: &mut Session, when: &str) {
     assert!((got - CHAMFERED).abs() < 2e-6, "{when}: {got}");
 }
 
-/// Saved by SolidCraft 0.72.0, which made the chamfer; 0.73.0 refused it when the design was
+/// Saved by Cryolite3D 0.72.0, which made the chamfer; 0.73.0 refused it when the design was
 /// opened. It opens as saved, checks as the same part, and builds again.
 #[test]
 fn a_chamfer_0_72_0_made_a_hair_larger_than_the_step_beside_it_still_builds() {
@@ -33,7 +33,7 @@ fn a_chamfer_0_72_0_made_a_hair_larger_than_the_step_beside_it_still_builds() {
     is_chamfered(&mut s, "computed again");
 }
 
-/// Saved by SolidCraft 0.73.0 with the chamfer refused (its size is the parameter `c`, made larger
+/// Saved by Cryolite3D 0.73.0 with the chamfer refused (its size is the parameter `c`, made larger
 /// after the chamfer): it opens as saved, the note says that it came out differently, and Undo
 /// shows it with its chamfer.
 #[test]

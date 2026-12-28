@@ -48,7 +48,7 @@ fn a_round_0_69_0_made_in_two_faces_rebuilds_the_same_and_a_pin_still_ends_on_it
     holds(&mut s, "rebuilt", &saved);
 }
 
-/// #33644: `corner-round-past-a-foot-round-refused-0.69.0.sc`, saved by SolidCraft 0.69.0
+/// #33644: `corner-round-past-a-foot-round-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0
 /// (`solidcraft-cli run --allow-errors --save`), is an arm 5 high with a boss of radius 18 and height
 /// 20 about (-54, -90). The arm is 72 x 25 (y -65 to -40), and below it 36 x 25 (x -72 to -36) down
 /// to y = -90 and half the boss's circle. The boss's foot on the arm's top is rounded 5 (`Foot`), and
@@ -150,7 +150,7 @@ fn a_wall_moves_after_a_corner_chamfer_a_little_further_past_a_foot_round() {
     assert!(rel(volume(&mut s), want) < 1e-8, "{} against {want}", volume(&mut s));
 }
 
-/// The same steps saved by the SolidCraft 0.70.0 release
+/// The same steps saved by the Cryolite3D 0.70.0 release
 /// (`corner-chamfer-past-a-foot-round-then-offset-0.70.0.sc`) open and rebuild with the wall moved.
 #[test]
 fn a_corner_chamfer_past_a_foot_round_and_an_offset_saved_by_0_70_0_rebuild() {
@@ -214,7 +214,7 @@ fn a_round_under_a_wall_that_goes_on_straight_builds() {
     assert!((volume(&mut s) - rounded).abs() < 1e-3, "{} against {rounded}", volume(&mut s));
 }
 
-/// `round-under-a-wall-carried-on-0.69.0.sc`, the same part saved by the SolidCraft 0.69.0 release CLI, opens
+/// `round-under-a-wall-carried-on-0.69.0.sc`, the same part saved by the Cryolite3D 0.69.0 release CLI, opens
 /// and rebuilds with its round.
 #[test]
 fn a_round_under_a_wall_that_goes_on_straight_saved_by_0_69_0_rebuilds() {

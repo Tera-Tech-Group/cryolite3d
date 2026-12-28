@@ -810,7 +810,7 @@ fn a_round_wider_than_its_faces_overflows_onto_its_tangent_sides() {
 /// A corner's rounds with a radius per edge, one wider than its faces: R21 with R5 on the other
 /// two edges at the corner. The R21 overflows, so it goes first; it takes both faces beside its
 /// edge, and with them the R5 edges, which lie on them. Their own rounds still take off material
-/// the R21 leaves, and are built too (tangency-labs/solidcraft#33887): the body is R21's alone
+/// the R21 leaves, and are built too (Tera-Tech-Group/cryolite3d#33887): the body is R21's alone
 /// ([`a_round_wider_than_its_faces_overflows_onto_its_tangent_sides`]) less, for each, the integral
 /// over 0 < y < 5 of c (20 - z), c = 5 - √(25 - (5 - y)²) and z = 21 - √(441 - (y - 21)²), which is
 /// 27.203329 (the two don't meet: z(5) = 7.4 > 5). (The same corner at one
@@ -5468,7 +5468,7 @@ fn points_measured_in_one_call_stop_with_the_job() {
 /// degrees off square to the block's top, its root rounded 1. Turned, the supports are a plane
 /// and a cylinder not square to it: a canal round, its spine an ellipse, whose net the
 /// definition's certificate cannot always prove on the offsets to rounding
-/// (tangency-labs/solidcraft#14000). The round is built as with the axis square, keeping a
+/// (Tera-Tech-Group/cryolite3d#14000). The round is built as with the axis square, keeping a
 /// definition where it is proved and none where it is not. Square, it adds by Pappus
 /// 2 pi (R + x) r^2 (1 - pi / 4), x = r (10 - 3 pi) / (12 - 3 pi). Turned by a, the corner's
 /// angle round the root is 90 degrees + a cos t, so the change in its area is first order in a

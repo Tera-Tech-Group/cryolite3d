@@ -121,7 +121,7 @@ Inherently drawn things (horizontal timeline strip, motion plot, material sphere
 #### Viewport controls and dimensions
 
 The [viewport inventory](viewport-controls.json) records the existing paths for
-[85 interactions](https://github.com/tangency-labs/solidcraft/issues/33761).
+[85 interactions](https://github.com/Tera-Tech-Group/cryolite3d/issues/33761).
 Run `cargo xtask viewport-controls` to check the case numbers and command IDs
 against the current registry. The report groups cases by route, calls out known
 gaps and lists commands outside the sample. Those commands include operations
@@ -177,7 +177,7 @@ draft and only Apply records document history. Direct document edits retain
 their existing command and undo boundary. Verify live contact behavior
 separately from scratch previews (case 45).
 
-The [panel adapter](https://github.com/tangency-labs/solidcraft/pull/31874)
+The [panel adapter](https://github.com/Tera-Tech-Group/cryolite3d/pull/31874)
 must preserve the same field IDs. Connect capability negotiation and projection
 to each wire host before exposing a production tool. Keep new operation and
 intent variants subject to D8.

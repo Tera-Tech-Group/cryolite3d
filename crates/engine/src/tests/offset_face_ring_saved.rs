@@ -164,7 +164,7 @@ fn a_ring_s_flat_with_a_filleted_pin_stays_on_the_ring() {
     }
 }
 
-/// `offset-face-ring-flat-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save`): the
+/// `offset-face-ring-flat-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`): the
 /// same ring, its flat moved out by 3. 0.69.0 made and saved the cone, 2687.856441, with no error.
 /// Opened, it is shown as saved; the rebuild makes the ring, says it came out differently and
 /// keeps the saved one, and Undo shows the ring.
@@ -181,7 +181,7 @@ fn a_ring_0_69_0_ran_on_as_a_cone_is_a_ring_when_opened() {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// `offset-face-barrel-end-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`): the
+/// `offset-face-barrel-end-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): the
 /// first barrel of [`a_barrel_s_end_moved_out_stays_on_the_barrel`], its end moved out by 0.8, whose
 /// wall 0.70.0 ran on straight. Opened, it is shown as saved; the rebuild carries the wall on round,
 /// says it came out differently and keeps the saved one, and Undo shows the barrel.
@@ -198,7 +198,7 @@ fn a_barrel_0_70_0_ran_on_straight_is_a_barrel_when_rebuilt() {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// `offset-face-barrel-past-tip-0.70.0.sc`, saved by SolidCraft 0.70.0: a barrel (5 / 8 / 8) whose end
+/// `offset-face-barrel-past-tip-0.70.0.sc`, saved by Cryolite3D 0.70.0: a barrel (5 / 8 / 8) whose end
 /// was moved out by 3.731, past the tip at 11.431 where its wall meets the axis. Such a move is refused
 /// now. Opened, the design is shown as saved; the rebuild keeps that body and says that the move can't
 /// be rebuilt.
@@ -391,7 +391,7 @@ fn an_end_moved_in_three_times_by_a_hair_keeps_the_lip() {
     }
 }
 
-/// `offset-face-lip-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save`): the part
+/// `offset-face-lip-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`): the part
 /// of #38230 with its end moved in by 1.106. 0.69.0 cut the lip off and saved 8376.493, the same
 /// integral up to the outside meeting, with no error. Opened, it is shown as saved; the rebuild
 /// keeps the lip, says it came out differently and keeps the saved one, and Undo shows the lip.

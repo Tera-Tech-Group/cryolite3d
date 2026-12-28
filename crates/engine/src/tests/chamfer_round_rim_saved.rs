@@ -72,7 +72,7 @@ fn a_chamfer_that_meets_itself_has_its_size_where_a_seam_splits_the_rim() {
     }
 }
 
-/// #38749: `chamfer-hole-rim-round-under-the-top-0.69.0.sc`, saved by SolidCraft 0.69.0, is
+/// #38749: `chamfer-hole-rim-round-under-the-top-0.69.0.sc`, saved by Cryolite3D 0.69.0, is
 /// [`REPORTED`] with no turn. It opens as saved, the note says A came out
 /// differently, and Undo shows the chamfer of its set size.
 #[test]

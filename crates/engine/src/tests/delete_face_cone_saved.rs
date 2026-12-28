@@ -66,7 +66,7 @@ fn a_blind_holes_cone_0_69_0_ran_through_the_underside_is_trimmed_when_opened() 
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// `delete-face-sloping-end-round-refused-0.69.0.sc`, saved by SolidCraft 0.69.0
+/// `delete-face-sloping-end-round-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0
 /// (`solidcraft-cli run --allow-errors --save`): a 100 x 80 x 10 plate (`Plate`), a block of
 /// 60 x 30 x 20 on it (`Block`), its two 30 wide ends drafted about the plate's top to slope in
 /// by 15 over its height (`Slope`), its whole foot rounded 5 (`Foot`) and a Delete Face on the
@@ -94,7 +94,7 @@ fn a_round_under_a_sloping_end_0_69_0_refused_to_delete_comes_off_when_opened() 
     assert!(rel(volume(&mut s), healed) < 1e-8, "the rebuild: {} vs {healed}", volume(&mut s));
 }
 
-/// `delete-face-hole-into-the-boss-then-drilled-0.71.0.sc`, saved by SolidCraft 0.71.0
+/// `delete-face-hole-into-the-boss-then-drilled-0.71.0.sc`, saved by Cryolite3D 0.71.0
 /// (`solidcraft-cli run --save`): a 100 x 100 x 8 plate, a boss of radius 16 and 4 high on it, a
 /// hole of radius 2 from below that ends inside the boss, 2 over the plate's top, a Delete Face on
 /// the boss's side and top, and a hole of radius 5 through the plate beside it. 0.71.0 closed the

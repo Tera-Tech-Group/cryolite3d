@@ -12,7 +12,7 @@ fn parts(s: &mut Session) -> [(f64, u64); 2] {
     })
 }
 
-/// #33638: `boss-on-cut-corner-0.69.0.sc`, saved by SolidCraft 0.69.0, holds two blocks of 20 x 20 x 10, P and
+/// #33638: `boss-on-cut-corner-0.69.0.sc`, saved by Cryolite3D 0.69.0, holds two blocks of 20 x 20 x 10, P and
 /// Q, each with a boss of 1 x 1 x 5 on top, 0.5 from two sides. P's upright edge there has a chamfer of 5 and
 /// Q's a round of 6. Both cut away all the material the boss stands on, and 0.69.0 lost the boss without a word.
 /// Then each block gets a hole of diameter 2 and depth 5 (`5 pi`) in its top, away from that corner.

@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/turned-pocket-wall-lost-0.69.0.sc` | SolidCraft | made for the test, not from anyone's model: a turned block with a pocket that stops 0.00002 mm short of a side, saved with SolidCraft 0.69.0 | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/turned-pocket-wall-lost-0.69.0.sc` | Cryolite3D | made for the test, not from anyone's model: a turned block with a pocket that stops 0.00002 mm short of a side, saved with Cryolite3D 0.69.0 | MIT OR Apache-2.0 |

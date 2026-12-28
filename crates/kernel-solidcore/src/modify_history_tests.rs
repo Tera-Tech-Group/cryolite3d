@@ -467,7 +467,7 @@ fn transform_face_tracks_the_retrimmed_cap_and_the_stationary_floor() {
     }
 }
 
-/// DM-1.1 (tangency-labs/solidcraft#16449): the top of the 40 x 30 x 20 block moved down 25 is
+/// DM-1.1 (Tera-Tech-Group/cryolite3d#16449): the top of the 40 x 30 x 20 block moved down 25 is
 /// refused, and the words say where: the 20 long side edges close at 20 / 25 = 80 % of the
 /// move, 20 mm of the 25 mm, at a corner of the block halfway up (z = 10).
 #[test]
@@ -1455,7 +1455,7 @@ fn thicken_offsets_the_surface() {
     assert!((volume(&against) - 200.0).abs() < 1e-6);
 }
 
-/// tangency-labs/solidcraft#37149: a floor and a wall whose seam is not square to their side
+/// Tera-Tech-Group/cryolite3d#37149: a floor and a wall whose seam is not square to their side
 /// edges, thickened into the corner. Its two sides and its walls are named from the sheet as a
 /// square corner's are: the faces on the sheet are its own, the faces 3 off it their offsets, and
 /// a side wall stands on its edge.

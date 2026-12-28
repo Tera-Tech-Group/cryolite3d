@@ -5244,7 +5244,7 @@ impl FilletOverflow {
     /// What a fillet saved without the field reads as: roll past, so designs saved before the
     /// option rebuild as they were. Every save writes the field from 2026-12-10 on.
     /// TODO(2027-01-10): a missing field becomes `KeepEdges` and this legacy default goes
-    /// (tangency-labs/solidcraft#30576).
+    /// (Tera-Tech-Group/cryolite3d#30576).
     pub const MISSING: FilletOverflow = FilletOverflow::RollPast;
 
     /// [`Self::MISSING`], for serde.

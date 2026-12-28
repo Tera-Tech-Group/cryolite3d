@@ -13377,7 +13377,7 @@ mod tests {
     }
 
     /// `surface-extend-slit-0.70.0.sc`: the slit sheet's right side extended up to x = 11, saved
-    /// by SolidCraft 0.70.0, which filled the slit (66). It opens as saved, the rebuild says it
+    /// by Cryolite3D 0.70.0, which filled the slit (66). It opens as saved, the rebuild says it
     /// came out differently and keeps it, and Undo shows the slit kept.
     #[test]
     fn a_slit_filled_by_an_extension_saved_by_0_70_0_says_it_came_out_differently() {
@@ -13576,7 +13576,7 @@ mod tests {
     }
 
     /// `mutual-trim-bent-0.70.0.sc` (#37815): the sheet (x, z) = (−6, 2) (0, 8) (5, 1.5),
-    /// y = 2…8, and the floor z = 0, x = −20…20, trimmed with `extend` by SolidCraft 0.70.0,
+    /// y = 2…8, and the floor z = 0, x = −20…20, trimmed with `extend` by Cryolite3D 0.70.0,
     /// which extended the right side only and cut the floor at x = 80/13 alone:
     /// 6 · (20 + 80/13). It opens showing that; the rebuild extends the left side to x = −8 too,
     /// so the floor kept is 6 · (8 + 80/13) and the sheet 6 · (8√2 + √((80/13)² + 8²)).
@@ -14859,7 +14859,7 @@ mod tests {
         }
     }
 
-    /// `trim-round-corner-two-keeps-0.69.0.sc` was saved by SolidCraft 0.69.0, which dropped the
+    /// `trim-round-corner-two-keeps-0.69.0.sc` was saved by Cryolite3D 0.69.0, which dropped the
     /// corner of the 2000 mm sheet (two faces, 32000 mm²). Rebuilt, it has its corner.
     #[test]
     fn a_saved_trim_that_lost_its_corner_rebuilds_with_it() {
@@ -17537,7 +17537,7 @@ mod tests {
         }
     }
 
-    /// `trim-by-solid-body-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI with its trim
+    /// `trim-by-solid-body-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI with its trim
     /// failing: the sheet at z = 10 (x, y from -10 to 30), the 20 mm cube (0..20)³ named `Tool`, and
     /// `TrimBySolid`, the sheet trimmed by `Tool`, keeping (5, 5, 10), which 0.69.0 refused ("a
     /// whole-sheet trim takes two surface bodies"). It opens as saved, the sheet uncut (40 × 40 =

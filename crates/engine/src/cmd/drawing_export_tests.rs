@@ -2744,7 +2744,7 @@ fn a_plate_with_a_grid_of_holes_exports_as_dxf() {
     }
 }
 
-/// G2, the paper pseudo-language (#19884, plan §1.9): every word SolidCraft gives a drawing prints
+/// G2, the paper pseudo-language (#19884, plan §1.9): every word Cryolite3D gives a drawing prints
 /// through the drawing's language. In the test catalogs' pseudo-language
 /// ([`crate::paper_words::PSEUDO`]) each built-in message and default name is its English between
 /// `‹` and `›`, so a word on paper that isn't wrapped was printed some other way.
@@ -2859,7 +2859,7 @@ fn every_word_a_drawing_prints_comes_from_its_language() {
     // Allowed: the pattern of the drawing's date format, beside the date's label: the same letters in every
     // language, as the format's list shows it.
     let pattern = solidcraft_geom::date::DateFormat::default().pattern().unwrap();
-    // Still to translate: words SolidCraft gives a drawing that print in English whatever its language,
+    // Still to translate: words Cryolite3D gives a drawing that print in English whatever its language,
     // each a named follow-up of #19884 (review.md, "Slice 3 build (G2)"). None is left: a new one goes
     // here with its reason.
     let to_translate: [(&str, &str); 0] = [];

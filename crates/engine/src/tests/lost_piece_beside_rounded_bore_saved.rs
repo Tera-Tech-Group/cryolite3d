@@ -22,7 +22,7 @@ fn right_or_refused(s: &mut Session, op: &str, want: f64) {
     }
 }
 
-/// tangency-labs/solidcraft#39067: a tube with both rims of its bore rounded by 0.3 and a box whose
+/// Tera-Tech-Group/cryolite3d#39067: a tube with both rims of its bore rounded by 0.3 and a box whose
 /// side stops 1.7e-7 short of the bore's wall. The box covers a piece of the tube on either side of
 /// the bore's nearest point, and 0.71.0 kept only one of them in the intersection, 207.554 of
 /// 354.256211008 (worked out by integrating the exact sections), without a message.

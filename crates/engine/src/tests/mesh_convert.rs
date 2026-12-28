@@ -1341,7 +1341,7 @@ fn reconstruct_reads_a_coarse_washer_as_round() {
     }
 }
 
-/// `reconstruct-nut-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`): the hexagon nut above converted
+/// `reconstruct-nut-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): the hexagon nut above converted
 /// with Reconstruct. 0.70.0 made it a washer, `π (10² - 4²) 8` = 2111.15 mm³ where the nut has 1676.34. Opened, it is
 /// shown as saved and said to come out differently; undo shows the rebuild, with its flats.
 #[test]
@@ -1360,7 +1360,7 @@ fn a_nut_0_70_0_converted_to_a_washer_says_so_when_opened() {
     assert!((got - 1676.34).abs() < 0.01, "rebuilt: {got}");
 }
 
-/// `reconstruct-two-balls-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`): the STL of balls of
+/// `reconstruct-two-balls-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): the STL of balls of
 /// radius 8 and 7 joined 8.5 apart along x, converted with Reconstruct. 0.70.0 kept the part the balls share, 421.95
 /// mm³ where the joined balls have 3159.47 (worked out above). Opened, it is shown as saved and said to come out
 /// differently; undo shows the rebuild, with both balls.
@@ -1380,7 +1380,7 @@ fn a_reconstruct_0_70_0_saved_as_the_small_part_says_so_when_opened() {
     assert!((got - 3159.47).abs() < 0.01, "rebuilt: {got}");
 }
 
-/// `reconstruct-ball-and-round-0.73.0.sc`, saved by SolidCraft 0.73.0 (`solidcraft-cli run --save`): the STL of the shaft
+/// `reconstruct-ball-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the STL of the shaft
 /// with a ball's zone and a round that
 /// `the_edge_of_a_ball_and_a_round_is_on_the_right_one_of_their_two_circles` (mesh fit) describes, converted with
 /// Reconstruct at 0.05 mm. By hand it has 11032.89 mm³. 0.73.0 put the edge between ball and round on the smaller of the
@@ -2329,7 +2329,7 @@ fn converted_face_extrusion_keeps_its_source_bound_profile_across_reopen_and_und
     check(&Session::new(Document::from_json(&s.doc.to_json()).unwrap()), false);
 }
 
-/// #22924: opening the lock file SolidCraft keeps beside an open design says what it is and
+/// #22924: opening the lock file Cryolite3D keeps beside an open design says what it is and
 /// which design to open, not that an importer could read it.
 #[test]
 fn open_names_the_design_a_lock_file_belongs_to() {
@@ -2349,7 +2349,7 @@ fn open_names_the_design_a_lock_file_belongs_to() {
     held.host = "workshop-pc".into();
     design_lock::write(&design, &held).unwrap();
     let error = open();
-    assert!(error.contains("open in SolidCraft on workshop-pc"), "{error}");
+    assert!(error.contains("open in Cryolite3D on workshop-pc"), "{error}");
     // Outside the folders the caller may use, the lock is not read to say who holds it.
     let refused = solidcraft_io::vfs::scoped(Some(Default::default()), open_any);
     assert!(!refused.contains("workshop-pc"), "{refused}");
@@ -2358,7 +2358,7 @@ fn open_names_the_design_a_lock_file_belongs_to() {
     design_lock::write(&design, &held).unwrap();
     let error = open();
     assert!(!error.contains("workshop-pc"), "{error}");
-    // Another program's file with such a name is not called SolidCraft's.
+    // Another program's file with such a name is not called Cryolite3D's.
     let other = dir.join(".~report.xlsx.lock");
     std::fs::write(&other, b"someone").unwrap();
     let error = Session::default().execute("doc.open", &json!({"path": other.to_string_lossy()})).unwrap_err().to_string();
@@ -2461,7 +2461,7 @@ fn open_names_an_unsupported_file_instead_of_the_design_readers_complaint() {
     let copy = dir.join("design.sc.bak");
     std::fs::copy(&design, &copy).unwrap();
     assert!(s.execute("doc.open", &json!({"path": copy.to_string_lossy()})).is_ok());
-    // #28160: a path with no file at it is not found, with or without an extension SolidCraft
+    // #28160: a path with no file at it is not found, with or without an extension Cryolite3D
     // knows; it is not a kind of file to export from another program.
     for name in ["gone", "gone.f3d", "gone.sc"] {
         let missing = dir.join(name).to_string_lossy().into_owned();
@@ -2880,7 +2880,7 @@ fn reconstruct_takes_stacked_frusta_as_cones() {
     assert!((got - two_cones_volume()).abs() < 0.05, "{got} against {}", two_cones_volume());
 }
 
-/// `mesh-convert-two-cones-0.63.0.sc`, saved by SolidCraft 0.63.0, holds the same mesh converted
+/// `mesh-convert-two-cones-0.63.0.sc`, saved by Cryolite3D 0.63.0, holds the same mesh converted
 /// with Reconstruct: its two bands are spheres, which bulge to 2817.75 mm³. Opened, it is shown
 /// as saved, and the rebuild says it came out differently (the exchange family's pending result
 /// version, `exchange-reconstruct-ruled-bands.txt`).
@@ -3077,7 +3077,7 @@ fn reconstruct_keeps_a_ball_cap_closed_at_the_pole() {
     assert!(notes.is_empty(), "{notes:?}");
 }
 
-/// #38379: `reconstruct-three-cones-0.70.0.sc`, saved by SolidCraft 0.70.0, holds the issue's three cones meshed 72
+/// #38379: `reconstruct-three-cones-0.70.0.sc`, saved by Cryolite3D 0.70.0, holds the issue's three cones meshed 72
 /// round, inserted and converted with Reconstruct. 0.70.0 took the upper two bands as one curved face, not a cone each:
 /// a solid of 4 faces and 4360.04 mm³, its saved volume. The design is shown so, then the recheck says it came out
 /// differently, and Undo shows the cones.
@@ -3102,7 +3102,7 @@ fn a_stack_of_cones_0_70_0_converted_too_big_says_so_when_opened() {
     assert!((got - exact).abs() < 0.05, "after Undo: {got} against {exact}");
 }
 
-/// #38777: `reconstruct-shaft-and-round-0.73.0.sc`, saved by SolidCraft 0.73.0 (`solidcraft-cli run --save`): the STL of
+/// #38777: `reconstruct-shaft-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the STL of
 /// the shaft of `reconstruct_reads_a_shaft_and_the_round_at_its_end_as_two_faces` with its round in two rows, converted
 /// with Reconstruct. 0.73.0 read the shaft and the first row as one ring, 20730.48 mm³ in 3 faces. The design is shown
 /// so, then the recheck says it came out differently, and Undo shows the shaft and its round, 20144.72 mm³ in 4 faces.
@@ -3504,7 +3504,7 @@ fn a_stack_of_cones_comes_back_as_its_cones_or_the_conversion_says_so() {
     }
 }
 
-/// `reconstruct-five-circles-0.73.0.sc`, saved by SolidCraft 0.73.0 (`solidcraft-cli run --save`): the five circles
+/// `reconstruct-five-circles-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the five circles
 /// above, upside down, converted with Reconstruct at 0.05 mm. 0.73.0 left one row as 44 facets: 174 faces. Opened, it is
 /// shown as saved and said to come out differently; undo shows the rebuild, the four cones and two flat ends, with the
 /// 7177.70 mm³ between the circles.

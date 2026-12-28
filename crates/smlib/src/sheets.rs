@@ -81,7 +81,7 @@ impl Brep {
     }
 
     /// This sheet's faces moved by `distance` along their normals as one sheet
-    /// (tangency-labs/solidcraft#32027): across a sharp edge the faces are extended until their
+    /// (Tera-Tech-Group/cryolite3d#32027): across a sharp edge the faces are extended until their
     /// offsets meet, or trimmed where they cross; faces that close give the offset solid. A tagged
     /// input's [`Brep::history`] names each face's source. Faces that do not face one way across
     /// their shared edges are the caller's to turn first.

@@ -2320,7 +2320,7 @@ fn evaluated_arc_length(s: &Session, feature: u64, arc: &str) -> f64 {
     }
 }
 
-/// #40435: designs saved by SolidCraft 0.72.0, before #35313 refused an arc length of nothing.
+/// #40435: designs saved by Cryolite3D 0.72.0, before #35313 refused an arc length of nothing.
 /// The issue's sketch, a quadrilateral and a separate arc of radius 2.08 closed by `al` = 0 to
 /// about 1e-8 turn; and the same quadrilateral with its first corner filleted (radius 2.26,
 /// tangent to both sides), `al` = 0 turning the two sides almost straight (3.9e-7 rad).

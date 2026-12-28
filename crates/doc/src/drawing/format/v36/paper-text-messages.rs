@@ -1,4 +1,4 @@
-//! The words SolidCraft gives a drawing can be built-in messages (#19884), so they print in the
+//! The words Cryolite3D gives a drawing can be built-in messages (#19884), so they print in the
 //! drawing's language and follow a change of it: a new title block's labels, a new table's headings, a
 //! new view label's words, and the note a built-in template gives its first sheet's cells. Each is still saved as its English text, which is all the last release reads; the messages
 //! are in `paper_words` at the drawing's top level, by where they go (`"<sheet id>/title": {"words":

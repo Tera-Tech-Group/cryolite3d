@@ -1,6 +1,6 @@
 use super::*;
 
-/// `round-reduced-over-two-holes-0.69.0.sc`, saved by SolidCraft 0.69.0, is a block 20 mm high with
+/// `round-reduced-over-two-holes-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a block 20 mm high with
 /// an arc of radius 20 for one side, 75 degrees to each side of its middle, and two holes close
 /// behind the arc. The arc's top edge is rounded with 12 mm and "reduce to fit", which 0.69.0 made
 /// 7 mm, and the block is shelled 0.5 mm.

@@ -1,4 +1,4 @@
-//! The words SolidCraft gives a drawing (#19884): each built-in message and its English, and how a
+//! The words Cryolite3D gives a drawing (#19884): each built-in message and its English, and how a
 //! drawing's file keeps them so that a release from before them still opens it.
 //!
 //! In the record a title block's label, a table's heading, a view label's words and a built-in

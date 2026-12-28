@@ -12641,7 +12641,7 @@ fn strict_mcp_suggestions_guide_common_agent_mistakes_without_fuzzing() {
 }
 
 /// Set in the child that [`a_message_counts_as_at_work_until_its_reply_is_flushed`] starts.
-const AT_WORK_CHILD: &str = "SOLIDCRAFT_MCP_AT_WORK_CHILD";
+const AT_WORK_CHILD: &str = "CRYOLITE3D_MCP_AT_WORK_CHILD";
 
 /// The child half of [`a_message_counts_as_at_work_until_its_reply_is_flushed`]: in a process of
 /// its own, since agreeing to stop is for good and every later message would wait for the end.

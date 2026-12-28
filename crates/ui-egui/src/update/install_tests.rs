@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 /// A key pair made with `minisign -G -W` for these tests, and its signature of [`SIGNED_SUMS`]
-/// with the trusted comment "SolidCraft v9.9.9".
+/// with the trusted comment "Cryolite3D v9.9.9".
 const TEST_KEY: &str = "RWSnDqhIJ/zGKMSbsGUl4/prZLXqi3PwpEeY/D8gvdsEUeZRO9yWCoSM";
 const SIGNED_SUMS: &str = "aaaa  solidcraft-linux-x86_64.AppImage\n";
-const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: SolidCraft v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
+const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: Cryolite3D v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
 
 fn scratch(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("solidcraft-update-test-{}-{name}", std::process::id()));
@@ -70,14 +70,14 @@ fn methods_per_installation() {
     }
 }
 
-const BASE: &str = "https://github.com/bherbruck/solidcraft/releases/download/v9.9.9/";
+const BASE: &str = "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v9.9.9/";
 
 fn release_with(assets: &[(&str, usize)]) -> Release {
     Release {
         tag: "v9.9.9".into(),
-        name: "SolidCraft v9.9.9".into(),
+        name: "Cryolite3D v9.9.9".into(),
         notes: String::new(),
-        page: "https://github.com/bherbruck/solidcraft/releases/tag/v9.9.9".into(),
+        page: "https://github.com/Tera-Tech-Group/cryolite3d/releases/tag/v9.9.9".into(),
         assets: assets.iter().map(|(n, size)| Asset { name: n.to_string(), url: format!("{BASE}{n}"), size: *size as u64 }).collect(),
         from_feed: false,
         translated_notes: None,
@@ -113,7 +113,7 @@ fn net(files: Vec<(String, Vec<u8>)>) -> Net {
 #[test]
 fn an_appimage_is_replaced_only_when_it_verifies() {
     let dir = scratch("appimage");
-    let target = dir.join("SolidCraft.AppImage");
+    let target = dir.join("Cryolite3D.AppImage");
     std::fs::write(&target, b"old version").unwrap();
     let new = b"new version".to_vec();
     let name = "solidcraft-linux-x86_64.AppImage";
@@ -127,7 +127,7 @@ fn an_appimage_is_replaced_only_when_it_verifies() {
     let err = run(&r, &kind, &m, "x86_64", &n, &dir.join("staging"), &Progress::default()).unwrap_err();
     assert!(err.contains("doesn't match"), "{err}");
     assert_eq!(std::fs::read(&target).unwrap(), b"old version");
-    assert!(!dir.join("SolidCraft.AppImage.update").exists(), "the bad download is deleted");
+    assert!(!dir.join("Cryolite3D.AppImage.update").exists(), "the bad download is deleted");
 
     // Not listed at all.
     let n = net(vec![(name.into(), new.clone()), (SUMS.into(), b"".to_vec())]);
@@ -326,7 +326,7 @@ fn the_last_copy_of_a_program_is_kept() {
     let cli = dir.join("solidcraft-cli.exe");
     let old = dir.join("solidcraft-cli.exe.old");
     std::fs::write(&old, b"cli 1").unwrap();
-    let header = "Files the SolidCraft update moved aside, deleted at the next start (size, time, name):";
+    let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
     let record = format!("{header}\n5 {} solidcraft-cli.exe.old\n", super::install::file_ticks(&old).unwrap());
     std::fs::write(dir.join("solidcraft-cli.exe.update-old"), record).unwrap();
     let kept = ["solidcraft-cli.exe.old", "solidcraft-cli.exe.update-old"];
@@ -438,7 +438,7 @@ fn a_record_of_other_files_deletes_nothing() {
         std::fs::write(dir.join(name), b"12345").unwrap();
     }
     let ticks = |name: &str| super::install::file_ticks(&dir.join(name)).unwrap();
-    let header = "Files the SolidCraft update moved aside, deleted at the next start (size, time, name):";
+    let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
     let kept = ["notes.txt", "solidcraft.exe", "solidcraft.exe.old", "sub"];
     for line in [
         format!("5 {} notes.txt", ticks("notes.txt")),
@@ -513,7 +513,7 @@ fn each_installer_is_downloaded_into_a_folder_of_its_own() {
 #[test]
 fn a_lone_exe_takes_the_app_out_of_the_portable_zip() {
     let dir = scratch("lone-exe");
-    let exe = dir.join("SolidCraft-9.9.8-windows-x64.exe");
+    let exe = dir.join("Cryolite3D-9.9.8-windows-x64.exe");
     std::fs::write(&exe, b"MZ old app").unwrap();
     let mut zip_bytes = Vec::new();
     {
@@ -526,7 +526,7 @@ fn a_lone_exe_takes_the_app_out_of_the_portable_zip() {
         z.finish().unwrap();
     }
     let name = "solidcraft-windows-x64-portable.zip";
-    let r = release_with(&[(name, zip_bytes.len()), ("SolidCraft-9.9.9-windows-x64.exe", 10), (SUMS, 100)]);
+    let r = release_with(&[(name, zip_bytes.len()), ("Cryolite3D-9.9.9-windows-x64.exe", 10), (SUMS, 100)]);
     let n = net(vec![(name.into(), zip_bytes.clone()), (SUMS.into(), format!("{}  {name}\n", hex(&zip_bytes)).into_bytes())]);
     let out = run(&r, &InstallKind::WindowsExe, &Method::Exe(exe.clone()), "x86_64", &n, &dir.join("staging"), &Progress::default()).unwrap();
     assert_eq!(out, Outcome::Restart(exe.clone()));
@@ -534,7 +534,7 @@ fn a_lone_exe_takes_the_app_out_of_the_portable_zip() {
     // Only the app: no CLI appears beside a lone .exe, and neither the zip nor a part file stays.
     let mut left: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
     left.sort();
-    assert_eq!(left, ["SolidCraft-9.9.8-windows-x64.exe"]);
+    assert_eq!(left, ["Cryolite3D-9.9.8-windows-x64.exe"]);
     // A zip without the app is refused and changes nothing.
     let empty = dir.join("empty.zip");
     std::fs::write(&empty, {
@@ -583,17 +583,17 @@ fn installers_and_disk_images_are_handed_over() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A verified DMG does not launch Finder while SolidCraft still owns its executable.
+/// A verified DMG does not launch Finder while Cryolite3D still owns its executable.
 /// The host starts this helper on exit; it waits for that process to finish first.
 #[test]
 fn macos_disk_image_opens_only_after_the_running_process_exits() {
-    let dmg = Path::new("/var/tmp/SolidCraft 0.45's update.dmg");
+    let dmg = Path::new("/var/tmp/Cryolite3D 0.45's update.dmg");
     let (program, arguments) = open_dmg_after_exit(dmg, 12345);
     assert_eq!(program, Path::new("/bin/sh"));
     assert_eq!(arguments[0], "-c");
     assert!(arguments[1].contains("kill -0"));
     assert!(arguments[1].contains("exec /usr/bin/open"));
-    assert_eq!(&arguments[2..], ["solidcraft-dmg-update", "12345", "/var/tmp/SolidCraft 0.45's update.dmg"]);
+    assert_eq!(&arguments[2..], ["solidcraft-dmg-update", "12345", "/var/tmp/Cryolite3D 0.45's update.dmg"]);
     assert!(!arguments[1].contains(dmg.to_str().unwrap()), "paths are arguments, never shell code");
 }
 
@@ -606,11 +606,11 @@ fn macos_disk_image_is_quarantined_before_finder_opens_it() {
     let script = &arguments[1];
     let mark = script.find("/usr/bin/xattr -w com.apple.quarantine").expect("the image is quarantined");
     let open = script.find("exec /usr/bin/open").expect("Finder opens the image");
-    let waited = script.find("kill -0").expect("the helper waits for SolidCraft to exit");
+    let waited = script.find("kill -0").expect("the helper waits for Cryolite3D to exit");
     assert!(waited < mark && mark < open, "{script}");
     assert!(script[mark..open].contains("\"$2\" || exit 1"), "the image it marks is the one opened, and a failed mark stops: {script}");
     // The value's format: flags;hex time;agent;
-    assert!(script[mark..open].contains("\"0081;$(printf %x \"$(date +%s)\");SolidCraft;\""), "{script}");
+    assert!(script[mark..open].contains("\"0081;$(printf %x \"$(date +%s)\");Cryolite3D;\""), "{script}");
     #[cfg(unix)]
     {
         let parsed = std::process::Command::new("/bin/sh").args(["-n", "-c", script]).status().unwrap();
@@ -623,20 +623,20 @@ fn windows_installer_is_followed_by_the_new_version() {
     let args =
         vec!["/i".to_string(), r"C:\Users\a b\Temp\solidcraft-update\x.msi".to_string(), "/passive".to_string(), "REBOOT=ReallySuppress".to_string()];
     let result = Path::new(r"C:\Users\a b\Temp\solidcraft-update-result.txt");
-    let (program, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\Program Files\SolidCraft\it's.exe"), result);
+    let (program, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\Program Files\Cryolite3D\it's.exe"), result);
     assert_eq!(program, PathBuf::from("powershell"));
     assert_eq!(
         out.last().unwrap(),
         &concat!(
             r#"$p = Start-Process -FilePath 'msiexec' -ArgumentList '/i','"C:\Users\a b\Temp\solidcraft-update\x.msi"','/passive','REBOOT=ReallySuppress' -Wait -PassThru; "#,
-            r"Set-Content -LiteralPath 'C:\Users\a b\Temp\solidcraft-update-result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\Program Files\SolidCraft\it''s.exe').LastWriteTimeUtc.Ticks); ",
-            r"Start-Process -FilePath 'C:\Program Files\SolidCraft\it''s.exe'"
+            r"Set-Content -LiteralPath 'C:\Users\a b\Temp\solidcraft-update-result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\Program Files\Cryolite3D\it''s.exe').LastWriteTimeUtc.Ticks); ",
+            r"Start-Process -FilePath 'C:\Program Files\Cryolite3D\it''s.exe'"
         )
     );
     assert!(out.iter().any(|a| a == "-Command"));
 }
 
-/// The passive Windows update cannot reboot the user's PC even when another SolidCraft
+/// The passive Windows update cannot reboot the user's PC even when another Cryolite3D
 /// executable keeps an MSI file locked. This is a command contract, not a live Windows test.
 #[test]
 fn windows_passive_update_always_suppresses_system_reboot() {
@@ -646,7 +646,7 @@ fn windows_passive_update_always_suppresses_system_reboot() {
     assert_eq!(&args[0..3], ["/i", pkg.to_str().unwrap(), "/passive"]);
     assert!(args.iter().any(|arg| arg == "REBOOT=ReallySuppress"));
     assert_eq!(args.iter().filter(|arg| arg.starts_with("REBOOT=")).count(), 1);
-    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\SolidCraft\solidcraft.exe"), Path::new("r.txt"));
+    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\Cryolite3D\solidcraft.exe"), Path::new("r.txt"));
     assert!(command.last().unwrap().contains("'REBOOT=ReallySuppress'"), "suppression survives the PowerShell relaunch");
 }
 
@@ -685,10 +685,10 @@ fn windows_installer_exit_codes_tell_whether_the_update_installed() {
 /// file is the same whatever the case of its path (Windows paths ignore case).
 #[test]
 fn each_installation_reads_its_own_update_result() {
-    let user = install_result_file(Path::new(r"C:\Users\a\AppData\Local\Programs\SolidCraft\solidcraft.exe"));
-    let all = install_result_file(Path::new(r"C:\Program Files\SolidCraft\solidcraft.exe"));
+    let user = install_result_file(Path::new(r"C:\Users\a\AppData\Local\Programs\Cryolite3D\solidcraft.exe"));
+    let all = install_result_file(Path::new(r"C:\Program Files\Cryolite3D\solidcraft.exe"));
     assert_ne!(user, all);
-    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\SolidCraft\SOLIDCRAFT.EXE")));
+    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\Cryolite3D\SOLIDCRAFT.EXE")));
     assert_eq!(all.parent(), Some(std::env::temp_dir().as_path()));
 }
 
@@ -757,7 +757,7 @@ fn an_updated_appimage_takes_the_release_file_name() {
         Path::new("/a/solvecraft-0.9.0-linux-x86_64.AppImage"),
         "not a release name of ours"
     );
-    assert_eq!(new("/a/SolidCraft.AppImage"), Path::new("/a/SolidCraft.AppImage"), "a name the user chose");
+    assert_eq!(new("/a/Cryolite3D.AppImage"), Path::new("/a/Cryolite3D.AppImage"), "a name the user chose");
     assert_eq!(new("/a/solidcraft-linux-x86_64.AppImage"), Path::new("/a/solidcraft-linux-x86_64.AppImage"), "no version in it");
     assert_eq!(new("/a/solidcraft-0.16.2-linux-x86_64.AppImage.bak"), Path::new("/a/solidcraft-0.16.2-linux-x86_64.AppImage.bak"));
 
@@ -783,10 +783,10 @@ fn an_updated_appimage_takes_the_release_file_name() {
 #[test]
 fn installation_refreshes_the_release_and_verifies_the_final_package() {
     let dir = scratch("refresh");
-    let target = dir.join("SolidCraft.AppImage");
+    let target = dir.join("Cryolite3D.AppImage");
     let name = "solidcraft-linux-x86_64.AppImage";
     let shown = release_with(&[(name, 3), (SUMS, 100)]);
-    let base = "https://github.com/tangency-labs/solidcraft/releases/download/v10.0.0/";
+    let base = "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v10.0.0/";
     let feed = serde_json::json!({
         "tag_name": "v10.0.0",
         "assets": [
@@ -865,7 +865,7 @@ mod feed {
     /// Runs an update with `feed` answering at [`FEED`]; returns the result, the URLs asked and the URLs downloaded.
     fn update(feed: Result<Vec<u8>, FetchError>, sums: String, tag: &str) -> (Result<Outcome, String>, Vec<String>, Vec<String>, PathBuf) {
         let dir = scratch(tag);
-        let target = dir.join("SolidCraft.AppImage");
+        let target = dir.join("Cryolite3D.AppImage");
         std::fs::write(&target, b"old").unwrap();
         let asked = Arc::new(std::sync::Mutex::new(Vec::new()));
         let downloaded = Arc::new(std::sync::Mutex::new(Vec::new()));
@@ -934,7 +934,7 @@ mod feed {
         tag: &str,
     ) -> (Result<Outcome, String>, Progress) {
         let dir = scratch(tag);
-        let target = dir.join("SolidCraft.AppImage");
+        let target = dir.join("Cryolite3D.AppImage");
         std::fs::write(&target, b"old").unwrap();
         let n = Net {
             feed: None,
@@ -1000,7 +1000,7 @@ mod feed {
 #[test]
 fn update_max_version_blocks_install_before_package_download() {
     let dir = scratch("update-cap");
-    let target = dir.join("SolidCraft.AppImage");
+    let target = dir.join("Cryolite3D.AppImage");
     std::fs::write(&target, b"old version").unwrap();
     let mut network = net(Vec::new());
     network.cap = Some(semver::Version::new(1, 0, 0));

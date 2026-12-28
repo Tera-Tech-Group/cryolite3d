@@ -10,7 +10,7 @@ fn holds(s: &mut Session, when: &str, volume: f64, faces: u64) {
     assert!(rel(v, volume) < 1e-9 && f == faces, "{when}: {v} with {f} faces, not {volume} with {faces}");
 }
 
-/// #37198: `fillet-thin-round-end-<version>.sc`, saved by SolidCraft 0.69.0 and 0.70.0, is a bar whose
+/// #37198: `fillet-thin-round-end-<version>.sc`, saved by Cryolite3D 0.69.0 and 0.70.0, is a bar whose
 /// side leans and turns upright through an arc, with a slanted step cut across it. Four edges along
 /// its end are rounded at once, by 0.027 (0.69.0) and by 0.02 (0.70.0). Where the round on the arc
 /// ends, the curve in which it meets the side runs along the round's own rail, where the two are

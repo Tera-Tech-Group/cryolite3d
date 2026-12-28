@@ -84,7 +84,7 @@ fn destination_refusal(design: &str, path: &str) -> Option<&'static str> {
 
 /// Export the design in `s` beside its saved file `design`, once for each of `formats` (as
 /// [`formats`] reads them). `writer` is `file.export`'s `writer` for STEP (`cadmpeg` while the
-/// window's Export STEP and IGES with cadmpeg preference is on); `None` keeps SolidCraft's own.
+/// window's Export STEP and IGES with cadmpeg preference is on); `None` keeps Cryolite3D's own.
 /// `flat_faces` is `file.export`'s `flat_faces` for STL and 3MF (`compact` while that is Save As
 /// Mesh's last choice); `None` keeps `file.export`'s default, shaped.
 /// One entry for each format, its `error` set when that file was not written. A design with no
@@ -115,7 +115,7 @@ fn export_one(s: &mut Session, design: &str, path: &str, option: (&str, Option<&
     // A save preserves unread inputs, but replacing a sibling with geometry built
     // without them could silently discard the last correct export.
     if s.doc.newer_file.as_ref().is_some_and(|file| file.any_unread_field_in("features", |_| true)) {
-        return Err("update SolidCraft before exporting on save: this version could not read all the feature inputs".into());
+        return Err("update Cryolite3D before exporting on save: this version could not read all the feature inputs".into());
     }
     // A design on a network share has its exports written in its own folder and nowhere else.
     if let Some(why) = destination_refusal(design, path) {

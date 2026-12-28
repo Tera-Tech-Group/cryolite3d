@@ -1,6 +1,6 @@
 use super::*;
 
-/// #38858: `offset-flat-past-round-0.71.0.sc`, saved by SolidCraft 0.71.0, is a ball cut flat with a
+/// #38858: `offset-flat-past-round-0.71.0.sc`, saved by Cryolite3D 0.71.0, is a ball cut flat with a
 /// leg on its side, the leg's foot rounded, and the flat lowered 6.138 by Offset Face until it passes
 /// the round. 0.71.0 left the round standing over the flat, 13.98 mm³ more than the 106,649.127 mm³ of
 /// the same part drawn with its flat there.

@@ -523,7 +523,7 @@ fn a_closed_surface_sweep_along_an_edge_stays_a_surface() {
     assert!((volume - 80.0 * PI).abs() < 80.0 * PI * 1e-6, "{volume}");
 }
 
-/// `edge-path-closed-sweep-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the ring
+/// `edge-path-closed-sweep-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the ring
 /// above, saved with `stays_surface: true` but built as a solid (#36288), then cut from the
 /// cylinder with the ring kept. It keeps that solid, 80π mm³, and the cut after it: the groove
 /// takes the part of the ring inside the cylinder (radius 9 to 10, 1 high), leaving
@@ -1297,7 +1297,7 @@ fn sweep_profile_past_round_centre_makes_union() {
     assert!((got - want).abs() < 1e-5, "volume {got}, expected {want}");
 }
 
-/// `sweep-groove-1.9-round-0.69.0.sc` was saved by SolidCraft 0.69.0: #32362's boundary case, the
+/// `sweep-groove-1.9-round-0.69.0.sc` was saved by Cryolite3D 0.69.0: #32362's boundary case, the
 /// 1.9 x 1.9 square that stops 0.1 short of the r 2 fillet's axis, cut along the same three top
 /// edges as `sweep_profile_touching_round_centre_cuts`. 0.69.0 built it. With the touch test
 /// switching routes it still rebuilds as saved: nothing is said to have come out differently, and

@@ -10,7 +10,7 @@ fn sheet(s: &mut Session) -> f64 {
     sheet["area_mm2"].as_f64().unwrap()
 }
 
-/// `ball-trim-keeps-corners-0.71.0.sc`, saved by SolidCraft 0.71.0 (`solidcraft-cli run --save`): a flat
+/// `ball-trim-keeps-corners-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`solidcraft-cli run --save`): a flat
 /// sheet 4.942 mm wide (`Sheet`), trimmed by a ball of radius 2.471 mm that crosses one of its long
 /// edges by 4.4e-7 mm and stops that much short of the other, keeping the middle. What is kept is the
 /// ball's circle less the segments past the sheet's edges: the one past the crossed edge, and the one

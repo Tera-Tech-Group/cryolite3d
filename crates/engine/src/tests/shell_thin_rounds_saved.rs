@@ -14,7 +14,7 @@ fn holds(s: &mut Session, when: &str, want: &[(&str, f64, u64)]) {
     assert!(same, "{when}: {got:?} against {want:?}");
 }
 
-/// `shell-thin-rounds-tangent-corner-0.69.0.sc`, saved by SolidCraft 0.69.0, is the Centre piece of
+/// `shell-thin-rounds-tangent-corner-0.69.0.sc`, saved by Cryolite3D 0.69.0, is the Centre piece of
 /// a puzzle cube: its upright edges rounded 5, its bottom two crossing cylinders of radius 18 with
 /// one diagonal crossing rounded 5, and its bottom edges rounded 0.5. Shell1 opens its top with a
 /// wall of the parameter `wall`. It was shelled at 0.6 mm in 0.69.0, then `wall` was changed to

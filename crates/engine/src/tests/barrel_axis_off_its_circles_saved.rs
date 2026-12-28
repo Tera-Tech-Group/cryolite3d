@@ -1,6 +1,6 @@
 use super::*;
 
-/// #40001: `barrel-axis-off-its-circles-0.73.0.sc`, a STEP file inserted and saved by SolidCraft 0.73.0. The part is a
+/// #40001: `barrel-axis-off-its-circles-0.73.0.sc`, a STEP file inserted and saved by Cryolite3D 0.73.0. The part is a
 /// barrel from z = -15 to 15 between two flats of radius 9, its side on a torus (major radius 5, minor radius √241)
 /// whose axis leans by 1e-7 rad against its two circles. 0.73.0 left the side out, so the saved body is open. The file's
 /// text in the design is whole: opened here, the part comes in closed, and the recheck says that it came out differently.

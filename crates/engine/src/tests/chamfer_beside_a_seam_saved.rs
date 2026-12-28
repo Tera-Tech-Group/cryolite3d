@@ -124,7 +124,7 @@ fn a_chamfer_on_a_holes_rim_has_its_size_where_its_end_runs_over_the_seam() {
     assert!((got - TAKEN_0_6).abs() < 2e-3, "0.6, short of the seam: took {got}");
 }
 
-/// #38020: `chamfer-hole-rim-past-a-seam-0.69.0.sc`, saved by SolidCraft 0.69.0, is
+/// #38020: `chamfer-hole-rim-past-a-seam-0.69.0.sc`, saved by Cryolite3D 0.69.0, is
 /// [`hole_rim_chamfered`] with no turn and a distance of 1.444, the chamfer 0.69.0 made too
 /// narrow. The design opens as saved, the note says A came out differently, and Undo shows the
 /// chamfer of its set size.

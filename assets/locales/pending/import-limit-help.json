@@ -1,6 +1,6 @@
 {
   "en": {
-    "prefs.import_memory_limit": "SolidCraft reached the import memory limit. Increasing the STEP and import limit may help.",
+    "prefs.import_memory_limit": "Cryolite3D reached the import memory limit. Increasing the STEP and import limit may help.",
     "prefs.legacy_max_file_size": "Largest file to open",
     "prefs.legacy_max_file_size_design": "Largest file to open: Design",
     "prefs.legacy_max_file_size_step": "Largest file to open: STEP and import",
@@ -14,14 +14,14 @@
     "prefs.open_import_settings": "Importeinstellungen öffnen"
   },
   "ar": {
-    "prefs.import_memory_limit": "بلغ SolidCraft حد الذاكرة المخصّصة للاستيراد. قد تساعد زيادة حد STEP والاستيراد.",
+    "prefs.import_memory_limit": "بلغ Cryolite3D حد الذاكرة المخصّصة للاستيراد. قد تساعد زيادة حد STEP والاستيراد.",
     "prefs.legacy_max_file_size": "أكبر ملف يمكن فتحه",
     "prefs.legacy_max_file_size_design": "أكبر ملف للفتح: التصميم",
     "prefs.legacy_max_file_size_step": "أكبر ملف للفتح: STEP والاستيراد",
     "prefs.open_import_settings": "فتح إعدادات الاستيراد"
   },
   "he": {
-    "prefs.import_memory_limit": "SolidCraft הגיע למגבלת הזיכרון לייבוא. ייתכן שהגדלת המגבלה של STEP וייבוא תעזור.",
+    "prefs.import_memory_limit": "Cryolite3D הגיע למגבלת הזיכרון לייבוא. ייתכן שהגדלת המגבלה של STEP וייבוא תעזור.",
     "prefs.legacy_max_file_size": "גודל קובץ מרבי לפתיחה",
     "prefs.legacy_max_file_size_design": "הקובץ הגדול ביותר לפתיחה: תכנון",
     "prefs.legacy_max_file_size_step": "הקובץ הגדול ביותר לפתיחה: STEP וייבוא",
@@ -42,7 +42,7 @@
     "prefs.open_import_settings": "가져오기 설정 열기"
   },
   "vi": {
-    "prefs.import_memory_limit": "SolidCraft đã đạt giới hạn bộ nhớ khi nhập. Tăng giới hạn cho STEP và nhập tệp có thể giúp ích.",
+    "prefs.import_memory_limit": "Cryolite3D đã đạt giới hạn bộ nhớ khi nhập. Tăng giới hạn cho STEP và nhập tệp có thể giúp ích.",
     "prefs.legacy_max_file_size": "Kích thước tệp tối đa để mở",
     "prefs.legacy_max_file_size_design": "Tệp lớn nhất có thể mở: Thiết kế",
     "prefs.legacy_max_file_size_step": "Tệp lớn nhất có thể mở: STEP và nhập",

@@ -1880,7 +1880,7 @@ mod tests {
         // A file of nothing the import reads, and an empty one, are refused as before.
         for text in [file("9\n$INSUNITS\n70\n99\n", "0\nHATCH\n"), file("", "")] {
             let err = insert(&text).unwrap_err().to_string();
-            assert!(err.contains("no entities SolidCraft reads"), "{err}");
+            assert!(err.contains("no entities Cryolite3D reads"), "{err}");
         }
     }
 

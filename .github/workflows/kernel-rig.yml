@@ -364,7 +364,7 @@ jobs:
       # job of this workflow.
       # Every registry command is used by a case or listed in tests/kernel-cases/EXEMPT.
       - name: Every command has a case
-        run: target/debug/xtask kernel-cases --coverage --cli target/profiling/solidcraft-cli
+        run: target/debug/xtask kernel-cases --coverage --cli target/profiling/cryolite3d-cli
       - name: Seal the build directory
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python3 -I scripts/ci/warm_target.py seal --target target
@@ -374,9 +374,9 @@ jobs:
         run: |
           # What the CLI was built from, beside it: the commit, then the binary's SHA-256. On a pull
           # request the commit is the merge onto main (merge-main), not the pull request's head.
-          git rev-parse HEAD > target/profiling/solidcraft-cli.commit
-          sha256sum target/profiling/solidcraft-cli | cut -d' ' -f1 >> target/profiling/solidcraft-cli.commit
-          tar -cf "$RUNNER_TEMP/kernel-rig-bin.tar" -C target profiling/solidcraft-cli profiling/solidcraft-cli.commit debug/xtask
+          git rev-parse HEAD > target/profiling/cryolite3d-cli.commit
+          sha256sum target/profiling/cryolite3d-cli | cut -d' ' -f1 >> target/profiling/cryolite3d-cli.commit
+          tar -cf "$RUNNER_TEMP/kernel-rig-bin.tar" -C target profiling/cryolite3d-cli profiling/cryolite3d-cli.commit debug/xtask
           # Main's recorded results for the result-number check, when fetched: target/base/.
           if [ -d "$RUNNER_TEMP/bin/base" ]; then tar -rf "$RUNNER_TEMP/kernel-rig-bin.tar" -C "$RUNNER_TEMP/bin" base; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -445,7 +445,7 @@ jobs:
             else
               set -- --area "$area" --known-failing "tests/kernel-cases/$area/KNOWN_FAILING"
             fi
-            target/debug/xtask kernel-cases "$@" --cli target/profiling/solidcraft-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-rig/$area" \
+            target/debug/xtask kernel-cases "$@" --cli target/profiling/cryolite3d-cli "${perf[@]}" --out "$RUNNER_TEMP/kernel-rig/$area" \
               || failed="$failed $area"
             echo "::endgroup::"
           done

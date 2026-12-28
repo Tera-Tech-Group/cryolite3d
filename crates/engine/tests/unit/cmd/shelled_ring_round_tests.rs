@@ -45,7 +45,7 @@ fn open(file: &str) -> (Session, String) {
     (s, said)
 }
 
-/// `shelled-ring-start-wall-round-0.72.0.sc` was saved by the SolidCraft 0.72.0 release CLI: the
+/// `shelled-ring-start-wall-round-0.72.0.sc` was saved by the Cryolite3D 0.72.0 release CLI: the
 /// ring turned 120 degrees, whose start-wall round 0.72.0 builds. It rebuilds as it was saved.
 #[test]
 fn a_start_wall_round_saved_by_0_72_0_rebuilds_as_saved() {
@@ -56,7 +56,7 @@ fn a_start_wall_round_saved_by_0_72_0_rebuilds_as_saved() {
 }
 
 /// `shelled-ring-start-wall-round-refused-0.72.0.sc` is that design turned 90 degrees instead, by
-/// the same CLI, which then refused the round (tangency-labs/solidcraft#36044) and saved the ring
+/// the same CLI, which then refused the round (Tera-Tech-Group/cryolite3d#36044) and saved the ring
 /// without it. The round is refused again now that #40985 is taken out: the ring opens and rebuilds
 /// as it was saved, and the round keeps its message.
 ///

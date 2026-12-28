@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/half-ball-0.70.0.sc` | SolidCraft | made for the test, not from anyone's model: a ball of radius 250 cut in half 0.00005 mm past its axis, saved with SolidCraft 0.70.0 (#29854) | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/half-ball-0.70.0.sc` | Cryolite3D | made for the test, not from anyone's model: a ball of radius 250 cut in half 0.00005 mm past its axis, saved with Cryolite3D 0.70.0 (#29854) | MIT OR Apache-2.0 |

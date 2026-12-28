@@ -189,7 +189,7 @@ pub(crate) fn offset_faces_by_index(body: &Body, faces: &[usize], distance: f64)
     const CALL: &str = "smlib_offset_faces";
     let (w, order) = ordered_copy(CALL, body)?;
     // Closed: the input's orientation taken as given and the result tested by topology alone;
-    // SolidCraft checks the feature's body itself, so neither is proved here as well
+    // Cryolite3D checks the feature's body itself, so neither is proved here as well
     let rounds_kept = ops_as(CALL, &[("brep", body)], offset_error, || {
         solidcore_ops::offset::offset_faces_with(&w, &order, faces, distance, solidcore_ops::Contract::Closed)
     })?;
@@ -202,7 +202,7 @@ pub(crate) fn transform_face(body: &Body, face: usize, translate: [f64; 3], orig
     require_finished(CALL, body)?;
     ops_as(CALL, &[("brep", body)], offset_error, || {
         let (w, order) = body.copy_with_order(&body.own_order())?;
-        // Closed, as offset_faces: the feature's body is checked by SolidCraft, not proved here too
+        // Closed, as offset_faces: the feature's body is checked by Cryolite3D, not proved here too
         let motion = solidcore_ops::offset::Motion { translate, origin, axis, angle };
         let changed = solidcore_ops::offset::transform_face_with(&w, &order, face, motion, solidcore_ops::Contract::Closed)?;
         Ok((w, changed))
@@ -272,13 +272,13 @@ pub(crate) fn offset_sheet(body: &Body, distance: f64) -> Result<Body> {
     }
     const CALL: &str = "smlib_offset_sheet";
     let w = working_copy(CALL, body)?;
-    // Closed, as offset_faces: the feature's body is checked by SolidCraft, not proved here too
+    // Closed, as offset_faces: the feature's body is checked by Cryolite3D, not proved here too
     ops_as(CALL, &[("brep", body)], offset_error, || solidcore_ops::offset::offset_sheet_with(&w, distance, solidcore_ops::Contract::Closed))?;
     Ok(w)
 }
 
 /// The faces of a sheet moved by `distance` along their normals as one sheet
-/// (tangency-labs/solidcraft#32027): across a sharp edge the faces are extended until their
+/// (Tera-Tech-Group/cryolite3d#32027): across a sharp edge the faces are extended until their
 /// offsets meet, or trimmed where they cross ([`solidcore_ops::offset::offset_sheet_joined`]).
 /// Faces that close (a block's six) give the offset solid. Each face carries its source face's
 /// attributes, so a tagged input's history names each face's source.
@@ -288,7 +288,7 @@ pub(crate) fn offset_sheet_joined(body: &Body, distance: f64) -> Result<Body> {
     }
     const CALL: &str = "smlib_offset_sheet_joined";
     let w = working_copy(CALL, body)?;
-    // Closed, as offset_sheet: the feature's body is checked by SolidCraft, not proved here too
+    // Closed, as offset_sheet: the feature's body is checked by Cryolite3D, not proved here too
     ops_as(CALL, &[("brep", body)], offset_error, || solidcore_ops::offset::offset_sheet_joined(&w, distance, solidcore_ops::Contract::Closed))?;
     Ok(w)
 }

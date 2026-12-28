@@ -8,7 +8,7 @@ fn bends(s: &mut Session) -> (usize, f64) {
     (cylinders, m["bodies"][0]["volume_mm3"].as_f64().unwrap())
 }
 
-/// `offset-face-bend-spline-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save`):
+/// `offset-face-bend-spline-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`):
 /// an 80 x 50 sheet with one bent flange, its end face moved 1 mm in. The kernel extends the bend
 /// as it moves the face, and the bend's two cylinders came out as splines. The section stays the
 /// same over the length, so the volume is 79 / 80 of what it was. Opened, it is shown as saved
@@ -54,7 +54,7 @@ fn rounded_end(area: f64, thickness: f64, radius: f64) -> f64 {
     (1.0 - std::f64::consts::FRAC_PI_4) * radius * radius * 2.0 * (area / thickness + thickness)
 }
 
-/// `offset-face-bend-end-again-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`):
+/// `offset-face-bend-end-again-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
 /// the end of a bent sheet moved 1 mm in, the same end moved 1.5 mm out, and all its edges rounded
 /// by 0.4 mm. The later steps picked the end as one face, across the bend. Computed again, the end
 /// is still one face, so both steps find it.
@@ -117,7 +117,7 @@ fn a_side_moved_beside_a_rounded_corner_stays_part_of_the_sheet() {
     }
 }
 
-/// `offset-face-rounded-corner-sheet-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run
+/// `offset-face-rounded-corner-sheet-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`): that sheet with its end moved 1 mm in and the flange made after. Computed again, the
 /// end is still moved: 80 - 1 mm long, not 80.
 #[test]

@@ -1,6 +1,6 @@
 use super::*;
 
-/// #37630: `g2-setback-moved-corner-0.70.0.sc`, saved by SolidCraft 0.70.0: a 40 x 30 x 20 box
+/// #37630: `g2-setback-moved-corner-0.70.0.sc`, saved by Cryolite3D 0.70.0: a 40 x 30 x 20 box
 /// (parameters `L`, `W`, `H`) with the three edges at (40, 0, 20) rounded by 3 as a G2 corner,
 /// set back 6. The setback's saved point stays at x = 40, so it must follow its three edges when
 /// `L` moves the corner 4 away, and 20 away.

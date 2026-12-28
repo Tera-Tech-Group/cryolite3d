@@ -96,7 +96,7 @@
 //! # Ok::<(), solidcraft_feature_shaft_spline::Refused>(())
 //! ```
 //!
-//! Not upstream: SolidCraft's tooth outlines. An outline is the kernel's own planar data, lines, arcs
+//! Not upstream: Cryolite3D's tooth outlines. An outline is the kernel's own planar data, lines, arcs
 //! and splines about an axis; a body is made of it by the caller's sweeps. No recursion. Inputs are
 //! hostile: every number is checked before it is used, and work that would grow past a stated bound
 //! is refused rather than done.

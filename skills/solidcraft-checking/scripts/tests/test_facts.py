@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from run import SolidCraftError, execute, run_commands  # noqa: E402
+from run import Cryolite3DError, execute, run_commands  # noqa: E402
 
 
 def cmd(command: str, /, **params) -> dict:
@@ -141,7 +141,7 @@ def test_a_centred_row_measured_from_the_origin_survives_reaching_zero():
 
 
 def test_pattern_counts_run_from_1_to_10000_and_a_range_rule_does_not_stop_0():
-    with pytest.raises(SolidCraftError, match=r"pattern count must be 1…10000(?!\d)"):
+    with pytest.raises(Cryolite3DError, match=r"pattern count must be 1…10000(?!\d)"):
         execute([
             *holes("2"),
             cmd("config.configure", params=["n"]),
@@ -162,7 +162,7 @@ def test_a_fractional_count_is_refused_unless_explicitly_rounded():
 
     assert copies("6") == 6
     for n, rounded in (("6.4", 6), ("6.5", 7)):
-        with pytest.raises(SolidCraftError, match="a count must be a whole number"):
+        with pytest.raises(Cryolite3DError, match="a count must be a whole number"):
             copies(n)
         assert copies(n, "round(n)") == rounded
 
@@ -230,7 +230,7 @@ def test_expressions_have_no_conditionals_and_sign_of_zero_is_zero():
     assert evaluate("sign(-3)")["value"] == -1
     assert evaluate("sign(3)")["value"] == 1
     assert evaluate("log(100)")["value"] == 2
-    with pytest.raises(SolidCraftError, match="got an angle"):
+    with pytest.raises(Cryolite3DError, match="got an angle"):
         execute([cmd("parameters.add", name="a", expression="atan(1)", unit="")])
 
 
@@ -297,7 +297,7 @@ def test_a_later_join_fills_an_earlier_cut():
 def test_a_failed_feature_names_itself_and_saves_nothing(tmp_path):
     design = tmp_path / "design.json"
     run_commands(holes("2"), save=design)
-    with pytest.raises(SolidCraftError, match="Row: pattern count"):
+    with pytest.raises(Cryolite3DError, match="Row: pattern count"):
         run_commands([cmd("parameters.change", name="n", expression="0")], design=design, save=tmp_path / "out.json")
     assert not (tmp_path / "out.json").exists()
 
@@ -326,7 +326,7 @@ def slot_along_y(last: dict) -> list:
 
 
 def test_a_slot_along_y_takes_a_horizontal_dimension_on_its_second_arc():
-    with pytest.raises(SolidCraftError, match="over-constrain"):
+    with pytest.raises(Cryolite3DError, match="over-constrain"):
         execute(slot_along_y(cmd("sketch.dimension", entities=["origin", "a2.center"], type="vertical", value="33 mm")))
     assert sketch_dof(slot_along_y(
         cmd("sketch.dimension", entities=["origin", "a2.center"], type="horizontal", value="10 mm"))) == 0
@@ -357,7 +357,7 @@ CUBE = cmd("solid.box", length=40, width=40, height=10, center=[0, 0, 5], body_n
 
 
 def test_an_edge_pick_far_from_every_edge_is_refused():
-    with pytest.raises(SolidCraftError, match="nearest edge is 15.000 mm away"):
+    with pytest.raises(Cryolite3DError, match="nearest edge is 15.000 mm away"):
         execute([CUBE, cmd("solid.fillet", edges=[[20, 20, 25]], radius=1)])
 
 

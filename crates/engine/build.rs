@@ -24,5 +24,5 @@ fn main() {
         comparison.update((source.len() as u64).to_le_bytes());
         comparison.update(source.as_bytes());
     }
-    println!("cargo::rustc-env=SOLIDCRAFT_OPEN_COMPARISON={:x}", comparison.finalize());
+    println!("cargo::rustc-env=CRYOLITE3D_OPEN_COMPARISON={:x}", comparison.finalize());
 }

@@ -1,4 +1,4 @@
-//! The end of a part-turn revolve moved again (tangency-labs/solidcraft#38089): its round wall only
+//! The end of a part-turn revolve moved again (Tera-Tech-Group/cryolite3d#38089): its round wall only
 //! gets shorter, and the move was refused.
 
 use super::*;
@@ -267,7 +267,7 @@ fn a_long_part_turns_end_moved_in_then_tilts() {
     }
 }
 
-/// `transform-face-long-part-turn-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`):
+/// `transform-face-long-part-turn-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
 /// the first part of [`a_long_part_turns_end_moved_in_then_tilts`], which 0.70.0 made 3.2 mm³ too
 /// small, with no message. Opened, it is shown as saved; the rebuild says it came out differently
 /// and keeps the saved one, and Undo shows the right one.
@@ -284,7 +284,7 @@ fn a_tilted_part_turn_0_70_0_made_too_small_is_right_when_rebuilt() {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// tangency-labs/solidcraft#38779: a part turn between a spline's wall and an arc's, its end moved in
+/// Tera-Tech-Group/cryolite3d#38779: a part turn between a spline's wall and an arc's, its end moved in
 /// by 0.230427 and part way back by 0.022052, is the part of the one move of 0.208375 in. The way back
 /// is over a stretch of both walls that was there before the first move.
 #[test]

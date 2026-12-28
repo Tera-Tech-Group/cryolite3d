@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/drafted-plate-chamfer-round-0.71.0.sc` | SolidCraft | made for the test, not from anyone's model: a drafted plate with rounded corners, a chamfered rim and a round beside the chamfer, saved with SolidCraft 0.71.0 | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/drafted-plate-chamfer-round-0.71.0.sc` | Cryolite3D | made for the test, not from anyone's model: a drafted plate with rounded corners, a chamfered rim and a round beside the chamfer, saved with Cryolite3D 0.71.0 | MIT OR Apache-2.0 |

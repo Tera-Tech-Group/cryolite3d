@@ -58,7 +58,7 @@ fn faces_welded_by_a_surface_offset_saved_by_0_69_0_say_they_came_out_differentl
     check(&mut opened, 8, 2, "rebuilt");
 }
 
-/// #37149: SolidCraft 0.71.0 saved `surface-offset-slanted-corner-0.71.0.sc`: a floor 60 wide,
+/// #37149: Cryolite3D 0.71.0 saved `surface-offset-slanted-corner-0.71.0.sc`: a floor 60 wide,
 /// stitched along the line from (0, 20) to (60, 80) to a wall 50 high, and both faces offset by -3
 /// into the corner (Moved). 0.71.0 could not prove that a side of the small triangle at the
 /// corner's end lies on its plane, and kept the faces apart: two shells of 4 edges, the floor

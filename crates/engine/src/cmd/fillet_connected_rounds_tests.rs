@@ -735,7 +735,7 @@ fn body1_faces(s: &mut Session) -> u64 {
     run(s, "inspect.measure", json!({"bodies": ["Body1"]}))["bodies"][0]["faces"].as_u64().unwrap()
 }
 
-/// #34121: the SolidCraft 0.67.1 release CLI (`--param-check strict`) saved
+/// #34121: the Cryolite3D 0.67.1 release CLI (`--param-check strict`) saved
 /// `curvature-fillet-drafted-corner-0.67.1.sc` from [`drafted_block_corner_rounded`]. 0.67.1
 /// filled the corner with the patch it fits to the hole: 10 faces (6 planes, 3 rounds, 1 patch),
 /// 4732.056248097208 mm3, the patch only tangent to its neighbours (its curvature jumps by up to
@@ -2453,7 +2453,7 @@ fn an_inside_corner_round_ends_on_both_foot_chamfers_in_either_pick_order() {
     }
 }
 
-/// `rounded-chamfered-inside-corner-0.73.0.sc` was saved by the released SolidCraft 0.73.0: the
+/// `rounded-chamfered-inside-corner-0.73.0.sc` was saved by the released Cryolite3D 0.73.0: the
 /// ring of [`an_inside_corner_round_ends_on_both_foot_chamfers_in_either_pick_order`], chamfered
 /// 0.5 and rounded 2. That release carried one chamfer face on under the round and left a notch
 /// over it. Opened now, the design is shown as saved at first, the rebuild says the ring came out
@@ -2635,7 +2635,7 @@ fn top_round_follows_two_rounds_beside_a_flush_boss() {
     assert_stepped_block(&mut s, smooth_stepped_block_volume(false) - taken, 15, "0.5 mm along the top");
 }
 
-/// [`stepped_block_with_flush_boss`] with a round boss and its foot at 16.3, saved by SolidCraft
+/// [`stepped_block_with_flush_boss`] with a round boss and its foot at 16.3, saved by Cryolite3D
 /// 0.70.0 (`solidcraft-cli run --save`), which left the ledge. Opening shows it as saved. The
 /// rebuild says that the body came out differently and keeps the saved one; Undo shows the smooth
 /// round.
@@ -3007,7 +3007,7 @@ fn an_offset_face_beside_a_round_saved_by_0_69_0_opens_unchanged() {
     assert!((total_volume(&mut opened) - expected).abs() < 1e-6, "{}", total_volume(&mut opened));
 }
 
-/// The issue's drafted box (tangency-labs/solidcraft#36776): 50 x 30 x 14, its walls leaning 25
+/// The issue's drafted box (Tera-Tech-Group/cryolite3d#36776): 50 x 30 x 14, its walls leaning 25
 /// degrees about z = 18, R 8 on its top edges, moved by 0 or mirrored in the plane y = -60 as
 /// `copy` says, then its corner edges and the mitres above them rounded `r`. The volume the last
 /// round takes off, and the faces it leaves.
@@ -3053,7 +3053,7 @@ fn leaning_box(s: &mut Session, x: f64, y: f64) {
     }
 }
 
-/// tangency-labs/solidcraft#36776: rounded r 1 or 3 after the top's R 8, the corner edges of the
+/// Tera-Tech-Group/cryolite3d#36776: rounded r 1 or 3 after the top's R 8, the corner edges of the
 /// drafted box itself lost 101.0 and 166.5 mm³, those of a moved copy, which remembers no
 /// earlier round, 7.9 and 71.8. A ball rolling in the rounded box leaves 7.9264244 and
 /// 71.7698262 mm³ unreached there (integrated without the kernel in solidcore-ops'
@@ -3071,7 +3071,7 @@ fn corner_rounds_after_a_drafted_boxs_top_rounds_take_off_the_same_moved_or_not(
     }
 }
 
-/// tangency-labs/solidcraft#36776: the top edges at R and the corner edges at a smaller r in one
+/// Tera-Tech-Group/cryolite3d#36776: the top edges at R and the corner edges at a smaller r in one
 /// fillet with a radius per edge make the solid that two fillets make. Also where the walls lean
 /// by different angles, so that the top's rounds reach down a corner edge by different lengths
 /// and the smaller round first runs along where one of them cuts the other's wall. In one
@@ -3116,7 +3116,7 @@ fn corner_rounds_in_one_fillet_with_a_drafted_boxs_top_rounds_equal_two_fillets(
 }
 
 /// `leaning-corner-rounds-0.69.0.sc` was saved by Cryolite3D 0.69.0: the drafted box of
-/// tangency-labs/solidcraft#36776 with its R 8 top rounds and its corner edges rounded 3, which
+/// Tera-Tech-Group/cryolite3d#36776 with its R 8 top rounds and its corner edges rounded 3, which
 /// took off 166.47 mm³ and left 38 faces. Opened now, the corners are the rolling ball's
 /// (71.7698262 mm³ off, 18 faces): the rebuild says the body came out differently, keeps it as
 /// saved, and Undo shows the rebuilt one.
@@ -3271,7 +3271,7 @@ fn a_variable_fillet_of_one_radius_along_a_twice_notched_rim_is_the_constant_fil
     assert!((variable - constant).abs() < 1e-6 * constant, "{variable}, constant {constant}");
 }
 
-/// `rim-rounds-past-a-side-boss-0.69.0.sc` was saved by SolidCraft 0.69.0: a 20 x 20 mm cylinder with
+/// `rim-rounds-past-a-side-boss-0.69.0.sc` was saved by Cryolite3D 0.69.0: a 20 x 20 mm cylinder with
 /// a side boss whose foot is rounded 4 mm, both of the cylinder's rims rounded 3.9 mm (#36528).
 /// 0.69.0 left scraps of the boss's round beside the rims' rounds, each under 0.002 mm² and lying
 /// within 0.005 mm of the round that now covers it, so the body rebuilt without them keeps its

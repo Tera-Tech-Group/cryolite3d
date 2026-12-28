@@ -3,7 +3,7 @@
 ## What is signed
 
 Cryolite3D is built from the public source in
-[tangency-labs/solidcraft](https://github.com/Tera-Tech-Group/cryolite3d) by the release workflow,
+[Tera-Tech-Group/cryolite3d](https://github.com/Tera-Tech-Group/cryolite3d) by the release workflow,
 and published by Tangency Labs.
 
 - **macOS:** the app is signed with Tangency Labs' Apple Developer ID and notarized by Apple.

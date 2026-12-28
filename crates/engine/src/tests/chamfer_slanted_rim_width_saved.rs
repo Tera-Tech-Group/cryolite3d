@@ -85,7 +85,7 @@ fn a_chamfer_into_a_chamfered_mouth_refused_by_0_70_0_builds_when_opened() {
     assert!((wedge_volume(&mut s) - 215.731_446).abs() < 1e-4, "rebuilt: {}", wedge_volume(&mut s));
 }
 
-/// #36151: `chamfer-slanted-rim-width-0.69.0.sc`, saved by SolidCraft 0.69.0, is a round bar of radius 8
+/// #36151: `chamfer-slanted-rim-width-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a round bar of radius 8
 /// leaning 25 degrees, cut level at z = 20, with a chamfer of 1 around the slanted rim. The angle
 /// between the side and the top changes along the rim, but 0.69.0 used one offset for all of it, so
 /// the chamfer was narrower than 1 on most of the rim.
@@ -128,7 +128,7 @@ fn notched_post(slope: f64) -> Session {
     s
 }
 
-/// #37799: `chamfer-notched-slanted-rim-0.69.0.sc`, saved by SolidCraft 0.69.0, is
+/// #37799: `chamfer-notched-slanted-rim-0.69.0.sc`, saved by Cryolite3D 0.69.0, is
 /// [`notched_post`] with a slope of 0.4 and a chamfer of 0.5 on what the notch leaves of the rim.
 /// The rim is in pieces that meet at its highest point and at the post's seam. 0.69.0 used one
 /// offset for all of them, and the chamfer took 1.698.
@@ -172,7 +172,7 @@ fn a_chamfer_on_a_notched_square_rim_keeps_its_size() {
     assert!((got - 574.8557).abs() < 0.02, "{got}");
 }
 
-/// #37481: `chamfer-two-pin-rims-0.70.0.sc`, saved by SolidCraft 0.70.0, is a bar of radius
+/// #37481: `chamfer-two-pin-rims-0.70.0.sc`, saved by Cryolite3D 0.70.0, is a bar of radius
 /// R = 12.224774050643182 and length 90 along X, two pins of radius r = 4.972966415941464
 /// through its top (from the bar's axis to h = R + 12 above it, 40 apart), and both rims chamfered
 /// 0.827 in one step. 0.70.0 used one offset for each whole rim, so both came out too small.
@@ -235,7 +235,7 @@ fn post_notched_near_the_top(high: [f64; 2]) -> (Session, [f64; 3]) {
     (s, [-6.8, -5.1, 12.0 - 0.3 * (6.8 * a + 5.1 * b)])
 }
 
-/// #38178: `chamfer-notch-near-the-top-0.69.0.sc`, saved by SolidCraft 0.69.0, is
+/// #38178: `chamfer-notch-near-the-top-0.69.0.sc`, saved by Cryolite3D 0.69.0, is
 /// [`post_notched_near_the_top`] with its highest point towards (0.6, 0.8), 16.3 degrees from the
 /// middle of the notch, and a chamfer of 0.2 on what is left of the rim. 0.69.0 used one offset
 /// for all of it, and the chamfer took 0.595.

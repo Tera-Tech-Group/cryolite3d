@@ -1,4 +1,4 @@
-//! STEP (ISO 10303-21) export of SolidCraft bodies: AP242 product structure, assemblies, names,
+//! STEP (ISO 10303-21) export of Cryolite3D bodies: AP242 product structure, assemblies, names,
 //! colours, layers and physical materials, written by solidcore-step
 //! ([`solidcore_step::write::product`]) from each body's record, paint and material.
 
@@ -21,7 +21,7 @@ pub type ExportBody<'a> = solidcraft_kernel_api::step_export::ExportBody<'a, Bod
 pub type ExportProduct<'a> = solidcraft_kernel_api::step_export::ExportProduct<'a, Body>;
 pub use solidcraft_kernel_api::step_export::{Ap242Edition, StepExport, StepHeader};
 
-/// The header solidcore-step writes: SolidCraft as the program and system that wrote the file.
+/// The header solidcore-step writes: Cryolite3D as the program and system that wrote the file.
 fn product_header(h: &StepHeader) -> product::Header {
     product::Header {
         part_number: h.part_number.clone(),
@@ -30,9 +30,9 @@ fn product_header(h: &StepHeader) -> product::Header {
         time_stamp: h.time_stamp.clone(),
         author: h.author.clone(),
         organization: h.organization.clone(),
-        description: if h.description.is_empty() { "SolidCraft model".into() } else { h.description.clone() },
+        description: if h.description.is_empty() { "Cryolite3D model".into() } else { h.description.clone() },
         preprocessor_version: product::PREPROCESSOR.into(),
-        originating_system: "SolidCraft".into(),
+        originating_system: "Cryolite3D".into(),
         edition: h.edition,
     }
 }
@@ -1329,8 +1329,8 @@ mod tests {
         assert!((area - want).abs() < 1e-6 * want, "{area} vs {want}");
         // The same surface model in another system's file is the solid it encloses, as other
         // systems read a closed shell: pi r^2 h.
-        assert_eq!(text.matches("'SolidCraft','SolidCraft'").count(), 1, "{text}");
-        let foreign = text.replacen("'SolidCraft','SolidCraft'", "'Other','Other'", 1);
+        assert_eq!(text.matches("'Cryolite3D','Cryolite3D'").count(), 1, "{text}");
+        let foreign = text.replacen("'Cryolite3D','Cryolite3D'", "'Other','Other'", 1);
         let read = crate::step_import(&foreign).unwrap();
         assert_eq!(read.bodies.len(), 1, "{:?}", read.warnings);
         assert!(!read.bodies[0].body.is_surface(), "another system's closed shell is a solid");

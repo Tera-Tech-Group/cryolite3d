@@ -391,7 +391,7 @@ fn a_leaning_wall_s_foot_is_rounded_over_a_bore_through_the_wall() {
     }
 }
 
-/// `fillet-leaning-wall-bore-0.71.0.sc`, saved by SolidCraft 0.71.0 (`solidcraft-cli run --save`): the
+/// `fillet-leaning-wall-bore-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`solidcraft-cli run --save`): the
 /// part of the test above with a round of 6 over a bore of radius 0.5, 2 up the wall. Opened, it is
 /// shown as saved, and the rebuild makes the same part, where the fillet could not be rebuilt.
 #[test]
@@ -487,7 +487,7 @@ struct LowWall<'a> {
     holes: &'a [[f64; 3]],
 }
 
-/// The part of #39498, saved by SolidCraft 0.71.0 as `fillet-low-wall-hole-ledge-0.71.0.sc`.
+/// The part of #39498, saved by Cryolite3D 0.71.0 as `fillet-low-wall-hole-ledge-0.71.0.sc`.
 const LOW_WALL: LowWall<'static> =
     LowWall { turn: 120.0, high: 2.886_751_345_948_129, round: 10.0, holes: &[[0.306_385_493_277_781_75, 2.286_653_4, 19.0]] };
 
@@ -642,7 +642,7 @@ fn a_hole_in_the_floor_under_a_low_wall_s_round_is_open_to_its_mouth() {
     }
 }
 
-/// [`LOW_WALL`] saved by SolidCraft 0.71.0 (`solidcraft-cli run --save`), its round with the ledge.
+/// [`LOW_WALL`] saved by Cryolite3D 0.71.0 (`solidcraft-cli run --save`), its round with the ledge.
 /// Opened, it is shown as saved, and the rebuild says it came out differently and keeps the saved
 /// one. Undo shows the rebuild: the round over the wall's top edge.
 #[test]

@@ -41,7 +41,7 @@ fn volume_of(s: &mut Session, when: &str) -> f64 {
     bodies[0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// #38194: `loft-between-very-different-circles-<version>.sc`, saved by SolidCraft 0.69.0 and
+/// #38194: `loft-between-very-different-circles-<version>.sc`, saved by Cryolite3D 0.69.0 and
 /// 0.70.0, is a loft through [`CIRCLES`]. Its wall went up, down and up again between them and
 /// through itself, and nothing said so.
 ///

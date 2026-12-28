@@ -2973,7 +2973,7 @@ impl Sewing {
 }
 
 /// The faces `picked` of `body` (indices in its face order) offset by `distance` along their
-/// normals with their sharp edges joined (tangency-labs/solidcraft#32027): see
+/// normals with their sharp edges joined (Tera-Tech-Group/cryolite3d#32027): see
 /// [`crate::offset_surface_with`]. The picked faces are taken in components joined by the edges
 /// they share. A component with an edge its faces turn sharply across moves as one sheet
 /// (`imp::offset_sheet_joined`: across the edge its faces are extended until their offsets meet,
@@ -5841,7 +5841,7 @@ mod imp {
     /// meet only smoothly, [`Joined::Apart`] for faces the construction cannot take as they are
     /// (facing different ways across a shared edge, an edge three of them share, a closed set
     /// beside an open sheet), could not join, would leave a face out of or leave nothing of
-    /// ([`not_joined`]): the face-by-face offset builds those (tangency-labs/solidcraft#32959).
+    /// ([`not_joined`]): the face-by-face offset builds those (Tera-Tech-Group/cryolite3d#32959).
     /// A stop or cancel passes through; any other error is the caller's to keep apart too.
     /// Checked unless the evaluation's validation mode is off (`crate::validation`).
     pub(super) fn offset_sheet_joined(body: &Body, picked: &[usize], d: f64) -> Result<Joined> {

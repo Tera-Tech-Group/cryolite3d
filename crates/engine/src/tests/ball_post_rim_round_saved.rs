@@ -10,7 +10,7 @@ fn holds(s: &mut Session, when: &str, want: f64, within: f64) {
     assert!(rel(got, want) < within, "{when}: {got} against {want}");
 }
 
-/// #39360: `ball-post-rim-round-0.71.0.sc`, saved by SolidCraft 0.71.0, is a ball of radius 20 cut
+/// #39360: `ball-post-rim-round-0.71.0.sc`, saved by Cryolite3D 0.71.0, is a ball of radius 20 cut
 /// flat at 5 with a post of radius 3 on the flat, 1 from the rim, and a round of 2 on the rim. 0.71.0
 /// left the rim sharp from the point opposite the ball's seam to the post, 48 degrees of it, and said
 /// nothing.

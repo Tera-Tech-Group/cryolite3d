@@ -324,7 +324,7 @@ expressions: one that names a parameter (`plate_width / 2`) stays an expression,
 when the dialog is opened again, and keeps the text following the parameter.
 
 The **Text** tool starts each new text with the font and height of the one placed before it, until
-SolidCraft closes. To place several, choose **Apply** instead of **Done**: the text is kept, the dialog
+Cryolite3D closes. To place several, choose **Apply** instead of **Done**: the text is kept, the dialog
 stays open with its settings, and the next click in the sketch places another text with the words
 selected, ready to be typed over. **Esc** ends the run and keeps the texts already applied.
 

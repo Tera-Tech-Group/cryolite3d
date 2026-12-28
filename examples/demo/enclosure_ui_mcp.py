@@ -522,7 +522,7 @@ def engrave(d):
     except RuntimeError as error:
         if f"unknown font `{font}`" not in str(error):
             raise
-        font = ""  # SolidCraft's built-in font
+        font = ""  # Cryolite3D's built-in font
         d.execute("sketch.edit_text", {"link": link, "font": font, "height": 6})
     d.caption(f"Font: {font or 'built-in'}, 6 mm")
     # Centre it on the free floor between the vents and the back wall.

@@ -714,7 +714,7 @@ fn a_hole_after_two_boxes_saved_by_0_72_0_opens_as_saved() {
     }
 }
 
-/// `sheet-small-slanted-hole-0.71.0.sc` was saved by the released SolidCraft 0.71.0
+/// `sheet-small-slanted-hole-0.71.0.sc` was saved by the released Cryolite3D 0.71.0
 /// (`solidcraft-cli run --save`): a hole 0.31 mm wide, half a degree off square, in the web of a
 /// flanged 1 mm sheet. That release took 3.2 % too little for it, 0.075091 mm³; its shadow is
 /// 0.077631 (#39198). It opens as saved, the rebuild says that the plate came out differently,
@@ -3573,7 +3573,7 @@ fn a_pocket_within_a_roll_laid_flat_is_refused() {
     assert!((exact_volume(&s) - v).abs() < 1e-9 * v, "the sheet changed");
 }
 
-/// `sheet-cut-on-a-roll-laid-flat-0.69.0.sc` was saved by the released SolidCraft 0.69.0
+/// `sheet-cut-on-a-roll-laid-flat-0.69.0.sc` was saved by the released Cryolite3D 0.69.0
 /// (`solidcraft-cli run`, headless) from [`rolled_end_laid_flat`] (its body `S`), a box cut 10
 /// long and 20 wide at x = 50 on the roll, and a refold. That release refused the cut, so the
 /// sheet was saved whole. Opened now, it is shown as saved, the rebuild says the sheet came out

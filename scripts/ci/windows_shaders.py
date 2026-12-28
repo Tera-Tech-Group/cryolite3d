@@ -4,7 +4,7 @@
     python3 -I scripts/ci/windows_shaders.py --base BASE_SHA --head HEAD_SHA
 
 Prints `windows_shaders=true` or `windows_shaders=false`, and the reason on stderr. The tests compile
-SolidCraft's shaders with FXC and draw headless pictures (crates/gpu); they open no window and build
+Cryolite3D's shaders with FXC and draw headless pictures (crates/gpu); they open no window and build
 neither the app nor the interface. So they run for a change of:
   1. the graphics crates, any shader, the toolchain or Cargo's settings (PATHS);
   2. the locked graphics packages (LOCK), or a line about wgpu or naga in any Cargo.toml;

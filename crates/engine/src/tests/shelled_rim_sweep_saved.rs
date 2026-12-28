@@ -11,7 +11,7 @@ fn measured(s: &mut Session) -> [(f64, u64); 2] {
     })
 }
 
-/// #36175: `shelled-rim-sweep-0.69.0.sc`, saved by SolidCraft 0.69.0, is a block of 52 x 40 with
+/// #36175: `shelled-rim-sweep-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a block of 52 x 40 with
 /// corners of 5, extruded in two steps and shelled 1.2 with its top open, and a rectangle of
 /// 1.2 x 4 swept along the rim's inner edges. The straight sides bowed inward: 588.62 mm3.
 ///

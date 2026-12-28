@@ -9,7 +9,7 @@ fn assert_areas(s: &mut Session, want: [f64; 2]) {
     assert!(got.iter().zip(want).all(|(g, w)| rel(*g, w) < 1e-9), "areas {got:?} not {want:?}");
 }
 
-/// #37378: `offset-over-a-whole-piece-0.69.0.sc`, saved by SolidCraft 0.69.0. In `P` a 20 cube's
+/// #37378: `offset-over-a-whole-piece-0.69.0.sc`, saved by Cryolite3D 0.69.0. In `P` a 20 cube's
 /// side is moved 15 over a separate 5 cube beside it, one block of 35 x 20 x 20; 0.69.0 left the
 /// small cube a hollow in it. In `N` a 10 cube in the 20 hollow of a 40 cube is grown 20 on every
 /// side, past the outer cube, one block of 50 x 50 x 50; 0.69.0 took the outer cube's walls for a
@@ -40,7 +40,7 @@ fn faces_0_69_0_moved_over_a_whole_piece_make_one_block_when_the_step_runs_again
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// #38145: `offset-onto-a-piece-0.70.0.sc`, saved by SolidCraft 0.70.0. Beside a 20 cube lie two
+/// #38145: `offset-onto-a-piece-0.70.0.sc`, saved by Cryolite3D 0.70.0. Beside a 20 cube lie two
 /// 2 x 5 x 5 pieces, from 22 to 24 and from 25 to 27. In `P` the cube's side is moved 5, onto the
 /// second one's near face, in `N` 7, onto its far face; 0.70.0 left what was moved over as hollows.
 /// Opened, both are shown as saved, and the rebuild keeps them so and says it; Undo shows a block of
@@ -68,7 +68,7 @@ fn faces_0_70_0_moved_exactly_onto_a_piece_leave_no_hollow_when_the_step_runs_ag
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// #38490: `offset-across-a-piece-0.70.0.sc`, saved by SolidCraft 0.70.0. In `P` a plate's underside
+/// #38490: `offset-across-a-piece-0.70.0.sc`, saved by Cryolite3D 0.70.0. In `P` a plate's underside
 /// comes 30 down along the side of a 20 x 15 x 20 block, a third piece beside it; in `N` a block's
 /// side goes 35 over a bar that sticks out of its wall by 5. 0.70.0 took the plate and the bar away
 /// from the volume. Opened, both are shown as saved, and the rebuild keeps them so and says it; Undo
@@ -98,7 +98,7 @@ fn faces_0_70_0_moved_across_a_piece_keep_it_when_the_step_runs_again() {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// #39274: `offset-beside-a-touching-piece-0.71.0.sc`, saved by SolidCraft 0.71.0. `P` and `N` are
+/// #39274: `offset-beside-a-touching-piece-0.71.0.sc`, saved by Cryolite3D 0.71.0. `P` and `N` are
 /// each two 10 cubes that share an edge, joined as one body. In `P` the upper one's top is moved 1
 /// out, in `N` the lower one's end 1 in; 0.71.0 made the lower cube a hollow of the upper one, so
 /// 1100 less 1000 and 1000 less 900. Opened, both are shown as saved, and the rebuild keeps them so and says it;

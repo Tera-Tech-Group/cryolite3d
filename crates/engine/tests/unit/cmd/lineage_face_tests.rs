@@ -1712,7 +1712,7 @@ fn both_opens(file: &str) -> [Session; 2] {
     })
 }
 
-/// `post-side-named-after-its-rim-round-0.70.0.sc` was saved by SolidCraft 0.70.0: a 20 x 20 mm
+/// `post-side-named-after-its-rim-round-0.70.0.sc` was saved by Cryolite3D 0.70.0: a 20 x 20 mm
 /// post with a side boss whose foot is rounded 4 mm, both rims rounded 2 mm, and `Copy`, an Offset
 /// of 0 mm of the post's side, 549.938 mm², which 0.70.0 named as piece 6 of the rims' round
 /// (#36528). The copy is still the side, not the piece of the round beside it, 21.472 mm².
@@ -1723,7 +1723,7 @@ fn a_posts_side_saved_as_a_piece_of_its_rim_round_by_0_70_0_stays_the_side() {
     }
 }
 
-/// `post-rim-round-piece-0.70.0.sc` was saved by SolidCraft 0.70.0: the same post, and `Copy`, an
+/// `post-rim-round-piece-0.70.0.sc` was saved by Cryolite3D 0.70.0: the same post, and `Copy`, an
 /// Offset of 0 mm of the piece of the lower rim's round under the boss, 21.472 mm². `post-shelled-0.70.0.sc`
 /// has rims rounded 2.3 mm and is shelled 1 mm through the boss's end, and the piece is 25.947 mm²;
 /// its body holds faces 0.70.0 did not check. `post-shelled-smaller-rims-0.70.0.sc` has rims rounded
@@ -1760,7 +1760,7 @@ fn chamfer_piece_of_the_larger_disc() -> f64 {
     slope * (42.0 * turn - slot(22.0))
 }
 
-/// `disc-chamfer-piece-0.70.0.sc` was saved by SolidCraft 0.70.0: a disc of radius 20 mm (`D`) and
+/// `disc-chamfer-piece-0.70.0.sc` was saved by Cryolite3D 0.70.0: a disc of radius 20 mm (`D`) and
 /// height 12 mm (`H`), its upper rim chamfered 2 mm and cut by a slot 2 mm wide, and `K`, an Offset of
 /// 0 mm of one piece of the chamfer, 133.052 mm². A disc of radius 22 mm and height 11 mm has its top at
 /// the point the piece was picked at, 588 mm²: the copy is still the chamfer's piece.

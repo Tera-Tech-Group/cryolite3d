@@ -66,7 +66,7 @@ fn reopen_and_recompute_twice(certify: bool) {
     }
 }
 
-/// #38418: `join-to-a-box-with-its-top-above-its-edges-refused-0.70.0.sc`, saved by SolidCraft 0.70.0
+/// #38418: `join-to-a-box-with-its-top-above-its-edges-refused-0.70.0.sc`, saved by Cryolite3D 0.70.0
 /// (`solidcraft-cli run --allow-errors --save`), imports the 20 x 20 x 10 mm box of
 /// `box_top_face_above_its_edges.step`, whose top plane stands 0.0055 mm above its edges, and
 /// combines it with a square post `Lid`, `Side` wide, from z = 5 to 25 at its middle. At 30 mm the post

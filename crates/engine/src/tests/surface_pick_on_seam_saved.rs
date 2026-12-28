@@ -31,7 +31,7 @@ fn no_errors(s: &Session) {
     assert!(errors.is_empty(), "{errors:?}");
 }
 
-/// Saved by SolidCraft 0.72.0: a cone with a ruled strip (`2 pi R HIGH`) and a patch (`pi R^2`) on its top
+/// Saved by Cryolite3D 0.72.0: a cone with a ruled strip (`2 pi R HIGH`) and a patch (`pi R^2`) on its top
 /// rim, both picked at (R, 0, 20.722), where the seam meets the rim. They rebuild as they were saved.
 #[test]
 fn a_rim_picked_at_the_seam_in_0_72_0_rebuilds_as_saved() {
@@ -48,7 +48,7 @@ fn a_rim_picked_at_the_seam_in_0_72_0_rebuilds_as_saved() {
     has(&mut s, "after an edit", "Lid", PI * R * R);
 }
 
-/// Saved by SolidCraft 0.73.0, which took the seam: the strip runs up the cone's side, 99.452 mm^2. The
+/// Saved by Cryolite3D 0.73.0, which took the seam: the strip runs up the cone's side, 99.452 mm^2. The
 /// design opens with that strip and says it came out differently; rebuilt, it is the ring round the rim.
 #[test]
 fn a_strip_0_73_0_put_on_the_seam_opens_as_saved_and_rebuilds_on_the_rim() {

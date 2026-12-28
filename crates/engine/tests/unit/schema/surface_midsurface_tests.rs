@@ -1202,7 +1202,7 @@ fn saved_mid(s: &Session) -> (f64, String) {
     (area, s.model.result(id).and_then(|r| r.warning.clone()).unwrap_or_default())
 }
 
-/// `midsurface-leaning-ribs-0.67.0.sc` was saved by the SolidCraft 0.67.0 release CLI from the
+/// `midsurface-leaning-ribs-0.67.0.sc` was saved by the Cryolite3D 0.67.0 release CLI from the
 /// issue's own script (#24285: the floor, the two crossing ribs leaning 15 degrees, and
 /// `surface.midsurface` with its defaults). 0.67.0 left the ribs' sheets short of the floor's
 /// sheet, the crossing and the tops: 14086.418020966352 mm², with "was not made" joints in the
@@ -1229,7 +1229,7 @@ fn the_issue_24285_part_saved_by_0_67_0_says_its_midsurface_came_out_differently
     assert!(!warning.contains("a joint") && !warning.contains("was not moved"), "{warning}");
 }
 
-/// `midsurface-square-tee-0.67.0.sc` was saved by the SolidCraft 0.67.0 release CLI: a floor
+/// `midsurface-square-tee-0.67.0.sc` was saved by the Cryolite3D 0.67.0 release CLI: a floor
 /// 100 x 80 x 4 and a rib 3 thick, drawn square from z = 2 to 24 through y = 0 along x and joined
 /// to it, with `surface.midsurface` at its defaults. Every face closing a wall is square to its halfway
 /// plane, so this build makes the same sheets on the same edges: the floor's 100 x 80 at z = 2
@@ -1390,7 +1390,7 @@ fn a_wall_thick_on_opposite_sides_in_turn_has_the_floor_covered_once() {
     }
 }
 
-/// `midsurface-stepped-wall-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI from the
+/// `midsurface-stepped-wall-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI from the
 /// script of #38552 (the wall above, flush at y = -1.5, with `include_review_pairs`): its two
 /// floor sheets lie over each other beside the thin ends, 13720 mm². The pending result version
 /// rebuilds it on open; the rebuild says the midsurface came out differently and keeps it, and
@@ -1407,7 +1407,7 @@ fn a_stepped_wall_saved_by_0_69_0_says_its_midsurface_came_out_differently() {
     assert!((area - 13_440.0).abs() < 1e-6, "rebuilt: {area}");
 }
 
-/// `midsurface-short-rib-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: a plate
+/// `midsurface-short-rib-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: a plate
 /// 100 x 60 x 4 and a rib 3 thick and 20 tall from its edge y = 0 to y = 40, with
 /// `surface.midsurface` at `stitch` off, which 0.69.0 built with a slit in the plate's sheet
 /// (#37954). It opens as it was saved; the plate rebuilt here is the same 6000 mm² without the
@@ -1436,7 +1436,7 @@ fn a_plate_saved_by_0_69_0_with_a_slit_under_its_rib_rebuilds_whole() {
     assert_eq!(check(&opened), Ok(solidcraft_kernel::Checked::Passed));
 }
 
-/// #39192: designs the SolidCraft 0.70.0 release CLI saved, each a plate 110 x 60 x 4 (halfway
+/// #39192: designs the Cryolite3D 0.70.0 release CLI saved, each a plate 110 x 60 x 4 (halfway
 /// plane z = 2) with a rib 2 thick, 20 high and 40 long from its edge at x = 30, its midsurface,
 /// and an Offset by 5 of every sheet, `Off0` on. 0.70.0's plate has a slit under the rib, and the
 /// Offsets pick a sheet by its number. Rebuilt whole, the sheets keep those numbers, so each

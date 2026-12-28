@@ -36,7 +36,7 @@ fn a_chamfer_past_a_narrow_bevelled_end_saved_by_0_69_0_opens_as_saved() {
     holds(&mut s, "rebuilt", &[("P", 23851.0, 14)]);
 }
 
-/// #15082: `chamfer-under-round-wall-refused-0.69.0.sc`, saved by SolidCraft 0.69.0: a plate 4 thick,
+/// #15082: `chamfer-under-round-wall-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0: a plate 4 thick,
 /// x 0 to 30 and y 5 to 40, its corner at (0, 5) rounded 8, and on it a wall 8 high from y = 10, its
 /// corner rounded 5. The plate's top edge is chamfered 1 from x = 30 round the 8 to (0, 15), where
 /// the wall's round touches it, past the 2 mm straight edge that ends there. 0.69.0 refused that and

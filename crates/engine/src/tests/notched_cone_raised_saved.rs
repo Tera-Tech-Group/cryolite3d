@@ -10,7 +10,7 @@ fn part(s: &mut Session) -> (f64, u64, u64) {
     (b["volume_mm3"].as_f64().unwrap(), count("faces"), count("edges"))
 }
 
-/// #29693: `notched-cone-raised-0.70.0.sc`, saved by SolidCraft 0.70.0, is a cone of radius 25 to 10 and height
+/// #29693: `notched-cone-raised-0.70.0.sc`, saved by Cryolite3D 0.70.0, is a cone of radius 25 to 10 and height
 /// 50 with a notch of radius `a` = 1.2 down through its rim, at `c` = 10 from the axis and with its floor at 40.
 /// Offset Face raises the top by the parameter `d`, and a hole of diameter 2 and depth 3 (`3 pi`) goes into the
 /// raised top. It was made with `d` = 2 and then set to 8, which 0.70.0 refused, so it saved the cone as it was

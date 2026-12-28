@@ -1585,7 +1585,7 @@ fn a_pattern_along_a_3d_arc_off_the_sketch_plane_turns_in_the_arcs_plane() {
     check(&mut s, "saved before the frame");
 }
 
-/// `arc3d-path-pattern-0.68.0.sc` was saved by the SolidCraft 0.68.0 release CLI: a box copied a
+/// `arc3d-path-pattern-0.68.0.sc` was saved by the Cryolite3D 0.68.0 release CLI: a box copied a
 /// third of the way along a 3D arc in XZ, on the chords between the arc's drawn points. Opened
 /// now, the rebuild says the copy came out differently and keeps it as saved; Undo shows it
 /// rebuilt, on the arc.
@@ -3459,7 +3459,7 @@ fn a_full_turn_of_a_closed_path_leaves_out_the_copy_on_the_original() {
     assert!(rel(volume(&mut s), PLATE - 3.0 * HOLE) < 1e-6);
 }
 
-/// `pattern-full-turn-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI: a 6 × 20 × 20
+/// `pattern-full-turn-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI: a 6 × 20 × 20
 /// boss joined to a 120 × 120 × 5 plate, centred 45 mm along the 360 mm square above, and five
 /// instances of it over 360.003 mm. The last copy lies 0.003 mm past the original, within the
 /// 360 × 0.00001 + 0.000001 = 0.003601 mm that now counts as on it. 0.70.0 joined it: the plate,
@@ -17036,7 +17036,7 @@ fn a_pattern_of_a_pattern_still_fails_for_a_lower_count_or_nothing_left() {
     assert!(failed.contains("`Post (3)` is skipped in RectangularPattern1"), "{failed}");
 }
 
-/// `pattern-of-pattern-skipped-source-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli
+/// `pattern-of-pattern-skipped-source-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run`): a 5 x 5 x 40 post, patterned 4 along X at 20 with the third instance skipped
 /// afterwards, and the four posts patterned 2 along Y at 3 and joined. 0.69.0 refused the second
 /// pattern over the missing post, so it saved the three posts of the first, 3000 mm³. Now each is
@@ -17254,7 +17254,7 @@ fn taking_a_body_out_of_a_mirror_keeps_the_other_copies_names() {
     assert!(rel(volume(&mut s), 7000.0) < 1e-9);
 }
 
-/// `mirror-of-pattern-skipped-source-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli
+/// `mirror-of-pattern-skipped-source-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run`): the design of `mirrored_posts` with 5 x 5 x 40 posts, the third skipped afterwards. 0.69.0 refused
 /// the mirror over the missing post, so it saved the three posts left, 3000 mm³. Now each has its
 /// mirror image: 6000 mm³.

@@ -925,7 +925,7 @@ fn a_split_face_on_a_moved_part_saved_by_0_62_0_says_it_came_out_differently() {
     assert!(a.len() == 7 && close(a[5], 2400.0) && close(a[6], 3600.0), "{a:?}");
 }
 
-/// `split-face-3d-arc-short-end-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the
+/// `split-face-3d-arc-short-end-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the
 /// sheet above split by its cross-section at z = 15, drawn as a 3D arc stopping 0.005 mm short of
 /// each straight edge, which left a 0.005 mm edge at each end (#37174). Rebuilt, the cut is one
 /// edge of 29 · 2 asin(20/29) = 44.139 mm: with the two straight edges cut in two and the two end

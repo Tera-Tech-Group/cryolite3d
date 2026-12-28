@@ -22,7 +22,7 @@ fn plate(s: &mut Session) -> f64 {
     body["volume_mm3"].as_f64().unwrap()
 }
 
-/// #34474 review: SolidCraft 0.69.0 saved `pocket-mitre-seam-copy-0.69.0.sc` from the design
+/// #34474 review: Cryolite3D 0.69.0 saved `pocket-mitre-seam-copy-0.69.0.sc` from the design
 /// above. 0.69.0 kept no rounds on record for a moved body, so the seam on the moved plate was
 /// rounded as an edge of its own: one closed solid of 27120.68666370885 mm³ (its CLI measured it
 /// when saving the fixture, with the default check after each feature, so this build takes the

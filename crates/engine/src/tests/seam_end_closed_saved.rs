@@ -4,7 +4,7 @@ use super::*;
 /// round, one that built already got edges up to 5e-4 mm away: a design saved with it opened with the note that
 /// its body came out differently, and Shell refused the moved edges.
 ///
-/// `drafted-plate-chamfer-round-0.71.0.sc`, saved by the SolidCraft 0.71.0 release CLI, is such a design: a plate
+/// `drafted-plate-chamfer-round-0.71.0.sc`, saved by the Cryolite3D 0.71.0 release CLI, is such a design: a plate
 /// `A`, 37.658 x 26.3606 (half sizes) at the bottom and 6.937 high, drafted 1.721 degrees, its uprights rounded
 /// 3.083, its top rim chamfered 0.715 and the edge between the chamfer and the wall rounded 0.353.
 ///

@@ -1,4 +1,4 @@
-//! A FreeCAD design's history rebuilt as SolidCraft features: its sketches, the operations that
+//! A FreeCAD design's history rebuilt as Cryolite3D features: its sketches, the operations that
 //! use them (Pad, Pocket, Revolution, Groove, Fillet, Chamfer) and the bodies they build. A body
 //! that starts from another object's shape (a BaseFeature) starts from that shape as the file
 //! stores it, an Import feature, and its later features are rebuilt on it; the object it copies

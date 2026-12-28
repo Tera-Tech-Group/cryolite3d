@@ -13,7 +13,7 @@ fn taken(s: &mut Session, when: &str) -> f64 {
     WHOLE - bodies[0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// #37468: `small-chamfer-on-a-steep-flat-0.69.0.sc`, saved by SolidCraft 0.69.0, is a cylinder of
+/// #37468: `small-chamfer-on-a-steep-flat-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a cylinder of
 /// radius 20.64 and height 35.36 cut off past a steep plane, its seam in the part cut away, and a
 /// chamfer of 0.147 on the slanted edge. To first order the chamfer takes `0.147^2 / 2` times the
 /// sine of the angle between the faces, along the edge: 0.3921. 0.69.0 took 0.4100.

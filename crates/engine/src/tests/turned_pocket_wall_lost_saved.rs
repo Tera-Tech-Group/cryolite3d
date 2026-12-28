@@ -14,7 +14,7 @@ fn holds(s: &mut Session, when: &str, want: &[(&str, f64, u64)]) {
     assert!(same, "{when}: {got:?} against {want:?}");
 }
 
-/// `turned-pocket-wall-lost-0.69.0.sc`, saved by SolidCraft 0.69.0 (#27209): a 0.86 x 0.62 x 0.43
+/// `turned-pocket-wall-lost-0.69.0.sc`, saved by Cryolite3D 0.69.0 (#27209): a 0.86 x 0.62 x 0.43
 /// block turned 0.3 rad, with a pocket 0.086 long and 0.1376 deep cut in its top from 0.155 off a
 /// side to 0.00002, the bodies' tolerance, off it. 0.69.0 ran the pocket out through that side: a
 /// body of 10 faces without the wall. Opened, the design is shown and kept as it was saved, and

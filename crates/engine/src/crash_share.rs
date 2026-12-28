@@ -540,7 +540,7 @@ mod tests {
                 "at C:\\Program Files\\Cryolite3D\\cryolite3d.exe+0x10",
                 "driver.dll+0x1234",
                 "at C:\\Users\\ada\\Private Alpha Beta Gamma Delta Epsilon Zeta Eta\\driver.dll+0x20 (address 0x120)",
-                "at C:\\Program.gz Secret Project\\SolidCraft\\solidcraft.exe+0x10"
+                "at C:\\Program.gz Secret Project\\Cryolite3D\\solidcraft.exe+0x10"
             ]
         });
         let shared = for_draft(&report);

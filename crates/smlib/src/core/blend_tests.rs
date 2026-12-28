@@ -857,7 +857,7 @@ fn pocket_chamfer_on_a_boolean_body() {
 }
 
 /// A Ø20 x 20 cylinder with a Ø2 x 4 blind hole in its top face, and a Ø20 x 5 cap joined on top:
-/// the cap seals the hole into a void inside one solid (tangency-labs/solidcraft#18287). A 2 mm
+/// the cap seals the hole into a void inside one solid (Tera-Tech-Group/cryolite3d#18287). A 2 mm
 /// chamfer or round on the top or the bottom rim keeps the void: two shells, the void's three
 /// faces untouched (4 planes, 2 cylinders, and the chamfer's cone or the round's torus as a
 /// rational spline), and the record validates (the solid's region lists its outer shell first).

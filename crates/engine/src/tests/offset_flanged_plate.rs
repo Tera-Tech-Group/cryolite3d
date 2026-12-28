@@ -471,7 +471,7 @@ fn a_lost_bore_is_seen_where_another_holes_outline_makes_up_for_it() {
     assert!((volume - 20876.989907).abs() < 1e-3, "{volume}");
 }
 
-/// The same lug, saved by the SolidCraft 0.70.0 release: it rebuilds as saved, bore and all.
+/// The same lug, saved by the Cryolite3D 0.70.0 release: it rebuilds as saved, bore and all.
 #[test]
 fn a_lug_saved_with_its_bore_keeps_it() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/src/tests/fixtures/lug-side-in-keeps-its-bore-0.70.0.sc");

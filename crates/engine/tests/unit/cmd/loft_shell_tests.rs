@@ -160,7 +160,7 @@ fn a_slice_of_a_low_cone_shells_at_every_wall() {
     }
 }
 
-/// `loft-shell-wall-refused-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI: the first
+/// `loft-shell-wall-refused-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI: the first
 /// loft above, its wall the parameter `wall`, built at 0.5 mm and then changed to 2 mm, which
 /// 0.70.0 refused. Opened, the part is shown as saved, unshelled; the rebuild says it came out
 /// differently, and Undo shows the wall.

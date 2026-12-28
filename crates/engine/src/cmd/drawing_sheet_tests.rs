@@ -582,7 +582,7 @@ fn a_title_blocks_cells_read_the_model() {
     for (overrides, why) in [
         (json!({"projection": "x"}), "no text cell `projection` to override"),
         (json!({"material": 3}), "`title_block_overrides.material` is text or null"),
-        (json!({"material": {"message": "drawing.paper.no_such_word"}}), "SolidCraft has no built-in message `drawing.paper.no_such_word`"),
+        (json!({"material": {"message": "drawing.paper.no_such_word"}}), "Cryolite3D has no built-in message `drawing.paper.no_such_word`"),
         (json!({"material": {"text": "Steel"}}), "`title_block_overrides.material` is text or null"),
         (json!("See note 3"), "`title_block_overrides` is {cell: text or null} or null"),
     ] {

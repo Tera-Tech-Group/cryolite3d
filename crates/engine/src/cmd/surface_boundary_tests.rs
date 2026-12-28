@@ -766,7 +766,7 @@ fn a_boundary_surface_beside_a_tight_bend_stitches_to_both_sheets() {
 }
 
 /// `boundary-beside-a-bend-0.71.0.sc`: the two sheets of [`sheets_cut_along_a_bend`] and the G1
-/// surface `Mid` between them, saved by SolidCraft 0.71.0, whose surface turns back over itself
+/// surface `Mid` between them, saved by Cryolite3D 0.71.0, whose surface turns back over itself
 /// beside `Right`. The design opens as saved, the note says Mid came out differently, and Undo
 /// shows the new surface, which Stitch takes.
 #[cfg(feature = "solidcore")]
@@ -946,7 +946,7 @@ fn a_side_too_far_from_the_surface_is_refused_past_a_crossing_too() {
     }
 }
 
-/// #39729: SolidCraft 0.71.0 saved `boundary-curves-run-past-0.71.0.sc`, the network of
+/// #39729: Cryolite3D 0.71.0 saved `boundary-curves-run-past-0.71.0.sc`, the network of
 /// [`curves_that_run_past_the_crossings_bound_the_surface_between_them`] with its lines run 2 to
 /// 6 mm past the crossings and the height z = x·y/100 · `rise`, `rise` = 10 mm. 0.72.0 could not
 /// make the surface, so it kept the saved one, which followed no edit. It opens as that design
@@ -1034,7 +1034,7 @@ fn a_failed_spline_fit_keeps_its_cause() {
     assert!(errors.iter().all(|e| e.starts_with("boundary surface: the fit of") && !e.contains("status")), "{errors:?}");
 }
 
-/// tangency-labs/solidcraft#36482: the issue's triangle (0,0), (20,0), (10,15) crowned by 0.3
+/// Tera-Tech-Group/cryolite3d#36482: the issue's triangle (0,0), (20,0), (10,15) crowned by 0.3
 /// is a height over its flat plane, so Thicken must not refuse it as folding.
 ///
 /// The offset's other checks are not decided by hand: the control points are 0.57 mm apart and

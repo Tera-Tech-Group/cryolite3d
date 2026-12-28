@@ -18,7 +18,7 @@
     "ui.mirror_ok_new_body": "Kopia bere gorputzetik bereizita dago, beraz eragiketa Gorputz berria da orain. Sakatu Ados berriro aplikatzeko.",
     "ui.offset_free_ends": "Muturreko puntu askeak",
     "ui.offset_free_ends_tip": "Utzi lerro eta arkuen kate irekiaren bi muturrak irristatzen, desplazamendu-distantzia aldatu gabe.",
-    "update.not_installed": "Eguneraketa ez da instalatu (Windows Installer-en {code} errorea), beraz aurreko bertsioa da oraindik. Itxi SolidCraft-en leiho guztiak eta instalatu eguneraketa berriro, edo lortu instalatzailea Deskargatu web-nabigatzailean aukerarekin.",
+    "update.not_installed": "Eguneraketa ez da instalatu (Windows Installer-en {code} errorea), beraz aurreko bertsioa da oraindik. Itxi Cryolite3D-en leiho guztiak eta instalatu eguneraketa berriro, edo lortu instalatzailea Deskargatu web-nabigatzailean aukerarekin.",
     "update.not_installed_busy": "Eguneraketa ez da instalatu: Windows Installer beste instalazio batekin lanpetuta zegoen oraindik. Itxaron amaitu arte, edo berrabiarazi Windows, eta gero instalatu eguneraketa berriro."
   }
 }

@@ -509,7 +509,7 @@ fn a_shell_keeps_a_hairline_chamfer_of_the_part() {
     assert!((got - want).abs() < 1e-5, "shell volume {got}, not {want}");
 }
 
-/// `shell-close-knot-quadratic-wall-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI:
+/// `shell-close-knot-quadratic-wall-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI:
 /// the block of `shell-close-knot-quadratic-wall.step`, imported. 0.69.0 refused a shell of it.
 /// Opened now it is the same 8800 mm³, and it shells 1.5 mm with the top open.
 ///
@@ -858,7 +858,7 @@ fn a_second_shell_both_ways_builds_or_names_the_wall_that_fits() {
     }
 }
 
-/// `shell-cavity-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI: the 40 × 40 × 20
+/// `shell-cavity-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI: the 40 × 40 × 20
 /// block with the 30 × 30 × 10 cavity, shelled 1 mm with no face open, when the shell filled the
 /// cavity (#32524): 18296 mm³. Opened now, the rebuild says the part came out differently and
 /// keeps it as saved; Undo shows it rebuilt, the cavity empty, 9296 mm³.

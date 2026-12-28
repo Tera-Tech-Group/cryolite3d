@@ -8,7 +8,7 @@
     "nav.level_key.taken_holding": "{key} tekla dagoeneko «{setting}» ezarpenak erabiltzen du.",
     "nav.level_key.taken_mouse": "{key} tekla dagoeneko zure saguaren ezarpenek erabiltzen dute honetarako: {action}.",
     "nav.level_key.taken_shortcut": "{key} dagoeneko honen lasterbidea da: {command}.",
-    "nav.level_key.unusable": "{key} ezin da hemen erabili, SolidCraft-ek berak erabiltzen duelako. Sakatu beste tekla bat.",
+    "nav.level_key.unusable": "{key} ezin da hemen erabili, Cryolite3D-ek berak erabiltzen duelako. Sakatu beste tekla bat.",
     "plugin_install.entry_details": "Xehetasunak",
     "sketch.hint.project_to_surface": "Proiektatu gainazalera: egin klik beste bozeto batzuetako kurbetan, eta gero proiektatzeko aurpegian",
     "sketch.hint.project_to_surface.curves_first": "Proiektatu gainazalera: egin klik lehenengo beste bozeto batzuetako kurbetan, eta gero aurpegian",

@@ -133,7 +133,7 @@ fn a_block_0_69_0_lost_to_its_hollow_is_back_when_the_step_runs_again() {
     assert!(matches!(refused[..], [e] if e.contains("the face can't be moved by this amount")), "{refused:?}");
 }
 
-/// `transform-face-leaves-round-0.70.0.sc`, saved by SolidCraft 0.70.0: a 30 x 30 x 10 block, a
+/// `transform-face-leaves-round-0.70.0.sc`, saved by Cryolite3D 0.70.0: a 30 x 30 x 10 block, a
 /// boss of radius 3 up to 6 above its top, a fillet of 0.8 round the boss's foot, and a Transform
 /// Face that moves the top 3 up. 0.70.0 left the fillet behind, in a pit 3 deep between the boss
 /// and the circle where the fillet ended, radius 3.8 (#37981). Opened, it is shown as saved; the
@@ -223,7 +223,7 @@ fn a_freeform_top_flat_within_the_tolerance_is_offset_like_a_plane() {
     assert!((got - 2000.0005).abs() < 1e-5, "{got}");
 }
 
-/// `offset-face-flat-freeform-refused-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run
+/// `offset-face-flat-freeform-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`): the box above with its corner 1e-7 up, and the Offset Face "Taller" by
 /// 2, which 0.69.0 refused. It opens as saved, the box still 8 tall: 1600, and 1e-7 / 4 * 200 =
 /// 5e-6 under the raised corner. The rebuild makes it 10 tall, says it came out differently and
@@ -274,7 +274,7 @@ fn a_cut_fillet_follows_the_flat_it_stands_on_when_that_moves_out() {
     }
 }
 
-/// `transform-face-leaves-cut-round-0.69.0.sc`, saved by SolidCraft 0.69.0: the block with the notch
+/// `transform-face-leaves-cut-round-0.69.0.sc`, saved by Cryolite3D 0.69.0: the block with the notch
 /// of [`a_cut_fillet_follows_the_flat_it_stands_on_when_that_moves_out`] and its Transform Face
 /// that moves the top 2 up. 0.69.0 left the fillet behind in a pit 2 deep (#38382): the ring
 /// between the circles of radius 4 and 5, 9 pi, less the notch's part of it. That part is the

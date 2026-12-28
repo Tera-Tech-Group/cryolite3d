@@ -3052,7 +3052,7 @@ impl solidcraft_ui_kit::prefs_navigation_page::PrefsHost for SolveApp {
     }
 }
 
-/// The Scroll wheel choice: SolidCraft's own row in the kit page's Wheel and trackpad section.
+/// The Scroll wheel choice: Cryolite3D's own row in the kit page's Wheel and trackpad section.
 fn navigation_wheel_rows(app: &mut SolveApp, ui: &mut egui::Ui, t: &Tokens) {
     ui_kit::row(ui, tr!(app, "prefs.browser_scroll_wheel"), |ui| {
         let choice = &mut app.preferences.browser_scroll_wheel;

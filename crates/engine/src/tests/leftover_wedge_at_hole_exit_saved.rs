@@ -14,7 +14,7 @@ fn holds(s: &mut Session, when: &str, want: &[(&str, f64, u64)]) {
     assert!(same, "{when}: {got:?} against {want:?}");
 }
 
-/// #36368: `leftover-wedge-at-hole-exit-0.69.0.sc`, saved by SolidCraft 0.69.0, is a wedge 20 wide and
+/// #36368: `leftover-wedge-at-hole-exit-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a wedge 20 wide and
 /// 30 deep, 5 high at one end and 25 at the other, with a hole of diameter 6 drilled up through its
 /// middle to where the axis meets the 45 degree top. 0.69.0 ended the hole there, square to its axis,
 /// and left a piece of the top across half of the exit.

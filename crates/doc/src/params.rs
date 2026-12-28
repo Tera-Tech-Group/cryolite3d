@@ -2658,7 +2658,7 @@ impl Document {
             used
         };
         if old != new.trim() && self.newer_file.as_ref().is_some_and(|f| f.any_unread_field_in("features", references_old)) {
-            return Err(DocError::Invalid(format!("update SolidCraft before renaming `{old}`: an unread input may use it")));
+            return Err(DocError::Invalid(format!("update Cryolite3D before renaming `{old}`: an unread input may use it")));
         }
         self.rename_param_with(old, new, &|e| expr::rename_reference(e, old, new.trim()))
     }

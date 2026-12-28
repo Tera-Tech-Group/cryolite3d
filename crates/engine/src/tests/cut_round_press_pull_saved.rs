@@ -14,7 +14,7 @@ fn pressed(s: &mut Session) {
     run(s, "solid.press_pull", json!({"face": [34.529, 0, 8.838], "distance": "T", "body": "B"}));
 }
 
-/// SolidCraft 0.70.0 saved `cut-round-press-pull-0.70.0.sc` from the design above with a 0.4
+/// Cryolite3D 0.70.0 saved `cut-round-press-pull-0.70.0.sc` from the design above with a 0.4
 /// round on the pulled face's four top edges, one for each span of the spline. A split saved
 /// then cuts span by span still, so the round finds its edges when `T` changes. The pulled part
 /// is a prism of the split face's area `A` on the box, and the round goes up with its top, so a

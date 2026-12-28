@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const pc = require('./pr-checks.js');
 
-const REPO = 'tangency-labs/solidcraft';
+const REPO = 'Tera-Tech-Group/cryolite3d';
 
 test('parseClosing finds closing keywords only', () => {
   assert.deepEqual(pc.parseClosing('Fixes #12', REPO), [12]);

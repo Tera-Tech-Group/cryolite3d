@@ -57,7 +57,7 @@ fn body_count(path: &Path) -> Value {
 }
 
 /// Write to `path` the design of `s` with the model of `built` in it, as another version of
-/// SolidCraft that built the same features so would have saved it.
+/// Cryolite3D that built the same features so would have saved it.
 fn save_as_another_version(path: &Path, s: &solidcraft_engine::Session, built: &solidcraft_engine::Session) {
     use std::io::{Cursor, Read as _, Write as _};
     let saved = built.model.saved(&built.doc).unwrap();
@@ -300,7 +300,7 @@ fn a_profile_names_the_feature_and_step_part_of_each_span() {
         .arg("run")
         .arg(&insert)
         .args(["--profile-out", "trace.json"])
-        .env("SOLIDCRAFT_IMPORT_CACHE_DIR", dir.0.join("imports"))
+        .env("CRYOLITE3D_IMPORT_CACHE_DIR", dir.0.join("imports"))
         .output()
         .unwrap();
     assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -501,7 +501,7 @@ fn unknown_pending_concepts_preserve_the_open_design_and_output_files() {
             // It opens, and the reply says what it is.
             let reply = session.execute("doc.open", &json!({"path": source})).unwrap();
             let notice = reply["newer_file"]["notice"].as_str().unwrap().to_string();
-            assert!(notice.contains("experimental-card") && notice.starts_with("Saved by a newer SolidCraft"), "{notice}");
+            assert!(notice.contains("experimental-card") && notice.starts_with("Saved by a newer Cryolite3D"), "{notice}");
             assert_eq!(reply["warnings"][0], notice.as_str());
             assert_eq!(session.doc.name, "Experimental");
 
@@ -514,7 +514,7 @@ fn unknown_pending_concepts_preserve_the_open_design_and_output_files() {
                 let output = cli().args(["run", "--in"]).arg(&source).arg("--save").arg(&destination).output().unwrap();
                 let error = String::from_utf8_lossy(&output.stderr);
                 assert_eq!(output.status.code(), Some(0), "{error}");
-                assert!(error.contains("warning: Saved by a newer SolidCraft") && error.contains("experimental-card"), "{error}");
+                assert!(error.contains("warning: Saved by a newer Cryolite3D") && error.contains("experimental-card"), "{error}");
                 // Saved, it still says it has the change, and opens the same way.
                 let saved = io::read_design(&std::fs::read(&destination).unwrap()).unwrap();
                 assert!(saved.format_pending.iter().any(|name| name == "experimental-card"));
@@ -548,11 +548,11 @@ fn the_cli_opens_a_newer_design_and_saving_keeps_what_it_cant_read() {
     let output = cli().args(["eval"]).arg(&source).output().unwrap();
     let error = String::from_utf8_lossy(&output.stderr);
     assert_eq!(output.status.code(), Some(0), "{error}");
-    assert!(error.contains("warning: Saved by a newer SolidCraft") && error.contains("Lattice1"), "{error}");
+    assert!(error.contains("warning: Saved by a newer Cryolite3D") && error.contains("Lattice1"), "{error}");
     let reply: Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(reply["body_count"], 1);
     assert!(reply["newer_file"]["not_understood"][0].as_str().unwrap().contains("gyroid_lattice"), "{reply}");
-    assert!(reply["warnings"][0].as_str().unwrap().starts_with("Saved by a newer SolidCraft"), "{reply}");
+    assert!(reply["warnings"][0].as_str().unwrap().starts_with("Saved by a newer Cryolite3D"), "{reply}");
 
     for extension in ["json", "sc"] {
         let destination = dir.0.join(format!("saved.{extension}"));
@@ -899,7 +899,7 @@ fn snapshot_runs_its_script_on_the_in_design() {
             assert_ne!(alone, on_base, "the script ran on the --in design");
             assert_ne!(base_only, on_base);
         }
-        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("SOLIDCRAFT_REQUIRE_GPU").is_none() => {
+        Err(e @ solidcraft_viewport_gpu::GpuError::NoAdapter(_)) if std::env::var_os("CRYOLITE3D_REQUIRE_GPU").is_none() => {
             eprintln!("pictures left out: {e}")
         }
         Err(e) => panic!("{e}"),
@@ -1067,7 +1067,7 @@ fn render_uses_typed_cpu_setups_from_scripts_and_saved_designs() {
                 .arg(&script)
                 .args(["--setup", "Portable setup", "--out"])
                 .arg(&image)
-                .env("SOLIDCRAFT_GPU", "must-not-be-read-for-cpu")
+                .env("CRYOLITE3D_GPU", "must-not-be-read-for-cpu")
                 .output()
                 .unwrap(),
         );
@@ -1090,7 +1090,7 @@ fn render_uses_typed_cpu_setups_from_scripts_and_saved_designs() {
                 .args(["--setup", "Portable setup", "--out"])
                 .arg(&overridden)
                 .args(["--width", "12", "--height", "8", "--exposure", "1.25", "--legacy-memory-admission"])
-                .env("SOLIDCRAFT_GPU", "must-not-be-read-for-cpu")
+                .env("CRYOLITE3D_GPU", "must-not-be-read-for-cpu")
                 .output()
                 .unwrap(),
         );
@@ -1118,7 +1118,7 @@ fn render_preserves_typed_raster_and_legacy_runtime_controls() {
             .arg(&script)
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
-            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-raster");
+            .env("CRYOLITE3D_GPU", "must-not-be-read-for-raster");
         if job.is_null() {
             command.arg("--transparent");
         }
@@ -1153,7 +1153,7 @@ fn typed_render_rejects_explicit_runtime_flags_before_gpu_or_option_file_reads()
             .arg(&out)
             .arg("--overwrite")
             .args(flags)
-            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-conflicts")
+            .env("CRYOLITE3D_GPU", "must-not-be-read-for-conflicts")
             .output()
             .unwrap();
         assert_eq!(output.status.code(), Some(1));
@@ -1180,14 +1180,14 @@ fn typed_gpu_render_selects_its_host_without_a_progressive_runtime_flag() {
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
             .arg("--legacy-memory-admission")
-            .env("SOLIDCRAFT_GPU", "not-a-gpu-policy");
+            .env("CRYOLITE3D_GPU", "not-a-gpu-policy");
         if job.is_null() {
             command.arg("--progressive");
         }
         let output = command.output().unwrap();
         assert_eq!(output.status.code(), Some(1));
         let error = String::from_utf8_lossy(&output.stderr);
-        assert!(error.contains("SOLIDCRAFT_GPU must be auto, hardware, software or cpu"), "{error}");
+        assert!(error.contains("CRYOLITE3D_GPU must be auto, hardware, software or cpu"), "{error}");
         assert!(!out.exists());
     }
 }
@@ -1210,7 +1210,7 @@ fn render_setup_overrides_obey_shared_validation_before_host_initialization() {
             .args(["--setup", "Portable setup", "--out"])
             .arg(&out)
             .args(flags)
-            .env("SOLIDCRAFT_GPU", "must-not-be-read-for-invalid-settings")
+            .env("CRYOLITE3D_GPU", "must-not-be-read-for-invalid-settings")
             .output()
             .unwrap();
         assert_eq!(output.status.code(), Some(1));
@@ -1360,7 +1360,7 @@ fn plugin_approvals_are_kept_between_runs_only_when_asked() {
     }
 }
 
-/// `run --save` over a design another SolidCraft has open (#16199): the save still happens, and
+/// `run --save` over a design another Cryolite3D has open (#16199): the save still happens, and
 /// stderr names who has it open. A stale lock (its app is gone) and no lock say nothing.
 #[test]
 fn run_save_warns_when_another_solidcraft_has_the_design_open() {

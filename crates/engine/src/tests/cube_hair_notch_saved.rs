@@ -16,7 +16,7 @@ fn holds(s: &mut Session, when: &str, want: &[(&str, f64, f64, u64)]) {
     assert!(same, "{when}: {got:?} against {want:?}");
 }
 
-/// #32209: `cube-hair-notch-0.69.0.sc`, saved by SolidCraft 0.69.0, is a cube of side 20 with a corner at
+/// #32209: `cube-hair-notch-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a cube of side 20 with a corner at
 /// (1000, -2000, 500), turned 45 degrees about x. A second one is cut from it: its edge stands
 /// `e = 0.000015` inside the first cube's edge on both sides, and it is turned 1 degree about that edge.
 /// 0.69.0 left the notch out: the design holds a cube of 6 faces, not exactly the plain one, its area

@@ -178,7 +178,7 @@ fn a_surface_loft_kept_between_a_whole_line_and_one_drawn_in_pieces_builds() {
 
 /// Three five-sided sections, corners typed to two decimals, whose short side (5.8, 0.05 and 0.39
 /// long) turns round on the way: near the turn the sides next to it cross by less than 0.001 mm.
-/// Nobody sees that, and SolidCraft 0.72.0 built a sound body, so it builds, and can be filleted.
+/// Nobody sees that, and Cryolite3D 0.72.0 built a sound body, so it builds, and can be filleted.
 /// The volume, 72 893.1 mm³, is the integral of the area between the corners' own curves.
 #[test]
 fn a_loft_whose_walls_cross_by_a_hair_builds() {
@@ -263,7 +263,7 @@ fn a_slot_that_turns_inside_out_in_a_strongly_turning_loft_is_refused() {
     assert!(refused.contains("loft walls cross"), "{refused}");
 }
 
-/// `loft-walls-cross-0.67.1.sc` was saved by the SolidCraft 0.67.1 release CLI: #30969's loft
+/// `loft-walls-cross-0.67.1.sc` was saved by the Cryolite3D 0.67.1 release CLI: #30969's loft
 /// through three rounded rectangles at x = 70, 120 and 200 (top 97.6, 182.6 and 357.6 mm, corner
 /// radii 43, 67 and 67), whose top wall passes through itself between the first two sections. That
 /// release built it, 4,631,961.9 mm³. Opened now, the user is told the loft came out differently,
@@ -298,7 +298,7 @@ fn a_loft_whose_walls_cross_saved_by_0_67_1_says_so_on_open() {
     assert!(as_saved(&kept), "the saved body is kept after redo: {kept:?}");
 }
 
-/// `loft-groove-floor-turns-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI: #36702's
+/// `loft-groove-floor-turns-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI: #36702's
 /// plate 60 x 30 with a V-groove 15 deep, its flat floor 10, 0.5 and 0.5 mm wide at x = 0, 30 and
 /// 60. The smooth curve through those widths goes below zero between the last two sections, so
 /// the groove's sides cross there. That release built it, 101,625.02 mm³. Opened now, the saved
@@ -320,7 +320,7 @@ fn a_loft_whose_flat_floor_turns_round_saved_by_0_70_0_says_so_on_open() {
     assert!(matches!(volumes.as_slice(), [only] if (only - 101_625.02).abs() < 0.1), "the saved body is shown: {volumes:?}");
 }
 
-/// `loft-groove-floor-turned-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI: the same
+/// `loft-groove-floor-turned-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI: the same
 /// plate turned 17 degrees about x, so that no wall of the groove lies along an axis. Its volume
 /// and the crossing are those of the plate above.
 #[test]
@@ -340,7 +340,7 @@ fn a_turned_loft_whose_flat_floor_turns_round_saved_by_0_70_0_says_so_on_open() 
     assert!(matches!(volumes.as_slice(), [only] if (only - 101_625.02).abs() < 0.1), "the saved body is shown: {volumes:?}");
 }
 
-/// `loft-groove-floor-rounded-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: a plate
+/// `loft-groove-floor-rounded-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: a plate
 /// turned 17 degrees in its sketches, its corners typed to 4 places, lofted through sections at
 /// z = 0, 30 and 60 whose V-groove has a floor 10, 0.5 and 0.5 wide. The groove's sides cross.
 /// The saved volume counts the crossed part as negative: the section's area is 1575 - 7.5 w, the
@@ -362,7 +362,7 @@ fn a_loft_of_a_groove_typed_as_rounded_numbers_saved_by_0_69_0_says_so_on_open()
     assert!(matches!(volumes.as_slice(), [only] if (only - 93_562.5).abs() < 0.5), "the saved body is shown: {volumes:?}");
 }
 
-/// `loft-groove-floor-typed-0.71.0.sc` was saved by the SolidCraft 0.71.0 release CLI: the turned
+/// `loft-groove-floor-typed-0.71.0.sc` was saved by the Cryolite3D 0.71.0 release CLI: the turned
 /// plate above with the corners of its three sketches typed to two decimals, so that the groove's
 /// floor turns a little from section to section. Its walls cross as they do there.
 #[test]
@@ -378,7 +378,7 @@ fn a_loft_of_typed_corners_whose_flat_floor_turns_round_saved_by_0_71_0_says_so_
     assert!((volume - 101_624.22).abs() < 0.1, "the saved body is shown: {volume}");
 }
 
-/// `loft-shifted-sections-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the
+/// `loft-shifted-sections-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the
 /// three-section loft of #33625 (4 mm square at z = 1000, R 2 circle at z = 1010, 12 mm square at
 /// z = 1016). 0.69.0 spaced its sections by homogeneous control points, so lying at z = 1000 shrank
 /// the loft to 378.038785 mm³. A saved design keeps its shape: opened now it rebuilds to that,

@@ -13,7 +13,7 @@ shrinks: `cargo xtask lists` fails on a case it does not list, and on a listed c
 
 ```sh
 cargo xtask kernel-cases                                    # every case
-cargo xtask kernel-cases --cli target/release/solidcraft-cli --out /tmp/run   # with a CLI already built
+cargo xtask kernel-cases --cli target/release/cryolite3d-cli --out /tmp/run   # with a CLI already built
 cargo run -p solidcraft-cli -- kernel-cases tests/kernel-cases/booleans/<id>   # one case
 ```
 
@@ -78,7 +78,7 @@ Each area also has `skipped.json` (or several, `skipped-<part>.json`, where an a
 parts): every issue and PR looked at that did not become a case, with one line each saying why.
 
 ```json
-[{"source": "tangency-labs/solidcraft#123", "why": "UI only: the selection highlight, no geometry"}]
+[{"source": "Tera-Tech-Group/cryolite3d#123", "why": "UI only: the selection highlight, no geometry"}]
 ```
 
 `sources.json` says what kind each source number is (an open or closed issue, a merged PR, one of
@@ -88,7 +88,7 @@ the frozen truck-geometry PRs, a `kernel-paused` PR), for the report's coverage 
 
 ```json
 {
-  "sources": ["tangency-labs/solidcraft#1894", "tangency-labs/solidcraft#1629"],
+  "sources": ["Tera-Tech-Group/cryolite3d#1894", "Tera-Tech-Group/cryolite3d#1629"],
   "what": "a prism cut whose walls only touch the target's walls",
   "source": "analytic",
   "method": "box 40x30x20 minus the prism 10x30x5 flush with the side: V = 24000 - 1500",
@@ -141,7 +141,7 @@ Pushes to main and develop, the release gate (`release-gate.yml`) and a run by h
 area. Each area runs:
 
 ```sh
-cargo xtask kernel-cases --area <area> --cli target/release/solidcraft-cli \
+cargo xtask kernel-cases --area <area> --cli target/release/cryolite3d-cli \
   --known-failing tests/kernel-cases/<area>/KNOWN_FAILING
 ```
 
@@ -163,7 +163,7 @@ request, so the list only shrinks and never goes stale:
 - a regression: fix it in the same pull request.
 
 To check a list locally before pushing: `cargo xtask kernel-cases --area <area> --cli
-target/release/solidcraft-cli --known-failing tests/kernel-cases/<area>/KNOWN_FAILING`.
+target/release/cryolite3d-cli --known-failing tests/kernel-cases/<area>/KNOWN_FAILING`.
 
 ### Which areas a pull request runs
 
@@ -190,7 +190,7 @@ joins: new kernel cases go to solidcore's corpus.
 
 ### Every command has a case
 
-`cargo xtask kernel-cases --coverage --cli target/release/solidcraft-cli` (run in the gate's
+`cargo xtask kernel-cases --coverage --cli target/release/cryolite3d-cli` (run in the gate's
 build job) lists every registry command (`solidcraft-cli commands`, planned ones aside) that no
 `recipe.json` here runs, and fails unless `EXEMPT` lists it: one line a command, `<id>  <why it
 has no case>`, each section sorted. Lines before `[to cover]` have no geometry to grade (the
@@ -328,9 +328,9 @@ running part grows one tier at a time through `base`), so the last case carries 
   `method` gives the derivation).
 
 ```sh
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli --gate
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli --record "why"
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli --gate
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli --record "why"
 ```
 
 The ladder needs no known-failing list: the golden is the reference. Its shard in the kernel rig

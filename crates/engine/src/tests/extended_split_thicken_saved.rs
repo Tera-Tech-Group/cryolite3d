@@ -1,6 +1,6 @@
 use super::*;
 
-/// #35387: `extended-split-thicken-0.69.0.sc`, saved by SolidCraft 0.69.0, is a quarter cylinder sheet
+/// #35387: `extended-split-thicken-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a quarter cylinder sheet
 /// `QC` (radius 10, 20 high) extended 5 in Tangent mode at its straight side (0, 10), split along that
 /// old edge and thickened 1. The design was built 15 long and then set to 5, where 0.69.0 refused
 /// Thicken ("a surface its analytic form does not match") and could not measure the sheet either.

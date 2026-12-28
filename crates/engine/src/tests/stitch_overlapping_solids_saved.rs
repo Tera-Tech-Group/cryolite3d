@@ -13,7 +13,7 @@ fn bodies(s: &mut Session) -> Vec<(String, f64, u64)> {
     all
 }
 
-/// #38986: `stitch-overlapping-solids-0.70.0.sc`, saved by SolidCraft 0.70.0, is a 30 x 20 x 10 block and
+/// #38986: `stitch-overlapping-solids-0.70.0.sc`, saved by Cryolite3D 0.70.0, is a 30 x 20 x 10 block and
 /// a 30 x 10 x 6 bar that sticks out of it by 20, sewn by Stitch (Sew). 0.70.0 made one body of both
 /// skins, 6000 + 1800 = 7800 mm³, the 10 x 10 x 6 they share counted twice.
 ///

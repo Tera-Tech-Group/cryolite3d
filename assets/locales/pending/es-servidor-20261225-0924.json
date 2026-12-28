@@ -19,12 +19,12 @@
     "ui.material_review.secondary_compression_modulus": "Módulo de compresión secundario",
     "ui.material_review.secondary_modulus": "Módulo secundario",
     "update.others_at_work": "Los programas en funcionamiento también se cierran, lo que detiene lo que están haciendo.",
-    "update.quit_at_work": "Siguen en funcionamiento desde esta instalación: {what}. Hay una actualización de SolidCraft pendiente y no puede sustituir a SolidCraft mientras se ejecutan. Cerrarlos detiene lo que están haciendo; las aplicaciones de IA vuelven a iniciar sus servidores MCP la próxima vez que los necesiten.",
-    "update.quit_at_work_title": "Hay programas de SolidCraft en funcionamiento",
+    "update.quit_at_work": "Siguen en funcionamiento desde esta instalación: {what}. Hay una actualización de Cryolite3D pendiente y no puede sustituir a Cryolite3D mientras se ejecutan. Cerrarlos detiene lo que están haciendo; las aplicaciones de IA vuelven a iniciar sus servidores MCP la próxima vez que los necesiten.",
+    "update.quit_at_work_title": "Hay programas de Cryolite3D en funcionamiento",
     "update.quit_end_them": "Cerrarlos y salir",
     "update.quit_leave_them": "Dejarlos en marcha",
-    "update.running_busy": "{count} programas de SolidCraft en funcionamiento",
-    "update.running_busy_one": "1 programa de SolidCraft en funcionamiento",
+    "update.running_busy": "{count} programas de Cryolite3D en funcionamiento",
+    "update.running_busy_one": "1 programa de Cryolite3D en funcionamiento",
     "update.running_quick_look": "{count} extensiones de Vista rápida",
     "update.running_quick_look_one": "1 extensión de Vista rápida"
   }

@@ -8194,7 +8194,7 @@ pub fn command_label(id: &str) -> &str {
 }
 
 /// `path` as a whole path. A file named on the command line may be relative to the folder
-/// SolidCraft was started in, while the tab's file is also kept for the recent list, the designs
+/// Cryolite3D was started in, while the tab's file is also kept for the recent list, the designs
 /// reopened at the next start and recovery, which are read from any folder.
 fn whole_path(path: &str) -> String {
     let typed = std::path::Path::new(path);

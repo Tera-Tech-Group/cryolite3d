@@ -1,6 +1,6 @@
 use super::*;
 
-/// #36333: SolidCraft 0.69.0 saved `hex-prism-nut-chamfer-0.69.0.sc` from the issue's
+/// #36333: Cryolite3D 0.69.0 saved `hex-prism-nut-chamfer-0.69.0.sc` from the issue's
 /// `prism-axis-at-origin.json`: the hexagonal prism, 16 across its flats and 12 long along X,
 /// less a cone ring revolved about the X axis through the origin that cuts its six corners at
 /// one end. 0.69.0 built it (2655.983705552186 mm³ by its CLI when saving the fixture), but on

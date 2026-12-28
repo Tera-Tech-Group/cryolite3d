@@ -218,7 +218,7 @@ fn version_compare_a_design_with_more_than_a_hundred_bodies() {
 
 #[test]
 fn version_compare_reads_a_design_saved_in_an_older_format() {
-    // Saved by SolidCraft 0.56.0, an older format this build converts as it reads it. Nothing is
+    // Saved by Cryolite3D 0.56.0, an older format this build converts as it reads it. Nothing is
     // opened for editing, so the conversion needs no save and leaves nothing read-only.
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/tests/fixtures/fillet-tube-rim-auto-0.56.0.sc");
     let old = std::fs::read(path).unwrap();

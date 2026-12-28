@@ -163,7 +163,7 @@ The site is the front of the index. It has a browsable page for every item, a pu
 
 **Publishing.** A publisher signs in on the site with GitHub, names a repository (for a plugin, generator or theme) or uploads a design (for a model, section 2.4), and the site runs the automated checks of section 4.3 and tells them what to fix. A passing item is listed Unverified at once. Asking for Community review adds it to the review queue. Official items are published by the project's own account.
 
-The repository behind the site (`tangency-labs/solidcraft-index`, name to confirm) holds:
+The repository behind the site (`Tera-Tech-Group/cryolite3d-index`, name to confirm) holds:
 
 - `official/<id>.json`, `community/<id>.json` and `unverified/<id>.json`: one small file per item (section 4.2).
 - `developers.json`: trusted developers.
@@ -460,7 +460,7 @@ Each phase is one topic and one PR or one group of PRs, per the project's rules.
 Two questions are for the maintainers:
 
 1. **Who reviews Community items, and who holds the offline signing key?** Community needs a named, small review team, a written checklist and a key policy.
-2. **What is the index repository called, and where does the site's code live?** The site is `https://norite.studio` and the index and its signing are owned by `tangency-labs`; `tangency-labs/solidcraft-index` is a placeholder name.
+2. **What is the index repository called, and where does the site's code live?** The site is `https://norite.studio` and the index and its signing are owned by `tangency-labs`; `Tera-Tech-Group/cryolite3d-index` is a placeholder name.
 
 **Defaults this RFC takes.** The maintainers can override any of these in the pull request.
 

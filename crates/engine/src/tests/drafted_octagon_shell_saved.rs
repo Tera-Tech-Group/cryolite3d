@@ -4,7 +4,7 @@ use super::*;
 /// of a millimetre after it, where its speed jumps by 40 %. #37196 runs the first step over such a line. The edge
 /// still started with the speed from before it, which put a kink into it, and the shell was refused.
 ///
-/// `drafted-octagon-round-shell-0.71.0.sc`, saved by the SolidCraft 0.71.0 release CLI, is a regular eight-sided block
+/// `drafted-octagon-round-shell-0.71.0.sc`, saved by the Cryolite3D 0.71.0 release CLI, is a regular eight-sided block
 /// `T`, 29.25 from the middle to its sides at the bottom and 11.85 high, leaning in by 1.75 degrees, its uprights
 /// rounded 6.61, its bottom rim chamfered 0.78 and the edge between the chamfer and the bottom rounded 0.382, shelled
 /// 1.7 with its bottom open.

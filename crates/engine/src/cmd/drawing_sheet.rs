@@ -176,7 +176,7 @@ fn apply(cmd: &str, sheet: &mut Sheet, p: &Value) -> Result<Vec<String>> {
                 };
                 // A built-in message as `drawing.inspect` gives one, so what it read can be sent back.
                 if let Some(id) = given.message().filter(|id| crate::paper_words::english(id).is_none()) {
-                    return Err(bad(cmd, format!("`title_block_overrides.{cell}`: SolidCraft has no built-in message `{id}`")));
+                    return Err(bad(cmd, format!("`title_block_overrides.{cell}`: Cryolite3D has no built-in message `{id}`")));
                 }
                 sheet.title_block_overrides.insert(cell.clone(), given);
             }

@@ -9,7 +9,7 @@ fn whole(s: &mut Session) -> (f64, u64) {
     (bodies.iter().map(|b| b["volume_mm3"].as_f64().unwrap()).sum(), bodies.iter().map(|b| b["faces"].as_u64().unwrap()).sum())
 }
 
-/// `leaning-walls-joined-0.70.0.sc`, saved by SolidCraft 0.70.0: a wall 1 x 12 x 80 (`A`) and a wall
+/// `leaning-walls-joined-0.70.0.sc`, saved by Cryolite3D 0.70.0: a wall 1 x 12 x 80 (`A`) and a wall
 /// 12 x 20 x 1 (`B`), both leaning, about 100 apart, then Combine > Join. 0.70.0 took `B` for lying
 /// inside `A` and dropped it without a word: it saved 960 mm³ in 6 faces.
 ///

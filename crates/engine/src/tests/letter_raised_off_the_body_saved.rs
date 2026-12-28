@@ -22,7 +22,7 @@ fn warning(s: &Session, name: &str) -> String {
     r.warning.clone().unwrap_or_default()
 }
 
-/// #34357: `letter-raised-off-the-body-0.69.0.sc`, saved by SolidCraft 0.69.0, is a 20 mm box with
+/// #34357: `letter-raised-off-the-body-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a 20 mm box with
 /// the text ABCDE raised 1 on its top (Raised). The E lies wholly past the box's side, so it is a
 /// piece of its own, which 0.69.0 made with a warning (#23375).
 ///

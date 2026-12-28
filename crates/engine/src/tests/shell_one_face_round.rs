@@ -1,7 +1,7 @@
 //! Shells of a part with a smooth round of varying radius, which is one face since #39682: past the
 //! edge's ends that face cannot always be carried on as the round it is (#40953).
 //!
-//! The volumes are those of SolidCraft 0.72.0, which built each round in strips and hollowed the
+//! The volumes are those of Cryolite3D 0.72.0, which built each round in strips and hollowed the
 //! part. The last two are of parts that need none of this, and their volumes are worked out.
 
 use super::*;

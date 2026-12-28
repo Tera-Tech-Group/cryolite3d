@@ -274,7 +274,7 @@ fn every_message_has_its_english_once() {
 }
 
 /// A drawing saved by 0.69.0 is marked as it opens to print what it doesn't save as it did (#22084): its
-/// numbers with a point under a comma profile, and the names SolidCraft gives in English under a French
+/// numbers with a point under a comma profile, and the names Cryolite3D gives in English under a French
 /// drawing. The mark is saved. A new drawing has none, and neither has one made from it as a template.
 #[test]
 fn an_older_drawing_is_marked_to_print_as_it_did() {

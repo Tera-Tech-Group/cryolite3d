@@ -26,7 +26,7 @@ fn row_names(s: &Session) -> (Vec<String>, bool) {
     (row.body_names.clone(), row.pattern_names_in_order)
 }
 
-/// #31067: `pattern-of-a-cut-plate-skipping-a-copy-0.69.0.sc`, saved by SolidCraft 0.69.0, holds a
+/// #31067: `pattern-of-a-cut-plate-skipping-a-copy-0.69.0.sc`, saved by Cryolite3D 0.69.0, holds a
 /// 40 x 40 x 5 plate, a peg of radius 5 through it kept as a tool, the Combine that cuts the plate
 /// with it, and a pattern (Row) of the plate and the Combine: four copies 100 apart, copy 2
 /// skipped. 0.69.0 cut neither copy, `40 · 40 · 5`, and a rebuild there renamed them. A later step
@@ -80,7 +80,7 @@ fn named_copies_of_a_cut_plate_left_uncut_by_0_69_0_say_so_and_keep_their_names(
     holds(&mut s, "rebuilt", &[("Plate", cut), peg, ("Plate 1", cut), ("Plate 2", cut)]);
 }
 
-/// `pattern-of-a-peg-cutting-one-plate-skipping-a-copy-0.69.0.sc`, saved by SolidCraft 0.69.0, holds
+/// `pattern-of-a-peg-cutting-one-plate-skipping-a-copy-0.69.0.sc`, saved by Cryolite3D 0.69.0, holds
 /// a 700 x 40 x 5 plate, a peg of radius 5 and height 20 through it kept as a tool, the Combine that
 /// cuts the plate with it, and a pattern (Row) of the peg and the Combine: four copies 100 apart,
 /// copy 2 skipped. The plate is not copied, so it has three holes, `700 · 40 · 5 - 3 · π · 5² · 5`.

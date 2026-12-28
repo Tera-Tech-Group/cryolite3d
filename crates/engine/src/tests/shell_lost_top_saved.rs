@@ -6,7 +6,7 @@ fn volume(s: &mut Session) -> f64 {
     run(s, "inspect.measure", json!({}))["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// `shell-lost-top-0.69.0.sc` and `shell-lost-top-0.70.0.sc`, saved by SolidCraft 0.69.0 and 0.70.0
+/// `shell-lost-top-0.69.0.sc` and `shell-lost-top-0.70.0.sc`, saved by Cryolite3D 0.69.0 and 0.70.0
 /// (`solidcraft-cli run --save`): the part of #37404, a 24 x 16 x 14 block with a slot through its front and one along the bottom that
 /// leaves a thin leg, shelled by 2.7 with the top open. Both left the open hollow (612.468)
 /// solid: 4590.544 where 3978.076 is left by hand. Opened, it is shown as saved and said to come

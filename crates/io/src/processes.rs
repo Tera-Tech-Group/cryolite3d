@@ -37,7 +37,7 @@ pub fn list() -> Vec<Process> {
         // A zombie has ended and only waits to be collected: it holds no files.
         .filter(|p| p.status() != ProcessStatus::Zombie)
         // On Linux the system lists each thread as well, under its own id with its process's
-        // program and command line: one would read as another SolidCraft program.
+        // program and command line: one would read as another Cryolite3D program.
         .filter(|p| p.thread_kind().is_none())
         .map(|p| Process {
             pid: p.pid().as_u32(),

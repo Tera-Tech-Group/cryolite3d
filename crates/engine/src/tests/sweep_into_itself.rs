@@ -35,7 +35,7 @@ fn a_disc_swept_leaning_into_its_own_return_is_refused() {
     assert!(e.contains("runs into itself"), "{e}");
 }
 
-/// `sweep-leaning-into-itself-0.67.1.sc` was saved by SolidCraft 0.67.1 from the design above,
+/// `sweep-leaning-into-itself-0.67.1.sc` was saved by Cryolite3D 0.67.1 from the design above,
 /// when the sweep built the self-crossing tube: its volume the disc's area square to the path
 /// (π · 1² · cos 60°) times the path's length (10 + 5π + 6.1 + 2.5π + 15), as though nothing
 /// crossed. Opened now, the saved model is shown as it was, the rebuild beside the window says
@@ -88,7 +88,7 @@ fn a_sweep_touching_a_round_saved_by_0_69_0_says_it_came_out_differently() {
     assert!((volume(&mut opened) - want).abs() < 1e-5, "Undo shows the rebuilt cut");
 }
 
-/// `sweep-self-crossing-profile-0.69.0.sc` was saved by the released SolidCraft 0.69.0: a cubic
+/// `sweep-self-crossing-profile-0.69.0.sc` was saved by the released Cryolite3D 0.69.0: a cubic
 /// with control points (0,0), (12,12), (-4,12), (8,0), closed by the line y = 0 and swept 30 along
 /// a straight path. The wall takes the whole cubic, which crosses itself at t = (1 ± √(3/7)) / 2,
 /// and 0.69.0 built it.

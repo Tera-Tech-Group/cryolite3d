@@ -794,17 +794,17 @@ pub fn step_import_feature(bytes: &[u8], file: &str) -> Result<StepFeature> {
     step_import_feature_named(bytes, file, StepNames::default())
 }
 
-/// Which reader turns a file's solids into SolidCraft's bodies.
+/// Which reader turns a file's solids into Cryolite3D's bodies.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum StepReader {
-    /// SolidCraft's own STEP reader (solidcore's), which keeps the STEP text. A FreeCAD or Rhino
+    /// Cryolite3D's own STEP reader (solidcore's), which keeps the STEP text. A FreeCAD or Rhino
     /// file is decoded by cadmpeg and restated as STEP by cadmpeg's STEP writer first, as before
     /// the records route.
     #[default]
-    SolidCraft,
+    Cryolite3D,
     /// cadmpeg's neutral model read straight into B-rep records, with no STEP text in between: a
     /// FreeCAD or Rhino file's solids, or a STEP file decoded by cadmpeg's STEP decoder (to
-    /// compare with SolidCraft's reader). IGES is always SolidCraft's. The Preferences switch
+    /// compare with Cryolite3D's reader). IGES is always Cryolite3D's. The Preferences switch
     /// "Import with cadmpeg" (off by default) chooses it in the window.
     Cadmpeg,
 }
@@ -812,13 +812,13 @@ pub enum StepReader {
 impl StepReader {
     /// Whether this reader can select one body occurrence from this kind of file.
     pub fn supports_body_selection(self, file: &str) -> bool {
-        self == Self::SolidCraft && is_step_path(file) && !is_iges_path(file) && !is_native_cad_path(file)
+        self == Self::Cryolite3D && is_step_path(file) && !is_iges_path(file) && !is_native_cad_path(file)
     }
 
     /// `solidcraft` or `cadmpeg` (any case); `None` for anything else.
     pub fn parse(s: &str) -> Option<StepReader> {
         match s.trim().to_ascii_lowercase().as_str() {
-            "solidcraft" => Some(StepReader::SolidCraft),
+            "solidcraft" => Some(StepReader::Cryolite3D),
             "cadmpeg" => Some(StepReader::Cadmpeg),
             _ => None,
         }
@@ -827,7 +827,7 @@ impl StepReader {
 
 /// [`step_import_feature`], with the bodies named after `names`.
 pub fn step_import_feature_named(bytes: &[u8], file: &str, names: StepNames) -> Result<StepFeature> {
-    step_import_feature_read(bytes, file, names, StepReader::SolidCraft)
+    step_import_feature_read(bytes, file, names, StepReader::Cryolite3D)
 }
 
 /// [`step_import_feature_named`], a STEP, IGES, FreeCAD or Rhino file read by `reader`.
@@ -837,7 +837,7 @@ pub fn step_import_feature_read(bytes: &[u8], file: &str, names: StepNames, read
 
 /// [`step_import_feature_read`] reading only the body occurrence `body_index` names, when one is
 /// given (see [`solidcraft_kernel::step_import_selection_shared`]). Only a STEP file read by
-/// SolidCraft's own reader can be selected from.
+/// Cryolite3D's own reader can be selected from.
 pub fn step_import_feature_selection(
     bytes: &[u8],
     file: &str,
@@ -846,7 +846,7 @@ pub fn step_import_feature_selection(
     body_index: Option<usize>,
 ) -> Result<StepFeature> {
     if body_index.is_some() && !reader.supports_body_selection(file) {
-        return Err(IoError::Invalid("`body_index` requires a STEP file and the SolidCraft reader".into()));
+        return Err(IoError::Invalid("`body_index` requires a STEP file and the Cryolite3D reader".into()));
     }
     let _span = solidcraft_profile::span("import", "step_import_feature_named");
     // A name of no CAD format holds STEP text (a link keeps the name of the file it came from).
@@ -858,7 +858,7 @@ pub fn step_import_feature_selection(
     formats::read_brep(bytes, file, &options).map(|read| read.feature)
 }
 
-/// STEP bytes read by SolidCraft's own reader. STEP is 7-bit text with escapes; stray 8-bit bytes
+/// STEP bytes read by Cryolite3D's own reader. STEP is 7-bit text with escapes; stray 8-bit bytes
 /// are tolerated.
 pub(crate) fn step_text_import_feature(bytes: &[u8], file: &str, names: StepNames, body_index: Option<usize>) -> Result<StepFeature> {
     restated_import_feature(step_text(bytes), Vec::new(), bytes, file, names, body_index)
@@ -1023,7 +1023,7 @@ pub(crate) fn records_import_feature(read: RecordsRead, file: &str, names: StepN
     })
 }
 
-/// Package SolidCraft's own evaluated B-rep bodies directly into an Import feature keeping native
+/// Package Cryolite3D's own evaluated B-rep bodies directly into an Import feature keeping native
 /// B-rep records (no STEP export/re-import round-trip), matching [`step_import_feature`]'s naming,
 /// size limits and shared-import caching.
 pub fn native_records_import_feature(design_name: &str, bodies: &[solidcraft_kernel::NativeRecordBody<'_>], file: &str) -> Result<StepFeature> {
@@ -1694,7 +1694,7 @@ pub fn mass_properties(b: &solidcraft_kernel::Body) -> Result<Option<MassPropert
 pub fn stl_binary(meshes: &[Mesh], name: &str) -> Vec<u8> {
     let n: usize = meshes.iter().map(|m| m.triangles.len()).sum();
     let mut out = Vec::with_capacity(84 + n * 50);
-    let mut header = format!("SolidCraft STL {name}").into_bytes();
+    let mut header = format!("Cryolite3D STL {name}").into_bytes();
     header.resize(80, b' ');
     out.extend_from_slice(&header);
     out.extend_from_slice(&0u32.to_le_bytes());
@@ -1867,12 +1867,12 @@ const OBJ_NO_COLOR: &str = "no-colour";
 /// [`obj_files`], using each body's optional topology check when known from its B-rep.
 fn obj_files_checked(bodies: &[ObjBody<'_>], checks: &[Option<bool>], mtl_name: &str) -> ObjFiles {
     let materials = material_names(bodies);
-    let mut obj = String::from("# SolidCraft OBJ export (mm)\n");
+    let mut obj = String::from("# Cryolite3D OBJ export (mm)\n");
     let mut mtl = String::new();
     let colored = materials.iter().any(|m| m.is_some());
     if colored {
         obj += &format!("mtllib {mtl_name}\n");
-        mtl = String::from("# SolidCraft material library\n");
+        mtl = String::from("# Cryolite3D material library\n");
         if materials.iter().any(|m| m.is_none()) {
             mtl += &format!("newmtl {OBJ_NO_COLOR}\nKd {}\n", kd(GLB_DEFAULT_COLOR.map(|c| f32::from(c) / 255.0)));
         }
@@ -3596,7 +3596,7 @@ pub fn read_design(bytes: &[u8]) -> Result<Document> {
     }
     if is_dwg(bytes) {
         return Err(IoError::Invalid(
-            "this is a DWG file, which SolidCraft can't read: export the model as STEP and open that, or the drawing as DXF and use Insert DXF in a sketch".into(),
+            "this is a DWG file, which Cryolite3D can't read: export the model as STEP and open that, or the drawing as DXF and use Insert DXF in a sketch".into(),
         ));
     }
     // A .json design saved by an editor that writes a byte order mark (Windows Notepad) opens as it
@@ -4391,7 +4391,7 @@ mod tests {
         let files = obj_files(&[body("Red", Some([1.0, 0.0, 0.0])), body("Bare", None), body("Plain", None)], "part.mtl");
         let used: Vec<&str> = files.obj.lines().filter(|l| l.starts_with("o ") || l.starts_with("usemtl ")).collect();
         assert_eq!(used, ["o Red", "usemtl Red", "o Bare", "usemtl no-colour", "o Plain", "usemtl no-colour"]);
-        assert_eq!(files.mtl, "# SolidCraft material library\nnewmtl no-colour\nKd 0.690 0.729 0.776\nnewmtl Red\nKd 1.000 0.000 0.000\n");
+        assert_eq!(files.mtl, "# Cryolite3D material library\nnewmtl no-colour\nKd 0.690 0.729 0.776\nnewmtl Red\nKd 1.000 0.000 0.000\n");
         let files = obj_files(&[body("Bare", None)], "part.mtl");
         assert!(files.mtl.is_empty() && !files.obj.contains("usemtl") && !files.obj.contains("mtllib"), "{}", files.obj);
         // The export that writes one file names no material library it cannot write.
@@ -4424,7 +4424,7 @@ mod tests {
         };
         let x = model_xml(export_with_metadata(&m.state(), &[], Format::THREE_MF, "t", &meta).unwrap());
         for want in [
-            "<metadata name=\"Application\">SolidCraft</metadata>\n <metadata name=\"Title\">ACME &lt;enclosures&gt;</metadata>",
+            "<metadata name=\"Application\">Cryolite3D</metadata>\n <metadata name=\"Title\">ACME &lt;enclosures&gt;</metadata>",
             "<metadata name=\"Designer\">Jane O&apos;Brien</metadata>",
             "<metadata name=\"Description\">Vented Gehäuse\nfor a Pi</metadata>",
             "<metadata name=\"LicenseTerms\">CC-BY-4.0</metadata>",
@@ -4437,7 +4437,7 @@ mod tests {
         }
         // Without properties the files are as they always were.
         let plain = String::from_utf8(export(&m.state(), &[], Format::STEP, "t").unwrap()).unwrap();
-        assert!(plain.contains("FILE_DESCRIPTION(('SolidCraft model'),'2;1');\nFILE_NAME('t.step','',(''),(''),"));
+        assert!(plain.contains("FILE_DESCRIPTION(('Cryolite3D model'),'2;1');\nFILE_NAME('t.step','',(''),(''),"));
         assert!(!model_xml(export(&m.state(), &[], Format::THREE_MF, "t").unwrap()).contains("Title"));
     }
 
@@ -5037,7 +5037,7 @@ mod tests {
         assert_eq!(names(&text, StepNames::Solid), ["Cut-Extrude3", "Boss-Extrude1", "Boss-Extrude1"]);
         assert_eq!(names(&text, StepNames::Product), ["Plate", "Post", "Post"]);
         assert_eq!(names(&text, StepNames::Instance), ["Plate-1", "Post-1", "Post-2"]);
-        // Meaningful solid names survive automatic naming, including SolidCraft exports.
+        // Meaningful solid names survive automatic naming, including Cryolite3D exports.
         assert_eq!(step_import_feature(text.as_bytes(), "frame.step").unwrap().body_names, names(&text, StepNames::Solid));
         let generic = text.replace("'Cut-Extrude3'", "'Body1'").replace("'Boss-Extrude1'", "'Body 2 (3)'");
         assert_eq!(step_import_feature(generic.as_bytes(), "frame.step").unwrap().body_names, ["Plate", "Post", "Post"]);
@@ -5623,7 +5623,7 @@ mod tests {
                 assert!(exact.contains(&attr(l, k).to_bits()), "{l}");
             }
         }
-        // Any 3MF reader opens it: SolidCraft's own ignores the tags and gets a closed mesh.
+        // Any 3MF reader opens it: Cryolite3D's own ignores the tags and gets a closed mesh.
         let f = mesh_import_feature(&bytes, "tagged.3mf").unwrap();
         let mut d2 = Document::new("m");
         let id = d2.add_feature(f.kind, Some(&f.name)).unwrap();

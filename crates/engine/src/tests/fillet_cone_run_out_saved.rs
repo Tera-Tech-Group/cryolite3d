@@ -8,7 +8,7 @@ fn other_faces(s: &mut Session) -> (u64, u64) {
     (body["face_types"]["other"].as_u64().unwrap_or(0), body["kernel"]["faces"].as_u64().unwrap())
 }
 
-/// #32351: `boss-round-beside-bore-refused-0.69.0.sc`, saved by SolidCraft 0.69.0: a plate of radius
+/// #32351: `boss-round-beside-bore-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0: a plate of radius
 /// 40 and height 8, on it a cone boss 24 high from radius 20 to 14.6, a bore through both, the
 /// boss's top edge rounded 3 and its foot rounded 4. The top round ends on the top face at the
 /// radius 12.2, and the bore's radius is 12.19997. 0.69.0 refused the top round there and saved the

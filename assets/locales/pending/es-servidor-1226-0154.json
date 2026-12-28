@@ -1,8 +1,8 @@
 {
   "es": {
     "file.picker_keep_open": "No salgas todavía: un diseño sin archivo solo se puede guardar mediante el diálogo, y no se pudo conservar ninguna copia.",
-    "file.picker_kept_copy": "SolidCraft conservó una copia de cada diseño que no puede guardar sin el diálogo: si te lo pregunta al salir, puedes elegir No guardar para ellos, y SolidCraft te ofrecerá recuperarlos al volver a abrirse.",
-    "file.picker_restart": "Sal de SolidCraft, ábrelo de nuevo e inténtalo otra vez.",
+    "file.picker_kept_copy": "Cryolite3D conservó una copia de cada diseño que no puede guardar sin el diálogo: si te lo pregunta al salir, puedes elegir No guardar para ellos, y Cryolite3D te ofrecerá recuperarlos al volver a abrirse.",
+    "file.picker_restart": "Sal de Cryolite3D, ábrelo de nuevo e inténtalo otra vez.",
     "file.picker_save_first": "Primero guarda tus cambios con Archivo > Guardar, que no necesita diálogo si el diseño ya tiene archivo.",
     "section.refs_add": "Añadir referencia",
     "section.refs_at": "Punto en la arista",

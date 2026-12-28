@@ -148,7 +148,7 @@ and every other package is staged as usual. To add the Flatpak while the release
 re-run the run's failed jobs:
 
 ```sh
-gh run rerun <run-id> --repo tangency-labs/solidcraft --failed
+gh run rerun <run-id> --repo Tera-Tech-Group/cryolite3d --failed
 ```
 
 That rebuilds the Flatpak and runs the release job again, which replaces the draft's asset set
@@ -246,7 +246,7 @@ change release infrastructure does not itself request publication of the applica
    workflow as it is at the release's tag, so for a tag older than a change to that workflow, move it by hand:
 
    ```sh
-   gh workflow run docker.yml -R tangency-labs/solidcraft -f tag=v0.70.0 -f latest=true
+   gh workflow run docker.yml -R Tera-Tech-Group/cryolite3d -f tag=v0.70.0 -f latest=true
    ```
 
 ## Dry runs and retries
@@ -441,7 +441,7 @@ a full release: flipping the pre-release to a release (or publishing one as a re
 wheels to PyPI with no manual run, and the flip doesn't upload to TestPyPI again. A pre-release
 never goes to PyPI. Like `winget.yml`, an event made with `GITHUB_TOKEN` (every nightly) doesn't
 trigger it, so flip the release as yourself;
-to upload one by hand, run `gh workflow run pypi.yml -R tangency-labs/solidcraft --ref v<version> -f tag=v<version>`
+to upload one by hand, run `gh workflow run pypi.yml -R Tera-Tech-Group/cryolite3d --ref v<version> -f tag=v<version>`
 (from the tag: the environments deploy from `v*` tags only, step 2).
 A release with no wheels uploads nothing. PyPI refuses to replace a file it already has, so a
 version is uploaded once; the upload skips files PyPI already has, so running it again after a
@@ -460,8 +460,8 @@ The workflow does nothing until the owner turns it on, once:
    dispatch a changed `pypi.yml` from it and publish under the project's name. A release event runs
    from its tag, so releases are unaffected. Requiring a reviewer on `pypi` adds a manual approval
    before each upload.
-3. Set the repository variable: `gh variable set PYTHON_PUBLISH -R tangency-labs/solidcraft --body true`.
-4. For TestPyPI, once its trusted publisher exists: `gh variable set TESTPYPI_PUBLISH -R tangency-labs/solidcraft --body true`.
+3. Set the repository variable: `gh variable set PYTHON_PUBLISH -R Tera-Tech-Group/cryolite3d --body true`.
+4. For TestPyPI, once its trusted publisher exists: `gh variable set TESTPYPI_PUBLISH -R Tera-Tech-Group/cryolite3d --body true`.
 
 A platform wheel holds the whole `solidcraft-cli`. PyPI's default limit is 100 MB per file, and the
 macOS binary may come close to it: the `python` job's log lists every wheel's size. If one

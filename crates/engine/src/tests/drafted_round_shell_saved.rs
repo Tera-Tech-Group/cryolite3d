@@ -3,7 +3,7 @@ use super::*;
 /// #36175's straight joins are only for a sweep's path. Used wherever the kernel joins curves, they moved the edges
 /// of rounds and shells by less than a tolerance, and the shell of this design was refused.
 ///
-/// `drafted-pentagon-round-shell-0.71.0.sc`, saved by the SolidCraft 0.71.0 release CLI, is a regular five-sided block
+/// `drafted-pentagon-round-shell-0.71.0.sc`, saved by the Cryolite3D 0.71.0 release CLI, is a regular five-sided block
 /// `T`, 35 from the middle to its sides at the bottom and 8 high, leaning in by 2 degrees, its uprights rounded 5, its
 /// bottom rim chamfered 1.5 and the edge between the chamfer and the wall rounded 0.3, shelled 1.0585 with its bottom
 /// open.

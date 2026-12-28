@@ -5006,7 +5006,7 @@ mod tests {
         assert!(e.to_string().contains("more than one face"), "{e}");
     }
 
-    /// SolidCraft #41766: an extension up to a body never silently runs through a face it meets
+    /// Cryolite3D #41766: an extension up to a body never silently runs through a face it meets
     /// first to a wall behind it:
     /// 1. A slanting wedge in front of a narrow wall (natural and law 0°): refused because the
     ///    wedge's extended plane cuts the sheet, instead of running through the wedge to x = 40

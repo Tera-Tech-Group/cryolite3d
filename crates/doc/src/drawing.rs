@@ -207,7 +207,7 @@ pub struct Drawing {
     /// ([`DateFormat::Computer`], set as it opens). Saved only when it isn't ISO.
     #[serde(default, skip_serializing_if = "DateFormat::is_iso")]
     pub dates: DateFormat,
-    /// It was saved before the words and numbers SolidCraft gives a sheet followed the drawing
+    /// It was saved before the words and numbers Cryolite3D gives a sheet followed the drawing
     /// (#19884), so those it doesn't hold as text print as they did: a part nobody named and a bend's
     /// direction in English, and its mass, its scale, its quantities and its callouts with a point,
     /// whatever its language and profile ([`Drawing::words_language`], [`Drawing::decimal_marker`]).
@@ -760,7 +760,7 @@ impl Drawing {
         if self.prints_as_saved { DecimalMarker::Point } else { self.drafting_profile().number.marker }
     }
 
-    /// The language of the words SolidCraft gives a sheet that the drawing doesn't hold (the name of a
+    /// The language of the words Cryolite3D gives a sheet that the drawing doesn't hold (the name of a
     /// design nobody named, a bend's direction): the drawing's; English, as they printed, in one saved
     /// before they followed it ([`Drawing::prints_as_saved`]).
     pub fn words_language(&self) -> &str {

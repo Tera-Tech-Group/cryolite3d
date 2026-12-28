@@ -465,7 +465,7 @@ fn arcs_on_one_circle_sweep_one_wall() {
     }
 }
 
-/// tangency-labs/solidcraft#11224: a rectangle swept round a closed rounded rectangle, turning
+/// Tera-Tech-Group/cryolite3d#11224: a rectangle swept round a closed rounded rectangle, turning
 /// with it, is built exactly, piece by piece: each of the rectangle's four sides sweeps a plane
 /// along each of the path's five line pieces (its bottom line is cut where the profile stands),
 /// and round each of its four arcs the two sides square to the arcs' axis sweep flat sectors of
@@ -689,7 +689,7 @@ fn hostile_arguments_are_refused() {
 /// Parity: Cryolite3D's sweep along a path none of its own exact sweeps takes (a closed path, a
 /// corner, a curve) is solidcore-ops', bit for bit: the body's native bytes and the three
 /// placements, or a refusal from both. Turning with a closed loop of lines and arcs that is
-/// solidcore-ops' exact sweep round it, `sweep_round_closed_path` (tangency-labs/solidcraft#11224);
+/// solidcore-ops' exact sweep round it, `sweep_round_closed_path` (Tera-Tech-Group/cryolite3d#11224);
 /// any other, and translated, `curve_sweep` under the capi's contract. Round a closed path the
 /// profiles with holes are swept loop by loop in both, the holes' tubes taken away.
 #[test]

@@ -338,7 +338,7 @@ fn a_newer_centre_setting_is_kept_whole_and_not_replaced() {
             opened.auto_centres = Some(AutoCentres::DEFAULT);
         }
         let error = opened.to_json().unwrap_err().to_string();
-        assert!(error.contains(what) && error.contains("newer SolidCraft"), "{key}: {error}");
+        assert!(error.contains(what) && error.contains("newer Cryolite3D"), "{key}: {error}");
     }
 }
 /// A centre mark's arms and a centre line's ends can each run their own length past the hole, as a

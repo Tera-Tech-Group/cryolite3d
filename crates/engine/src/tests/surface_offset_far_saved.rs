@@ -73,7 +73,7 @@ fn a_far_holes_wall_and_mouth_0_70_0_left_apart_are_kept_and_join_when_rebuilt()
     left_apart_is_kept_and_joins_on_undo("surface-offset-far-hole-apart-0.70.0.sc", apart, joined);
 }
 
-/// #38549: `surface-offset-fine-net-side-refused-0.69.0.sc`, saved by SolidCraft 0.69.0: the plate of
+/// #38549: `surface-offset-fine-net-side-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0: the plate of
 /// `plate-side-of-many-short-spans.step` (20 x 10 x 3, its far side a cubic; 220 mm² seen from above, 180
 /// up to y = 9), the part past y = 9 cut away (`Trim`), and its top offset by -1 (`Moved`, body O). The cut was
 /// 5 high, where the top has straight sides and the offset builds, and then 2, up to z = 1, where the
@@ -90,7 +90,7 @@ fn an_imported_plates_top_whose_offset_0_69_0_refused_offsets_when_opened() {
     assert!(s.world_state().unwrap().body("O").is_none(), "no sheet was saved");
     assert!((volume(&mut s) - 620.0).abs() < 1e-6, "shown as saved: {}", volume(&mut s));
     let said = s.settle_recheck(true).join(" ");
-    let added = "O was not in the design when it was saved: this version of SolidCraft builds it from the same steps. It is shown; if it should not be there, remove it";
+    let added = "O was not in the design when it was saved: this version of Cryolite3D builds it from the same steps. It is shown; if it should not be there, remove it";
     assert_eq!(said, added);
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
     let m = run(&mut s, "inspect.measure", json!({}));

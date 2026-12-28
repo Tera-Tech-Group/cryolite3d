@@ -6,7 +6,7 @@ fn volume(s: &mut Session) -> f64 {
     run(s, "inspect.measure", json!({}))["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// `shell-hollow-touching-pocket-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run
+/// `shell-hollow-touching-pocket-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`): the part of #38713, a 33 x 27 x 9 block with a closed hollow of 3 x 4 x 1 that
 /// touches a pocket at the point (7, 4, 5), shelled by 1.99 with the top open. 0.70.0 left out
 /// the walls round the hollow: 3459.277. With them, 3665.581 is left, added up box by box in

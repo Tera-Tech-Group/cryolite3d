@@ -9,7 +9,7 @@ fn part(s: &mut Session) -> (f64, u64) {
     (b["volume_mm3"].as_f64().unwrap(), b["kernel"]["shells"].as_u64().unwrap())
 }
 
-/// #29672: `threaded-rod-shell-0.69.0.sc`, saved by SolidCraft 0.69.0, is a rod of radius 6 and height 14 with a
+/// #29672: `threaded-rod-shell-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a rod of radius 6 and height 14 with a
 /// modelled M12x1.75 thread, a closed shell of 1.2, which 0.69.0 refused, and a hole of diameter 2 and depth 0.5
 /// in the middle of its top (`pi / 2`), which stays within the wall.
 ///

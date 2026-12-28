@@ -430,7 +430,7 @@ selected features, in the History or in the Browser's Features folder:
 - **New Folder** puts them in a new folder and asks for its name. The features must be next to each
   other in the History.
 - **Move to Folder** lists the design's folders. Features that are not next to the folder move there;
-  SolidCraft refuses the move when a feature would fail in its new place.
+  Cryolite3D refuses the move when a feature would fail in its new place.
 - **Move out of Folder** takes them out again.
 
 The same entries are in a folder's own menu, and **New Folder** and **Move to Folder** are in the

@@ -1,4 +1,4 @@
-//! STEP, read by SolidCraft's own reader or, when asked, by cadmpeg's. A packed file is unpacked
+//! STEP, read by Cryolite3D's own reader or, when asked, by cadmpeg's. A packed file is unpacked
 //! first ([`step_package`]), so both readers are given plain STEP text.
 
 use super::{

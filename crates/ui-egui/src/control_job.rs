@@ -659,7 +659,7 @@ pub(crate) fn closing() -> Value {
     json!({"ok": false, "error": CLOSING})
 }
 
-const CLOSING: &str = "SolidCraft is closing: it takes no more changes";
+const CLOSING: &str = "Cryolite3D is closing: it takes no more changes";
 
 /// The reply to a request whose design left the window while it computed.
 fn design_replaced(label: &str) -> Value {

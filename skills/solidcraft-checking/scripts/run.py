@@ -16,7 +16,7 @@ INSPECT = {"command": "document.inspect", "params": {"measure": True}}
 WARNING_LENGTH = 160
 
 
-class SolidCraftError(RuntimeError):
+class Cryolite3DError(RuntimeError):
     pass
 
 
@@ -32,7 +32,7 @@ def run_commands(commands: list, design: Path | None = None, save: Path | None =
             args += ["--save", str(save)]
         done = subprocess.run(args, capture_output=True, text=True)
     if done.returncode:
-        raise SolidCraftError(done.stderr.strip().removeprefix("error: "))
+        raise Cryolite3DError(done.stderr.strip().removeprefix("error: "))
     return json.loads(done.stdout)
 
 
@@ -88,7 +88,7 @@ def main() -> None:
     commands = json.loads(args.script.read_text())["commands"]
     try:
         results = run_commands(commands, args.design, args.save)
-    except SolidCraftError as error:
+    except Cryolite3DError as error:
         print(f"FAIL {error}")
         sys.exit(1)
     print("\n".join(script_report(commands, results)))

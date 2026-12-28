@@ -1,4 +1,4 @@
-//! SolidCraft's message catalogs and the adapters that read its own names and engine messages.
+//! Cryolite3D's message catalogs and the adapters that read its own names and engine messages.
 //! The message machinery (lookup, labels, substitution, the language choice) is the shared
 //! `solidcraft_ui_text` crate; [`install`] hands it these catalogs at startup.
 
@@ -131,7 +131,7 @@ pub const LOCALES: &[&Catalog] = &[
     &CHINESE_TRADITIONAL,
 ];
 
-/// Install SolidCraft's catalogs for every lookup, and how the kit's tree rows show labels: once,
+/// Install Cryolite3D's catalogs for every lookup, and how the kit's tree rows show labels: once,
 /// at startup, before the first message is read. Calling it again does nothing.
 pub fn install() {
     // This crate's own tests read English whatever the PC's language (#10297): the shared crate
@@ -148,7 +148,7 @@ fn row_name(label: &str, name: bool) -> String {
     if name { tr_name(label) } else { tr_dyn(label) }
 }
 
-/// The names SolidCraft gives and the engine messages it shows, translated with a [`Locale`].
+/// The names Cryolite3D gives and the engine messages it shows, translated with a [`Locale`].
 pub trait LocaleNames {
     /// A name someone gave (a body, sketch, component, …): shown as typed, even when it matches
     /// a UI label ("Fillet", "Boss"); only the default names are translated. A right-to-left name
@@ -189,7 +189,7 @@ fn split_piece_suffix(text: &str) -> Option<(&str, &str)> {
     (!base.is_empty()).then_some((base, suffix))
 }
 
-/// The default names SolidCraft gives (`Untitled` for a new design, `Sketch1`, `Body2`,
+/// The default names Cryolite3D gives (`Untitled` for a new design, `Sketch1`, `Body2`,
 /// `Component3`, `Extrude1`, `Chamfer1`, …), translated. A drawing's paper reads the first four through
 /// [`solidcraft_engine::paper_words::default_name`].
 fn default_name(locale: Locale, text: &str) -> Option<String> {
@@ -650,7 +650,7 @@ fn save_limit_guidance(locale: Locale, after: &str) -> String {
         return String::new();
     }
     const DESKTOP: &str =
-        " Raise the limit in Preferences > General > File size limits, or start SolidCraft with --max-file-size (for example --max-file-size 2GB).";
+        " Raise the limit in Preferences > General > File size limits, or start Cryolite3D with --max-file-size (for example --max-file-size 2GB).";
     const WEB_TAB: &str = " the web app can't open larger files: a browser tab can't hold them";
     const WEB_DESKTOP: &str = " The web app can't open larger files; the desktop app can raise the limit.";
     if let Some(rest) = after.strip_prefix(DESKTOP) {
@@ -1660,7 +1660,7 @@ mod tests {
             "Model cache not saved: feature Fillet {1} has an error; opening this design will rebuild its model.",
             "Model cache saved partially: feature Fillet {1} has an error and was left out of the cache; opening this design will re-evaluate only that feature.",
             "Model cache saved partially: 3 features with errors (including Fillet {1}) were left out of the cache; opening this design will re-evaluate only those features.",
-            "Saved, but the design is 12 MB, over the 10 MB design file limit. Raise the limit in Preferences > General > File size limits, or start SolidCraft with --max-file-size (for example --max-file-size 2GB).",
+            "Saved, but the design is 12 MB, over the 10 MB design file limit. Raise the limit in Preferences > General > File size limits, or start Cryolite3D with --max-file-size (for example --max-file-size 2GB).",
             "Design saved. Reopening it requires a higher file-size limit for its unpacked contents. The web app can't open larger files; the desktop app can raise the limit.",
         ];
         for message in messages {
@@ -2187,7 +2187,7 @@ mod tests {
         }
     }
 
-    /// SolidCraft's materials print in English by the name its library gives them, which is the US
+    /// Cryolite3D's materials print in English by the name its library gives them, which is the US
     /// spelling, and as Aluminium in the UK's (#22084).
     #[test]
     fn a_materials_english_word_is_its_library_name() {
@@ -2756,7 +2756,7 @@ mod tests {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
         let mut files = Vec::new();
         source_files(&root, &mut files);
-        // The UI kit and its components, which SolidCraft mounts as `crate::ui_kit`.
+        // The UI kit and its components, which Cryolite3D mounts as `crate::ui_kit`.
         source_files(&crate::test_support::kit_src(), &mut files);
         files.sort();
         let sources: Vec<(std::path::PathBuf, String)> =
@@ -3718,7 +3718,7 @@ mod tests {
     fn module_path(path: &std::path::Path) -> Vec<String> {
         let mut parts: Vec<String> = path.components().filter_map(|part| part.as_os_str().to_str().map(str::to_string)).collect();
         let start = parts.iter().rposition(|part| part == "src").map_or(0, |at| at + 1);
-        // The kit crate's files sit under `crate::ui_kit`, where SolidCraft mounts the crate.
+        // The kit crate's files sit under `crate::ui_kit`, where Cryolite3D mounts the crate.
         let kit = start >= 2 && parts.get(start - 2).is_some_and(|dir| dir == "ui-kit");
         let mut relative: Vec<String> = parts.split_off(start);
         let file = relative.pop().unwrap_or_default();

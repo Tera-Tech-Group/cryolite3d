@@ -377,7 +377,7 @@ fn a_tolerance_with_a_condition_solidcraft_cannot_keep_is_listed_and_not_read_wi
     assert_eq!((tolerance_names(&sample), &sample.not_read), (vec!["F1", "F2", "F3", "F4"], &vec![]));
     let with = |records: &str| format!("#225=(FLATNESS_TOLERANCE()GEOMETRIC_TOLERANCE('F1','',#224,#222){records});");
     let after = |records: &str| format!("{records}\n{END}");
-    let (one, two) = ("SolidCraft can't keep this condition yet: ", "SolidCraft can't keep these conditions yet: ");
+    let (one, two) = ("Cryolite3D can't keep this condition yet: ", "Cryolite3D can't keep these conditions yet: ");
     let cases: [(&str, String, &str, &str); 21] = [
         (FLATNESS, with("GEOMETRIC_TOLERANCE_WITH_MODIFIERS((.FREE_STATE.))"), "F1", &format!("{one}free state")),
         (FLATNESS, with("GEOMETRIC_TOLERANCE_WITH_MODIFIERS(.TANGENT_PLANE.)"), "F1", &format!("{one}tangent plane")),
@@ -509,7 +509,7 @@ fn a_list_of_modifiers_without_end_is_listed_and_not_looked_through() {
     assert_eq!(most.pmi.tolerances[1].datums[0].material, Some(PmiMaterial::Maximum));
     let more = with(MODIFIER_LIMIT + 1);
     assert_eq!(tolerance_names(&more), ["F1", "F3", "F4"]);
-    assert_eq!(more.not_read, ["tolerance `F2` (#231): SolidCraft can't keep this condition yet: more than 64 modifiers on datum A"]);
+    assert_eq!(more.not_read, ["tolerance `F2` (#231): Cryolite3D can't keep this condition yet: more than 64 modifiers on datum A"]);
 }
 
 /// #38934: a datum feature written as one record with a group reads when it names its own face,

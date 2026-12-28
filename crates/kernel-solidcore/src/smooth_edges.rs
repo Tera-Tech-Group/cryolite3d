@@ -40,8 +40,8 @@ const WORK: usize = 2_000_000;
 /// face, #13542). An end where the normal is undefined (a pole, an apex) or that does not
 /// evaluate says nothing and is skipped; the middles keep their rule. This is still sampling:
 /// a join that departs from G2 only between stations reads smooth. The certified decision is a
-/// whole-edge G2 enclosure (tangency-labs/solidcraft#13914); moving these stations onto
-/// solidcore's continuity measure is tangency-labs/solidcraft#14171.
+/// whole-edge G2 enclosure (Tera-Tech-Group/cryolite3d#13914); moving these stations onto
+/// solidcore's continuity measure is Tera-Tech-Group/cryolite3d#14171.
 const STATIONS: usize = 8;
 /// Largest angle between the faces' normals, in radians, that still counts as tangent: half a
 /// degree. Shading is the visible trace of a join: across a crease of angle θ the lit intensity

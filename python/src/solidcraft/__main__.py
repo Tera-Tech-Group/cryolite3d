@@ -12,7 +12,7 @@ import sys
 from contextlib import closing
 
 from ._daemon import ENDED, connect_daemon, serve, session_file
-from ._mcp import SolidCraftError
+from ._mcp import Cryolite3DError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,14 +39,14 @@ def main(argv: list[str] | None = None) -> int:
             mcp += ["--allow-path", os.getcwd()]
         try:
             serve(mcp)
-        except SolidCraftError as exc:
+        except Cryolite3DError as exc:
             print(f"solidcraft-session: {exc}", file=sys.stderr)
             return 1
         return 0
     if op in ("stop", "status"):
         try:
             remote = connect_daemon()
-        except SolidCraftError as exc:
+        except Cryolite3DError as exc:
             print(f"solidcraft-session: {exc}", file=sys.stderr)
             return 1
         if remote is None:
@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
             if op == "stop":
                 try:
                     remote.stop()
-                except SolidCraftError as exc:
+                except Cryolite3DError as exc:
                     print(f"solidcraft-session: {exc}", file=sys.stderr)
                     return 1
                 return 0

@@ -283,7 +283,7 @@ fn test_user_settings_are_isolated_from_the_user_and_other_cases() {
             let module = Path::new(&path).join(manifest["runtime"]["module"].as_str().unwrap());
             std::fs::write(module, wat::parse_str(fixture.replace("__CODE__", &code)).unwrap()).unwrap();
             let output =
-                crate::cli_support::command().args(["plugin", "test", &path, "--json"]).env("SOLIDCRAFT_SETTINGS_DIR", &settings).output().unwrap();
+                crate::cli_support::command().args(["plugin", "test", &path, "--json"]).env("CRYOLITE3D_SETTINGS_DIR", &settings).output().unwrap();
             assert!(output.status.success(), "{}\n{}{}", output.status, text(&output.stdout), text(&output.stderr));
             let report: Value = serde_json::from_slice(&output.stdout).unwrap();
             assert_eq!((report["passed"].as_u64(), report["failed"].as_u64()), (Some(2), Some(0)), "{report}");

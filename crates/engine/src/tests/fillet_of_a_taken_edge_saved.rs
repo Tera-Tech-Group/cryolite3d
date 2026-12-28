@@ -9,7 +9,7 @@ fn holds(s: &mut Session, when: &str, volume: f64, faces: u64) {
     assert!(rel(bodies[0]["volume_mm3"].as_f64().unwrap(), volume) < 1e-7, "{when}: {m}");
 }
 
-/// #33887: `fillet-of-a-taken-edge-0.72.0.sc`, saved by SolidCraft 0.72.0, is a 10 x 10 x 3 block with
+/// #33887: `fillet-of-a-taken-edge-0.72.0.sc`, saved by Cryolite3D 0.72.0, is a 10 x 10 x 3 block with
 /// a fillet of radius 3.5 on its top front edge and the front left upright. The top edge's round runs
 /// past the 3 mm front face and takes the upright whole; 0.72.0 left the upright's own round out and
 /// said so: 273.770982 mm³, the block less 10 times what the top edge's round takes off its side, the

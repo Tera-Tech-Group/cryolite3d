@@ -216,7 +216,7 @@ Tests:
 - `a_panic_beside_is_caught_and_the_callers_work_is_done` covers a panic in the work beside, and
   `settings_of_a_thread_without_fixes_set_aside_the_worker_threads_own` the settings it runs under.
 
-Cold `solidcraft-cli run` imports of one file each (`SOLIDCRAFT_NO_MODEL_CACHE=1`, `profiling`
+Cold `solidcraft-cli run` imports of one file each (`CRYOLITE3D_NO_MODEL_CACHE=1`, `profiling`
 build, then `inspect.measure`), before and after alternating, 3 runs each, on macOS, Apple M2 Max
 (12 cores), 64 GB. Before is #33062 with main merged in, which this change starts from:
 
@@ -477,7 +477,7 @@ warning, never coarser than the distance asked for.
 ## Building for measurements: the `profiling` profile (2026-10-29, #8185)
 
 `cargo build --profile profiling -p solidcraft -p solidcraft-cli` builds `release` without
-its thin LTO and incrementally, into `target/profiling/` (run `target/profiling/solidcraft-cli`,
+its thin LTO and incrementally, into `target/profiling/` (run `target/profiling/cryolite3d-cli`,
 not the one in `target/release/`). Iterate with it, and take the numbers a pull
 request reports with `--release`.
 
@@ -1575,7 +1575,7 @@ apart from the per-feature milliseconds. The
 kernel's test suite passes, including four new tests for the prism route and its identity rule.
 
 Reproduce after compiling a release build, without other builds running: time
-`target/release/solidcraft-cli eval <design>` with `/usr/bin/time -v`, alternating the
+`target/release/cryolite3d-cli eval <design>` with `/usr/bin/time -v`, alternating the
 baseline and patched binaries, and compare the middle of the runs. The corpus (20 generated designs:
 hole plates, box grids, assemblies, many-sketch parts) and the measuring scripts are in
 https://github.com/sahenjp/solidcraft-perf under `perf/`.

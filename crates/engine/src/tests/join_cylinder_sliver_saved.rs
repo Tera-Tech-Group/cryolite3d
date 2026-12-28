@@ -1,6 +1,6 @@
 use super::*;
 
-/// #37662: `join-cylinder-sliver-0.72.1.sc`, saved by SolidCraft 0.72.1: three quarters of a
+/// #37662: `join-cylinder-sliver-0.72.1.sc`, saved by Cryolite3D 0.72.1: three quarters of a
 /// cylinder of radius 5.48 joined to a cylinder of radius 34.11, both 1.2 mm high and 0.72 mm of it
 /// side by side, that overlap by 0.000087 mm where a flat side ends. 0.72.1 kept two slivers there,
 /// between the line the walls cross in and that side's edge, and has 10 faces. The join has 8 now,

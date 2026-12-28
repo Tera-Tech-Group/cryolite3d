@@ -827,7 +827,7 @@ fn a_box_wall_corner_moved_square_to_the_wall_adds_its_bilinear_bulge() {
     assert!((v - 1025.0).abs() <= 1e-6 * 1025.0, "{v}");
 }
 
-/// SolidCraft 0.69.0 saved `edit-face-flat-wall-refused-0.69.0.sc` from a flat 10 by 20 loft with
+/// Cryolite3D 0.69.0 saved `edit-face-flat-wall-refused-0.69.0.sc` from a flat 10 by 20 loft with
 /// an Edit Face raising its net point (1, 1) by 1, the loft then redefined with its sections the
 /// other way round, where that release refused the Edit Face (vertices out of canonical order)
 /// and left the wall flat, area 200. This build makes the edit: point (1, 1) is now the corner

@@ -1,4 +1,4 @@
-//! Stored preferences on the Navigation page (`PAGE_NAVIGATION`) that stay SolidCraft's own: the
+//! Stored preferences on the Navigation page (`PAGE_NAVIGATION`) that stay Cryolite3D's own: the
 //! page's shared settings are the kit's `NavigationSettings` (`Prefs::navigation`), stored at the
 //! top level beside these.
 //!

@@ -61,7 +61,7 @@ const RELEASED_SETTLE_AFTER: Duration = Duration::from_millis(100);
 const RELEASE_WINDOW: Duration = Duration::from_millis(200);
 /// A held record smaller than this many tenths of the largest record of the `RELEASE_WINDOW` before
 /// it came as the cap sprang back. The last records of real releases fell to under half of what was
-/// held (tangency-labs/solidcraft#3523: 129 at most, after full pushes); a hand holding steady
+/// held (Tera-Tech-Group/cryolite3d#3523: 129 at most, after full pushes); a hand holding steady
 /// wavers by far less.
 #[cfg(target_os = "linux")]
 const RELEASE_FALL_TENTHS: u32 = 6;
@@ -75,7 +75,7 @@ const RECENT_RECORDS: usize = 32;
 const MEAN_WINDOW: Duration = Duration::from_millis(50);
 /// How far from rest (raw units, full deflection is 350) every axis of a held reading must be for
 /// it to settle. The dead zone is 20, but the last records of real releases reach 129 on one axis
-/// (tangency-labs/solidcraft#3523), so this sits well above it. A firmer push is a deliberate
+/// (Tera-Tech-Group/cryolite3d#3523), so this sits well above it. A firmer push is a deliberate
 /// hold and stays.
 const HELD_SETTLE_BAND: u16 = 150;
 /// Whether the 3Dconnexion driver (macOS) has the device: it then reports the cap, and reading
@@ -2244,7 +2244,7 @@ mod tests {
 
     #[test]
     fn a_held_reading_near_rest_settles_after_the_timeout() {
-        // The last records of seven releases from tangency-labs/solidcraft#3523: spacenavd sends
+        // The last records of seven releases from Tera-Tech-Group/cryolite3d#3523: spacenavd sends
         // nothing after them.
         let leftovers = [
             [15, -60, 13, 59, 34, 129],

@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#560",
-  "tangency-labs/solidcraft#656"
+  "Tera-Tech-Group/cryolite3d#560",
+  "Tera-Tech-Group/cryolite3d#656"
  ],
  "what": "solid.hole square to a flat sheet metal panel was refused as sheet machining that cannot be preserved",
  "source": "analytic",

@@ -19,7 +19,7 @@ fn refusal(s: &Session, name: &str) -> Option<String> {
     s.model.results.iter().find(|r| r.name == name).unwrap_or_else(|| panic!("no {name}")).error.clone()
 }
 
-/// #32857: `loose-hole-rim-join-refused-0.69.0.sc`, saved by SolidCraft 0.69.0, is the plate of
+/// #32857: `loose-hole-rim-join-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0, is the plate of
 /// `examples/regressions/plate_hole_rim_spline_18_points.step`: 30 x 20 x 10 with a hole of radius
 /// 4, its rim on the top a spline up to 2.26e-3 off the hole's wall. Its top was extruded by 5 as a
 /// body of its own (Rise), 2 above the plate, and joined to it (Combine1). The distance between

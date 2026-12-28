@@ -2321,9 +2321,9 @@ mod update_max_version_tests {
     fn update_max_version_windows_support_starts_at_0_70() {
         let admx = include_str!("../../../packaging/windows/policies/solidcraft.admx");
         let policy = admx.split("<policy name=\"UpdateMaxVersion\"").nth(1).unwrap().split("</policy>").next().unwrap();
-        assert!(policy.contains("SUPPORTED_SolidCraft_0_70"));
+        assert!(policy.contains("SUPPORTED_Cryolite3D_0_70"));
         let adml = include_str!("../../../packaging/windows/policies/en-US/solidcraft.adml");
-        assert!(adml.contains("id=\"SUPPORTED_SolidCraft_0_70\">Cryolite3D 0.70 or later"));
+        assert!(adml.contains("id=\"SUPPORTED_Cryolite3D_0_70\">Cryolite3D 0.70 or later"));
     }
 
     #[test]

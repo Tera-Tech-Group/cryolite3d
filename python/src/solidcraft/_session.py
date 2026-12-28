@@ -10,7 +10,7 @@ import sys
 from typing import Any, Collection, Sequence
 
 from ._encode import plain
-from ._mcp import Client, SolidCraftError
+from ._mcp import Client, Cryolite3DError
 from ._types import _UNSET
 
 try:
@@ -85,13 +85,13 @@ class Session(Tools):
     def _snapshot(self) -> dict[str, dict]:
         try:
             m = self.tool_call("measure", {"summary": True}, {})
-        except SolidCraftError:
+        except Cryolite3DError:
             return {}
         parts: dict[str, str] = {}
         try:
             comps = self._command("component.list", {"compact": True, "bodies": True}, {}).get("components", [])
             parts = {b: c["name"] for c in comps if c.get("parent") is not None for b in c.get("bodies", [])}
-        except (SolidCraftError, AttributeError):
+        except (Cryolite3DError, AttributeError):
             pass
         out = {}
         for b in (m or {}).get("bodies", []):
@@ -230,7 +230,7 @@ def session(report: bool | None = None) -> Session:
     if remote is not None:
         if remote.ended:
             remote.close()
-            raise SolidCraftError(ENDED)
+            raise Cryolite3DError(ENDED)
         s = Session(remote, report=True if report is None else report, owns=False)
     else:
         s = headless(report=bool(report))
@@ -238,4 +238,4 @@ def session(report: bool | None = None) -> Session:
     return s
 
 
-__all__ = ["Session", "SolidCraftError", "headless", "connect", "session", "find"]
+__all__ = ["Session", "Cryolite3DError", "headless", "connect", "session", "find"]

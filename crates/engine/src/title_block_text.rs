@@ -218,7 +218,7 @@ impl<'a> SheetValues<'a> {
         };
         // What it says of itself as the drawing prints it: a default name in the drawing's language, as
         // the screen shows it (#19884), so an untitled design's Title cell reads "Sans titre" in French, and
-        // SolidCraft's own materials and finishes too (#22084). A material its bodies have was named in `new`.
+        // Cryolite3D's own materials and finishes too (#22084). A material its bodies have was named in `new`.
         let d = self.drawing;
         let printed = component.component().map(|c| {
             let material = c.metadata.text(solidcraft_doc::metadata::MATERIAL).filter(|_| c.material.is_none());

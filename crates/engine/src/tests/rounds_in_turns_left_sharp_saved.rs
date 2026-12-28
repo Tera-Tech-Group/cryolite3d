@@ -14,7 +14,7 @@ fn holds(s: &mut Session, when: &str, want: &[(&str, f64, u64)]) {
     assert!(same, "{when}: {got:?} against {want:?}");
 }
 
-/// `rounds-in-turns-left-sharp-0.69.0.sc`, saved by SolidCraft 0.69.0: the 80 x 60 x 10 plate with a
+/// `rounds-in-turns-left-sharp-0.69.0.sc`, saved by Cryolite3D 0.69.0: the 80 x 60 x 10 plate with a
 /// fin, a ledge and a block of solidcore-ops' `rounds_in_turns_that_overflow_round_every_asked_edge`,
 /// and one fillet of 5 on the plate's edges, the block's four uprights and the fin's upright.
 /// 0.69.0 left one of the block's uprights sharp (16 (1 - pi/4) 25 too much) and said nothing.

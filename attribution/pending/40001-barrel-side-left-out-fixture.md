@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/barrel-axis-off-its-circles-0.73.0.sc` | SolidCraft | the reported file of #40001, made from formulas, not from anyone's model, inserted and saved with SolidCraft 0.73.0 (#40001) | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/barrel-axis-off-its-circles-0.73.0.sc` | Cryolite3D | the reported file of #40001, made from formulas, not from anyone's model, inserted and saved with Cryolite3D 0.73.0 (#40001) | MIT OR Apache-2.0 |

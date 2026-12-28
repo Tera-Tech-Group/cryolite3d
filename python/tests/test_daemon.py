@@ -98,7 +98,7 @@ def test_invalid_session_files_do_not_open_a_connection(tmp_path, monkeypatch, r
     connect = Mock(side_effect=AssertionError("unexpected connection"))
     monkeypatch.setattr(_daemon.socket, "create_connection", connect)
     assert not _daemon.daemon_running(path)
-    with pytest.raises(_daemon.SolidCraftError, match="session file"):
+    with pytest.raises(_daemon.Cryolite3DError, match="session file"):
         _daemon.Remote(path)
 
 
@@ -125,7 +125,7 @@ def test_a_failed_daemon_handshake_closes_the_stream_and_socket(endpoint):
     path, sock = endpoint
     stream = sock.makefile.return_value
     stream.readline.return_value = b'{"error":"bad token"}\n'
-    with pytest.raises(_daemon.SolidCraftError, match="bad token"):
+    with pytest.raises(_daemon.Cryolite3DError, match="bad token"):
         _daemon.Remote(path)
     stream.close.assert_called_once()
     sock.close.assert_called_once()
@@ -134,7 +134,7 @@ def test_a_failed_daemon_handshake_closes_the_stream_and_socket(endpoint):
 def test_a_failed_socket_wrap_closes_the_socket(endpoint):
     path, sock = endpoint
     sock.makefile.side_effect = OSError("no stream")
-    with pytest.raises(_daemon.SolidCraftError, match="no stream"):
+    with pytest.raises(_daemon.Cryolite3DError, match="no stream"):
         _daemon.Remote(path)
     sock.close.assert_called_once()
 
@@ -162,7 +162,7 @@ def test_remote_closes_the_socket_even_if_the_stream_fails(endpoint):
 @pytest.fixture
 def running(tmp_path, monkeypatch):
     path = tmp_path / "session.json"
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     child = Mock()
     child.poll.return_value = None
     child.stdout.readline.return_value = '{"id":1,"result":{}}'
@@ -191,12 +191,12 @@ def test_ended_child_reports_recovery_and_can_still_stop(running, capsys):
         child.poll.return_value = -9
         assert __main__.main(["status"]) == 1
         assert not _daemon.daemon_running()
-        message = "SolidCraft has ended"
+        message = "Cryolite3D has ended"
         out = capsys.readouterr().out
         assert message in out and "solidcraft-session stop" in out and "solidcraft-session serve" in out
-        with pytest.raises(_daemon.SolidCraftError, match=message):
+        with pytest.raises(_daemon.Cryolite3DError, match=message):
             solidcraft.session()
-        with pytest.raises(_daemon.SolidCraftError, match=message):
+        with pytest.raises(_daemon.Cryolite3DError, match=message):
             remote.call_tool("measure", {})
     assert __main__.main(["stop"]) == 0
     task.result(timeout=5)
@@ -207,14 +207,14 @@ def test_child_lost_during_a_call_marks_the_session_ended(running, failure):
     child, _, _ = running
     with closing(_daemon.Remote()) as remote:
         child.stdout.readline.return_value = '{"id":2,"error":"bad command"}'
-        with pytest.raises(_daemon.SolidCraftError, match="bad command"):
+        with pytest.raises(_daemon.Cryolite3DError, match="bad command"):
             remote.call_tool("solid.box", {})
         assert _daemon.daemon_running()
         if failure == "broken pipe":
             child.stdin.write.side_effect = BrokenPipeError()
         else:
             child.stdout.readline.return_value = ""
-        with pytest.raises(_daemon.SolidCraftError, match="SolidCraft has ended"):
+        with pytest.raises(_daemon.Cryolite3DError, match="Cryolite3D has ended"):
             remote.call_tool("measure", {})
         assert not _daemon.daemon_running()
 
@@ -247,7 +247,7 @@ def test_concurrent_serve_is_refused_before_publication(tmp_path, daemon):
         try:
             assert binding.wait(5)
             assert not path.exists()
-            with pytest.raises(_daemon.SolidCraftError, match="already running"):
+            with pytest.raises(_daemon.Cryolite3DError, match="already running"):
                 _daemon.serve([], path)
             _daemon.Client.assert_called_once()
         finally:
@@ -261,12 +261,12 @@ def test_serve_reports_lock_open_error(tmp_path, daemon, monkeypatch, capsys, lo
     from solidcraft import __main__
 
     path = tmp_path / "session.json"
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     with monkeypatch.context() as patch:
         patch.setattr(_daemon.os, "open", Mock(side_effect=lock_error("access denied")))
         assert __main__.main(["serve"]) == 1
     error = capsys.readouterr().err
-    assert "could not claim SolidCraft session lock" in error
+    assert "could not claim Cryolite3D session lock" in error
     assert "access denied" in error
     assert not path.exists()
     _daemon.Client.assert_not_called()
@@ -278,7 +278,7 @@ def test_serve_reports_flock_error(tmp_path, daemon, monkeypatch, capsys):
     from solidcraft import __main__
 
     path = tmp_path / "session.json"
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     monkeypatch.setattr(fcntl, "flock", Mock(side_effect=OSError("lock unavailable")))
     assert __main__.main(["serve"]) == 1
     assert "lock unavailable" in capsys.readouterr().err
@@ -291,7 +291,7 @@ def test_serve_checks_existing_daemon_and_can_replace_a_stale_endpoint(endpoint,
     original = path.read_bytes()
     stream = sock.makefile.return_value
     stream.readline.return_value = b'{"result":{"server_version":"1"}}\n'
-    with pytest.raises(_daemon.SolidCraftError, match="already running"):
+    with pytest.raises(_daemon.Cryolite3DError, match="already running"):
         _daemon.serve([], path)
     assert path.read_bytes() == original
     _daemon.Client.assert_not_called()
@@ -307,7 +307,7 @@ def test_failed_connect_falls_back_to_headless(endpoint, monkeypatch, connect_er
     from solidcraft import _session
 
     path, _ = endpoint
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     _daemon.socket.create_connection.side_effect = connect_error()
     headless = Mock()
     monkeypatch.setattr(_session, "headless", headless)
@@ -321,22 +321,22 @@ def test_unresponsive_daemon_is_not_replaced_or_mistaken_for_no_session(endpoint
     from solidcraft import __main__
 
     path, sock = endpoint
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     original = path.read_bytes()
     if isinstance(reply, BaseException):
         sock.makefile.return_value.readline.side_effect = reply
     else:
         sock.makefile.return_value.readline.return_value = reply
-    with pytest.raises(_daemon.SolidCraftError, match="could not get information"):
+    with pytest.raises(_daemon.Cryolite3DError, match="could not get information"):
         _daemon.serve([], path)
-    with pytest.raises(_daemon.SolidCraftError, match="could not get information"):
+    with pytest.raises(_daemon.Cryolite3DError, match="could not get information"):
         solidcraft.session()
     assert __main__.main(["status"]) == 1
     assert __main__.main(["stop"]) == 1
     error = capsys.readouterr().err
     assert "could not get information" in error
     assert str(path) in error
-    assert "delete the session file if no SolidCraft session is running" in error
+    assert "delete the session file if no Cryolite3D session is running" in error
     assert path.read_bytes() == original
     _daemon.Client.assert_not_called()
 
@@ -345,7 +345,7 @@ def test_endpoint_permission_error_is_not_mistaken_for_no_session(endpoint, monk
     import solidcraft
 
     path, sock = endpoint
-    monkeypatch.setenv("SOLIDCRAFT_SESSION", str(path))
+    monkeypatch.setenv("CRYOLITE3D_SESSION", str(path))
     original = path.read_bytes()
     read_text = Path.read_text
 
@@ -355,9 +355,9 @@ def test_endpoint_permission_error_is_not_mistaken_for_no_session(endpoint, monk
         return read_text(p, *args, **kwargs)
 
     monkeypatch.setattr(Path, "read_text", read)
-    with pytest.raises(_daemon.SolidCraftError, match="permission denied"):
+    with pytest.raises(_daemon.Cryolite3DError, match="permission denied"):
         solidcraft.session()
-    with pytest.raises(_daemon.SolidCraftError, match="permission denied"):
+    with pytest.raises(_daemon.Cryolite3DError, match="permission denied"):
         _daemon.serve([], path)
     sock.makefile.assert_not_called()
     assert path.read_bytes() == original
@@ -394,6 +394,6 @@ def test_stop_reports_a_missing_confirmation(endpoint):
     stream = sock.makefile.return_value
     stream.readline.side_effect = [b'{"result":{}}\n', TimeoutError()]
     with closing(_daemon.Remote(path)) as remote:
-        with pytest.raises(_daemon.SolidCraftError, match="could not stop"):
+        with pytest.raises(_daemon.Cryolite3DError, match="could not stop"):
             remote.stop()
     sock.settimeout.assert_called_with(_daemon._STOP_TIMEOUT)

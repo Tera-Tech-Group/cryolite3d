@@ -1,4 +1,4 @@
-//! Shells whose hollow SolidCraft 0.71.0 added to the part's volume, in designs it saved.
+//! Shells whose hollow Cryolite3D 0.71.0 added to the part's volume, in designs it saved.
 
 use super::*;
 

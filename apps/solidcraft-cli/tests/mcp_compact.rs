@@ -1,4 +1,4 @@
-//! `mcp --compact` and `SOLIDCRAFT_MCP_COMPACT` turn on compact tool output; without them the
+//! `mcp --compact` and `CRYOLITE3D_MCP_COMPACT` turn on compact tool output; without them the
 //! server's tools are as they always were.
 
 use std::io::Write;
@@ -13,8 +13,8 @@ fn inspect_schema(args: &[&str], env: Option<&str>) -> Result<Value, String> {
     // --headless: never bridge to (and read the preference of) an app the developer has running.
     cmd.args(["mcp", "--headless", "--allow-any-path"]).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
     match env {
-        Some(v) => cmd.env("SOLIDCRAFT_MCP_COMPACT", v),
-        None => cmd.env_remove("SOLIDCRAFT_MCP_COMPACT"),
+        Some(v) => cmd.env("CRYOLITE3D_MCP_COMPACT", v),
+        None => cmd.env_remove("CRYOLITE3D_MCP_COMPACT"),
     };
     let mut child = cmd.spawn().unwrap();
     {
@@ -47,5 +47,5 @@ fn compact_output_is_off_unless_asked() {
     }
 
     let e = inspect_schema(&[], Some("maybe")).unwrap_err();
-    assert!(e.contains("SOLIDCRAFT_MCP_COMPACT"), "{e}");
+    assert!(e.contains("CRYOLITE3D_MCP_COMPACT"), "{e}");
 }

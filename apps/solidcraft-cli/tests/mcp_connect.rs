@@ -24,8 +24,8 @@ fn mcp_connect_serves_before_the_app_runs_and_reaches_it_once_it_does() {
     std::fs::create_dir_all(&control_dir).unwrap();
     let mut child = crate::cli_support::command()
         .args(["mcp", "--connect", &addr, "--allow-any-path"])
-        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
-        .env_remove("SOLIDCRAFT_CONTROL_TOKEN")
+        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
+        .env_remove("CRYOLITE3D_CONTROL_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -139,8 +139,8 @@ fn mcp_without_arguments_finds_the_running_app() {
     });
     let mut child = crate::cli_support::command()
         .args(["mcp", "--allow-any-path"])
-        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
-        .env_remove("SOLIDCRAFT_CONTROL_TOKEN")
+        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
+        .env_remove("CRYOLITE3D_CONTROL_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -165,7 +165,7 @@ fn mcp_without_arguments_finds_the_running_app() {
     std::fs::write(control_dir.join("current.port"), format!("{dead}\n")).unwrap();
     let out = crate::cli_support::command()
         .args(["mcp", "--allow-any-path"])
-        .env("SOLIDCRAFT_CONTROL_DIR", &control_dir)
+        .env("CRYOLITE3D_CONTROL_DIR", &control_dir)
         .stdin(Stdio::null())
         .output()
         .unwrap();
@@ -205,7 +205,7 @@ mod setup {
     }
 
     fn exe() -> String {
-        let p = Path::new(env!("CARGO_BIN_EXE_solidcraft-cli")).canonicalize().unwrap();
+        let p = Path::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).canonicalize().unwrap();
         p.to_string_lossy().trim_start_matches(r"\\?\").to_owned()
     }
 
@@ -324,7 +324,7 @@ mod scratch_cleanup {
             .env("TMPDIR", &dir)
             .env("TMP", &dir)
             .env("TEMP", &dir)
-            .env("SOLIDCRAFT_RECOVERY_DIR", dir.join("recovery"))
+            .env("CRYOLITE3D_RECOVERY_DIR", dir.join("recovery"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());

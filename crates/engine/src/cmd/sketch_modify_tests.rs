@@ -4746,7 +4746,7 @@ fn a_letter_taken_as_drawn_keeps_its_faces_when_it_is_turned() {
     }
 }
 
-/// `text-turned-curves-0.71.0.sc` was saved by SolidCraft 0.71.0: 12 mm letters of
+/// `text-turned-curves-0.71.0.sc` was saved by Cryolite3D 0.71.0: 12 mm letters of
 /// `text-turned-curves.otf`, extruded 3 mm. A stands upright and built; an A and a B at 45 degrees
 /// were refused. All of them build now.
 #[test]
@@ -13271,7 +13271,7 @@ fn a_saved_text_parameter_line_break_drawn_as_a_question_mark_says_it_came_out_d
     assert!((volume(&opened) - saved).abs() < 1e-6, "kept as saved");
 }
 
-/// `sketch-text-bold-arial-0.69.2.sc` was saved by the SolidCraft 0.69.2 release with the two fonts
+/// `sketch-text-bold-arial-0.69.2.sc` was saved by the Cryolite3D 0.69.2 release with the two fonts
 /// this test writes as the only installed ones: an "I" in bold `Arial`, sketched at 10 mm and
 /// extruded 2 mm as `Label`. Arial Narrow Bold gives "Arial" as its typographic family and comes
 /// first in the folder, so the text was set in it (#36607). Opened now, the design says it came out
@@ -13279,7 +13279,7 @@ fn a_saved_text_parameter_line_break_drawn_as_a_question_mark_says_it_came_out_d
 /// The font folder is named in a process of its own, so no other test sees the variable.
 #[test]
 fn a_saved_bold_arial_text_drawn_in_arial_narrow_says_it_came_out_differently() {
-    const CHILD: &str = "SOLIDCRAFT_TEST_BOLD_ARIAL";
+    const CHILD: &str = "CRYOLITE3D_TEST_BOLD_ARIAL";
     if std::env::var_os(CHILD).is_none() {
         // Arial Bold has the outlines of Liberation Sans here and Arial Narrow Bold those of BIZ
         // UDPGothic, so the areas of their "I" (see the font test above) tell which one was used.
@@ -13295,7 +13295,7 @@ fn a_saved_bold_arial_text_drawn_in_arial_narrow_says_it_came_out_differently() 
         write("arialbd.ttf", solidcraft_testkit::named_font(own.bytes(), &[(1, "Arial"), (4, "Arial Bold")], true, false));
         let child = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["a_saved_bold_arial_text_drawn_in_arial_narrow_says_it_came_out_differently", "--test-threads=1"])
-            .env("SOLIDCRAFT_FONT_DIRS", &folder)
+            .env("CRYOLITE3D_FONT_DIRS", &folder)
             .env(CHILD, "1")
             .output()
             .unwrap();
@@ -13586,12 +13586,12 @@ fn text_expression_parameter_change_to_missing_glyph_surfaces_model_warning() {
 
 #[test]
 fn text_font_parameter_updates_linked_labels_and_keeps_heights() {
-    const CHILD: &str = "SOLIDCRAFT_TEST_FONT_PARAM_CHILD";
+    const CHILD: &str = "CRYOLITE3D_TEST_FONT_PARAM_CHILD";
     if std::env::var_os(CHILD).is_none() {
         let font_dir = concat!(env!("OUT_DIR"), "/package-inputs/assets/fonts/biz-udp-gothic");
         let child = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "cmd::sketch_modify::tests::text_font_parameter_updates_linked_labels_and_keeps_heights", "--nocapture"])
-            .env("SOLIDCRAFT_FONT_DIRS", font_dir)
+            .env("CRYOLITE3D_FONT_DIRS", font_dir)
             .env(CHILD, "1")
             .output()
             .unwrap();

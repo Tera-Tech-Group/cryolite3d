@@ -46,7 +46,7 @@ fn a_rounds_edge_on_a_spline_rim_is_skipped_beside_a_notchs_edges() {
     assert!((took - want).abs() < 1e-4, "took {took}, expected {want}");
 }
 
-/// `variable-fillet-knife-edge-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI:
+/// `variable-fillet-knife-edge-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI:
 /// #32976's crossing-cylinder knife edge rounded with a 3:1 variable fillet (`0.15 -> 0.05 mm`,
 /// saved volume `30.455676612157376 mm³`). Opened now with `blend-variable-extension-pinch-and-chain.txt`
 /// active, the recheck rebuilds the round to the same volume (within `1e-9 mm³`), keeps it
@@ -128,7 +128,7 @@ fn a_notched_rim_with_a_middle_radius_is_rounded() {
     assert!(took < along && took > 0.99 * along, "took {took}, {along} along the rim");
 }
 
-/// `variable-fillet-half-bores-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI (0.70.0
+/// `variable-fillet-half-bores-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI (0.70.0
 /// builds the same): two 60 × 40 × 10 mm blocks, each with half a bore cut into a long side, the
 /// bore's top rim rounded from its picked half. 0.69.0 rounded only the picked edge of both, with
 /// a warning.
@@ -162,7 +162,7 @@ fn half_bores_saved_by_0_69_0_keep_their_round_or_say_it_came_out_differently() 
     assert!(took > along && took < 1.01 * along, "took {took}, {along} along the rim");
 }
 
-/// `chamfer-post-seam-0.67.1.sc` was saved by the SolidCraft 0.67.1 release CLI: the rounded bar
+/// `chamfer-post-seam-0.67.1.sc` was saved by the Cryolite3D 0.67.1 release CLI: the rounded bar
 /// (`-25..25 × -10..10 × 0..10` with R10 end cylinders) joined to a height-20 R10 post extruded
 /// from a sketch circle and turned −90° about z so its cylinder seam lies on the `y = −10` cusp,
 /// chamfered 1 mm on the four top edges (`tangent_chain: false`), when the seam wrapped the

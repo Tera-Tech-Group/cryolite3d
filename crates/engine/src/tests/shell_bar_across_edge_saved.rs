@@ -6,7 +6,7 @@ fn volume(s: &mut Session) -> f64 {
     run(s, "inspect.measure", json!({}))["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// Opens `file`, which SolidCraft 0.73.0 saved with the volume `saved`: it is shown so, and the
+/// Opens `file`, which Cryolite3D 0.73.0 saved with the volume `saved`: it is shown so, and the
 /// recheck says that the part came out differently. Undo shows the rebuild, which has to have no
 /// failed step and the volume `right`.
 #[track_caller]
@@ -25,7 +25,7 @@ fn opens_as_saved_and_rebuilds(file: &str, saved: f64, right: f64) {
 }
 
 /// #40560: a 40 mm block joined with a bar of radius 10 and length 60 that crosses its edge, the
-/// bar's axis 6√2 off the edge, shelled by 2 mm and saved by SolidCraft 0.73.0, which left the bar
+/// bar's axis 6√2 off the edge, shelled by 2 mm and saved by Cryolite3D 0.73.0, which left the bar
 /// solid.
 ///
 /// The block is 40³, the bar π·10²·60. They share a wedge that opens at 90 degrees from the edge:

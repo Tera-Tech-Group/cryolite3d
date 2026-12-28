@@ -63,7 +63,7 @@ What comes in:
 | `DIMENSIONAL_SIZE_WITH_DATUM_FEATURE` and its `DATUM` | a datum with the same letters, on the size's first face |
 | A geometric tolerance | a frame of the same characteristic (`COAXIALITY_TOLERANCE` as concentricity) on the first toleranced face or edge, with its zone value, a ⌀ zone, Ⓜ or Ⓛ on the zone, and its datum system's datums in order with their Ⓜ or Ⓛ |
 
-A tolerance comes in as the file has it or not at all: without one of its conditions it would ask for something else. When a frame holds a condition SolidCraft can't keep yet, the frame is left out, and its line in `not_read` gives its name and the condition:
+A tolerance comes in as the file has it or not at all: without one of its conditions it would ask for something else. When a frame holds a condition Cryolite3D can't keep yet, the frame is left out, and its line in `not_read` gives its name and the condition:
 
 - a modifier other than Ⓜ and Ⓛ, on the tolerance or on one of its datums (free state, tangent plane, common zone);
 - a value for each unit of length or area, a maximum value, an unequally divided zone;

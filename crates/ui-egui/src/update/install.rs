@@ -2,26 +2,26 @@
 //! installation, verify it, and put it in place.
 //!
 //! Verification is never skipped. The package's SHA-256 must match the release's
-//! `SHA256SUMS.txt`, fetched over HTTPS from the same release. When SolidCraft is built with an
+//! `SHA256SUMS.txt`, fetched over HTTPS from the same release. When Cryolite3D is built with an
 //! update signing key ([`PUBLIC_KEY`]), `SHA256SUMS.txt.minisig` must also be a valid minisign
 //! signature by that key whose trusted comment names the release, so a compromised download host
 //! alone can't push a package. Anything that doesn't verify is deleted and nothing is replaced.
 //!
 //! What "put in place" means per installation:
 //! - AppImage: the new AppImage is written next to the old one and renamed over it (atomic on
-//!   one file system; the running copy keeps its old inode), then SolidCraft offers a restart.
+//!   one file system; the running copy keeps its old inode), then Cryolite3D offers a restart.
 //! - Windows installer: the `.msi` uses `msiexec /i … /passive REBOOT=ReallySuppress`
-//!   as SolidCraft exits, preventing an unattended system restart (#18774). A "just for me"
+//!   as Cryolite3D exits, preventing an unattended system restart (#18774). A "just for me"
 //!   install adds `ALLUSERS=2 MSIINSTALLPERUSER=1`, so the update stays in the user's own context.
 //! - Windows portable `.zip` / standalone `.exe`: the running `solidcraft.exe` is renamed to
 //!   `solidcraft.exe.old` (Windows allows renaming a running executable), the new one takes its
-//!   name, and SolidCraft offers a restart; the `.old` file is deleted at the next start. A small
+//!   name, and Cryolite3D offers a restart; the `.old` file is deleted at the next start. A small
 //!   record beside the program says which files were moved aside, so a `.old` file the user made
 //!   is kept (the update then uses the next free name, `.old1`). A
 //!   standalone `.exe` takes the new `solidcraft.exe` out of the portable zip (a smaller
 //!   download), or the release's raw `.exe` when it has no zip; its CLI is not added beside it.
 //! - macOS: the `.dmg` is verified and held until the user chooses Quit and update. The
-//!   disk image opens after SolidCraft exits, then the user drags the app to Applications.
+//!   disk image opens after Cryolite3D exits, then the user drags the app to Applications.
 //!   The bundle is never replaced in place from the background (#18844).
 //! - Flatpak, Snap, `.deb`, `.rpm`, `.tar.gz`: never replaced; the window shows the command.
 
@@ -83,9 +83,9 @@ pub fn method(kind: &InstallKind, exe: Option<&Path>) -> Option<Method> {
 /// What to do once the package is verified and in place.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Outcome {
-    /// The new version replaced this one: start `program` after SolidCraft exits.
+    /// The new version replaced this one: start `program` after Cryolite3D exits.
     Restart(PathBuf),
-    /// Start this installer (program, arguments) after SolidCraft exits.
+    /// Start this installer (program, arguments) after Cryolite3D exits.
     Installer(PathBuf, Vec<String>),
     /// A verified disk image, waiting until the user quits to open in Finder (#18844).
     DmgReady(PathBuf),
@@ -148,7 +148,7 @@ pub fn relaunch_after(installer: &Path, args: &[String], exe: &Path, result: &Pa
 /// image before Finder opens it. macOS carries it to the app dragged out of the image, so
 /// Gatekeeper checks that app's signature and notarization on its first launch, as it does for the
 /// same image downloaded from the website. `$2` is the image.
-const DMG_QUARANTINE: &str = "/usr/bin/xattr -w com.apple.quarantine \"0081;$(printf %x \"$(date +%s)\");SolidCraft;\" \"$2\" || exit 1";
+const DMG_QUARANTINE: &str = "/usr/bin/xattr -w com.apple.quarantine \"0081;$(printf %x \"$(date +%s)\");Cryolite3D;\" \"$2\" || exit 1";
 
 /// Start Finder only after the running process has fully exited. The native host spawns
 /// this detached helper during App::drop, while its own process may still hold the old app
@@ -171,7 +171,7 @@ pub fn open_dmg_after_exit(dmg: &Path, parent_pid: u32) -> (PathBuf, Vec<String>
 pub fn verify_signature(sums: &[u8], signature: &str, key: &str, tag: &str) -> Result<(), String> {
     let key = minisign_verify::PublicKey::from_base64(key.trim()).map_err(|e| format!("update signing key: {e}"))?;
     let sig = minisign_verify::Signature::decode(signature).map_err(|e| format!("{SUMS_SIG}: {e}"))?;
-    key.verify(sums, &sig, false).map_err(|e| format!("{SUMS} isn't signed by SolidCraft's release key: {e}"))?;
+    key.verify(sums, &sig, false).map_err(|e| format!("{SUMS} isn't signed by Cryolite3D's release key: {e}"))?;
     // The comment is covered by the signature: an older release's signed list can't stand in.
     let comment = sig.trusted_comment();
     if !comment.split_whitespace().any(|w| w == tag) {
@@ -339,7 +339,7 @@ pub fn run(
     })
 }
 
-/// Where updates are downloaded when they do not go beside the program: SolidCraft's own folder in
+/// Where updates are downloaded when they do not go beside the program: Cryolite3D's own folder in
 /// the user's cache, or the system's temporary folder when there is none.
 pub fn staging_dir() -> PathBuf {
     solidcraft_engine::recovery::cache_dir().map_or_else(std::env::temp_dir, |dir| dir.join("update"))
@@ -523,7 +523,7 @@ fn free_old_name(target: &Path) -> Result<PathBuf, String> {
 }
 
 /// The first line of the record of moved-aside files, which tells it from a file of the user's.
-const MOVED_ASIDE: &str = "Files the SolidCraft update moved aside, deleted at the next start (size, time, name):";
+const MOVED_ASIDE: &str = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
 
 /// The record beside `target` of the files [`swap`] moved aside, and its lines. `Ok(None)`: there
 /// is no record. An error: it can't be read, or is not ours.

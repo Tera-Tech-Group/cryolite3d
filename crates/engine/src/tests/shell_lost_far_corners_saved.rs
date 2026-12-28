@@ -6,7 +6,7 @@ fn volume(s: &mut Session) -> f64 {
     run(s, "inspect.measure", json!({}))["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// `shell-lost-far-corners-0.72.0.sc`, saved by SolidCraft 0.72.0 (`solidcraft-cli run --save`): a
+/// `shell-lost-far-corners-0.72.0.sc`, saved by Cryolite3D 0.72.0 (`solidcraft-cli run --save`): a
 /// 30.54 x 24.491 x 20.484 block with four slots, three of them turned, shelled by 1.043 with one
 /// piece of its top open. 0.72.0 left a whole piece of the hollow solid: 9448.937, where
 /// 11983.896 of solid less a hollow of 7597.210 (the outlines grown by the wall, layer by layer)

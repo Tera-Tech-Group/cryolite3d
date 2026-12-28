@@ -1,4 +1,4 @@
-//! The words a drawing prints that SolidCraft gives it (#19884): its title blocks' labels, its
+//! The words a drawing prints that Cryolite3D gives it (#19884): its title blocks' labels, its
 //! tables' headings, its view labels' words and a built-in template's note and document type, saved
 //! as built-in messages ([`PaperText`]) and printed in the drawing's language wherever a sheet is
 //! laid out, so a change of the language reprints them. Text someone typed prints as typed, in every
@@ -11,11 +11,11 @@
 //!   ([`MESSAGES`]), which a test keeps equal to the catalog's, as `plugin::messages` does.
 //! - [`built_in_block`] says which built-in title block a block is, one the last release saved, its
 //!   labels typed in English, among them.
-//! - [`default_name`] is the one rule for the names SolidCraft gives a design and its parts
+//! - [`default_name`] is the one rule for the names Cryolite3D gives a design and its parts
 //!   (`Untitled`, `Sketch1`, `Body2`, `Component3`), which the screen and paper both ask: the
 //!   screen in its display order, paper ([`given_name`]) in reading order. So a design never named
 //!   prints "Sans titre" in a French drawing's Title cell and parts list, as its tab says.
-//! - [`material_name`] and [`finish`] are the one rule for SolidCraft's own materials and the finishes
+//! - [`material_name`] and [`finish`] are the one rule for Cryolite3D's own materials and the finishes
 //!   its list offers, in a title block, a parts list and a note alike (#22084): the whole text, exactly
 //!   one of them, prints in the drawing's language, and what the design saves never changes.
 //!
@@ -82,11 +82,11 @@ fn catalog(language: &str) -> Option<&'static solidcraft_ui_text::Catalog> {
     })
 }
 
-/// `text` in a language when it is a name SolidCraft gives by default, else none: `Untitled`, a new
+/// `text` in a language when it is a name Cryolite3D gives by default, else none: `Untitled`, a new
 /// design's name, as `ui.untitled`, and `Sketch1`, `Body2` and `Component3` as their kind's message
 /// with the number. `message` reads a message in that language (the screen's display order, or
 /// paper's reading order, [`given_name`]); none when the language lacks it leaves `text`, which is
-/// its English, as it is. Only the whole name, exactly as SolidCraft gives it: "Untitled bracket",
+/// its English, as it is. Only the whole name, exactly as Cryolite3D gives it: "Untitled bracket",
 /// "untitled" and another language's word for it ("Sans titre") are names someone typed. A name typed
 /// as exactly "Untitled" reads as the default, as a design under it counts as never named.
 pub fn default_name<'m>(text: &str, message: impl FnOnce(&'static str) -> Option<&'m str>) -> Option<String> {
@@ -106,7 +106,7 @@ pub fn default_name<'m>(text: &str, message: impl FnOnce(&'static str) -> Option
     None
 }
 
-/// SolidCraft's own materials, each by the name its library gives it, which the design saves, and the
+/// Cryolite3D's own materials, each by the name its library gives it, which the design saves, and the
 /// message that says it in a language (#22084).
 const MATERIAL_NAMES: &[(&str, &str)] = &[
     ("Steel", "drawing.paper.material.steel"),
@@ -125,7 +125,7 @@ const MATERIAL_NAMES: &[(&str, &str)] = &[
 ];
 
 /// The common finishes the finish field offers, in its order: the messages that say each in a
-/// language. A design saves the words picked, in the language SolidCraft showed then, so one reworded
+/// language. A design saves the words picked, in the language Cryolite3D showed then, so one reworded
 /// here prints as saved in a design that has the old words.
 pub const COMMON_FINISHES: [&str; 9] = [
     "ui.finish.common.powder_coat_matt",
@@ -139,7 +139,7 @@ pub const COMMON_FINISHES: [&str; 9] = [
     "ui.finish.common.mill",
 ];
 
-/// Material `name` as drawing `d` prints it (#22084): one of SolidCraft's own in the drawing's language,
+/// Material `name` as drawing `d` prints it (#22084): one of Cryolite3D's own in the drawing's language,
 /// or as its library names it where that language has no word for it; any other name as given. Only the
 /// whole name, as the library spells it: a design can't have a material of its own by such a name.
 /// "Default", of a body with no material chosen, is none of them.
@@ -202,7 +202,7 @@ pub(crate) fn bend_words(d: &Drawing) -> BendWords {
 
 /// A new design's name and the message that says it in a language.
 pub(crate) const UNTITLED: (&str, &str) = ("Untitled", "ui.untitled");
-/// The default names SolidCraft numbers (`Sketch1`, `Body2`, `Component3`): the name before its
+/// The default names Cryolite3D numbers (`Sketch1`, `Body2`, `Component3`): the name before its
 /// number, and the message that says it in a language, with [`NUMBER`] where the number goes.
 const NUMBERED_NAMES: [(&str, &str); 3] = [("Sketch", "browser.sketch_name"), ("Body", "browser.body_name"), ("Component", "browser.component_name")];
 /// The one placeholder of a [`NUMBERED_NAMES`] message.
@@ -234,7 +234,7 @@ pub(crate) fn in_english(block: &TitleBlock) -> TitleBlock {
     english
 }
 
-/// A title block SolidCraft offers by name.
+/// A title block Cryolite3D offers by name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BuiltInBlock {
     Standard,
@@ -453,7 +453,7 @@ mod tests {
         d
     }
 
-    /// Every material of SolidCraft's library but the one a body has by default has its message (#22084).
+    /// Every material of Cryolite3D's library but the one a body has by default has its message (#22084).
     #[test]
     fn every_library_material_has_its_message() {
         use solidcraft_doc::MATERIALS;
@@ -502,7 +502,7 @@ mod tests {
         }
     }
 
-    /// A name SolidCraft gives by default prints in the drawing's language (#19884), by its exact tag
+    /// A name Cryolite3D gives by default prints in the drawing's language (#19884), by its exact tag
     /// or its base language, a number in its kind's word, and right-to-left text in reading order, not
     /// the screen's display order. With no word for it, it prints as given, which is its English. Only
     /// the whole name, exactly: another language's word for Untitled, Untitled in other capitals or

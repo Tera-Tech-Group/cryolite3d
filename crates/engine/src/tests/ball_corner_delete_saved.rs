@@ -91,7 +91,7 @@ fn deleting_one_of_two_rounds_that_meet_leaves_a_body_a_hole_cuts() {
     drill_the_rib(&mut s);
 }
 
-/// `delete-face-round-beside-a-round-0.70.0.sc`, saved by SolidCraft 0.70.0 from the design
+/// `delete-face-round-beside-a-round-0.70.0.sc`, saved by Cryolite3D 0.70.0 from the design
 /// above, where that edge stopped 0.001 down from the wall's corner. Opened, the rebuild says
 /// the body came out differently and keeps the saved one, and Undo shows the closed one.
 #[test]

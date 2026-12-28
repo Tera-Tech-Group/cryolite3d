@@ -1,8 +1,8 @@
-//! Quitting the last SolidCraft window leaves the installation free for an update.
+//! Quitting the last Cryolite3D window leaves the installation free for an update.
 //!
 //! Programs the window did not start keep running from the installation after it closes: the MCP
 //! servers AI apps keep, a command-line run, and on macOS the Quick Look extensions the system
-//! keeps for Finder. An updater that replaces SolidCraft's files then can't (the ArtCraft Launcher,
+//! keeps for Finder. An updater that replaces Cryolite3D's files then can't (the ArtCraft Launcher,
 //! a dragged disk image), and most people don't know how to end them. So once a quit is answered
 //! (unsaved designs saved or discarded), the window looks for them before it closes, on a thread
 //! of its own (others.rs):
@@ -16,7 +16,7 @@
 //!
 //! An export the quit waits for is written first; the look and the question come after it.
 //!
-//! Nothing is done while another SolidCraft window runs from the installation, for a quit the
+//! Nothing is done while another Cryolite3D window runs from the installation, for a quit the
 //! system asked for (shutdown, SIGTERM: nobody answers), on the way to a restart or an installer
 //! (the hand-off closed them already), or where the installation isn't one an updater replaces
 //! in place (a build of one's own, an AppImage, a system package; see [`root`]). A quit the
@@ -95,7 +95,7 @@ fn looks(app: &SolveApp) -> bool {
         && (cfg!(target_os = "macos") || update_waits(app))
 }
 
-/// Whether an update waits: a newer version is known (SolidCraft's own check, which also runs
+/// Whether an update waits: a newer version is known (Cryolite3D's own check, which also runs
 /// for a launcher's copy), or one is ready to install.
 fn update_waits(app: &SolveApp) -> bool {
     super::offered_or_newer(app).is_some() || matches!(app.updater.installed, Some(Ok(_)))
@@ -139,7 +139,7 @@ pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
                     return;
                 }
                 Err(_) => {
-                    log::warn!("quit: the other SolidCraft programs could not be listed in time; quitting without");
+                    log::warn!("quit: the other Cryolite3D programs could not be listed in time; quitting without");
                     None
                 }
             };
@@ -174,7 +174,7 @@ fn start_looking(app: &mut SolveApp) {
     app.updater.at_quit.step = match spawned {
         Ok(_) => Step::Looking(rx, Instant::now()),
         Err(e) => {
-            log::warn!("quit: cannot look for other SolidCraft programs: {e}");
+            log::warn!("quit: cannot look for other Cryolite3D programs: {e}");
             Step::Done
         }
     };

@@ -12,11 +12,11 @@
   <resources minRequiredRevision="1.0" />
   <supportedOn>
     <definitions>
-      <definition name="SUPPORTED_SolidCraft_0_44" displayName="$(string.SUPPORTED_SolidCraft_0_44)" />
-      <definition name="SUPPORTED_SolidCraft_0_46" displayName="$(string.SUPPORTED_SolidCraft_0_46)" />
-      <definition name="SUPPORTED_SolidCraft_0_51" displayName="$(string.SUPPORTED_SolidCraft_0_51)" />
-      <definition name="SUPPORTED_SolidCraft_0_54" displayName="$(string.SUPPORTED_SolidCraft_0_54)" />
-      <definition name="SUPPORTED_SolidCraft_0_70" displayName="$(string.SUPPORTED_SolidCraft_0_70)" />
+      <definition name="SUPPORTED_Cryolite3D_0_44" displayName="$(string.SUPPORTED_Cryolite3D_0_44)" />
+      <definition name="SUPPORTED_Cryolite3D_0_46" displayName="$(string.SUPPORTED_Cryolite3D_0_46)" />
+      <definition name="SUPPORTED_Cryolite3D_0_51" displayName="$(string.SUPPORTED_Cryolite3D_0_51)" />
+      <definition name="SUPPORTED_Cryolite3D_0_54" displayName="$(string.SUPPORTED_Cryolite3D_0_54)" />
+      <definition name="SUPPORTED_Cryolite3D_0_70" displayName="$(string.SUPPORTED_Cryolite3D_0_70)" />
     </definitions>
   </supportedOn>
   <categories>
@@ -26,7 +26,7 @@
   <policies>
     <policy name="CheckForUpdates" class="Both" displayName="$(string.CheckForUpdates)" explainText="$(string.CheckForUpdates_Explain)" presentation="$(presentation.CheckForUpdates)" key="Software\Policies\Cryolite3D" valueName="CheckForUpdates">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_44" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_44" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -36,14 +36,14 @@
     </policy>
     <policy name="UpdateCheckInterval" class="Both" displayName="$(string.UpdateCheckInterval)" explainText="$(string.UpdateCheckInterval_Explain)" presentation="$(presentation.UpdateCheckInterval)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <decimal id="UpdateCheckInterval" valueName="UpdateCheckInterval" required="true" minValue="1" maxValue="168" />
       </elements>
     </policy>
     <policy name="UsageStatistics" class="Both" displayName="$(string.UsageStatistics)" explainText="$(string.UsageStatistics_Explain)" presentation="$(presentation.UsageStatistics)" key="Software\Policies\Cryolite3D" valueName="UsageStatistics">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -53,28 +53,28 @@
     </policy>
     <policy name="OrganizationName" class="Both" displayName="$(string.OrganizationName)" explainText="$(string.OrganizationName_Explain)" presentation="$(presentation.OrganizationName)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_44" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_44" />
       <elements>
         <text id="OrganizationName" valueName="OrganizationName" maxLength="64" required="true" />
       </elements>
     </policy>
     <policy name="UpdateFeedUrl" class="Both" displayName="$(string.UpdateFeedUrl)" explainText="$(string.UpdateFeedUrl_Explain)" presentation="$(presentation.UpdateFeedUrl)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <text id="UpdateFeedUrl" valueName="UpdateFeedUrl" maxLength="2048" required="true" />
       </elements>
     </policy>
     <policy name="UpdateMaxVersion" class="Both" displayName="$(string.UpdateMaxVersion)" explainText="$(string.UpdateMaxVersion_Explain)" presentation="$(presentation.UpdateMaxVersion)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_70" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_70" />
       <elements>
         <text id="UpdateMaxVersion" valueName="UpdateMaxVersion" maxLength="128" required="true" />
       </elements>
     </policy>
     <policy name="DefaultUnits" class="Both" displayName="$(string.DefaultUnits)" explainText="$(string.DefaultUnits_Explain)" presentation="$(presentation.DefaultUnits)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <enum id="DefaultUnits" valueName="DefaultUnits" required="true">
           <item displayName="$(string.DefaultUnits_mm)">
@@ -107,14 +107,14 @@
     </policy>
     <policy name="Language" class="Both" displayName="$(string.Language)" explainText="$(string.Language_Explain)" presentation="$(presentation.Language)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <text id="Language" valueName="Language" maxLength="16" required="true" />
       </elements>
     </policy>
     <policy name="ReopenDesigns" class="Both" displayName="$(string.ReopenDesigns)" explainText="$(string.ReopenDesigns_Explain)" presentation="$(presentation.ReopenDesigns)" key="Software\Policies\Cryolite3D" valueName="ReopenDesigns">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -124,7 +124,7 @@
     </policy>
     <policy name="ShowDiscordButton" class="Both" displayName="$(string.ShowDiscordButton)" explainText="$(string.ShowDiscordButton_Explain)" presentation="$(presentation.ShowDiscordButton)" key="Software\Policies\Cryolite3D" valueName="ShowDiscordButton">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -134,7 +134,7 @@
     </policy>
     <policy name="ShowDonateButton" class="Both" displayName="$(string.ShowDonateButton)" explainText="$(string.ShowDonateButton_Explain)" presentation="$(presentation.ShowDonateButton)" key="Software\Policies\Cryolite3D" valueName="ShowDonateButton">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -144,7 +144,7 @@
     </policy>
     <policy name="AgentControl" class="Both" displayName="$(string.AgentControl)" explainText="$(string.AgentControl_Explain)" presentation="$(presentation.AgentControl)" key="Software\Policies\Cryolite3D" valueName="AgentControl">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -154,14 +154,14 @@
     </policy>
     <policy name="AgentTurnLimit" class="Both" displayName="$(string.AgentTurnLimit)" explainText="$(string.AgentTurnLimit_Explain)" presentation="$(presentation.AgentTurnLimit)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <decimal id="AgentTurnLimit" valueName="AgentTurnLimit" required="true" minValue="0" maxValue="200" />
       </elements>
     </policy>
     <policy name="AiFeatures" class="Both" displayName="$(string.AiFeatures)" explainText="$(string.AiFeatures_Explain)" presentation="$(presentation.AiFeatures)" key="Software\Policies\Cryolite3D" valueName="AiFeatures">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -171,7 +171,7 @@
     </policy>
     <policy name="AiPermissions" class="Both" displayName="$(string.AiPermissions)" explainText="$(string.AiPermissions_Explain)" presentation="$(presentation.AiPermissions)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <enum id="AiPermissions" valueName="AiPermissions" required="true">
           <item displayName="$(string.AiPermissions_ask)">
@@ -194,7 +194,7 @@
     </policy>
     <policy name="AiToolbarButton" class="Both" displayName="$(string.AiToolbarButton)" explainText="$(string.AiToolbarButton_Explain)" presentation="$(presentation.AiToolbarButton)" key="Software\Policies\Cryolite3D" valueName="AiToolbarButton">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -204,7 +204,7 @@
     </policy>
     <policy name="ConnectAiApps" class="Both" displayName="$(string.ConnectAiApps)" explainText="$(string.ConnectAiApps_Explain)" presentation="$(presentation.ConnectAiApps)" key="Software\Policies\Cryolite3D" valueName="ConnectAiApps">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -214,14 +214,14 @@
     </policy>
     <policy name="ThemeFile" class="Both" displayName="$(string.ThemeFile)" explainText="$(string.ThemeFile_Explain)" presentation="$(presentation.ThemeFile)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="ThemeFile" valueName="ThemeFile" maxLength="4096" required="true" />
       </elements>
     </policy>
     <policy name="AllowCrashReports" class="Both" displayName="$(string.AllowCrashReports)" explainText="$(string.AllowCrashReports_Explain)" presentation="$(presentation.AllowCrashReports)" key="Software\Policies\Cryolite3D" valueName="AllowCrashReports">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -231,14 +231,14 @@
     </policy>
     <policy name="SettingsProfile" class="Both" displayName="$(string.SettingsProfile)" explainText="$(string.SettingsProfile_Explain)" presentation="$(presentation.SettingsProfile)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <text id="SettingsProfile" valueName="SettingsProfile" maxLength="4096" required="true" />
       </elements>
     </policy>
     <policy name="AllowEasyPrint" class="Both" displayName="$(string.AllowEasyPrint)" explainText="$(string.AllowEasyPrint_Explain)" presentation="$(presentation.AllowEasyPrint)" key="Software\Policies\Cryolite3D" valueName="AllowEasyPrint">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -248,7 +248,7 @@
     </policy>
     <policy name="AllowProblemReports" class="Both" displayName="$(string.AllowProblemReports)" explainText="$(string.AllowProblemReports_Explain)" presentation="$(presentation.AllowProblemReports)" key="Software\Policies\Cryolite3D" valueName="AllowProblemReports">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -258,7 +258,7 @@
     </policy>
     <policy name="DxfDashedHiddenLines" class="Both" displayName="$(string.DxfDashedHiddenLines)" explainText="$(string.DxfDashedHiddenLines_Explain)" presentation="$(presentation.DxfDashedHiddenLines)" key="Software\Policies\Cryolite3D" valueName="DxfDashedHiddenLines">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -268,7 +268,7 @@
     </policy>
     <policy name="RibbonLabels" class="Both" displayName="$(string.RibbonLabels)" explainText="$(string.RibbonLabels_Explain)" presentation="$(presentation.RibbonLabels)" key="Software\Policies\Cryolite3D" valueName="RibbonLabels">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -278,7 +278,7 @@
     </policy>
     <policy name="StatusBar" class="Both" displayName="$(string.StatusBar)" explainText="$(string.StatusBar_Explain)" presentation="$(presentation.StatusBar)" key="Software\Policies\Cryolite3D" valueName="StatusBar">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -288,7 +288,7 @@
     </policy>
     <policy name="MeshExportFormat" class="Both" displayName="$(string.MeshExportFormat)" explainText="$(string.MeshExportFormat_Explain)" presentation="$(presentation.MeshExportFormat)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="MeshExportFormat" valueName="MeshExportFormat" required="true">
           <item displayName="$(string.MeshExportFormat_stl)">
@@ -311,7 +311,7 @@
     </policy>
     <policy name="MeshExportQuality" class="Both" displayName="$(string.MeshExportQuality)" explainText="$(string.MeshExportQuality_Explain)" presentation="$(presentation.MeshExportQuality)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="MeshExportQuality" valueName="MeshExportQuality" required="true">
           <item displayName="$(string.MeshExportQuality_standard)">
@@ -334,7 +334,7 @@
     </policy>
     <policy name="SavedModelCompression" class="Both" displayName="$(string.SavedModelCompression)" explainText="$(string.SavedModelCompression_Explain)" presentation="$(presentation.SavedModelCompression)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <enum id="SavedModelCompression" valueName="SavedModelCompression" required="true">
           <item displayName="$(string.SavedModelCompression_fastest)">
@@ -357,7 +357,7 @@
     </policy>
     <policy name="DxfOrigin" class="Both" displayName="$(string.DxfOrigin)" explainText="$(string.DxfOrigin_Explain)" presentation="$(presentation.DxfOrigin)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="DxfOrigin" valueName="DxfOrigin" required="true">
           <item displayName="$(string.DxfOrigin_target)">
@@ -375,7 +375,7 @@
     </policy>
     <policy name="Layout" class="Both" displayName="$(string.Layout)" explainText="$(string.Layout_Explain)" presentation="$(presentation.Layout)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Layout" valueName="Layout" required="true">
           <item displayName="$(string.Layout_floating)">
@@ -393,7 +393,7 @@
     </policy>
     <policy name="Slicer" class="Both" displayName="$(string.Slicer)" explainText="$(string.Slicer_Explain)" presentation="$(presentation.Slicer)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Slicer" valueName="Slicer" required="true">
           <item displayName="$(string.Slicer_prusa)">
@@ -481,7 +481,7 @@
     </policy>
     <policy name="Theme" class="Both" displayName="$(string.Theme)" explainText="$(string.Theme_Explain)" presentation="$(presentation.Theme)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Theme" valueName="Theme" required="true">
           <item displayName="$(string.Theme_dark)">
@@ -634,28 +634,28 @@
     </policy>
     <policy name="InterfaceFont" class="Both" displayName="$(string.InterfaceFont)" explainText="$(string.InterfaceFont_Explain)" presentation="$(presentation.InterfaceFont)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="InterfaceFont" valueName="InterfaceFont" maxLength="64" required="true" />
       </elements>
     </policy>
     <policy name="DxfTolerance" class="Both" displayName="$(string.DxfTolerance)" explainText="$(string.DxfTolerance_Explain)" presentation="$(presentation.DxfTolerance)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="DxfTolerance" valueName="DxfTolerance" maxLength="16" required="true" />
       </elements>
     </policy>
     <policy name="LogFolder" class="Both" displayName="$(string.LogFolder)" explainText="$(string.LogFolder_Explain)" presentation="$(presentation.LogFolder)" key="Software\Policies\Cryolite3D">
       <parentCategory ref="Cryolite3D" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <text id="LogFolder" valueName="LogFolder" maxLength="4096" required="true" expandable="true" />
       </elements>
     </policy>
     <policy name="RecommendedDefaultUnits" class="Both" displayName="$(string.DefaultUnits)" explainText="$(string.RecommendedDefaultUnits_Explain)" presentation="$(presentation.DefaultUnits)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <enum id="DefaultUnits" valueName="DefaultUnits" required="true">
           <item displayName="$(string.DefaultUnits_mm)">
@@ -688,14 +688,14 @@
     </policy>
     <policy name="RecommendedLanguage" class="Both" displayName="$(string.Language)" explainText="$(string.RecommendedLanguage_Explain)" presentation="$(presentation.Language)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <elements>
         <text id="Language" valueName="Language" maxLength="16" required="true" />
       </elements>
     </policy>
     <policy name="RecommendedReopenDesigns" class="Both" displayName="$(string.ReopenDesigns)" explainText="$(string.RecommendedReopenDesigns_Explain)" presentation="$(presentation.ReopenDesigns)" key="Software\Policies\Cryolite3D\Recommended" valueName="ReopenDesigns">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -705,7 +705,7 @@
     </policy>
     <policy name="RecommendedShowDiscordButton" class="Both" displayName="$(string.ShowDiscordButton)" explainText="$(string.RecommendedShowDiscordButton_Explain)" presentation="$(presentation.ShowDiscordButton)" key="Software\Policies\Cryolite3D\Recommended" valueName="ShowDiscordButton">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -715,7 +715,7 @@
     </policy>
     <policy name="RecommendedShowDonateButton" class="Both" displayName="$(string.ShowDonateButton)" explainText="$(string.RecommendedShowDonateButton_Explain)" presentation="$(presentation.ShowDonateButton)" key="Software\Policies\Cryolite3D\Recommended" valueName="ShowDonateButton">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_46" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_46" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -725,14 +725,14 @@
     </policy>
     <policy name="RecommendedThemeFile" class="Both" displayName="$(string.ThemeFile)" explainText="$(string.RecommendedThemeFile_Explain)" presentation="$(presentation.ThemeFile)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="ThemeFile" valueName="ThemeFile" maxLength="4096" required="true" />
       </elements>
     </policy>
     <policy name="RecommendedDxfDashedHiddenLines" class="Both" displayName="$(string.DxfDashedHiddenLines)" explainText="$(string.RecommendedDxfDashedHiddenLines_Explain)" presentation="$(presentation.DxfDashedHiddenLines)" key="Software\Policies\Cryolite3D\Recommended" valueName="DxfDashedHiddenLines">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -742,7 +742,7 @@
     </policy>
     <policy name="RecommendedRibbonLabels" class="Both" displayName="$(string.RibbonLabels)" explainText="$(string.RecommendedRibbonLabels_Explain)" presentation="$(presentation.RibbonLabels)" key="Software\Policies\Cryolite3D\Recommended" valueName="RibbonLabels">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -752,7 +752,7 @@
     </policy>
     <policy name="RecommendedStatusBar" class="Both" displayName="$(string.StatusBar)" explainText="$(string.RecommendedStatusBar_Explain)" presentation="$(presentation.StatusBar)" key="Software\Policies\Cryolite3D\Recommended" valueName="StatusBar">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <enabledValue>
         <decimal value="1" />
       </enabledValue>
@@ -762,7 +762,7 @@
     </policy>
     <policy name="RecommendedMeshExportFormat" class="Both" displayName="$(string.MeshExportFormat)" explainText="$(string.RecommendedMeshExportFormat_Explain)" presentation="$(presentation.MeshExportFormat)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="MeshExportFormat" valueName="MeshExportFormat" required="true">
           <item displayName="$(string.MeshExportFormat_stl)">
@@ -785,7 +785,7 @@
     </policy>
     <policy name="RecommendedMeshExportQuality" class="Both" displayName="$(string.MeshExportQuality)" explainText="$(string.RecommendedMeshExportQuality_Explain)" presentation="$(presentation.MeshExportQuality)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="MeshExportQuality" valueName="MeshExportQuality" required="true">
           <item displayName="$(string.MeshExportQuality_standard)">
@@ -808,7 +808,7 @@
     </policy>
     <policy name="RecommendedSavedModelCompression" class="Both" displayName="$(string.SavedModelCompression)" explainText="$(string.RecommendedSavedModelCompression_Explain)" presentation="$(presentation.SavedModelCompression)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_54" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_54" />
       <elements>
         <enum id="SavedModelCompression" valueName="SavedModelCompression" required="true">
           <item displayName="$(string.SavedModelCompression_fastest)">
@@ -831,7 +831,7 @@
     </policy>
     <policy name="RecommendedDxfOrigin" class="Both" displayName="$(string.DxfOrigin)" explainText="$(string.RecommendedDxfOrigin_Explain)" presentation="$(presentation.DxfOrigin)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="DxfOrigin" valueName="DxfOrigin" required="true">
           <item displayName="$(string.DxfOrigin_target)">
@@ -849,7 +849,7 @@
     </policy>
     <policy name="RecommendedLayout" class="Both" displayName="$(string.Layout)" explainText="$(string.RecommendedLayout_Explain)" presentation="$(presentation.Layout)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Layout" valueName="Layout" required="true">
           <item displayName="$(string.Layout_floating)">
@@ -867,7 +867,7 @@
     </policy>
     <policy name="RecommendedSlicer" class="Both" displayName="$(string.Slicer)" explainText="$(string.RecommendedSlicer_Explain)" presentation="$(presentation.Slicer)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Slicer" valueName="Slicer" required="true">
           <item displayName="$(string.Slicer_prusa)">
@@ -955,7 +955,7 @@
     </policy>
     <policy name="RecommendedTheme" class="Both" displayName="$(string.Theme)" explainText="$(string.RecommendedTheme_Explain)" presentation="$(presentation.Theme)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <enum id="Theme" valueName="Theme" required="true">
           <item displayName="$(string.Theme_dark)">
@@ -1098,14 +1098,14 @@
     </policy>
     <policy name="RecommendedInterfaceFont" class="Both" displayName="$(string.InterfaceFont)" explainText="$(string.RecommendedInterfaceFont_Explain)" presentation="$(presentation.InterfaceFont)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="InterfaceFont" valueName="InterfaceFont" maxLength="64" required="true" />
       </elements>
     </policy>
     <policy name="RecommendedDxfTolerance" class="Both" displayName="$(string.DxfTolerance)" explainText="$(string.RecommendedDxfTolerance_Explain)" presentation="$(presentation.DxfTolerance)" key="Software\Policies\Cryolite3D\Recommended">
       <parentCategory ref="Recommended" />
-      <supportedOn ref="SUPPORTED_SolidCraft_0_51" />
+      <supportedOn ref="SUPPORTED_Cryolite3D_0_51" />
       <elements>
         <text id="DxfTolerance" valueName="DxfTolerance" maxLength="16" required="true" />
       </elements>

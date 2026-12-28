@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/ruled-seam-instead-of-rim-0.72.0.sc` | SolidCraft | made for the test, not from anyone's model: a round tube with a Ruled Surface picked where its seam meets its rim, saved with SolidCraft 0.72.0 | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/ruled-seam-instead-of-rim-0.72.0.sc` | Cryolite3D | made for the test, not from anyone's model: a round tube with a Ruled Surface picked where its seam meets its rim, saved with Cryolite3D 0.72.0 | MIT OR Apache-2.0 |

@@ -224,7 +224,7 @@ fn fail_on_import_warnings_stops_on_a_part_the_import_check_fails() {
 
     // By default the command goes on with the part, and keeps the import for the next run.
     let kept = dir.0.join("kept-imports");
-    let control = cli().arg("eval").arg(&part).env("SOLIDCRAFT_IMPORT_CACHE_DIR", &kept).output().unwrap();
+    let control = cli().arg("eval").arg(&part).env("CRYOLITE3D_IMPORT_CACHE_DIR", &kept).output().unwrap();
     assert!(control.status.success(), "{}", String::from_utf8_lossy(&control.stderr));
     assert_eq!(kept_imports(&kept), 1, "the import is kept for the reused case");
 
@@ -234,7 +234,7 @@ fn fail_on_import_warnings_stops_on_a_part_the_import_check_fails() {
                 let cache = if reused { kept.clone() } else { dir.0.join(format!("fresh-imports-{mode}-{with_script}")) };
                 assert_eq!(kept_imports(&cache), usize::from(reused), "{mode}, with_script={with_script}: the imports there are to reuse");
                 let mut command = cli();
-                command.args([mode, "--fail-on-import-warnings"]).env("SOLIDCRAFT_IMPORT_CACHE_DIR", &cache);
+                command.args([mode, "--fail-on-import-warnings"]).env("CRYOLITE3D_IMPORT_CACHE_DIR", &cache);
                 if with_script {
                     command.arg(&script).args(["--allow-errors", "--quiet", "--in"]);
                 }
@@ -409,7 +409,7 @@ fn snapshot_and_render_warn_about_failed_features_and_keep_the_picture() {
         for design in [&broken, &healthy] {
             let path = design.with_extension(format!("{mode}.png"));
             let output = cli()
-                .env("SOLIDCRAFT_GPU", "cpu")
+                .env("CRYOLITE3D_GPU", "cpu")
                 .arg(mode)
                 .arg(design)
                 .args(["--width", "64", "--height", "64", "--out"])

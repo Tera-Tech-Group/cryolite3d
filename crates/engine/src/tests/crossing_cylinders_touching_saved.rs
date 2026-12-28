@@ -1,6 +1,6 @@
 use super::*;
 
-/// #38652: `cylinder-cut-by-a-thinner-touching-one-0.69.0.sc`, saved by SolidCraft 0.69.0: a
+/// #38652: `cylinder-cut-by-a-thinner-touching-one-0.69.0.sc`, saved by Cryolite3D 0.69.0: a
 /// cylinder of radius 7.006 and height 60 cut by a crossing one 5.5e-5 thinner that touches its wall
 /// from inside. 0.69.0 kept one of the two ends that are left. The saved part is shown as it was
 /// saved, a note says it came out differently, and Undo shows it rebuilt, with both ends.

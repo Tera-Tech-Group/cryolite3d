@@ -81,7 +81,7 @@ fn shelled_thin_wide_tube_keeps_its_volume() {
     }
 }
 
-/// `step-closed-surface-model-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --in
+/// `step-closed-surface-model-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --in
 /// closed_surface_box.step --save`): imports a STEP `MANIFOLD_SURFACE_SHAPE_REPRESENTATION`
 /// holding a `SHELL_BASED_SURFACE_MODEL` of one `CLOSED_SHELL` (20 × 20 × 20 mm box, which
 /// 0.69.0 read as a solid) and cuts a 10 × 10 × 20 mm corner notch (`solid.box` cut -> 6000 mm³,
@@ -254,7 +254,7 @@ fn a_flawed_import_is_kept_when_the_rebuild_reads_its_file_again() {
     }
 }
 
-/// `loose-step-part-0.69.0.sc`, saved by SolidCraft 0.69.0 (`file.insert_step`), and
+/// `loose-step-part-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`file.insert_step`), and
 /// `loose-step-part-0.70.0.sc`, the same design opened and saved again by 0.70.0: a 9 x 7.2 x
 /// 3.6 mm box with a hole of radius 1.5 through it, two of its corners 0.7 mm off their edges.
 /// It comes in as surfaces, five of its seven faces: the two ends with the hole, the hole's wall

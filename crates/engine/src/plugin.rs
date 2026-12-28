@@ -852,7 +852,7 @@ fn update_dialog_with_schema(
         scratch.plugin_state.user.user_storage_caller =
             package.manifest.granted_capabilities().iter().any(|c| c.starts_with("user-storage@")).then(|| package.manifest.id.clone());
         scratch.plugin_state.storage_caller = storage_caller(&package.manifest, rt);
-        let host = SolidCraftHost {
+        let host = Cryolite3DHost {
             session: scratch,
             input_folders: Vec::new(),
             transaction: None,
@@ -1105,7 +1105,7 @@ fn run_package(
         // Only `doc.info` reads it, and only with `doc`: skip the dirty check for every other run.
         scratch.plugin_state.caller_design = groups.contains("doc").then(|| session.doc_info());
         scratch.plugin_state.storage_caller = storage_caller(&package.manifest, rt);
-        let host = SolidCraftHost {
+        let host = Cryolite3DHost {
             session: scratch,
             input_folders,
             transaction: None,
@@ -1124,7 +1124,7 @@ fn run_package(
         let approved = host.granted_folders();
         let file_read_folders = approved_file_folders(&approved, &rt.permissions.files, false);
         let file_folders = approved_file_folders(&approved, &rt.permissions.files, true);
-        let host = SolidCraftHost { file_folders, file_read_folders, ..host };
+        let host = Cryolite3DHost { file_folders, file_read_folders, ..host };
         let event = panels::event_for(&package.manifest, entry, ui_event)?;
         let (host, result) = match event {
             Some(event) => craft_plugin_wasm::run_ui_event(host, &package.manifest, &package.component, entry, params, &event),
@@ -1193,7 +1193,7 @@ mod tools;
 pub use tools::{explain_importer, explain_named, missing_grant, structured_error as structured_tool_error, tools};
 
 /// The application adapter owns a scratch transaction. Wasmtime sees only PluginHost.
-pub struct SolidCraftHost {
+pub struct Cryolite3DHost {
     pub session: Session,
     input_folders: Vec<FileGrant>,
     transaction: Option<Session>,
@@ -1218,7 +1218,7 @@ pub struct SolidCraftHost {
     user_data: Option<user_storage::Pending>,
 }
 
-impl SolidCraftHost {
+impl Cryolite3DHost {
     fn user_storage_identity(&self) -> craft_plugin::Result<(PathBuf, String)> {
         let id =
             self.session.plugin_state.user.user_storage_caller.clone().filter(|id| valid_id(id)).ok_or_else(|| HostError::PermissionDenied {
@@ -1293,7 +1293,7 @@ fn command_error(command: &str, error: EngineError, refused_path: bool) -> HostE
 /// The commands an importer may run on its own design to check it: they read the model, and
 /// `timeline.roll_to` moves only that private session's marker.
 pub const EVALUATE_COMMANDS: &[&str] = &["document.inspect", "inspect.measure", "model.edges", "model.faces", "timeline.roll_to"];
-impl PluginHost for SolidCraftHost {
+impl PluginHost for Cryolite3DHost {
     fn importer_stage(&mut self, plugin: &str, preparing: bool) {
         solidcraft_doc::progress::importer_stage(Some((plugin, preparing)));
     }

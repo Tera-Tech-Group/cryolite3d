@@ -94,7 +94,7 @@ fn a_box_a_hair_past_a_chamfered_bore_joins_after_another_tool() {
     assert!((got - JOINED_WITH_BLOCK).abs() < 1e-3, "{got}");
 }
 
-/// `join-*-beside-chamfered-bore-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run
+/// `join-*-beside-chamfered-bore-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`): the extruded join and the two-tool Combine above. They open as saved and compute
 /// again. The box reaches 0.00002 into the bore, a flat 0.037 wide on the bore's wall: 0.70.0 left
 /// that face out (its volume is 7e-6 less), the join now has it. The shape is the same with its

@@ -16,7 +16,7 @@ fn measured(s: &mut Session, what: &str) -> (f64, u64) {
     (m["bodies"][0][what].as_f64().unwrap(), m["bodies"][0]["faces"].as_u64().unwrap())
 }
 
-/// `pipes-parting-from-a-circle-far-out-0.70.0.sc`, saved by SolidCraft 0.70.0: what a quarter bend
+/// `pipes-parting-from-a-circle-far-out-0.70.0.sc`, saved by Cryolite3D 0.70.0: what a quarter bend
 /// and a straight pipe of one radius have in common, both starting on the same circle, moved 1.4 m
 /// from the origin (#38458). The curve they part along now ends otherwise on that circle, and only
 /// the last digits of the body change: opened, it is as it was saved with nothing said, and so it
@@ -34,7 +34,7 @@ fn two_pipes_0_70_0_saved_parting_from_one_circle_far_out_open_the_same() {
     assert!(same(now), "the rebuild: {now:?}");
 }
 
-/// `notched-post-one-stretch-rounded-0.70.0.sc`, saved by SolidCraft 0.70.0: a post of radius 4, 12 high,
+/// `notched-post-one-stretch-rounded-0.70.0.sc`, saved by Cryolite3D 0.70.0: a post of radius 4, 12 high,
 /// two notches 1.4 wide cutting its rim into two stretches, the short one rounded 0.3 and the top then
 /// moved up by 1 (#38796). 0.70.0 rounded the long stretch too: 14 faces. Opened, it is shown and kept
 /// as saved, and Undo shows the post with one round, 13 faces. Its volume is the

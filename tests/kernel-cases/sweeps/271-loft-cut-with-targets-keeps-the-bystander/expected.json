@@ -1,8 +1,8 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#271",
-  "tangency-labs/solidcraft#286",
-  "tangency-labs/solidcraft#299"
+  "Tera-Tech-Group/cryolite3d#271",
+  "Tera-Tech-Group/cryolite3d#286",
+  "Tera-Tech-Group/cryolite3d#299"
  ],
  "what": "a loft cut limited by targets to one body while a second body lies inside the loft",
  "source": "analytic",

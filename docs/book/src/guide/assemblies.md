@@ -67,7 +67,7 @@ The first occurrence placed directly in the design starts grounded with **New Co
 **Create Components from Bodies**, **Insert Design** or an import. Later occurrences, parts
 inside other components, standard parts and copies made with **Paste** or **Paste New** start free.
 
-If you drag a saved SolidCraft design from the **Parts library**, even the first occurrence
+If you drag a saved Cryolite3D design from the **Parts library**, even the first occurrence
 starts free. To fix a base plate in place, right-click its occurrence in the Browser and choose
 **Placement › Ground**. This grounds only the occurrence you chose.
 
@@ -665,7 +665,7 @@ linked yet. The link is stored relative to the assembly's folder once the assemb
 For scripts, `translate: [x,y,z]` places the design's origin in millimetres from the destination
 parent's origin (the active component unless `parent` is supplied). It defaults to `[0,0,0]`.
 The **Parts library** uses `reuse: true` for saved designs. Even the first occurrence starts free.
-SolidCraft reuses a link only when the file, configuration and parameter overrides match.
+Cryolite3D reuses a link only when the file, configuration and parameter overrides match.
 The new occurrence uses the coordinates you give it. It does not inherit another occurrence's
 position or rotation. For example, inserts at
 `[20,0,0]` and `[40,0,0]` place the two origins at 20 and 40 mm, even when the second reuses the link.
@@ -752,7 +752,7 @@ the file. A link that keeps a design's components is the exception: they are alr
 here, so they stay as ordinary components with the bodies the link read and the design's history
 is not brought in (it would add its components a second time; the reply's notices say so, and that
 any configuration table stays in the linked file). A
-[configuration table](https://github.com/tangency-labs/solidcraft/blob/main/docs/configurations.md) of the linked design comes in too when the
+[configuration table](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/configurations.md) of the linked design comes in too when the
 assembly has none, with the link's row active. The reply's notices name anything that could not
 be carried over (folder, placement and weld suppression columns, for one), or, when the assembly has a
 table already, the rows that stay behind in the linked file. One

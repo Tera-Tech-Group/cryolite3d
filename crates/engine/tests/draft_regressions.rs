@@ -12,7 +12,7 @@ fn volume(s: &Session) -> f64 {
     s.model.state().bodies.iter().map(|b| solidcraft_kernel::measure(&b.body).map(|m| m.volume).unwrap_or(f64::NAN)).sum()
 }
 
-/// `draft-notch-split-0.67.1.sc` was saved by the SolidCraft 0.67.1 release CLI: the 10 × 4
+/// `draft-notch-split-0.67.1.sc` was saved by the Cryolite3D 0.67.1 release CLI: the 10 × 4
 /// profile notched down to (5, 1), `(0,0) (10,0) (10,4) (6,4) (5,1) (4,4) (0,4)`, extruded 1 with
 /// a 45° inward taper and `corner: preserve_curvature`. 0.67.1 built it at 21.651561819869034 mm³,
 /// a body whose section crossed itself where the notch's tip reaches the base (#33619). Opened
@@ -67,7 +67,7 @@ fn a_drafted_face_that_cuts_slightly_less_into_a_through_hole_builds() {
     assert!((got - 64254.079157).abs() < 1e-4, "{got}");
 }
 
-/// `draft-into-hole-refused-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI: the block
+/// `draft-into-hole-refused-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI: the block
 /// and hole above, drafted by the parameter `taper`, built at 7.9° and then changed to 8°, where
 /// 0.70.0 refused the draft. So the design holds the block with its hole and no draft. Opened
 /// now, the rebuild says the part came out differently and keeps it as saved; Undo shows it
@@ -219,7 +219,7 @@ fn a_refused_taper_of_a_profile_with_a_hole_names_the_outline() {
     assert!(e.contains("a distance of 1.9042 mm builds") && e.ends_with("(for one outline of the profile only)"), "{e}");
 }
 
-/// Two tapered extrudes saved by the SolidCraft 0.71.0 release CLI, each a wrong body it gave
+/// Two tapered extrudes saved by the Cryolite3D 0.71.0 release CLI, each a wrong body it gave
 /// without a message (#38852):
 ///
 /// - `taper-slots-crossing-0.71.0.sc`: a sharp comb outline leaning out, whose slots close on the
@@ -252,7 +252,7 @@ fn tapered_extrudes_saved_wrong_by_0_71_0_open_as_saved_and_say_so() {
     }
 }
 
-/// Two plates with a keyhole slot, extruded with a deep inward taper, each saved by a SolidCraft
+/// Two plates with a keyhole slot, extruded with a deep inward taper, each saved by a Cryolite3D
 /// release CLI as a wrong body it gave without a message (#39691). The slot's round is drawn as
 /// two arcs, and it is where they join that the round reaches the plate's far side:
 ///

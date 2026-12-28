@@ -1305,7 +1305,7 @@ fn hardware_differing(saved: &ModelState, rebuilt: &ModelState, doc: &Document, 
             }
             let feature = doc.feature(mark.feature).map_or_else(|| format!("F{}", mark.feature), |f| f.name.clone());
             let line = format!(
-                "{}'s press-in hardware ({feature}) came out differently when this version of SolidCraft rebuilt the design (length {} saved, {} rebuilt): it is shown as rebuilt",
+                "{}'s press-in hardware ({feature}) came out differently when this version of Cryolite3D rebuilt the design (length {} saved, {} rebuilt): it is shown as rebuilt",
                 sheet.body,
                 length(mark.length),
                 length(again.length)
@@ -1358,11 +1358,11 @@ impl Session {
                 (None, _) => String::new(),
             };
             let used = if now.is_some() { "the rebuilt body is used" } else { "the design is used without it" };
-            format!("{} came out differently when this version of SolidCraft rebuilt the design ({why}{volumes}): {used}", body.name)
+            format!("{} came out differently when this version of Cryolite3D rebuilt the design ({why}{volumes}): {used}", body.name)
         };
         let new = new_bodies(&self.doc, &refused, &saved, &rebuilt).into_iter().map(|name| {
             let size = said_size(&name, &rebuilt);
-            format!("{name}{size} was not in the design when it was saved: this version of SolidCraft builds it from the same steps. It is used")
+            format!("{name}{size} was not in the design when it was saved: this version of Cryolite3D builds it from the same steps. It is used")
         });
         changes.iter().map(line).chain(new).chain(hardware).collect()
     }
@@ -1425,7 +1425,7 @@ fn shown_new(new: &[String], rebuilt: &ModelState, s: &Session, now_called: impl
         .filter(|name| now.body(&now_called(name)).is_some())
         .map(|name| {
             format!(
-                "{}{} was not in the design when it was saved: this version of SolidCraft builds it from the same steps. It is shown; if it should not be there, remove it",
+                "{}{} was not in the design when it was saved: this version of Cryolite3D builds it from the same steps. It is shown; if it should not be there, remove it",
                 now_called(name),
                 said_size(name, rebuilt)
             )
@@ -1601,7 +1601,7 @@ fn works_on(kind: &FeatureKind, state: &ModelState) -> Vec<String> {
 /// it reached, each with its component, `gone` the saved bodies the rebuild has no more because of
 /// it, and `as_rebuilt` the others shown as rebuilt with it; `kept` are those that stay as saved.
 fn builds_now(step: &BuildsNow, linked: &[(String, String)], gone: &[String], as_rebuilt: &[String], kept: &[String]) -> String {
-    let mut said = format!("{} failed when this design was saved and builds in this version of SolidCraft", step.name);
+    let mut said = format!("{} failed when this design was saved and builds in this version of Cryolite3D", step.name);
     if let Some((body, component)) = linked.iter().find(|(body, _)| step.bodies.contains(body)) {
         said += &format!(". Its work shows on {body}, which follows the file of the linked component {component}");
         if kept.is_empty() {
@@ -1622,7 +1622,7 @@ fn builds_now(step: &BuildsNow, linked: &[(String, String)], gone: &[String], as
 
 /// What is said of a step that built when the design was saved and fails now.
 fn no_longer_builds(step: &Refused) -> String {
-    format!("{} built when this design was saved and no longer builds in this version of SolidCraft: {}", step.name, step.error)
+    format!("{} built when this design was saved and no longer builds in this version of Cryolite3D: {}", step.name, step.error)
 }
 
 /// The bodies of `rebuilt` that the saved model `saved` shows the step `feature` used up: those
@@ -1703,7 +1703,7 @@ struct BeforeEdit<'a> {
 /// because the design was edited before that was known.
 fn edited_before_known(body: &str, why: &str) -> String {
     format!(
-        "{body} came out differently when this version of SolidCraft rebuilt the design ({why}). The design was edited before that was known, so {body} is shown as rebuilt; to see it as it was saved, open the file again before saving over it"
+        "{body} came out differently when this version of Cryolite3D rebuilt the design ({why}). The design was edited before that was known, so {body} is shown as rebuilt; to see it as it was saved, open the file again before saving over it"
     )
 }
 
@@ -2010,7 +2010,7 @@ fn keep_bodies(
     let before = Snapshot::of(s, LABEL);
     let not_kept = |name: &str, why: &str, how: &str| {
         format!(
-            "{name} came out differently when this version of SolidCraft rebuilt the design ({why}), and its saved shape could not be kept ({how}): it is shown as rebuilt"
+            "{name} came out differently when this version of Cryolite3D rebuilt the design ({why}), and its saved shape could not be kept ({how}): it is shown as rebuilt"
         )
     };
     // Each body as saved, frozen once. A body a link made is its linked file's: a saved copy in
@@ -2048,7 +2048,7 @@ fn keep_bodies(
         }
         if let Some(component) = component {
             warnings.push(format!(
-                "{} came out differently when this version of SolidCraft rebuilt the design ({why}): it is shown as rebuilt, \
+                "{} came out differently when this version of Cryolite3D rebuilt the design ({why}): it is shown as rebuilt, \
                  not kept as saved, so the linked component {component} still follows its file",
                 body.name
             ));
@@ -2292,7 +2292,7 @@ fn keep_bodies(
         .collect();
     for k in kept {
         warnings.push(format!(
-            "{} came out differently when this version of SolidCraft rebuilt the design ({}). The body as it was saved is kept, as the base feature {}, so edits of earlier features will not change it; Undo shows the rebuilt one instead, and so does Use Rebuilt Body",
+            "{} came out differently when this version of Cryolite3D rebuilt the design ({}). The body as it was saved is kept, as the base feature {}, so edits of earlier features will not change it; Undo shows the rebuilt one instead, and so does Use Rebuilt Body",
             said_of(opened, saved_state, &k.body),
             k.why,
             k.base
@@ -3014,7 +3014,7 @@ impl Session {
             .filter(|(body, _, _)| !told_of(body))
             .map(|(body, feature, why)| {
                 let feature = self.doc.feature(feature).map_or_else(|| format!("F{feature}"), |f| f.name.clone());
-                format!("{body} ({feature}) came out differently when this version of SolidCraft rebuilt the design ({why}): it is shown as rebuilt")
+                format!("{body} ({feature}) came out differently when this version of Cryolite3D rebuilt the design ({why}): it is shown as rebuilt")
             })
             .chain(told)
             .chain(hardware)
@@ -3659,7 +3659,7 @@ mod tests {
         s.refresh();
         let features = s.doc.features.len();
         // A caller that goes on with the rebuild keeps the body, which is named.
-        let used = "B (8000.000 mm³) was not in the design when it was saved: this version of SolidCraft builds it from the same steps. It is used";
+        let used = "B (8000.000 mm³) was not in the design when it was saved: this version of Cryolite3D builds it from the same steps. It is used";
         assert_eq!(s.rebuilt_differently(&model), [used]);
         assert_eq!(super::keep_saved_model(&mut s, &model), [want]);
         both_ways_bring_it_in(&mut s, features);
@@ -3676,7 +3676,7 @@ mod tests {
     /// saved model kept nothing for that step, and its owner wanted the body. Nothing to undo.
     #[test]
     fn a_body_of_a_step_refused_when_saved_is_said_and_shown() {
-        let want = "B (8000.000 mm³) was not in the design when it was saved: this version of SolidCraft builds it from the same steps. It is shown; if it should not be there, remove it";
+        let want = "B (8000.000 mm³) was not in the design when it was saved: this version of Cryolite3D builds it from the same steps. It is shown; if it should not be there, remove it";
         let names = |s: &Session| s.model.state().bodies.iter().map(|b| b.name.clone()).collect::<Vec<_>>();
         let builds_now = || {
             let mut s = Session::default();

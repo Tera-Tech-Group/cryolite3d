@@ -17,7 +17,7 @@ use crate::persistent_name::{Base, FaceName, Suffix};
 use crate::{Document, Feature, FeatureKind, ModelBody, ModelState, naming};
 
 /// How far, in mm, a point of a round may lie from the same round as another version of
-/// SolidCraft fits it, and so how far the rim of one of its pieces may be moved.
+/// Cryolite3D fits it, and so how far the rim of one of its pieces may be moved.
 const REFIT_TOL: f64 = 1e-3;
 /// How far a face's area and place may be from the saved face's, in parts of its size, for the name
 /// to be trusted where no face is the saved one: a step before may come out a little differently.

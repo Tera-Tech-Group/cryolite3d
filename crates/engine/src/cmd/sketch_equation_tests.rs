@@ -673,7 +673,7 @@ fn a_design_saved_with_a_3d_curve_kept_out_of_tolerance_is_fitted_again_on_open(
     assert_eq!(wire_points(&kept, &id).len(), small.len());
 }
 
-/// `equation-curve-sweep-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: a circle of
+/// `equation-curve-sweep-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: a circle of
 /// radius 1 mm swept along [`helix`] made at 10 mm, then `r` changed to 200 mm, so the coil
 /// follows the 10 mm curve's 123 points (#29376). Opened now, the rebuild says the coil came out
 /// differently and keeps it as saved; Undo shows it rebuilt, the coil a new design at 200 mm has.

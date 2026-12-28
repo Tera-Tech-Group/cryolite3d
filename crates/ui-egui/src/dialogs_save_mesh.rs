@@ -231,7 +231,7 @@ impl SlicerMenu {
         // when it is exactly one: with several, nothing says which was meant, and another is not
         // picked in its place (the choice then starts from the first, as when nothing was remembered).
         // Every found install counts, the one listed as the user's own included.
-        // A slicer remembered by its desktop entry's id from before SolidCraft knew it
+        // A slicer remembered by its desktop entry's id from before Cryolite3D knew it
         // (`desktop-snapmakerorca`) is that slicer now, on the same terms.
         let base = key.split('#').next().unwrap_or(key);
         let known_as = |s: &slicers::Slicer| {
@@ -569,7 +569,7 @@ fn preselect_format(k: &mut SaveMesh, entries: &[Entry], remembered: &BTreeMap<S
         return;
     }
     let target = entries.iter().find(|e| e.key == k.slicer).map(|e| e.slicer.target());
-    // Else the one remembered under its desktop entry's id from before SolidCraft knew it.
+    // Else the one remembered under its desktop entry's id from before Cryolite3D knew it.
     let last = remembered
         .get(&k.slicer)
         .or_else(|| target.filter(|t| !t.id.is_empty()).and_then(|t| remembered.get(&slicers::desktop_id(t.name))))
@@ -1830,7 +1830,7 @@ mod tests {
         assert_eq!(menu(vec![prusa("prusa#appimage-1f")]).key_for("prusa#appimage-1f").as_deref(), Some("prusa#appimage-1f"));
         // A different slicer is never picked for it.
         assert_eq!(menu(vec![orca.clone()]).key_for("prusa#x"), None);
-        // Remembered by its desktop entry's id before SolidCraft knew it: that slicer now.
+        // Remembered by its desktop entry's id before Cryolite3D knew it: that slicer now.
         let snapmaker = slicers::Slicer {
             id: "snapmaker".into(),
             name: "Snapmaker Orca".into(),
@@ -2347,7 +2347,7 @@ mod tests {
         k.slicer = EASYPRINT.into();
         preselect_format(&mut k, &entries, &remembered);
         assert_eq!(k.send_format, "3mf");
-        // Sent to while it was a desktop entry SolidCraft did not know: that format still.
+        // Sent to while it was a desktop entry Cryolite3D did not know: that format still.
         let remembered: BTreeMap<String, String> = [("desktop-snapmakerorca".to_string(), "stl".to_string())].into();
         let mut k = sending("snapmaker");
         preselect_format(&mut k, &snapmaker_entries, &remembered);

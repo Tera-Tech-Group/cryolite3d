@@ -15,7 +15,7 @@ fn the_cache_key_covers_every_crate_the_model_is_computed_from() {
         let prefix = format!("{name} = {{ path = \"crates/");
         workspace.lines().find_map(|l| l.strip_prefix(prefix.as_str())?.split('"').next().map(str::to_string))
     };
-    let keyed: Vec<&str> = env!("SOLIDCRAFT_EVALUATION_CRATES").split(',').collect();
+    let keyed: Vec<&str> = env!("CRYOLITE3D_EVALUATION_CRATES").split(',').collect();
     // The display crates are deliberately not keyed (see `EVALUATION_CRATES`): the cache holds
     // the kernel-encoded bodies and the placement shares, and the display plans are derived on
     // open from those, so a change to either cannot change a cached model.

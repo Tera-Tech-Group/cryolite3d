@@ -20,7 +20,7 @@ fn volumes(s: &mut Session) -> Vec<f64> {
     v
 }
 
-/// #33040: SolidCraft 0.69.0 saved `spoke-pattern-split-wheel-0.69.0.sc` from the design above.
+/// #33040: Cryolite3D 0.69.0 saved `spoke-pattern-split-wheel-0.69.0.sc` from the design above.
 /// The hub's join separated it from the rim, and 0.69.0's pattern did not join the copied
 /// spokes to the rim it split off: five bodies, the hub `24 * 24 * 3 = 1728`, the rim with the
 /// first spoke `1161 pi + 260 - o`, and three loose copies of `52 * 2 * 2.5 = 260`, where the
@@ -59,7 +59,7 @@ fn a_spoke_pattern_on_a_split_wheel_saved_by_0_69_0_says_it_came_out_differently
     near(volumes(&mut opened), &rebuilt, "rebuilt as built here");
 }
 
-/// `ring-bored-shell-0.69.0.sc`, saved by SolidCraft 0.69.0: a ring of one full turn (radius 10 to
+/// `ring-bored-shell-0.69.0.sc`, saved by Cryolite3D 0.69.0: a ring of one full turn (radius 10 to
 /// 20, 5 high) with a bore of radius 1 through its side, shelled 0.5 with the bottom open. It
 /// rebuilds as it was saved. With a wall of 1, which 0.69.0 refused, the tube round the bore runs
 /// out through the cavity's roof and the shell builds (#36844): the volume the same ring made of
@@ -97,7 +97,7 @@ fn pin_through_a_sleeve(s: &mut Session, hexagonal: bool) {
     }
 }
 
-/// #34448: SolidCraft 0.70.0 saved `hex-pin-through-sleeve-0.70.0.sc` and
+/// #34448: Cryolite3D 0.70.0 saved `hex-pin-through-sleeve-0.70.0.sc` and
 /// `tilted-pin-through-sleeve-0.70.0.sc` from the design above. The pin clears the bore by at
 /// least 0.03, but 0.70.0's contact test left the two undecided, which a join of several targets
 /// takes as touching: one body A of two separate pieces. This build proves the gap (the boolean
@@ -129,7 +129,7 @@ fn a_pin_joined_through_a_sleeve_it_clears_saved_by_0_70_0_says_it_came_out_diff
         run(&mut opened, "doc.open", json!({"path": path}));
         near(volumes(&mut opened), &saved, "shown as 0.70.0 saved it at first");
         let said = opened.settle_recheck(true).join(" ");
-        assert!(said.contains("A came out differently when this version of SolidCraft rebuilt the design"), "{file}: {said}");
+        assert!(said.contains("A came out differently when this version of Cryolite3D rebuilt the design"), "{file}: {said}");
         assert!(said.contains("The body as it was saved is kept") && said.contains("Undo shows the rebuilt one"), "{file}: {said}");
         near(volumes(&mut opened), &saved, "kept as saved");
         run(&mut opened, "edit.undo", json!({}));
@@ -162,7 +162,7 @@ fn an_edit_of_the_sleeve_saved_in_the_pins_body_stays() {
     }
 }
 
-/// #37901: `patterned-combine-skip-refused-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli
+/// #37901: `patterned-combine-skip-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run --save --allow-errors`): a 40 x 50 x 3 plate (6000 mm³), a 30 x 2 x 12 wall (720 mm³) joined
 /// to it by a Combine that does not keep its tools, and both patterned four times with the second
 /// copy skipped. 0.69.0 refused the pattern, as the Combine had taken the wall it looked for, so
@@ -201,7 +201,7 @@ fn hub_and_rim(s: &Session) -> [(String, f64); 2] {
     [of(true), of(false)]
 }
 
-/// #37253: `spoked-wheel-9-0.69.0.sc`, saved by SolidCraft 0.69.0: a wheel (radius 66 less 63,
+/// #37253: `spoked-wheel-9-0.69.0.sc`, saved by Cryolite3D 0.69.0: a wheel (radius 66 less 63,
 /// 3 thick), a hub of radius 12, a filleted 52 x 2 x 2.5 spoke joined to it and patterned 9 times,
 /// touching the hub only along lines, and a Move of `Wheel` 10 up. 0.69.0 called the rim `Wheel`,
 /// so the rim moved. Built here, the hub is `Wheel`. The design keeps the names it was saved with:
@@ -466,7 +466,7 @@ fn a_wheel_whose_file_left_the_step_out_keeps_the_names_of_its_rebuild() {
     assert!(warned.contains("Wheel is kept as it was saved") && warned.contains("Wheel (1) is kept as it was saved"), "{reply}");
 }
 
-/// #37253: `spoked-wheel-4-0.70.0.sc`, saved by SolidCraft 0.70.0: the same wheel with 4 spokes,
+/// #37253: `spoked-wheel-4-0.70.0.sc`, saved by Cryolite3D 0.70.0: the same wheel with 4 spokes,
 /// whose rim it called `Wheel` and moved. It keeps those names here as a design from 0.69.0 does,
 /// with nothing unsaved or to undo, after a size edit and its Undo, and linked.
 #[test]
@@ -1031,7 +1031,7 @@ fn joins_of_an_older_design_brought_back_store_the_names_and_say_the_step_to_che
 }
 
 /// #38721: a window evaluates a command ahead on a copy of the design, and its results, taken from the
-/// cache, have no history of their faces. SolidCraft 0.70.0 saved this wheel with J and Spokes
+/// cache, have no history of their faces. Cryolite3D 0.70.0 saved this wheel with J and Spokes
 /// suppressed. Switched on so, from its file and from one saved here, they store the names and say the
 /// step to check, and the hub (432 pi) has the name, as in 0.70.0, also when the count changes. The file
 /// saved here keeps its results: opened, the spoke the pattern copies comes without a history.

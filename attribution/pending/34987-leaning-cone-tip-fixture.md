@@ -1,1 +1,1 @@
-| `crates/engine/src/tests/fixtures/leaning-cone-tip-join-refused-0.71.0.sc` | SolidCraft | made for the test, not from anyone's model: a cone and a block from #34987, saved with SolidCraft 0.71.0 | MIT OR Apache-2.0 |
+| `crates/engine/src/tests/fixtures/leaning-cone-tip-join-refused-0.71.0.sc` | Cryolite3D | made for the test, not from anyone's model: a cone and a block from #34987, saved with Cryolite3D 0.71.0 | MIT OR Apache-2.0 |

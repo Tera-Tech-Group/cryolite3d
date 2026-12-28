@@ -1,7 +1,7 @@
-//! The other SolidCraft programs running from this installation, which an update must not find
+//! The other Cryolite3D programs running from this installation, which an update must not find
 //! there (#33082, #30745, #22835).
 //!
-//! AI apps (Claude, Cursor, Codex, …) start SolidCraft's MCP server, `solidcraft-cli mcp`, and keep
+//! AI apps (Claude, Cursor, Codex, …) start Cryolite3D's MCP server, `solidcraft-cli mcp`, and keep
 //! it running for as long as they are open, often one per session. It runs the app's own program
 //! (`solidcraft --cli`, started by the `solidcraft-cli` launcher), so after the window is closed
 //! the installation is still in use: the Windows installer cannot replace its files and ends with
@@ -22,7 +22,7 @@
 //! the installation too, started by the system and kept for its next request. They hold nothing:
 //! they are always ended, and the system starts them again when Finder next asks.
 //!
-//! Another SolidCraft *window* is never ended. On Windows the update asks it to close only when
+//! Another Cryolite3D *window* is never ended. On Windows the update asks it to close only when
 //! the user says so (Close them and update), and it then asks about its unsaved designs as its
 //! close button would. On macOS and Linux it is never signalled at all: a window answers SIGTERM
 //! as the system's quit at log-out (apps/solidcraft/src/system_quit.rs), closing without asking
@@ -35,7 +35,7 @@ use std::time::Duration;
 use solidcraft_engine::io::at_work::Report;
 use solidcraft_engine::io::processes::Process;
 
-/// What another SolidCraft program from this installation is.
+/// What another Cryolite3D program from this installation is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {
     /// An MCP server or other command-line run: no window, nobody's open designs.
@@ -46,7 +46,7 @@ pub enum Role {
     QuickLook,
 }
 
-/// Another SolidCraft program from this installation.
+/// Another Cryolite3D program from this installation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Other {
     pub pid: u32,
@@ -57,7 +57,7 @@ pub struct Other {
     /// A `solidcraft-cli` program: on Windows the package's launcher, which waits for the app it
     /// started (elsewhere the launcher replaces itself with the app, so one running is a CLI).
     pub launcher: bool,
-    /// The program outside SolidCraft that started it (`Claude`, `Cursor`), for an MCP server.
+    /// The program outside Cryolite3D that started it (`Claude`, `Cursor`), for an MCP server.
     pub started_by: Option<String>,
     /// A background program at work: a server answering a call, a command-line run, or one that
     /// does not say. A launcher and the app it started are at work together.
@@ -76,7 +76,7 @@ pub fn installation(method: &super::install::Method, exe: &Path) -> Option<PathB
     }
 }
 
-/// Which of the programs SolidCraft installs a file is.
+/// Which of the programs Cryolite3D installs a file is.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Program {
     /// The app (`solidcraft`), with a window or as the CLI (`--cli`).
@@ -87,7 +87,7 @@ enum Program {
     QuickLook,
 }
 
-/// The program file names SolidCraft installs.
+/// The program file names Cryolite3D installs.
 fn our_program(exe: &Path) -> Option<Program> {
     // Either separator: a Windows path reads as one name on other systems (and in tests).
     let path = exe.to_string_lossy().to_ascii_lowercase();
@@ -100,7 +100,7 @@ fn our_program(exe: &Path) -> Option<Program> {
     }
 }
 
-/// The other SolidCraft programs in `list` that run from `root`. `me` is this process: it, and
+/// The other Cryolite3D programs in `list` that run from `root`. `me` is this process: it, and
 /// the processes it was started by (the copy that watches it for crashes), are not counted.
 /// The crash-watch helper and the graphics test a window starts end with that window.
 /// `reports` are the servers' own (solidcraft_io::at_work::read): which of them wait for a call.
@@ -181,7 +181,7 @@ pub const BACKGROUND_GRACE: Duration = Duration::from_secs(3);
 /// unsaved designs first.
 pub const WINDOW_GRACE: Duration = Duration::from_secs(60);
 
-/// Whether the update asks another SolidCraft window to close. On Windows the request is the
+/// Whether the update asks another Cryolite3D window to close. On Windows the request is the
 /// close button's (`taskkill` without `/F`), which asks about unsaved designs. On Unix the only
 /// request is SIGTERM, which a window takes as the system quitting and closes without asking:
 /// there the user closes the windows, and the update only waits for them.
@@ -277,7 +277,7 @@ pub fn system() -> Ending<'static> {
     }
 }
 
-/// What quitting the last SolidCraft window ends ([`at_quit`]), and what it asks about.
+/// What quitting the last Cryolite3D window ends ([`at_quit`]), and what it asks about.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct AtQuit {
     /// Ended without asking: the Quick Look extensions, and the MCP servers waiting for a call
@@ -288,10 +288,10 @@ pub struct AtQuit {
 }
 
 /// What quitting does about the other programs `found` from this installation, so that an update
-/// (SolidCraft's own, or a launcher's) can replace it: the Quick Look extensions are ended; when
+/// (Cryolite3D's own, or a launcher's) can replace it: the Quick Look extensions are ended; when
 /// `update_waits` (a newer version is known, or one is ready to install), so are the MCP servers
 /// waiting for a call, and the programs at work are asked about. Without an update they are left
-/// to the AI apps that use them. None while another SolidCraft window runs from here: it still
+/// to the AI apps that use them. None while another Cryolite3D window runs from here: it still
 /// uses the installation, and quitting this one leaves everything as it is.
 pub fn at_quit(found: &[Other], update_waits: bool) -> Option<AtQuit> {
     if found.iter().any(|o| o.role == Role::Window) {
@@ -302,8 +302,8 @@ pub fn at_quit(found: &[Other], update_waits: bool) -> Option<AtQuit> {
     Some(AtQuit { end, ask })
 }
 
-/// What still runs, for the Update window: "2 MCP servers (started by Claude, Cursor), 1 SolidCraft
-/// program at work, 1 SolidCraft window".
+/// What still runs, for the Update window: "2 MCP servers (started by Claude, Cursor), 1 Cryolite3D
+/// program at work, 1 Cryolite3D window".
 pub fn describe(others: &[Other]) -> String {
     let counted = |role: Role| others.iter().filter(move |o| o.counted && o.role == role);
     let windows = counted(Role::Window).count();

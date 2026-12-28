@@ -1,6 +1,6 @@
 {
   "es": {
-    "ai.prefs.permission_override_tip": "Elige qué puede hacer este agente con las herramientas de SolidCraft sin preguntar. «{global}» usa los permisos definidos para todos los agentes.",
+    "ai.prefs.permission_override_tip": "Elige qué puede hacer este agente con las herramientas de Cryolite3D sin preguntar. «{global}» usa los permisos definidos para todos los agentes.",
     "cmd.design_notes.add": "Añadir nota de diseño",
     "cmd.design_notes.delete": "Eliminar nota de diseño",
     "cmd.design_notes.update": "Editar nota de diseño",
@@ -9,8 +9,8 @@
     "diagnostic.delete_face_grew_continued_one": "Eliminar cara: también se quitó 1 cara (el resto de la misma cara curva)",
     "revision.date_unread": "«{date}» se conserva tal como se escribió: no se puede leer como un solo día en este dibujo. {format} es inequívoco.",
     "ui.drawing_panel.as_drawing": "Como dibujo",
-    "ui.drawing_panel.block_180x49": "SolidCraft · 180 × 49 mm",
-    "ui.drawing_panel.iso_7200": "SolidCraft · ISO 7200",
+    "ui.drawing_panel.block_180x49": "Cryolite3D · 180 × 49 mm",
+    "ui.drawing_panel.iso_7200": "Cryolite3D · ISO 7200",
     "ui.drawing_panel.second_unit": "Segunda unidad",
     "ui.drawing_panel.second_unit_after": "Después",
     "ui.drawing_panel.second_unit_below": "Debajo",

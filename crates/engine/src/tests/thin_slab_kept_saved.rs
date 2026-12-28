@@ -1,7 +1,7 @@
 use super::*;
 use solidcraft_derive::json;
 
-/// `thin-slab-kept-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`): a
+/// `thin-slab-kept-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): a
 /// 60000 x 40000 x 25000 block trimmed by the planes z = 12500 and z = 24999.99998, which keeps
 /// the piece between them. 0.70.0 didn't cut the 0.00002 thin slab off the top and saved the piece
 /// up to z = 25000: 60000 x 40000 x 12500. Opened, it is shown as saved. The rebuild ends at the

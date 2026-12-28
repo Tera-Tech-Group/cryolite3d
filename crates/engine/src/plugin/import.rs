@@ -298,7 +298,7 @@ fn run_importer<R>(
         scratch.plugin_state.user.user_storage_caller = user_storage.then(|| package.manifest.id.clone());
         scratch.plugin_state.user.defer_user_settings = session.plugin_state.user.defer_user_settings;
         scratch.plugin_state.user.pending_user_settings = session.plugin_state.user.pending_user_settings.clone();
-        let host = SolidCraftHost {
+        let host = Cryolite3DHost {
             session: scratch,
             input_folders,
             transaction: None,
@@ -514,7 +514,7 @@ pub fn import_dialog(
         scratch.plugin_state.user.user_settings_dir = session.plugin_state.user_settings_dir();
         scratch.plugin_state.user.user_storage_caller =
             package.manifest.granted_capabilities().iter().any(|c| c.starts_with("user-storage@")).then(|| package.manifest.id.clone());
-        let host = SolidCraftHost {
+        let host = Cryolite3DHost {
             session: scratch,
             input_folders: Vec::new(),
             transaction: None,

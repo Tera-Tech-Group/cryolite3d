@@ -106,7 +106,7 @@ fn a_prism_with_large_rounds_offset_by_0_69_0_takes_another_height() {
     built(&mut s, 12, reduced, 12);
 }
 
-/// #37821: `shell-beside-opening-0.70.0.sc`, saved by SolidCraft 0.70.0, holds a plate 21.3253
+/// #37821: `shell-beside-opening-0.70.0.sc`, saved by Cryolite3D 0.70.0, holds a plate 21.3253
 /// high and 2 x 10.1466 wide that narrows from x = 60 to 2 x 6.0341 wide at x = 63.5278 and runs
 /// on to x = 65.317, shelled 3.7484 with one slanted side open. The flat past the opening can
 /// be built past only at walls under 0.964 or from 1.789 to 2.862; 0.70.0 cut the cavity into the end
@@ -134,7 +134,7 @@ fn a_shell_beside_a_short_flat_saved_by_0_70_0_is_kept_and_refused_on_undo() {
     assert!(rel(volume, plate) < 1e-9 && faces == 10, "rebuilt: {volume}, {faces} faces");
 }
 
-/// #37821: `shell-past-short-flat-0.70.0.sc`, saved by SolidCraft 0.70.0, is that plate shelled 2,
+/// #37821: `shell-past-short-flat-0.70.0.sc`, saved by Cryolite3D 0.70.0, is that plate shelled 2,
 /// where nothing is left of the flat's inset and the end's inset `x = 63.317` meets the open
 /// plane on the open face. The cavity is 17.3253 deep. With `m = 3.5278 / 4.1125` and
 /// `k = 4.1125 / (sqrt(3.5278² + 4.1125²) + 3.5278)`, its section is `2 x 61.317 x 4.0341`
@@ -208,7 +208,7 @@ fn an_end_of_a_prism_of_bluntly_meeting_arcs_is_offset_both_ways() {
     }
 }
 
-/// `offset-prism-blunt-arcs-0.69.0.sc`, saved by SolidCraft 0.69.0: that prism with its end moved
+/// `offset-prism-blunt-arcs-0.69.0.sc`, saved by Cryolite3D 0.69.0: that prism with its end moved
 /// out 1, which 0.69.0 refused, so the file holds the prism 12 high and the step's error. Opened, it
 /// is shown as saved, the rebuild says the body came out differently and keeps it, and Undo shows
 /// it 13 high.

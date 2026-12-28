@@ -1,8 +1,8 @@
 {
   "eu": {
     "file.picker_keep_open": "Ez irten oraindik: fitxategirik gabeko diseinu bat elkarrizketa-koadroaren bidez bakarrik gorde daiteke, eta ezin izan da kopiarik gorde.",
-    "file.picker_kept_copy": "SolidCraft-ek elkarrizketa-koadrorik gabe gorde ezin duen diseinu bakoitzaren kopia bat gorde du: irtetean galdetzen badizu, horientzat Ez gorde aukeratu dezakezu, eta SolidCraft-ek berreskuratzea eskainiko dizu berriro irekitzean.",
-    "file.picker_restart": "Irten SolidCraft-etik, ireki berriro eta saiatu berriz.",
+    "file.picker_kept_copy": "Cryolite3D-ek elkarrizketa-koadrorik gabe gorde ezin duen diseinu bakoitzaren kopia bat gorde du: irtetean galdetzen badizu, horientzat Ez gorde aukeratu dezakezu, eta Cryolite3D-ek berreskuratzea eskainiko dizu berriro irekitzean.",
+    "file.picker_restart": "Irten Cryolite3D-etik, ireki berriro eta saiatu berriz.",
     "file.picker_save_first": "Lehenik gorde zure aldaketak Fitxategia > Gorde bidez; ez du elkarrizketa-koadrorik behar jada fitxategia duen diseinu batentzat.",
     "section.refs_add": "Gehitu erreferentzia",
     "section.refs_at": "Ertzeko puntua",

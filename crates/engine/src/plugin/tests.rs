@@ -248,7 +248,7 @@ fn edit_form_takes_vertex_picks_on_a_body_that_exists() {
 
 #[test]
 fn deferred_forms_are_scoped_to_interactive_plugin_entries_and_rollback() {
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         user_data: None,
         session: Session::default(),
         input_folders: Vec::new(),
@@ -672,8 +672,8 @@ fn layout_file_budgets_are_separate_from_manifest_and_count_distinct_files() {
     assert!(craft_plugin::parse_manifest_with_layouts(&oversized, "sample", "Cryolite3D", env!("CARGO_PKG_VERSION"), |_| Ok(Vec::new())).is_err());
 }
 
-fn design_host(session: Session) -> SolidCraftHost {
-    SolidCraftHost {
+fn design_host(session: Session) -> Cryolite3DHost {
+    Cryolite3DHost {
         user_data: None,
         session,
         input_folders: Vec::new(),
@@ -694,7 +694,7 @@ fn design_host(session: Session) -> SolidCraftHost {
 /// Host calls carry the same world picks as scripts, even while plugin.run is on the stack.
 #[test]
 fn host_world_picks_on_linked_and_unlinked_bodies() {
-    fn guest_call(host: &mut SolidCraftHost, command: &str, params: &Value) -> Value {
+    fn guest_call(host: &mut Cryolite3DHost, command: &str, params: &Value) -> Value {
         // Reproduce the ambient stack of plugin.run without needing a compiled guest.
         let (_guest, outer) = crate::frames::Nested::enter("plugin.run");
         assert!(outer);
@@ -971,7 +971,7 @@ fn accepting_a_computation_keeps_sketch_flags_apart_and_a_live_unisolate() {
     }
 }
 
-fn panel_host() -> SolidCraftHost {
+fn panel_host() -> Cryolite3DHost {
     let package = Package {
         requested_limits: None,
         manifest: parse_manifest(panel_manifest().to_string().as_bytes(), "sample").unwrap(),
@@ -981,7 +981,7 @@ fn panel_host() -> SolidCraftHost {
     let mut session = Session::default();
     panels::register_package(&mut session, &package).unwrap();
     session.plugin_state.ui_caller = Some("sample".into());
-    SolidCraftHost {
+    Cryolite3DHost {
         user_data: None,
         session,
         input_folders: Vec::new(),
@@ -1168,7 +1168,7 @@ fn capability_refusals_are_plain_and_name_solidcraft() {
 }
 #[test]
 fn an_importer_checks_its_own_design_apart_from_the_open_one() {
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -1204,7 +1204,7 @@ fn an_importer_checks_its_own_design_apart_from_the_open_one() {
 
 #[test]
 fn every_built_command_is_reachable_and_sensitive_ones_need_their_group() {
-    let host = SolidCraftHost {
+    let host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -1283,7 +1283,7 @@ fn sketch_insert_inline_text_needs_no_file_permission_but_path_does() {
 
     let mut session = Session::default();
     let sketch = session.execute("sketch.create", &json!({"plane": "XY"})).unwrap()["sketch"].as_u64().unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session,
         transaction: None,
@@ -1326,7 +1326,7 @@ fn sketch_insert_inline_text_needs_no_file_permission_but_path_does() {
 
 #[test]
 fn plugin_log_messages_accumulate_with_levels_and_appear_in_run_result() {
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1412,7 +1412,7 @@ fn read_only_folder_allows_step_insert_but_refuses_file_writes() {
     source.execute("file.export_step", &json!({"path":source_path})).unwrap();
     assert!(source_path.is_file());
 
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -1459,7 +1459,7 @@ fn read_only_grant_refuses_step_split_to_files() {
     source.execute("solid.box", &json!({"length":10,"width":20,"height":5})).unwrap();
     source.execute("file.export_step", &json!({"path":source_path})).unwrap();
     let source_bytes = std::fs::read(&source_path).unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1515,7 +1515,7 @@ fn file_commands_name_files_in_granted_folders_by_the_grants_name() {
     let (outbox, input) = (root.join("outbox"), root.join("input"));
     std::fs::create_dir_all(&outbox).unwrap();
     std::fs::create_dir_all(&input).unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1582,7 +1582,7 @@ fn drawing_file_commands_use_granted_folders_with_read_and_write_scopes() {
 
     // Without the `file` group, `drawing.create` with no file template still succeeds, while
     // passing a template file is refused.
-    let mut no_file = SolidCraftHost {
+    let mut no_file = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1615,7 +1615,7 @@ fn drawing_file_commands_use_granted_folders_with_read_and_write_scopes() {
     assert!(matches!(&denied, Err(HostError::PermissionDenied { permission }) if permission.contains("`file`")), "{denied:?}");
     no_file.rollback_transaction().unwrap();
 
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1691,7 +1691,7 @@ fn link_commands_read_designs_in_granted_folders_by_the_grants_name() {
     save_box(&lib.join("other.sc"), 15);
     save_box(&lib.join("plate.sc"), 5);
     save_box(&root.join("outside.sc"), 30);
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         session: Session::default(),
         transaction: None,
         sketch_exits: Vec::new(),
@@ -1776,7 +1776,7 @@ fn native_file_commands_preserve_caller_scope_and_default_hidden_restrictions() 
         }
         let mut session = Session::default();
         session.plugin_state.file_grants.push(FileGrant { name: "project".into(), folder: granted.clone(), read: true, write: true });
-        let mut host = SolidCraftHost {
+        let mut host = Cryolite3DHost {
             session,
             input_folders: Vec::new(),
             view: None,
@@ -1816,7 +1816,7 @@ fn a_sensitive_command_is_refused_unless_granted_and_a_granted_file_command_sees
     let root = solidcraft_io::vfs::temp_dir().join(format!("solidcraft-plugin-groups-{}", std::process::id()));
     let granted = root.join("granted");
     std::fs::create_dir_all(&granted).unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -1834,7 +1834,7 @@ fn a_sensitive_command_is_refused_unless_granted_and_a_granted_file_command_sees
     };
     host.begin_transaction().unwrap();
     s_box(&mut host);
-    let save = |host: &mut SolidCraftHost, path: &std::path::Path| host.run_command("file.save_as", &json!({"path": path.to_string_lossy()}));
+    let save = |host: &mut Cryolite3DHost, path: &std::path::Path| host.run_command("file.save_as", &json!({"path": path.to_string_lossy()}));
     let refused = save(&mut host, &granted.join("a.sc")).unwrap_err();
     assert!(matches!(&refused, HostError::PermissionDenied { permission } if permission.contains("`file` permission")), "{refused}");
     for id in ["doc.open", "plugin.list"] {
@@ -1853,7 +1853,7 @@ fn a_sensitive_command_is_refused_unless_granted_and_a_granted_file_command_sees
 fn nested_plugin_edits_save_their_current_token_without_retagging_at_acceptance() {
     let folder = crate::tests::Folder::new("nested-plugin-save-token");
     let path = folder.path("edited.sc");
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         forms: Vec::new(),
         form_source: None,
         input_folders: Vec::new(),
@@ -1898,7 +1898,7 @@ fn nested_plugin_edits_save_their_current_token_without_retagging_at_acceptance(
 /// past a command group, nor a manifest list a command under another spelling.
 #[test]
 fn a_command_in_another_spelling_is_never_granted() {
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -1945,7 +1945,7 @@ fn a_command_in_another_spelling_is_never_granted() {
     let catalog = host.command_catalog();
     assert!(catalog.iter().all(|c| crate::find_command(&c.name).is_some_and(|spec| spec.id == c.name)), "the catalog lists registered ids");
 }
-fn s_box(host: &mut SolidCraftHost) {
+fn s_box(host: &mut Cryolite3DHost) {
     host.run_command("solid.box", &json!({"length":10,"width":10,"height":10})).unwrap();
 }
 #[test]
@@ -4351,7 +4351,7 @@ mod native {
     fn design_listeners_refuse_point_cloud_work_before_it_starts() {
         let mut session = Session::default();
         session.plugin_state.listener_design = Some(Some(session.design_token()));
-        let mut host = SolidCraftHost {
+        let mut host = Cryolite3DHost {
             forms: Vec::new(),
             form_source: None,
             input_folders: Vec::new(),
@@ -4526,7 +4526,7 @@ mod native {
                     });
                     assert_eq!(std::fs::read(&target).unwrap(), b"private contents");
                 }
-                let host = SolidCraftHost {
+                let host = Cryolite3DHost {
                     input_folders: Vec::new(),
                     session: s,
                     transaction: None,
@@ -5850,7 +5850,7 @@ fn host_resource_policy_is_exact_user_state_and_never_design_data() {
 
 #[test]
 fn command_effects_are_explicit_and_independent_of_undo() {
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         input_folders: Vec::new(),
         session: Session::default(),
         transaction: None,
@@ -5928,7 +5928,7 @@ fn granted_roots_allow_hidden_ancestors_but_exclude_hidden_descendants() {
         FileGrant { name: "project".into(), folder: root.clone(), read: true, write: true },
         FileGrant { name: "hidden".into(), folder: root.join(".hidden"), read: true, write: false },
     ];
-    let host = SolidCraftHost {
+    let host = Cryolite3DHost {
         input_folders: Vec::new(),
         session,
         transaction: None,
@@ -5967,7 +5967,7 @@ fn a_write_may_reach_a_missing_folder_exactly_when_its_nearest_existing_folder_i
     std::fs::create_dir_all(&outside).unwrap();
     let mut session = Session::default();
     session.plugin_state.file_grants = vec![FileGrant { name: "project".into(), folder: root.clone(), read: true, write: true }];
-    let host = SolidCraftHost {
+    let host = Cryolite3DHost {
         session,
         transaction: None,
         sketch_exits: Vec::new(),
@@ -8797,11 +8797,11 @@ fn background(px: ScPixel) -> vec4<f32> { return sc.top; }
     }
 }
 
-fn user_storage_host(root: &Path, id: &str) -> SolidCraftHost {
+fn user_storage_host(root: &Path, id: &str) -> Cryolite3DHost {
     let mut session = Session::new(solidcraft_doc::Document::new("A different design"));
     session.plugin_state.user.user_settings_dir = Some(root.to_path_buf());
     session.plugin_state.user.user_storage_caller = Some(id.into());
-    SolidCraftHost {
+    Cryolite3DHost {
         input_folders: Vec::new(),
         forms: Vec::new(),
         form_source: None,
@@ -9260,7 +9260,7 @@ fn annotated_folders_need_bound_ui_consent_or_a_current_read_approval() {
     assert!(folders::for_entry(&s, &package, "make", &params, None).is_err(), "a field value grants nothing");
     let grant = FileGrant { name: "library".into(), folder: library.clone(), read: true, write: false };
     let consent = folders::DialogFolders { plugin: "sample".into(), approval: "reviewed".into(), entry: "make".into(), folders: vec![grant.clone()] };
-    let host = SolidCraftHost {
+    let host = Cryolite3DHost {
         messages: Vec::new(),
         usage: None,
         user_data: None,
@@ -9507,7 +9507,7 @@ fn a_body_a_plugin_run_hides_stays_hidden_beside_one_hidden_meanwhile() {
     }
     live.execute("browser.visibility", &json!({"items": ["Door"], "visible": false})).unwrap();
     let command = crate::cmd::CommandSpec::new("plugin.run", "Run Plugin", |session, _| {
-        let mut host = SolidCraftHost { session: session.scratch(), ..panel_host() };
+        let mut host = Cryolite3DHost { session: session.scratch(), ..panel_host() };
         host.begin_transaction().unwrap();
         host.run_command("browser.visibility", &json!({"items": ["Master"], "visible": false})).unwrap();
         host.run_command("browser.visibility", &json!({"items": ["Door"], "visible": true})).unwrap();
@@ -9661,7 +9661,7 @@ fn a_design_a_plugin_links_keeps_the_plugins_folders_for_later_reads() {
     let mut source = Session::default();
     source.execute("solid.box", &json!({"length":10,"width":20,"height":5})).unwrap();
     source.execute("file.save", &json!({"path":part})).unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         messages: Vec::new(),
         usage: None,
         user_data: None,
@@ -9703,7 +9703,7 @@ fn the_links_of_a_design_a_plugin_opens_keep_the_plugins_folders() {
     let mut source = Session::default();
     source.execute("component.insert_design", &json!({"path":part})).unwrap();
     source.execute("file.save", &json!({"path":assembly})).unwrap();
-    let mut host = SolidCraftHost {
+    let mut host = Cryolite3DHost {
         messages: Vec::new(),
         usage: None,
         user_data: None,

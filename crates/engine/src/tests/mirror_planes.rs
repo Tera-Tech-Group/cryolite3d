@@ -244,7 +244,7 @@ fn a_copy_of_a_hole_on_a_plain_face_still_starts_on_a_pockets_floor() {
     assert!((got - want).abs() < 1e-6, "{got}, not {want}");
 }
 
-/// `mirrored-hole-in-bore-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the block of
+/// `mirrored-hole-in-bore-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the block of
 /// [`hole_in_a_bore`] with both features in one Mirror, whose copied hole that release drilled from
 /// the floor of the copied bore, y = 22 to 32 (#36915). Opened now, the block is kept as saved and
 /// the user is told that it came out differently; Undo shows the copy at the face.

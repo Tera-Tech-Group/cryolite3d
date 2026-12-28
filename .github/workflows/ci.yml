@@ -1329,9 +1329,9 @@ jobs:
       # Pictures (snapshots, screenshots, ui.render, the viewport's offscreen tests) are drawn on
       # the GPU. The runner has none: Mesa's lavapipe (software Vulkan) draws them, and a test that
       # would skip for want of an adapter fails instead.
-      SOLIDCRAFT_GPU: software
-      SOLIDCRAFT_REQUIRE_GPU: "1"
-      # The same for the shared viewport crate's own GPU tests, which read no SolidCraft variable.
+      CRYOLITE3D_GPU: software
+      CRYOLITE3D_REQUIRE_GPU: "1"
+      # The same for the shared viewport crate's own GPU tests, which read no Cryolite3D variable.
       VIEWPORT_TEST_GPU: software
       VIEWPORT_TEST_REQUIRE_GPU: "1"
       # The test threads' stack, as `cargo xtask test` and `cargo xtask ci` give it (TEST_STACK in
@@ -1503,7 +1503,7 @@ jobs:
           PACKAGES: ${{ needs.changes.outputs.packages }}
           WARM_DISK: ${{ steps.target.outputs.warm }}
         run: |
-          cli="${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+          cli="${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
           if [ "$FULL" != true ] && [ "$WARM_DISK" != true ]; then
             case " $PACKAGES " in
               *" solidcraft-cli "*|*" solidcraft-ui-egui "*|*" xtask "*) ;;
@@ -1520,7 +1520,7 @@ jobs:
       - name: Python client tests
         if: needs.changes.outputs.warm != 'true' && needs.changes.outputs.python == 'true'
         run: |
-          cli="${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+          cli="${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
           [ -x "$cli" ] || cargo build -p solidcraft-cli --profile ci --locked
           scripts/ci/python-client.sh "$cli"
       # The TypeScript client's bindings, type check and tests (Select checks' `typescript`),
@@ -1533,7 +1533,7 @@ jobs:
       - name: TypeScript client tests
         if: needs.changes.outputs.warm != 'true' && needs.changes.outputs.typescript == 'true'
         run: |
-          cli="${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+          cli="${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
           [ -x "$cli" ] || cargo build -p solidcraft-cli --profile ci --locked
           scripts/ci/typescript-client.sh "$cli"
       # What early_tests.py starts from in the next runs. Without it they only start later.
@@ -1578,9 +1578,9 @@ jobs:
         shard: [1, 2, 3, 4]
     env:
       # As in Native Linux tests: lavapipe draws, and a test without an adapter fails.
-      SOLIDCRAFT_GPU: software
-      SOLIDCRAFT_REQUIRE_GPU: "1"
-      # The same for the shared viewport crate's own GPU tests, which read no SolidCraft variable.
+      CRYOLITE3D_GPU: software
+      CRYOLITE3D_REQUIRE_GPU: "1"
+      # The same for the shared viewport crate's own GPU tests, which read no Cryolite3D variable.
       VIEWPORT_TEST_GPU: software
       VIEWPORT_TEST_REQUIRE_GPU: "1"
       # The test threads' stack, as `cargo xtask test` and `cargo xtask ci` give it (TEST_STACK in
@@ -1897,10 +1897,10 @@ jobs:
         run: cargo build -p solidcraft-cli --profile ci --locked
       - name: Replay tests/oracle and compare with expected.json
         if: needs.changes.outputs.oracle == 'true'
-        run: cargo xtask oracle --cli "${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+        run: cargo xtask oracle --cli "${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
       - name: Python client tests
         if: needs.changes.outputs.python == 'true' && needs.changes.outputs.native != 'true'
-        run: scripts/ci/python-client.sh "${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+        run: scripts/ci/python-client.sh "${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
       - name: Set up bun for the TypeScript client
         if: needs.changes.outputs.typescript == 'true' && needs.changes.outputs.native != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -1908,7 +1908,7 @@ jobs:
           bun-version: 1.4.2
       - name: TypeScript client tests
         if: needs.changes.outputs.typescript == 'true' && needs.changes.outputs.native != 'true'
-        run: scripts/ci/typescript-client.sh "${CARGO_TARGET_DIR:-target}/ci/solidcraft-cli"
+        run: scripts/ci/typescript-client.sh "${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
       - name: Upload the report
         if: always() && needs.changes.outputs.oracle == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -1933,9 +1933,9 @@ jobs:
       WGPU_BACKEND: dx12
       WGPU_DX12_COMPILER: fxc
       # WARP is a software (Cpu) adapter.
-      SOLIDCRAFT_GPU: software
-      SOLIDCRAFT_REQUIRE_GPU: "1"
-      # The same for the shared viewport crate's own GPU tests, which read no SolidCraft variable.
+      CRYOLITE3D_GPU: software
+      CRYOLITE3D_REQUIRE_GPU: "1"
+      # The same for the shared viewport crate's own GPU tests, which read no Cryolite3D variable.
       VIEWPORT_TEST_GPU: software
       VIEWPORT_TEST_REQUIRE_GPU: "1"
     steps:
@@ -1952,7 +1952,7 @@ jobs:
       # One test at a time: WARP's shader JIT crashes now and then (a null read in
       # d3d10warp.dll's JIT optimizer, about 1 run in 60) when several devices compile compute
       # pipelines at once, which the parallel tests do. Minidumps showed it in WARP itself, not
-      # in SolidCraft or FXC; serial runs never hit it.
+      # in Cryolite3D or FXC; serial runs never hit it.
       # Test targets only: the crate's 85 examples have no tests (clippy checks they compile).
       - run: cargo test -p solidcraft-gpu --lib --bins --tests --profile ci --locked -- --test-threads=1
       # The shader and drawing tests of the 3D view crate (crates/viewport-gpu), one at a time too. They
@@ -2873,7 +2873,7 @@ jobs:
         id: keep
         if: >-
           needs.changes.outputs.solidcore_key != '' && needs.solidcore.result == 'success' &&
-          needs.solidcore-standalone.result == 'success' && github.repository == 'tangency-labs/solidcraft' &&
+          needs.solidcore-standalone.result == 'success' && github.repository == 'Tera-Tech-Group/cryolite3d' &&
           (github.event_name == 'merge_group' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/batch/'))))
         env:
           KEY: ${{ needs.changes.outputs.solidcore_key }}

@@ -215,7 +215,7 @@ fn a_large_chamfer_beside_a_bite_is_cut_at_the_picked_edge() {
     }
 }
 
-/// #41071: `chamfer-beside-a-bite-0.72.0.sc`, saved by SolidCraft 0.72.0, is the first part above:
+/// #41071: `chamfer-beside-a-bite-0.72.0.sc`, saved by Cryolite3D 0.72.0, is the first part above:
 /// 0.72.0 cut its chamfer at the edge that was not picked. The part is the same on both sides of
 /// y = 0, so the volume is no other. The design opens as saved, the note says that it came out
 /// differently, and Undo shows the chamfer at the picked edge.
@@ -290,7 +290,7 @@ fn a_chamfer_of_a_short_flat_whose_ends_reach_past_its_middle_is_built() {
     assert!((got - want).abs() < 1e-6 && (want - 46.984695).abs() < 1e-5, "{got} against {want}");
 }
 
-/// #41202: `chamfer-both-edges-of-a-flat-0.73.0.sc`, saved by SolidCraft 0.73.0: a shaft of radius 5.25 and length
+/// #41202: `chamfer-both-edges-of-a-flat-0.73.0.sc`, saved by Cryolite3D 0.73.0: a shaft of radius 5.25 and length
 /// 6.254 with a flat 3.177 beyond its middle, both edges of the flat chamfered 0.685 by 3.391 in one step. 0.73.0 took
 /// off 292.3 mm³, by hand it is 21.8. The design opens as saved, the note says that it came out differently, and Undo
 /// shows the chamfers at the size asked.
@@ -311,7 +311,7 @@ fn both_chamfers_of_a_flat_saved_too_large_by_0_73_0_open_as_saved_and_say_so() 
     assert!((got - (part - cut)).abs() < 1e-4, "{got} against {}", part - cut);
 }
 
-/// #41202: `chamfer-flat-edges-and-end-0.73.0.sc`, saved by SolidCraft 0.73.0: both edges of a flat and the edge at its
+/// #41202: `chamfer-flat-edges-and-end-0.73.0.sc`, saved by Cryolite3D 0.73.0: both edges of a flat and the edge at its
 /// end in one chamfer, which took off 213 mm³ of a shaft of 343 mm³. Such a chamfer is refused now. The design opens as
 /// saved, the note says that the chamfer can't be rebuilt, and Undo shows the shaft without it.
 #[test]

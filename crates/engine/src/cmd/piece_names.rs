@@ -126,7 +126,7 @@ fn name_pieces(s: &mut Session, saved: Option<&SavedModel>) -> Vec<String> {
     // One line for each body, however many steps split it.
     let bodies: BTreeSet<&str> = unsure.iter().map(|(_, split)| whole(split)).collect();
     let checks = bodies.iter().filter_map(|body| {
-        to_check(s, &unsure.iter().filter(|(_, split)| whole(split) == *body).collect::<Vec<_>>(), "The version of SolidCraft that saved this design")
+        to_check(s, &unsure.iter().filter(|(_, split)| whole(split) == *body).collect::<Vec<_>>(), "The version of Cryolite3D that saved this design")
     });
     kept_one.into_iter().chain(checks).collect()
 }
@@ -219,7 +219,7 @@ pub(crate) fn brought_back(s: &Session, was: &Document) -> Vec<String> {
     }
     let bodies: BTreeSet<&str> = splits.iter().map(|(_, split)| whole(split)).collect();
     let of = |body: &str| splits.iter().filter(|(_, split)| whole(split) == body).collect::<Vec<_>>();
-    bodies.iter().filter_map(|body| to_check(s, &of(body), "An older version of SolidCraft")).collect()
+    bodies.iter().filter_map(|body| to_check(s, &of(body), "An older version of Cryolite3D")).collect()
 }
 
 /// Add `notes` to the warnings of a command's reply.
@@ -292,7 +292,7 @@ fn name_as_saved(s: &mut Session, id: u64, split: &SplitBody, was: Option<&Model
 }
 
 /// Have the features `steps`, which split `body` into pieces that only touch, keep it one body, where
-/// the saved states after them (`saved_after`) have it so: SolidCraft 0.69.0 missed that some pieces
+/// the saved states after them (`saved_after`) have it so: Cryolite3D 0.69.0 missed that some pieces
 /// touch along a line or at a point, and left them in one body. They store it as `touching: one_body`,
 /// which holds through later edits. `false`, and nothing stored, unless every body they split then is
 /// as it was saved after each of them.

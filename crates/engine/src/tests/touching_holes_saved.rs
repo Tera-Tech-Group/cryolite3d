@@ -1,6 +1,6 @@
 use super::*;
 
-/// SolidCraft 0.69.0 saved `touching-holes-0.69.0.sc`: a 60 x 30 plate `H` = 5 thick, sketched
+/// Cryolite3D 0.69.0 saved `touching-holes-0.69.0.sc`: a 60 x 30 plate `H` = 5 thick, sketched
 /// with three holes of radius 5, two of which touch the third, and a 0.5 chamfer on two edges of
 /// its top. That build left two walls too many on the touched hole, so the plate stays as it was
 /// saved until the rebuilt one is asked for. In that one the chamfers find their edges, and `H`

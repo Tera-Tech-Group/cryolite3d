@@ -1,4 +1,4 @@
-//! What the model cache is keyed by. `SOLIDCRAFT_EVALUATION_SOURCE`: the digest of the source a
+//! What the model cache is keyed by. `CRYOLITE3D_EVALUATION_SOURCE`: the digest of the source a
 //! design's model is computed from: the `doc` crate and every workspace crate it is built from,
 //! the vendored kernel, the patched dependencies, the locked versions of all others, the
 //! workspace's build settings and the cache's own reader. A cache is only the result of evaluating
@@ -9,7 +9,7 @@
 //!
 //! Stamped into each program crate (`solidcraft-cli` and `solidcraft-web`, with the desktop app
 //! taking the CLI's) and handed to `solidcraft_io::set_evaluation_source` at start-up, just as
-//! `build_stamp.rs` does for `SOLIDCRAFT_COMMIT`. Keeping this out of `crates/io/build.rs` means
+//! `build_stamp.rs` does for `CRYOLITE3D_COMMIT`. Keeping this out of `crates/io/build.rs` means
 //! an edit to a modelling crate or the root manifest rebuilds only the programs, not `io`,
 //! `engine` and `ui-egui` when no public API changed.
 //!
@@ -575,15 +575,15 @@ fn evaluation_inputs_present(root: &Path) -> bool {
         && ["Cargo.toml", "Cargo.lock", "vendor"].iter().all(|path| root.join(path).exists())
 }
 
-/// Stamps `SOLIDCRAFT_EVALUATION_SOURCE` and `SOLIDCRAFT_EVALUATION_CRATES` into the calling
+/// Stamps `CRYOLITE3D_EVALUATION_SOURCE` and `CRYOLITE3D_EVALUATION_CRATES` into the calling
 /// program crate and registers `cargo:rerun-if-changed` on the watched modelling inputs.
 pub fn stamp() {
     let crate_dir = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap_or_default());
     let root = crate_dir.join("../..");
     let has_git = root.join(".git").exists();
     let source = evaluation_source(&root).or_else(|| evaluation_source_from_disk(&root, true)).unwrap_or_else(|| "unknown".into());
-    println!("cargo:rustc-env=SOLIDCRAFT_EVALUATION_SOURCE={source}");
-    println!("cargo:rustc-env=SOLIDCRAFT_EVALUATION_CRATES={}", EVALUATION_CRATES.join(","));
+    println!("cargo:rustc-env=CRYOLITE3D_EVALUATION_SOURCE={source}");
+    println!("cargo:rustc-env=CRYOLITE3D_EVALUATION_CRATES={}", EVALUATION_CRATES.join(","));
     // An edit to what computes models restamps the digest: it carries uncommitted changes.
     if has_git {
         for path in watched(&root) {

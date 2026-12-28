@@ -370,7 +370,7 @@ fn raising_a_ledge_past_its_foot_round_never_loses_the_ledge() {
     }
 }
 
-/// `offset-lost-pin-and-hole-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save`):
+/// `offset-lost-pin-and-hole-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`):
 /// "Pinned" and "Drilled" of [`walled`] with a pin 6 tall and a hole 4 deep, each wall moved out
 /// by 1, saved with no error as [`bare`], the pin gone and the hole filled. Opened, both are
 /// shown as saved; the rebuild says both came out differently and keeps the saved ones. Undo
@@ -500,7 +500,7 @@ fn under_foot(r: f64) -> f64 {
         .sum()
 }
 
-/// `fillet-over-a-low-tube-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save`): the
+/// `fillet-over-a-low-tube-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`): the
 /// part of the test above with its tube only 0.15 tall, lower than the fillet all over it (0.19 at
 /// its far side). 0.69.0 left a pit in the fillet over the whole tube, down to the tube's top, with
 /// no message: 13293.525, which is 13309.027 less the bore in the floor and the tube
@@ -526,7 +526,7 @@ fn a_fillet_0_69_0_left_open_over_a_low_tube_closes_when_opened() {
     assert!((volume(&mut s) - want).abs() < 1e-4, "rebuilt: {} against {want}", volume(&mut s));
 }
 
-/// `fillet-over-a-bored-boss-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`):
+/// `fillet-over-a-bored-boss-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
 /// two parts as above, the boss 0.15 tall with a hole of radius 0.8 that isn't drilled through: from
 /// 0.05 up in the boss ("Blind"), and from 2 down in the floor ("Floor"). 0.70.0 filled the first
 /// hole and left a pit in the fillet over the whole boss of the second, with no message. Now both

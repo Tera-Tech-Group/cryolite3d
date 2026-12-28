@@ -53,7 +53,7 @@ fn a_shell_beside_a_slight_turn_builds_at_every_wall() {
     assert!(rel(got, 0.5 * want) < 3e-5, "at 3 degrees: {got}, not {}", 0.5 * want);
 }
 
-/// `shell-beside-a-turn-beyond-the-corners-0.73.0.sc`, saved by SolidCraft 0.73.0 (`solidcraft-cli run
+/// `shell-beside-a-turn-beyond-the-corners-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run
 /// --save`): an imported STEP block 40 x 30 x 20 with a cubic corner 2.95 x 2.07 on each upright edge,
 /// written on a spline that turns by 0.38 degrees where the corner ends (#41305), and a Shell open at the
 /// top, its wall the parameter `wall`, set to 1 after the Shell. 0.73.0 refused that wall, so the block was

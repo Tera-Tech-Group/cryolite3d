@@ -2,7 +2,7 @@
 //! that corner, opens as saved and says what came out differently (#37541).
 use super::*;
 
-/// `surface-extend-pick-near-edge-end-0.70.0.sc`, saved by SolidCraft 0.70.0: a flat sheet 20 wide along x and 40
+/// `surface-extend-pick-near-edge-end-0.70.0.sc`, saved by Cryolite3D 0.70.0: a flat sheet 20 wide along x and 40
 /// high along z, extended by 5 at (20, 0, 0.5), a point on its side edge at x = 20, half a millimetre above the
 /// bottom corner. 0.70.0 took the bottom edge: 20 × 45 = 900 mm². The point's own edge is the side: 25 × 40 =
 /// 1000 mm².

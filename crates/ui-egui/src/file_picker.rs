@@ -656,7 +656,7 @@ mod tests {
             let shown = h.app.status.as_ref().map(|(_, at, _)| *at);
             assert!(shown.is_some() && h.app.status_sticky_at == shown, "it stays until it is closed");
             let status = h.app.status.as_ref().map(|(text, _, _)| text.clone()).unwrap_or_default();
-            assert!(status.contains("choose Don't Save") && status.contains("Quit and reopen SolidCraft"), "{status}");
+            assert!(status.contains("choose Don't Save") && status.contains("Quit and reopen Cryolite3D"), "{status}");
             assert!(!status.contains("File > Save"), "a never-saved design has no file to save to: {status}");
             let path = h.dir.join("Kept.sc").to_string_lossy().into_owned();
             if matches!(then, Then::EditAndCloseUnsaved | Then::EditAndQuitUnsaved) {
@@ -713,7 +713,7 @@ mod tests {
         crate::toolbar::save_as(&mut h.app);
         tick(&mut h.app, &h.ctx);
         let status = h.app.status.as_ref().map(|(text, _, _)| text.clone()).unwrap_or_default();
-        assert!(status.contains("File > Save") && status.contains("Quit and reopen SolidCraft"), "{status}");
+        assert!(status.contains("File > Save") && status.contains("Quit and reopen Cryolite3D"), "{status}");
         assert!(!status.contains("Don't Save"), "{status}");
     }
 

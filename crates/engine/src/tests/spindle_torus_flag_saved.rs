@@ -1,6 +1,6 @@
 use super::*;
 
-/// #38483: `spindle-torus-flag-turned-0.70.0.sc`, a STEP file inserted and saved by SolidCraft 0.70.0. The part is a
+/// #38483: `spindle-torus-flag-turned-0.70.0.sc`, a STEP file inserted and saved by Cryolite3D 0.70.0. The part is a
 /// quarter turn of the inner sheet of a spindle torus (major radius 3, minor radius 8) from z = -2 to 2, closed by four
 /// flats, and the file has the curved face's `same_sense` flag turned. 0.70.0 took the outside of that face for the
 /// part, so the saved body couldn't be measured. The file's text in the design is whole: opened here, the part comes in

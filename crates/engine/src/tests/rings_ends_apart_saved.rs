@@ -1,4 +1,4 @@
-//! Designs SolidCraft 0.70.0 saved with STEP rings and tubes whose spline ends lie a little apart (#38635).
+//! Designs Cryolite3D 0.70.0 saved with STEP rings and tubes whose spline ends lie a little apart (#38635).
 use super::*;
 
 /// The design `{name}-0.70.0.sc`, opened as a window does.

@@ -348,7 +348,7 @@ mod tests {
     }
 
     #[cfg(feature = "solidcore")]
-    /// `match-kept-corner-bite-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI: the
+    /// `match-kept-corner-bite-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI: the
     /// design of [`surface_match_keeps_a_corner_cut_at_the_kept_side`], matched. 0.69.0 lost the
     /// bite and saved sheet `A` at 25·20 − ½·25·4 = 450 mm² (its side y = 0 rebuilt from (0, 4) to
     /// (25, 0)). Opened now, the rebuild says the match came out differently and keeps the saved
@@ -393,7 +393,7 @@ mod tests {
     #[cfg(feature = "solidcore")]
     const WAY_ON: &str = "use Untrim on it with Restore outer boundary, edit the new body that makes, then cut that body again (trimmed)";
 
-    /// `match-kept-corner-bite-edited-0.72.0.sc` was saved by the SolidCraft 0.72.0 release CLI:
+    /// `match-kept-corner-bite-edited-0.72.0.sc` was saved by the Cryolite3D 0.72.0 release CLI:
     /// the design of [`surface_match_keeps_a_corner_cut_at_the_kept_side`], matched, then one
     /// inner point of the matched face moved up 0.7 mm by Edit Face. 0.72.0 lost the bite, so the
     /// face was whole. It opens as saved: 450 mm² and what the raised point adds, 450.773 mm², 4

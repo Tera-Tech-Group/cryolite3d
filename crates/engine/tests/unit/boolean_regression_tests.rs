@@ -2990,7 +2990,7 @@ fn joined_loft_frames_reference_mesh_covers_each_face_once() {
 /// A bicycle frame of four lofted tubes joined to a cylinder is hollowed, open at the end of its
 /// head tube. The down tube's flat end stands out of the head tube, and the strip of its rounded
 /// side left between the two was read as the last piece of a varying round, whose hollow is left
-/// out: the shell was refused at every wall and opening. The volumes are SolidCraft 0.71.0's. A
+/// out: the shell was refused at every wall and opening. The volumes are Cryolite3D 0.71.0's. A
 /// thin wall's volume is the frame's area times the wall, less a part that grows with its square:
 /// the volume per wall must fall by the same amount from 0.3 to 0.5 as from 0.5 to 0.7.
 #[test]
@@ -6537,7 +6537,7 @@ fn joining_thin_plates_with_a_slightly_shifted_corner_builds() {
 /// 30 and its floor edges chamfered 0.3 mm (the full depth, so the chamfers meet the rim),
 /// cut from a revolved band (radii 29 to 30, z 11 to 19) whose outer face lies on the
 /// cylinder's, keeping the cylinder. The cut leaves the band where the pocket is. With one
-/// half-round end drawn as two quarter arcs the cut failed (tangency-labs/solidcraft#29265):
+/// half-round end drawn as two quarter arcs the cut failed (Tera-Tech-Group/cryolite3d#29265):
 /// "boolean::merge::p2::make_faceuse: the radial sector search at a common edge found no
 /// face use of the other operand".
 #[test]

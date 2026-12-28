@@ -1583,7 +1583,7 @@ fn japanese_browser_shows_the_rule_and_joint_names_without_renaming_them() {
         found
     };
     h.app.preferences.language = "ja".into();
-    let evidence = std::env::var_os("SOLIDCRAFT_BROWSER_JOINT_NAMES_EVIDENCE");
+    let evidence = std::env::var_os("CRYOLITE3D_BROWSER_JOINT_NAMES_EVIDENCE");
     if evidence.is_some() {
         // The offscreen harness normally installs bundled fonts only. Include the desktop CJK fallback.
         crate::fonts::setup_fonts_for(&h.ctx, "ja", "");

@@ -117,7 +117,7 @@ fn both_edges_of_a_bevel_split_by_a_line_are_rounded() {
     }
 }
 
-/// `fillet-split-bevel-used-up-0.71.0.sc`, saved by SolidCraft 0.71.0: the block above at radius 14. It
+/// `fillet-split-bevel-used-up-0.71.0.sc`, saved by Cryolite3D 0.71.0: the block above at radius 14. It
 /// opens and is built again with nothing to say.
 #[test]
 fn a_split_bevel_that_0_71_0_rounded_away_opens_as_saved() {
@@ -172,7 +172,7 @@ fn two_rounds_that_use_up_a_split_bevel_are_both_built() {
     }
 }
 
-/// #39728: `fillet-split-bevel-one-round-0.71.0.sc`, saved by SolidCraft 0.71.0, is the block above with
+/// #39728: `fillet-split-bevel-one-round-0.71.0.sc`, saved by Cryolite3D 0.71.0, is the block above with
 /// the lines at radius 14, which 0.71.0 gave one round only. It opens as saved, the note says Block came
 /// out differently, and Undo shows both rounds.
 #[test]
@@ -212,7 +212,7 @@ fn a_round_past_a_side_with_a_line_across_it_ends_on_the_far_edge() {
     }
 }
 
-/// #39728: `fillet-split-plate-rolled-past-0.71.0.sc`, saved by SolidCraft 0.71.0, is the plate above with
+/// #39728: `fillet-split-plate-rolled-past-0.71.0.sc`, saved by Cryolite3D 0.71.0, is the plate above with
 /// all four lines at radius 90. It opens as saved, the note says Plate came out differently, and Undo
 /// shows the round that ends on the bottom edge.
 #[test]

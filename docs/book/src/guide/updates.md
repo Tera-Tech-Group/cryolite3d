@@ -59,19 +59,19 @@ new copy without a warning.
 Update now needs write access to the installed file: an AppImage in a folder you can't write to
 fails with a message, and **Download** is the way to update it.
 
-### Programs that keep running after SolidCraft closes
+### Programs that keep running after Cryolite3D closes
 
-Some SolidCraft programs don't belong to the window: the MCP server an AI app keeps running
+Some Cryolite3D programs don't belong to the window: the MCP server an AI app keeps running
 (`solidcraft-cli mcp`), a command-line run (`solidcraft-cli run`, `exec`, ...) and, on macOS, the
 Quick Look extensions Finder uses for design icons and previews. While one of them runs from the
-installation, an updater can't replace it: SolidCraft's own, the ArtCraft Launcher, or a new app
+installation, an updater can't replace it: Cryolite3D's own, the ArtCraft Launcher, or a new app
 dragged from the disk image.
 
-So when you quit the last SolidCraft window:
+So when you quit the last Cryolite3D window:
 
 - the Quick Look extensions are ended. They hold nothing, and macOS starts them again the next
   time Finder needs one;
-- when an update is waiting (SolidCraft has found a newer version, including for a copy the
+- when an update is waiting (Cryolite3D has found a newer version, including for a copy the
   ArtCraft Launcher manages, or one is ready to install), the MCP servers waiting for their next
   call are asked to stop, and each one stops only if it still has nothing to lose. AI apps start
   them again when they next need them. A program at work is never stopped without asking: an MCP
@@ -80,9 +80,9 @@ So when you quit the last SolidCraft window:
   window asks whether to **End them and quit** or **Leave them running**;
 - without a known update, the MCP servers are left to the AI apps that use them.
 
-Nothing is ended while another SolidCraft window is open, when the system shuts down, or for a
+Nothing is ended while another Cryolite3D window is open, when the system shuts down, or for a
 copy that its package manager or an AppImage updates. With **Check for updates automatically**
-turned off, SolidCraft doesn't know of an update until you check, so only the Quick Look
+turned off, Cryolite3D doesn't know of an update until you check, so only the Quick Look
 extensions are ended. Before the update, the one-click update also closes these programs; one
 at work is listed in the Update window, and **Close them and update** ends it.
 
@@ -110,7 +110,7 @@ report.
 ## Updating from 0.11 to 0.14
 
 Cryolite3D 0.11.0 to 0.14.0 only accept packages from the project's old GitHub address. Since
-the repository moved to `github.com/tangency-labs/solidcraft`, every release names the new address,
+the repository moved to `github.com/Tera-Tech-Group/cryolite3d`, every release names the new address,
 so these versions see that a newer release is out but find no package in it: **Update now** can't
 install it, and **Download** opens the release page.
 
@@ -125,7 +125,7 @@ affected.
 One HTTPS request each time Cryolite3D starts, and once a day while it stays open:
 
 ```text
-GET https://api.github.com/repos/tangency-labs/solidcraft/releases/latest
+GET https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest
 User-Agent: Cryolite3D-update-check
 Accept: application/vnd.github+json
 X-GitHub-Api-Version: 2022-11-28
@@ -133,7 +133,7 @@ X-GitHub-Api-Version: 2022-11-28
 
 When Cryolite3D shows a language other than English and the release has notes in that language,
 the check also downloads that one notes file from the release's own
-`github.com/tangency-labs/solidcraft/releases/download/…` link, with the same User-Agent. The
+`github.com/Tera-Tech-Group/cryolite3d/releases/download/…` link, with the same User-Agent. The
 name of that file shows GitHub which language the notes are in. **Update now** then downloads
 `SHA256SUMS.txt` (and its signature) and the one package from the same kind of link, with the
 same User-Agent. That's all: no version number, no machine or user identifier, no usage data, no cookies. GitHub

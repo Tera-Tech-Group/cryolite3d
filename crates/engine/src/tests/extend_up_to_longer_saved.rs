@@ -1,7 +1,7 @@
 use super::*;
 use solidcraft_derive::json;
 
-/// `extend-up-to-longer-length-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`):
+/// `extend-up-to-longer-length-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
 /// a loft through three splines 60 long at z = 0, 10 and 20, trimmed to x from 41.58, its x = 60
 /// edge extended in Curvature mode up to a plane 0.1 further on that leans 0.036 along z. Up to a
 /// plane, the longer lengths are tried first. 0.70.0 refused one that runs past the trimmed side

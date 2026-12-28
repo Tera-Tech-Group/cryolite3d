@@ -424,7 +424,7 @@ fn source_number(s: &str) -> u64 {
     s.rsplit('#').next().and_then(|n| n.parse().ok()).unwrap_or(u64::MAX)
 }
 
-/// `tangency-labs/solidcraft#123` as a link.
+/// `Tera-Tech-Group/cryolite3d#123` as a link.
 fn link(source: &str) -> String {
     match source.split_once('#') {
         Some((repo, n)) if repo.contains('/') => format!("[{source}](https://github.com/{repo}/issues/{n})"),

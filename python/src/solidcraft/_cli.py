@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 from . import _download
-from ._mcp import SolidCraftError, locate_cli
+from ._mcp import Cryolite3DError, locate_cli
 
 
 def cannot_run(cli: str, source: str, e: OSError) -> str:
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         return install_cli(args[1:])
     try:
         cli, source = locate_cli()
-    except SolidCraftError as e:
+    except Cryolite3DError as e:
         print(f"solidcraft: {e}", file=sys.stderr)
         return 1
     try:

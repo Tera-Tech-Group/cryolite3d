@@ -1,4 +1,4 @@
-//! Split Body on a body with a closed cavity the cut passes by (tangency-labs/solidcraft#40732).
+//! Split Body on a body with a closed cavity the cut passes by (Tera-Tech-Group/cryolite3d#40732).
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
@@ -120,7 +120,7 @@ fn a_ball_loose_in_a_cut_cavity_comes_out_once_beside_another() {
     assert!(same(&got, &want), "{got:?} for {want:?}");
 }
 
-/// `split-beside-a-cavity-refused-0.72.0.sc` was saved by the SolidCraft 0.72.0 release CLI: a ball
+/// `split-beside-a-cavity-refused-0.72.0.sc` was saved by the Cryolite3D 0.72.0 release CLI: a ball
 /// of radius 2 half sunk in the top of a block of 20 x 10 x 10, the block split by a circle, then
 /// made 14 high, which closes the dent to a cavity and had the split refused. It opens as it was
 /// saved and says so; Undo takes the rebuilt one, which is split.

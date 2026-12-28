@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// `shell-strip-beside-hole-0.69.0.sc`, saved by SolidCraft 0.69.0: a 30 x 12 x 5 block cut 1
+/// `shell-strip-beside-hole-0.69.0.sc`, saved by Cryolite3D 0.69.0: a 30 x 12 x 5 block cut 1
 /// deep over x 6 to 21 and y from 1.5e-5 out past its side, with a hole of radius 1.5 through it
 /// at (26, 6), shelled 0.3 open at the bottom. Rebuilt, that shell was refused.
 ///

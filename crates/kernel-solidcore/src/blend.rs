@@ -4876,7 +4876,7 @@ mod tests {
         }
     }
 
-    /// tangency-labs/solidcraft#20515: a 40 x 30 x 6 block with a pocket 20 x 10 x 2 in its top
+    /// Tera-Tech-Group/cryolite3d#20515: a 40 x 30 x 6 block with a pocket 20 x 10 x 2 in its top
     /// (x 10 to 30, y 10 to 20) and a slot through the pocket's floor from y = 11 to 11 + w, so
     /// that the floor left along the wall y = 10 is a strip 1 wide. A chamfer of that wall's foot
     /// wider than 1 runs on past the strip and is cut off at the slot's wall. Picked with another

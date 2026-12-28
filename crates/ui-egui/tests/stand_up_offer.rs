@@ -445,7 +445,7 @@ fn two_plates_opened(prepare: impl FnOnce(&mut Harness)) -> Harness {
         src.app.run("solid.box", json!({"length": tall, "width": 10, "height": tall})).unwrap();
         src.app.run("file.export", json!({"path": path})).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
-        std::fs::write(&path, text.replace("'SolidCraft','SolidCraft'", SOLIDWORKS)).unwrap();
+        std::fs::write(&path, text.replace("'Cryolite3D','Cryolite3D'", SOLIDWORKS)).unwrap();
         h.app.open_path_async(&path);
         h.settle();
     }

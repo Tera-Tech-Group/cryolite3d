@@ -176,7 +176,7 @@ fn cli_mcp_http_rejects_missing_or_wrong_token_and_shares_warm_session_across_cl
     let child = crate::cli_support::command()
         .args(["mcp", "--headless", "--allow-any-path", "--http", "127.0.0.1:0", "--http-info-file"])
         .arg(&info_path)
-        .env_remove("SOLIDCRAFT_MCP_TOKEN")
+        .env_remove("CRYOLITE3D_MCP_TOKEN")
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(stderr_file))
@@ -249,7 +249,7 @@ fn http_session_designs_preserve_each_clients_model_and_save_path() {
         .arg(dir.path())
         .args(["--http", "127.0.0.1:0", "--http-info-file"])
         .arg(&info_path)
-        .env_remove("SOLIDCRAFT_MCP_TOKEN")
+        .env_remove("CRYOLITE3D_MCP_TOKEN")
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .spawn()
@@ -309,7 +309,7 @@ fn cli_mcp_http_accepts_token_file_and_env_var() {
         .arg(&token_path)
         .arg("--http-info-file")
         .arg(&info_path)
-        .env("SOLIDCRAFT_MCP_TOKEN", "env-token-ignored-0123456789")
+        .env("CRYOLITE3D_MCP_TOKEN", "env-token-ignored-0123456789")
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(stderr_file))
@@ -333,7 +333,7 @@ fn cli_mcp_http_requires_info_file_when_generating_token_and_allows_env_token_wi
     // Generating a token without --http-info-file is refused so the token is never lost or printed to stderr.
     let out = crate::cli_support::command()
         .args(["mcp", "--headless", "--http", "127.0.0.1:0"])
-        .env_remove("SOLIDCRAFT_MCP_TOKEN")
+        .env_remove("CRYOLITE3D_MCP_TOKEN")
         .stdin(Stdio::null())
         .output()
         .unwrap();
@@ -341,16 +341,16 @@ fn cli_mcp_http_requires_info_file_when_generating_token_and_allows_env_token_wi
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(err.contains("--http-info-file"), "error should mention --http-info-file: {err}");
     assert!(err.contains("--http-token-file"), "error should mention --http-token-file: {err}");
-    assert!(err.contains("SOLIDCRAFT_MCP_TOKEN"), "error should mention SOLIDCRAFT_MCP_TOKEN: {err}");
+    assert!(err.contains("CRYOLITE3D_MCP_TOKEN"), "error should mention CRYOLITE3D_MCP_TOKEN: {err}");
 
-    // Supplying SOLIDCRAFT_MCP_TOKEN works without --http-info-file and never prints the token to stderr.
+    // Supplying CRYOLITE3D_MCP_TOKEN works without --http-info-file and never prints the token to stderr.
     let dir = TempDir::new("env-token");
     let stderr_path = dir.path().join("stderr.log");
     let stderr_file = std::fs::File::create(&stderr_path).unwrap();
     let env_token = "env-bearer-token-0123456789abcdef";
     let child = crate::cli_support::command()
         .args(["mcp", "--headless", "--allow-any-path", "--http", "127.0.0.1:0"])
-        .env("SOLIDCRAFT_MCP_TOKEN", env_token)
+        .env("CRYOLITE3D_MCP_TOKEN", env_token)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(stderr_file))
@@ -365,5 +365,5 @@ fn cli_mcp_http_requires_info_file_when_generating_token_and_allows_env_token_wi
 
     let stderr = std::fs::read_to_string(&stderr_path).unwrap();
     assert!(!stderr.contains(env_token), "env bearer token must never appear on stderr: {stderr}");
-    assert!(stderr.contains("SOLIDCRAFT_MCP_TOKEN"), "stderr should note token source: {stderr}");
+    assert!(stderr.contains("CRYOLITE3D_MCP_TOKEN"), "stderr should note token source: {stderr}");
 }

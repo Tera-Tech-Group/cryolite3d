@@ -956,7 +956,7 @@ fn copies_of_a_one_sided_drafted_rib_and_of_its_body_keep_its_taper() {
     }
 }
 
-/// `rib-draft-copies-0.70.0.sc` was saved by SolidCraft 0.70.0, whose copies of a drafted wall on
+/// `rib-draft-copies-0.70.0.sc` was saved by Cryolite3D 0.70.0, whose copies of a drafted wall on
 /// both sides of its sketch could taper the other way (#37203): between plates at z 5 and 25, a
 /// Normal wall drawn at z = 13 and mirrored over YZ, and one in the sketch's plane drawn at z = 12
 /// and patterned by (40, 0, 4), nearer to the upper plate. It opens as saved, says that it came out
@@ -1046,7 +1046,7 @@ fn a_plate_round_an_ellipse_drawn_twice_builds_with_its_hole() {
     assert!((volume - plate).abs() < 0.05, "{volume} for {plate}");
 }
 
-/// `side-drawn-twice-0.70.0.sc` was saved by SolidCraft 0.70.0: a box outline whose top is drawn
+/// `side-drawn-twice-0.70.0.sc` was saved by Cryolite3D 0.70.0: a box outline whose top is drawn
 /// twice with nearly the same splines, extruded 2 mm. 0.70.0 found only two crumbs between the
 /// tops, not the area under them (#38165). It opens as saved, says that it came out differently,
 /// and Undo shows the box.
@@ -1069,7 +1069,7 @@ fn an_area_closed_by_a_side_drawn_twice_saved_by_0_70_0_opens_as_saved_and_undo_
     assert!((volume(&mut s) - 2.0 * 548.168).abs() < 2.0 * 0.07, "{}", volume(&mut s));
 }
 
-/// `plate-across-splines-0.72.0.sc` was saved by SolidCraft 0.72.0: a 96.3 x 59.962 mm rectangle
+/// `plate-across-splines-0.72.0.sc` was saved by Cryolite3D 0.72.0: a 96.3 x 59.962 mm rectangle
 /// with a spline drawn twice across it, 1e-5 mm apart, its one area extruded 1 mm. 0.72.0 did not
 /// see that the splines divide the rectangle. Rebuilt, the pick takes both parts, so it is the
 /// same plate and follows an edit.
@@ -1091,7 +1091,7 @@ fn a_plate_picked_whole_across_a_spline_drawn_twice_saved_by_0_72_0_rebuilds_who
     assert!(whole(measured(&mut s), 2.0), "{:?}", measured(&mut s));
 }
 
-/// `outline-drawn-twice-0.70.0.sc` was saved by SolidCraft 0.70.0: an outline of three splines drawn
+/// `outline-drawn-twice-0.70.0.sc` was saved by Cryolite3D 0.70.0: an outline of three splines drawn
 /// twice, a hair apart, extruded 1 mm with four profiles picked by number: the area and three
 /// crumbs beside it, saved as the names of the curves of both drawings (#38512). It opens as
 /// saved. Rebuilt it is the area alone, picked by the same names, and follows an edit.
@@ -1118,7 +1118,7 @@ fn an_outline_drawn_twice_saved_by_0_70_0_keeps_its_area_without_the_crumbs() {
     assert!(edited.0 == 1 && (edited.1 - 2.0 * 99.1331941).abs() < 2e-4, "{edited:?}");
 }
 
-/// `splines-across-a-block-0.70.0.sc` was saved by SolidCraft 0.70.0: a 66.796 x 42.579 rectangle with
+/// `splines-across-a-block-0.70.0.sc` was saved by Cryolite3D 0.70.0: a 66.796 x 42.579 rectangle with
 /// a spline drawn twice across it, up to 0.003 mm apart, extruded 1 mm with every area. 0.70.0 missed
 /// an area and saved one body of 1355.84042 mm3. Now the whole rectangle is found, under other names.
 /// The saved body stays as it was, alone: the whole rectangle holds its material too, and beside it
@@ -1257,7 +1257,7 @@ fn rib_and_web_stay_inside_the_corner_of_a_plate() {
     }
 }
 
-/// SolidCraft 0.69.0 saved the symmetric Web from the plate above with its tip
+/// Cryolite3D 0.69.0 saved the symmetric Web from the plate above with its tip
 /// just past the corner. Keep that shape until Undo shows the rebuilt wall.
 #[test]
 fn a_corner_web_saved_by_0_69_0_says_it_came_out_differently() {
@@ -1895,7 +1895,7 @@ fn rib_symmetric_with_one_open_side_is_the_one_sided_wall() {
     assert_eq!(kernel_counts(&mut again), (11, 27));
 }
 
-/// `rib-symmetric-open-side-0.64.0.sc` was saved by the SolidCraft 0.64.0 release CLI from the
+/// `rib-symmetric-open-side-0.64.0.sc` was saved by the Cryolite3D 0.64.0 release CLI from the
 /// symmetric rib above, its wall's free side 152 sliver faces (#32930). The rebuild makes that
 /// side one face of the same shape, so the body is shown as rebuilt with nothing said, and an
 /// edit of the rib shows at once (#37506).
@@ -2080,7 +2080,7 @@ fn a_copied_wall_along_the_normal_with_nothing_on_its_side_reaches_the_other_way
     assert!(rel(body_volume(&s, "Under"), 8400.0) < 1e-7, "{}", body_volume(&s, "Under"));
 }
 
-/// `rib-mirrored-both-sides-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI from the
+/// `rib-mirrored-both-sides-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI from the
 /// rib above and its mirrored copy, which went to the lower plate. It keeps that result, also
 /// after the rib is edited.
 #[test]
@@ -2330,7 +2330,7 @@ fn ribs_ending_on_a_round_wall_saved_by_0_69_0_rebuild_without_slivers() {
     assert_ribs_on_a_boss(&mut opened, 8);
 }
 
-/// `rib-slanted-wall-0.63.0.sc` was saved by SolidCraft 0.63.0 from the design above, when the
+/// `rib-slanted-wall-0.63.0.sc` was saved by Cryolite3D 0.63.0 from the design above, when the
 /// rib left a wedge of air against the short boss. Opened now, the rebuild says it came out
 /// differently, keeps it as saved, and Undo shows it filled.
 #[test]
@@ -2346,7 +2346,7 @@ fn a_rib_on_a_slanted_wall_saved_by_0_63_0_says_it_came_out_differently() {
     assert!(volume(&mut opened) - saved > 1.0, "{} then {saved}", volume(&mut opened));
 }
 
-/// `fillet-numbered-split-rim-0.69.0.sc` was saved by SolidCraft 0.69.0: a Ø20 x 12 cylinder whose
+/// `fillet-numbered-split-rim-0.69.0.sc` was saved by Cryolite3D 0.69.0: a Ø20 x 12 cylinder whose
 /// top a groove at x = -4 splits, its rim at (8.66, 5) rounded r 0.5. The second groove cuts beside
 /// the part, at x = 30. Moved to x = 4, it splits the top again and gives the pieces new numbers.
 /// The fillet stays on the rim at its saved point, and the part is the one made at once with both
@@ -3191,7 +3191,7 @@ fn an_emboss_with_no_face_from_the_top_level_meets_a_moved_parts_body_where_it_i
     }
 }
 
-/// `emboss-root-sketch-moved-part-0.62.0.sc` was saved by SolidCraft 0.62.0 from
+/// `emboss-root-sketch-moved-part-0.62.0.sc` was saved by Cryolite3D 0.62.0 from
 /// [`label_on_a_turned_plate`] embossed 1 mm into `Plate` (the Emboss `Mark`), when the profile
 /// met the plate as if its part were not moved (7.7 mm³ added, away from where it is drawn).
 /// Opened now, the rebuild beside the window says the plate came out differently, keeps it as it
@@ -3698,14 +3698,14 @@ fn emboss_text_sketched_on_a_plane_touching_a_solid_cylinder_wraps_round_it() {
     run(&mut flat, "solid.box", json!({"length": 80, "width": 60, "height": 20, "body_name": "Flat"}));
     let flat_before = volume(&mut flat);
     run(&mut flat, "sketch.create", json!({"plane": {"origin": [20, 20, 20], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "Text"}));
-    run(&mut flat, "sketch.text", json!({"text": "SolidCraft", "at": [-15, 17], "height": 6}));
+    run(&mut flat, "sketch.text", json!({"text": "Cryolite3D", "at": [-15, 17], "height": 6}));
     run(&mut flat, "sketch.finish", json!({}));
     run(&mut flat, "solid.emboss", json!({"sketch": "Text", "depth": 1}));
     let area = volume(&mut flat) - flat_before;
     let mut s = Session::default();
     run(&mut s, "solid.cylinder", json!({"radius": 20, "height": 40, "body_name": "Cylinder"}));
     run(&mut s, "sketch.create", json!({"plane": "YZ", "offset": 20, "name": "Text"}));
-    run(&mut s, "sketch.text", json!({"text": "SolidCraft", "at": [-15, 17], "height": 6}));
+    run(&mut s, "sketch.text", json!({"text": "Cryolite3D", "at": [-15, 17], "height": 6}));
     run(&mut s, "sketch.finish", json!({}));
     let before = volume(&mut s);
     run(&mut s, "solid.emboss", json!({"sketch": "Text", "face": [20, 0, 20], "depth": "1 mm", "mode": "emboss"}));
@@ -8212,7 +8212,7 @@ fn an_emboss_from_across_the_axis_never_stacks_profiles_at_one_height() {
     }
 }
 
-/// #37064: `emboss-across-axis-stacked-0.69.0.sc`, saved by SolidCraft 0.69.0, holds the two
+/// #37064: `emboss-across-axis-stacked-0.69.0.sc`, saved by Cryolite3D 0.69.0, holds the two
 /// rectangles above stacked at z = 30: the taller, 10, covers the other, so it added 10 / 6 of one
 /// 6 tall patch. It opens as saved, the rebuild refuses the step and keeps the body, and Undo
 /// shows the plain post.
@@ -11337,7 +11337,7 @@ fn an_oloid_is_cut_through_its_flat_corners() {
     assert!(failed.is_empty(), "{}", failed.join("\n"));
 }
 
-/// `oloid-patch-cut-misplaced-0.70.0.sc` was saved by SolidCraft 0.70.0: one patch of that oloid
+/// `oloid-patch-cut-misplaced-0.70.0.sc` was saved by Cryolite3D 0.70.0: one patch of that oloid
 /// split by a slanted plane through its corner (0, 0, 25.98), into pieces of 599.697 and
 /// 2145.366 mm², cut in the wrong place without a message. The same plane 0.03 mm to either side
 /// cut off 1002.493 and 990.677 mm² there, and the true piece, 996.561 mm², lies between them. The
@@ -11682,7 +11682,7 @@ fn an_open_surface_loft_along_a_curved_rail_stays_between_its_sections() {
     assert!(rel(area, 125.845) < 2e-3, "{area}");
 }
 
-/// `loft-rail-tipped-stations-0.70.0.sc` was saved by the SolidCraft 0.70.0 release CLI from the
+/// `loft-rail-tipped-stations-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI from the
 /// rail through x = 55 above, its stations tipped through each other (6009.88 mm³, up to
 /// z = 4.21). Opened now, the rebuild says the body came out differently and keeps it as saved;
 /// Undo shows it rebuilt, as built here.
@@ -12276,7 +12276,7 @@ fn a_connector_on_a_planar_curve_of_a_section_that_leaves_its_plane() {
 /// loft pairs the middles of A's `w4` and B's already, so a connector between them changes
 /// nothing. It used to be taken on `w1`, and the walls came out 506 mm2 larger.
 ///
-/// `loft-connector-crossing-0.69.0.sc` was saved by the SolidCraft 0.69.0 release CLI, which made
+/// `loft-connector-crossing-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI, which made
 /// 3625.757921 mm2 of it. Opened now it keeps that shape, rebuilt too, until a
 /// connector or a section of it is changed.
 #[test]

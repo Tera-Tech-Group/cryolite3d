@@ -754,7 +754,7 @@ fn hook(info: &std::panic::PanicHookInfo<'_>) -> bool {
     let message = limited(info.payload_as_str().unwrap_or("(not a text message)"), MAX_MESSAGE);
     let location = info.location().map_or_else(|| "(unknown)".to_string(), |l| format!("{}:{}", l.file(), l.line()));
     if EXPECTED.with(Cell::get).is_some_and(|known| known(&message)) {
-        solidcraft_geom::note!("SolidCraft: {message} ({location})");
+        solidcraft_geom::note!("Cryolite3D: {message} ({location})");
         IN_HOOK.store(false, Ordering::SeqCst);
         return true;
     }

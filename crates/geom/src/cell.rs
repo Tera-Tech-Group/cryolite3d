@@ -266,7 +266,7 @@ pub fn check_label(text: &str) -> Result<()> {
 const MAX_MESSAGE_ID_BYTES: usize = 128;
 
 /// Words a drawing prints as a label or a heading (#19884): text someone typed, printed as typed in
-/// every language, or a message SolidCraft gives, printed in the drawing's language wherever its
+/// every language, or a message Cryolite3D gives, printed in the drawing's language wherever its
 /// sheet is laid out. Saved as the text itself, as a drawing always saved it, or as
 /// `{"message": id}`. Data only: nothing here reads a catalog or knows a language. No `From<&str>`
 /// either: code says which it means ([`PaperText::typed`], [`PaperText::built_in`]), so typed text

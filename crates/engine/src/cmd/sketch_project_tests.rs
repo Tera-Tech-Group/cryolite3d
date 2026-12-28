@@ -3059,7 +3059,7 @@ fn intersection_curve_of_a_picked_flat_face_or_fillet_is_that_face_alone() {
 }
 
 /// `intersection-curve-bore-near-edge-0.72.0.sc`: a ring, bore radius 100, with an Intersection
-/// Curve of the bore, picked at (60, 80, 10), and the line y = 60. SolidCraft 0.72.0 saved it after
+/// Curve of the bore, picked at (60, 80, 10), and the line y = 60. Cryolite3D 0.72.0 saved it after
 /// the ring went from 20 to 10.1 thick, with the curve on the ring's top (#40364). The pick is still
 /// on the bore, 60² + 80² = 100², so the curve is the bore's two upright lines at x = ±80, from
 /// z = 0 to the ring's thickness: as the design opens, and at 20 again.
@@ -4348,7 +4348,7 @@ fn a_ring_projected_onto_a_drum_saved_by_0_69_0_stays_a_ring() {
     ring(&mut reopened, "saved by this build");
 }
 
-/// `projected-circle-over-seam-0.69.0.sc` was saved by SolidCraft 0.69.0: the circle of radius 7
+/// `projected-circle-over-seam-0.69.0.sc` was saved by Cryolite3D 0.69.0: the circle of radius 7
 /// about x = 16, z = 25 on the Cylinder command's wall, whose part past the seam 0.69.0 left out
 /// ([`project_to_surface_takes_a_circle_over_the_seam_to_the_outline`]), so it ends at the seam,
 /// x = 16.357. Opened, and projected again after its cylinder is made taller, it still does.
@@ -4372,7 +4372,7 @@ fn a_circle_projected_over_the_seam_saved_by_0_69_0_stays_as_saved() {
     ends_at_the_seam(&s, "projected again");
 }
 
-/// `projected-circle-pipe-0.70.0.sc` was saved by SolidCraft 0.70.0: the circle of radius 7 about
+/// `projected-circle-pipe-0.70.0.sc` was saved by Cryolite3D 0.70.0: the circle of radius 7 about
 /// x = 16, z = 25 projected along y onto the Cylinder command's wall (radius 20, height 50), and a
 /// pipe of 2 mm along it. 0.70.0 kept the near side as far as the wall's seam, x = 16.357, so the
 /// pipe is 85.234 mm3. Opened, and projected again after its cylinder is made taller, it still is.

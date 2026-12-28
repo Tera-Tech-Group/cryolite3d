@@ -59,7 +59,7 @@ fn warns_of_parts_kept_apart(s: &Session) -> bool {
     s.model.results.iter().filter_map(|r| r.warning.as_deref()).any(|w| w.contains("a new Convert Mesh tries to unite the parts"))
 }
 
-/// `mesh-parts-on-an-edge-0.71.0.sc`, saved by SolidCraft 0.71.0: a mesh of a 20 x 20 x 2 mm plate and
+/// `mesh-parts-on-an-edge-0.71.0.sc`, saved by Cryolite3D 0.71.0: a mesh of a 20 x 20 x 2 mm plate and
 /// two 6 x 6 mm boxes sunk into it, 5 and 4.5 high, standing corner to corner, made a solid by Convert
 /// Mesh. 0.71.0 left the three as overlapping shells and counted what they share twice:
 /// `800 + 180 + 162 = 1142` mm3.

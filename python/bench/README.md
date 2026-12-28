@@ -21,7 +21,7 @@ measures it after the run.
 cd python
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[test]' numpy scipy pandas
 cargo xtask python                                   # the bindings, from the build
-export CRYOLITE3D_CLI=$PWD/../target/ci/solidcraft-cli
+export CRYOLITE3D_CLI=$PWD/../target/ci/cryolite3d-cli
 .venv/bin/python bench/make_numeric.py               # tasks/numeric.json (already committed)
 .venv/bin/python bench/run.py --model haiku --reps 3 --jobs 8 --out bench/results/haiku.jsonl
 .venv/bin/python bench/report.py bench/results/haiku.jsonl

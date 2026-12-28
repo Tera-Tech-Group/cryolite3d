@@ -11,7 +11,7 @@ fn tray(s: &mut Session, when: &str) -> (f64, usize) {
     (m["bodies"][0]["volume_mm3"].as_f64().unwrap(), m["bodies"][0]["faces"].as_u64().unwrap() as usize)
 }
 
-/// #31522: `shell-bottom-round-past-corners-0.69.0.sc`, saved by SolidCraft 0.69.0, is a
+/// #31522: `shell-bottom-round-past-corners-0.69.0.sc`, saved by Cryolite3D 0.69.0, is a
 /// 60 x 40 x 20 block with its upright edges rounded 4 and its bottom edges 6 (more than the
 /// corners they pass), shelled 0.85 with the top open (Wall), a 5 mm hole through the floor
 /// (Drain) and a 0.2125 round on the rim (Lip). 0.69.0 built this wall and refused 0.8.

@@ -112,7 +112,7 @@ fn the_round_along_a_bent_wall_that_stops_short_comes_off() {
     assert!((v - sharp).abs() < 1e-7 * sharp, "{v}, want {sharp}");
 }
 
-/// #38575: `delete-face-round-of-a-bent-wall-refused-0.70.0.sc`, saved by the SolidCraft 0.70.0
+/// #38575: `delete-face-round-of-a-bent-wall-refused-0.70.0.sc`, saved by the Cryolite3D 0.70.0
 /// release, is the part above on a plate that was 140 long, up to the wall's end, when the round was
 /// taken off, and was made 160 long after that. 0.70.0 then refused to take the round off, and saved
 /// the part with it. Opened now, the rebuild says that the part came out differently and keeps it,
@@ -203,7 +203,7 @@ fn the_foot_rounds_of_a_wall_on_a_curved_plate_come_off() {
     assert_eq!(faces(&s, "B"), count);
 }
 
-/// #38594: `delete-face-ring-curved-wall-refused-0.70.0.sc`, saved by the SolidCraft 0.70.0 release,
+/// #38594: `delete-face-ring-curved-wall-refused-0.70.0.sc`, saved by the Cryolite3D 0.70.0 release,
 /// is a block 92 x 20 x 56 with a pocket 16 deep, 80 x 30 when the round of 2 along its floor was
 /// taken off. Its far wall was then made a cylinder, from 23.999 at both sides to 29.999 in the
 /// middle, and 0.70.0 refused to take the round off and saved the part with it. Opened now, the
@@ -897,7 +897,7 @@ fn all_rounds_of_a_sloping_block_and_one_of_an_upright_block_come_off() {
     assert_eq!((faces(&s, "P"), rounds_of_5(&mut s)), (14, 3));
 }
 
-/// #38595: `delete-face-bar-without-turning-refused-0.72.0.sc`, saved by the SolidCraft 0.72.0
+/// #38595: `delete-face-bar-without-turning-refused-0.72.0.sc`, saved by the Cryolite3D 0.72.0
 /// release, is the bar above, swept turning with its path when its root round was taken off. The
 /// sweep was then set to keep its section parallel, and 0.72.0 refused to take the round off and
 /// saved the part with it. Opened now, the rebuild says that the part came out differently and

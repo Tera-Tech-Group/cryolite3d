@@ -197,7 +197,7 @@ fn a_block_with_a_slot_turned_a_few_degrees_shells_to_its_closed_form() {
     assert!(rel(volume(&mut s), right) < 1e-9, "rebuilt: {} against {right}", volume(&mut s));
 }
 
-/// `shell-past-the-next-side-0.69.0.sc`, saved by SolidCraft 0.69.0: a 70 x 70 x 9 plate with a
+/// `shell-past-the-next-side-0.69.0.sc`, saved by Cryolite3D 0.69.0: a 70 x 70 x 9 plate with a
 /// hole of radius 3 about (-1.8, 3.3) running into a rectangular one, x 0 to 7 and y 0 to 6,
 /// shelled 4.1 with the top open. 0.69.0 left out the piece of the hole's wall that comes back out
 /// past the side y = 6, moved in, and built 4.020 mm³ too little wall (#37123). That piece is not

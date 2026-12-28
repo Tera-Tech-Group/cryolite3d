@@ -214,7 +214,7 @@ fn error_of(s: &Session, name: &str) -> Option<String> {
     s.model.results.iter().find(|r| r.id == id).and_then(|r| r.error.clone())
 }
 
-/// `chord-and-g2-rounds-lost-pin-and-hole-0.69.0.sc`, saved by SolidCraft 0.69.0
+/// `chord-and-g2-rounds-lost-pin-and-hole-0.69.0.sc`, saved by Cryolite3D 0.69.0
 /// (`solidcraft-cli run --save`): "Pinned", whose chord round removed its pin, and "Drilled",
 /// whose G2 round filled its hole, both saved with no error as the block with its round alone,
 /// `9000 + (1 - pi/4) 2.5^2 20`. Opened, both are shown as saved. The rebuild says both came out
@@ -348,7 +348,7 @@ fn rounds_over_a_pin_they_cover_all_over_build_as_before() {
     }
 }
 
-/// `fillet-short-pin-piece-lost-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run
+/// `fillet-short-pin-piece-lost-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save`): the pin of the tests above, 0.5 high and 1 from the wall, and a constant round, which
 /// removed its piece with no error, `9000 + (1 - pi/4) 2.5^2 20`. Opened, it is shown as saved.
 /// The rebuild says it came out differently and keeps the saved one. Undo shows the rebuild, with
@@ -367,7 +367,7 @@ fn a_round_0_69_0_lost_a_piece_of_a_pin_to_says_so_when_opened() {
     assert!((volume(&mut s) - want).abs() < 1e-5, "the piece there: {} against {want}", volume(&mut s));
 }
 
-/// `fillet-pin-touches-counterbore-refused-0.69.0.sc`, saved by SolidCraft 0.69.0
+/// `fillet-pin-touches-counterbore-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0
 /// (`solidcraft-cli run --allow-errors --save`): the first part of [`TOUCHING_PINS`], its G2 round
 /// made at 0.5, short of the counterbore, and changed to 4 (`r`), which 0.69.0 refused. The part
 /// was saved with no round: the block and its wall `12000 + 4800`, less the counterbore

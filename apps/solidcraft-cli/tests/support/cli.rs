@@ -38,8 +38,8 @@ fn kept_here() -> &'static Path {
 /// are compiled) inside [`kept_here`].
 pub fn command() -> Command {
     let kept = kept_here();
-    let mut command = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"));
-    command.env("SOLIDCRAFT_IMPORT_CACHE_DIR", kept.join("imports"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"));
+    command.env("CRYOLITE3D_IMPORT_CACHE_DIR", kept.join("imports"));
     // `recovery::cache_dir()` and `data_dir()` name these per system: `%LOCALAPPDATA%` on Windows,
     // `$HOME/Library` on macOS, `$XDG_CACHE_HOME` and `$XDG_DATA_HOME` elsewhere.
     if cfg!(windows) {

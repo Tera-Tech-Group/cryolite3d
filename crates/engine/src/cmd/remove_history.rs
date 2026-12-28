@@ -128,7 +128,7 @@ fn flawed_records(s: &Session, body: &ModelBody) -> Option<FrozenPayload> {
 
 /// The body through STEP, and as it reads back.
 fn freeze_step(s: &Session, body: &ModelBody) -> Result<(Frozen, solidcraft_kernel::Body)> {
-    let exported = solidcraft_kernel::step_export_with_face_ids(&[&body.body], "SolidCraft base body")?;
+    let exported = solidcraft_kernel::step_export_with_face_ids(&[&body.body], "Cryolite3D base body")?;
     let step: std::sync::Arc<str> = exported.text.into();
     let imported = solidcraft_kernel::step_import_shared(&step)?;
     let [read] = imported.bodies.as_slice() else {

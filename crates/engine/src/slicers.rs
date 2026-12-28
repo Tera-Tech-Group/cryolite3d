@@ -656,7 +656,7 @@ fn s(p: &Path) -> String {
     p.to_string_lossy().into_owned()
 }
 
-/// The id of a desktop entry SolidCraft does not know by name (`desktop-fancyslicer`). A slicer
+/// The id of a desktop entry Cryolite3D does not know by name (`desktop-fancyslicer`). A slicer
 /// added to [`TARGETS`] later still answers to it, so a choice saved before keeps working.
 pub fn desktop_id(name: &str) -> String {
     format!("desktop-{}", normalize(name))
@@ -1061,7 +1061,7 @@ fn resolve_in(detected: Vec<Slicer>, chosen: &[String], spec: &str) -> Option<Sl
     let wanted = normalize(spec);
     let named = |s: &Slicer| normalize(&s.name) == wanted;
     // An exact id or name first; else the slicer without saying which install: the first one. A
-    // known slicer also answers to the id its desktop entry had before SolidCraft knew it.
+    // known slicer also answers to the id its desktop entry had before Cryolite3D knew it.
     let plain = |d: &Slicer| {
         normalize(d.base_id()) == wanted
             || known_by_id(d.base_id()).is_some_and(|k| normalize(k.name) == wanted || normalize(&desktop_id(k.name)) == wanted)

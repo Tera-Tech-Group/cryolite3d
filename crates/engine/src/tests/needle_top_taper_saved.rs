@@ -1,6 +1,6 @@
 use super::*;
 
-/// #32256: `needle-top-taper-0.70.0.sc`, saved by SolidCraft 0.70.0, is a square of 30.00002 mm extruded by the
+/// #32256: `needle-top-taper-0.70.0.sc`, saved by Cryolite3D 0.70.0, is a square of 30.00002 mm extruded by the
 /// parameter `h` with a taper of `-atan(3 / 4)`, and a hole of diameter 2 and depth 3 (`3 pi`) in the middle of
 /// its base. It was made with `h` = 19.9 and then set to 20, where 0.70.0 refused the extrude ("not a closed
 /// solid"), so the hole had nothing to go into and the file holds no body.

@@ -1148,7 +1148,7 @@ fn a_round_ending_on_an_earlier_round_meshes_every_face_at_ultra() {
     });
 }
 
-/// A 20 mm cube with all twelve edges filleted at 10.001 mm, reduced to fit. SolidCraft 0.69.0
+/// A 20 mm cube with all twelve edges filleted at 10.001 mm, reduced to fit. Cryolite3D 0.69.0
 /// saved it as `reduced-cube-half-side-0.69.0.sc` with the radius 9.99, the size its refusal
 /// named: the cube rounded so has the volume a^3 + 6 a^2 r + 3 pi a r^2 + 4/3 pi r^3, a = 20 - 2 r
 /// (its core, six slabs, twelve quarter rounds and eight corners of a ball). The search for the
@@ -1173,7 +1173,7 @@ fn a_cube_reduced_to_fit_saved_by_0_69_0_keeps_its_size() {
     stays_as_saved_until_its_size_changes("reduced-cube-half-side-0.69.0.sc", "Round", 9.99, rounded(9.99), rounded(10.0));
 }
 
-/// A 10 x 25 x 9.9 bar with its four long edges asked at 6, reduced to fit, as SolidCraft 0.69.0
+/// A 10 x 25 x 9.9 bar with its four long edges asked at 6, reduced to fit, as Cryolite3D 0.69.0
 /// saved it (`reduced-bar-long-edges-0.69.0.sc`): reduced to 4.95, so `(4 - pi) 4.95^2` is gone along
 /// 25. A refusal's suggestion may name another size than it did, but a reduced radius is still
 /// searched from the size it was: made new the bar comes out as 0.69.0 made it, and the saved file
@@ -1259,7 +1259,7 @@ fn feature_error(s: &Session, name: &str) -> Option<String> {
     s.model.results.iter().find(|r| r.id == id).and_then(|r| r.error.clone())
 }
 
-/// #33635: SolidCraft 0.67.1 saved `rounded-rim-over-a-hole-0.67.1.sc` from the design above
+/// #33635: Cryolite3D 0.67.1 saved `rounded-rim-over-a-hole-0.67.1.sc` from the design above
 /// when the round dropped the hole's void without a word: its volume then was the rounded disc's
 /// with no hole at all, `4000 pi - 2 pi (20 - k r) (1 - pi/4) r^2` at r 3, k the spandrel's
 /// centroid factor `(10 - 3 pi) / (3 (4 - pi))` (12331.79366516 mm3). This build refuses that
@@ -1383,7 +1383,7 @@ fn a_box_end_past_its_full_round_reduces_to_the_full_round() {
     assert!((got - want).abs() < 1e-6 * want, "{got} vs {want}");
 }
 
-/// `ski-holder-slot-rounds-refused-0.69.0.sc`, saved by SolidCraft 0.69.0 (`solidcraft-cli run
+/// `ski-holder-slot-rounds-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`): the slotted plate of tangency-labs/solidcore#3750 as a STEP import
 /// from the same release, with a fillet of 0.1 mm along every edge of the top face. The release
 /// refused it where a convex and a concave round meet as their common face narrows to zero width.
@@ -1444,7 +1444,7 @@ fn a_chord_round_goes_round_the_foot_of_a_square_boss() {
     }
 }
 
-/// `chord-round-hexagon-boss-0.69.0.sc` was saved by SolidCraft 0.69.0 (`solidcraft-cli run --save
+/// `chord-round-hexagon-boss-0.69.0.sc` was saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save
 /// --allow-errors`): a hexagonal boss, 10 on a side and 10 high, on a 60 x 60 x 10 plate, with a
 /// chord round ("Base round") round its foot whose width is a parameter. At 2 sqrt 2 the release
 /// builds it; at 0.5 sqrt 2, as saved, it refused the corners and kept the body without the round.
@@ -1544,7 +1544,7 @@ fn stays_as_saved_until_its_size_changes(file: &str, name: &str, radius: f64, sa
     assert!((volume(&mut s) - now - 1.0).abs() < 1e-6, "{} vs {now}", volume(&mut s));
 }
 
-/// SolidCraft 0.67.1 saved `cut-corner-top-round-reduce-0.67.1.sc` from the design above. It
+/// Cryolite3D 0.67.1 saved `cut-corner-top-round-reduce-0.67.1.sc` from the design above. It
 /// refused the rounds of 2 (the chamfer's band is crossed whole by the front's and the right's)
 /// and reduced them to 0.853 (the block's volume then 7991.349178109803). This build swallows the
 /// chamfer's short top edge (the blend family's pending result version,
@@ -1563,7 +1563,7 @@ fn a_reduced_top_round_saved_by_0_67_1_keeps_its_size() {
     stays_as_saved_until_its_size_changes("cut-corner-top-round-reduce-0.67.1.sc", "Top round", 0.853, saved_volume, now);
 }
 
-/// `mitred-end-round-0.69.0.sc` was saved by SolidCraft 0.69.0: a bar lofted under a top that
+/// `mitred-end-round-0.69.0.sc` was saved by Cryolite3D 0.69.0: a bar lofted under a top that
 /// bends inside one smooth face, its end mitred 20 degrees, and a 1 mm round along the end's top
 /// edge. The ball's contact on the top turns where the top starts to bend, and 0.69.0 refused the
 /// round for that kink ("SMLib's result is not a closed solid"). Opened now, the round is split
@@ -1605,7 +1605,7 @@ fn cut_corner_consume(s: &mut Session) {
     );
 }
 
-/// SolidCraft 0.67.1 saved `cut-corner-consume-reduce-0.67.1.sc` from the design above. It
+/// Cryolite3D 0.67.1 saved `cut-corner-consume-reduce-0.67.1.sc` from the design above. It
 /// refused the corner of rounds 1 over the chamfer's face and reduced all five to 0.341 (the
 /// block's volume then 7998.5084078332175). This build swallows the chamfer's face (the blend
 /// family's pending result version, `blend-consume-small-faces.txt`): the ball, 1 in from the
@@ -1642,7 +1642,7 @@ fn strip_round(s: &mut Session) {
     run(s, "solid.fillet", json!({"edges": [[0.2, 20, 10], [0, 19.8, 10]], "radius": 0.4, "fit": "reduce", "name": "Strip round"}));
 }
 
-/// SolidCraft 0.69.0 saved `strip-round-reduce-0.69.0.sc` from the design above. It refused the
+/// Cryolite3D 0.69.0 saved `strip-round-reduce-0.69.0.sc` from the design above. It refused the
 /// rounds of 0.4 (their bands on the 135 degree edges, 0.4 tan(pi/8) = 0.1657 each, together pass
 /// the strip's 0.2828) and reduced them to 0.3414, two separate rounds: the block then
 /// 8000 - 20 (0.2^2 / 2 + 2 x 0.3414^2 (tan(pi/8) - pi/8)) = 7999.4997. This build swallows the
@@ -1668,7 +1668,7 @@ fn a_reduced_strip_round_saved_by_0_69_0_keeps_its_size() {
     stays_as_saved_until_its_size_changes("strip-round-reduce-0.69.0.sc", "Strip round", 0.3414, saved_volume, now);
 }
 
-/// `boss-foot-round-reduce-0.69.0.sc`, saved by SolidCraft 0.69.0: an 80 x 80 x 20 block with a
+/// `boss-foot-round-reduce-0.69.0.sc`, saved by Cryolite3D 0.69.0: an 80 x 80 x 20 block with a
 /// boss of radius 10 on it and one of radius 4 joined 7 from its middle, 1 mm past its side, the
 /// foot of the first rounded 1.5 with fit reduce, which gave 0.999. This version runs the round on
 /// behind the small boss, so a new one of 1.5 builds whole, and only one higher than the 10 mm boss
@@ -1699,7 +1699,7 @@ fn a_reduced_foot_round_saved_by_0_69_0_keeps_its_size_though_a_new_one_is_reduc
     stays_as_saved_until_its_size_changes("boss-foot-round-reduce-0.69.0.sc", "Foot round", 0.999, saved, now);
 }
 
-/// `narrow-strip-round-reduce-0.70.0.sc`, saved by SolidCraft 0.70.0 (`solidcraft-cli run --save`): a
+/// `narrow-strip-round-reduce-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): a
 /// strip 32 x 7 x 5, a long top edge asked for 40 with fit reduce (#38866). 0.70.0 took the largest
 /// radius that builds, 20.36, which cuts across the strip and leaves 0.0002 mm³ of it. A new one is
 /// reduced to 4.99, the largest that stays on both faces beside the edge, and takes its section
@@ -1725,7 +1725,7 @@ fn a_reduced_round_that_left_a_sliver_is_kept_as_saved_by_0_70_0() {
     stays_as_saved_until_its_size_changes("narrow-strip-round-reduce-0.70.0.sc", "Top round", 20.36, saved, now);
 }
 
-/// `boss-foot-round-reduce-turned-0.70.0.sc`, saved by SolidCraft 0.70.0: the body of
+/// `boss-foot-round-reduce-turned-0.70.0.sc`, saved by Cryolite3D 0.70.0: the body of
 /// `boss-foot-round-reduce-0.69.0.sc` with the small boss at 45 degrees and the foot picked opposite
 /// it, asked for 1.5 and rounded 0.999. The foot is then one edge whose round meets itself behind
 /// the small boss. Given 1.6 it builds whole, with its tangent chain and without, and still does
@@ -1753,7 +1753,7 @@ fn a_reduced_foot_round_saved_by_0_70_0_builds_at_another_radius_and_height() {
     has_volume(&mut s, whole + 200.0 * PI, "a taller boss at 1.6");
 }
 
-/// `three-boss-foot-round-reduce-0.70.0.sc`, saved by SolidCraft 0.70.0: a big boss on a plate with
+/// `three-boss-foot-round-reduce-0.70.0.sc`, saved by Cryolite3D 0.70.0: a big boss on a plate with
 /// two bosses of 4 and one of 2 standing out of it by 1.5, 1 and 1. The big boss's seam parts one
 /// arc of its foot in two, and one of the two pieces is picked with the other two arcs, without
 /// their tangent chain, asked for 1.425 and rounded 1. The round run on behind a small boss does not
@@ -1798,7 +1798,7 @@ fn a_reduced_round_of_part_of_a_foot_saved_by_0_70_0_is_still_reduced_when_edite
     }
 }
 
-/// `strip-round-reduce-mirrored-0.69.0.sc`, saved by SolidCraft 0.69.0: the block of
+/// `strip-round-reduce-mirrored-0.69.0.sc`, saved by Cryolite3D 0.69.0: the block of
 /// `strip-round-reduce-0.69.0.sc` with both back uprights chamfered and the rounds mirrored onto
 /// the other one. The copies keep the saved size with their source.
 #[test]
@@ -1813,7 +1813,7 @@ fn the_mirrored_copy_of_a_reduced_round_saved_by_0_69_0_keeps_its_size() {
     assert!((volume(&mut again) - want).abs() < 1e-9 * want, "{} vs {want}", volume(&mut again));
 }
 
-/// `strip-round-reduce-patterned-0.69.0.sc`, saved by SolidCraft 0.69.0: the chamfer and rounds of
+/// `strip-round-reduce-patterned-0.69.0.sc`, saved by Cryolite3D 0.69.0: the chamfer and rounds of
 /// `strip-round-reduce-0.69.0.sc` patterned about the block's middle onto its four uprights. Every
 /// copy keeps the saved size.
 #[test]
@@ -1827,7 +1827,7 @@ fn the_patterned_copies_of_a_reduced_round_saved_by_0_69_0_keep_its_size() {
     assert!((volume(&mut again) - want).abs() < 1e-9 * want, "{} vs {want}", volume(&mut again));
 }
 
-/// `reduced-prism-*-0.69.0.sc`, saved by SolidCraft 0.69.0: a prism of n sides, its corners on a
+/// `reduced-prism-*-0.69.0.sc`, saved by Cryolite3D 0.69.0: a prism of n sides, its corners on a
 /// circle of radius R, 31 high, its uprights rounded with fit reduce (a hexagon on 10 asked 9 and
 /// got 8.66, a pentagon on 7.7 asked 6.3 and got 6.229), then its top moved out 1. This version
 /// builds what was asked. Opened, the design is live
@@ -1872,7 +1872,7 @@ fn read_again(s: &Session) -> Session {
     Session::new(solidcraft_io::read_design(&solidcraft_io::write_design_container(&s.doc).unwrap()).unwrap())
 }
 
-/// `reduced-strip-round-two-rows-0.69.0.sc`, saved by SolidCraft 0.69.0 with its row Small active:
+/// `reduced-strip-round-two-rows-0.69.0.sc`, saved by Cryolite3D 0.69.0 with its row Small active:
 /// [`cut_cube`] with a cut of 1, asked for 3 and rounded 1.707. The row Large has a cut of 2, where
 /// 3 fits. The saved size is for the row it was saved in only, there and back, however often the
 /// design is saved and read again and whichever row is active then.
@@ -1951,7 +1951,7 @@ fn a_reduced_round_saved_by_0_69_0_whose_radius_parameter_changes_says_so() {
     has_volume(&mut s, saved, "1.5 again");
 }
 
-/// `reduced-two-strips-unequal-0.69.0.sc`, saved by SolidCraft 0.69.0: [`cut_cube`] with a second
+/// `reduced-two-strips-unequal-0.69.0.sc`, saved by Cryolite3D 0.69.0: [`cut_cube`] with a second
 /// upright cut 2, all four edges in one fillet of 3, which got 1.707 on two and 3 on the others.
 /// Each edge keeps its own radius, in whatever order they are picked.
 #[test]
@@ -1971,7 +1971,7 @@ fn the_unequal_radii_of_a_reduced_fillet_saved_by_0_69_0_stay_with_their_edges()
     has_volume(&mut s, want, "picked in another order");
 }
 
-/// `reduced-bar-round-0.69.0.sc`, saved by SolidCraft 0.69.0: a 10 x 25 x 9.9 bar with its four
+/// `reduced-bar-round-0.69.0.sc`, saved by Cryolite3D 0.69.0: a 10 x 25 x 9.9 bar with its four
 /// long edges asked for 6 and rounded 4.95. Made 40 x 25 x 20 it has the 6, as in 0.69.0:
 /// 20000 - (4 - pi) 36 x 25.
 #[test]
@@ -1983,7 +1983,7 @@ fn a_reduced_round_saved_by_0_69_0_grows_with_its_part() {
     has_volume(&mut s, 25.0 * (800.0 - (4.0 - PI) * 36.0), "a bigger bar");
 }
 
-/// `reduced-round-narrow-end-0.69.0.sc` and the same with a 1 mm shell, saved by SolidCraft 0.69.0:
+/// `reduced-round-narrow-end-0.69.0.sc` and the same with a 1 mm shell, saved by Cryolite3D 0.69.0:
 /// a 20 thick tab, 60 x 20, then two 45 degree bevels 3 long down to a 2 x 14 end, 25580 mm³. Its
 /// two long bottom edges asked for 8 and were rounded r = 5.018. A round takes
 /// `A(t) = r q - (q sqrt(r² - q²) + r² asin(q / r)) / 2`, `q = r - t`, of the section at a depth `t`
@@ -2017,7 +2017,7 @@ fn a_reduced_round_at_a_narrow_end_saved_by_0_69_0_keeps_its_size_and_ends_at_th
     }
 }
 
-/// `reduced-tunnel-round-*-0.69.0.sc`, saved by SolidCraft 0.69.0: the block of
+/// `reduced-tunnel-round-*-0.69.0.sc`, saved by Cryolite3D 0.69.0: the block of
 /// `tunnel-rim-round-0.69.0.sc` with its rim rounded 0.3 mm (0.7 in one) with fit reduce, which
 /// 0.69.0 cut down to 0.0039, then a face moved in 0.01 or the block shelled to 0.1. This version
 /// builds the 0.3 whole, and the last step did not build on that. The round keeps its size, so
@@ -2067,7 +2067,7 @@ fn the_steps_after_a_whole_tunnel_round_build() {
     assert!((volume(&mut s) - 4.105_62).abs() < 1e-4, "shell: {}", volume(&mut s));
 }
 
-/// `reduced-round-over-{bore,blind-bore}-0.69.0.sc`, saved by SolidCraft 0.69.0: a 40 x 20 x 20
+/// `reduced-round-over-{bore,blind-bore}-0.69.0.sc`, saved by Cryolite3D 0.69.0: a 40 x 20 x 20
 /// block with a bore of radius 1 along it, `p` in from both faces of an edge asked for 9: 7.828 fits
 /// over the bore at 3, all 9 at 6. The bore touches neither face beside the edge in the blind one,
 /// yet it is what the size came from, so moving it works the size out again.
@@ -2086,7 +2086,7 @@ fn a_reduced_round_saved_by_0_69_0_follows_a_bore_it_reached() {
     }
 }
 
-/// `reduced-round-two-bodies-0.69.0.sc`, saved by SolidCraft 0.69.0: two of [`cut_cube`], cut `c` =
+/// `reduced-round-two-bodies-0.69.0.sc`, saved by Cryolite3D 0.69.0: two of [`cut_cube`], cut `c` =
 /// 1 and `k` = 2, all four edges in one fillet of 3 that got 1.707 on the first and 3 on the second.
 /// Each body keeps its own, and only a body with a reduced round is spoken of, once.
 #[test]
@@ -2222,7 +2222,7 @@ fn ball_past_round(r: f64, d: f64, big: f64) -> f64 {
     (0..=n).map(at).sum::<f64>() * h / 3.0
 }
 
-/// SolidCraft 0.69.0 saved `round-into-void-reduce-0.69.0.sc` from the design above, the round of
+/// Cryolite3D 0.69.0 saved `round-into-void-reduce-0.69.0.sc` from the design above, the round of
 /// 10 reduced to 8.32, short of the ball. A round reduced to fit still stops there: made here it
 /// is the same, and the saved file opens and rechecks with nothing to say. Asked exactly, the
 /// round of 10 builds, with the void opening into it.
@@ -2257,7 +2257,7 @@ fn a_reduced_round_beside_a_void_saved_by_0_69_0_stays_and_an_exact_one_opens_it
 /// A 40 x 20 x 20 block with a closed cavity 8 x 16 x 8 in it, 2 in from the block's top and its
 /// x = 40 face, the edge between them rounded 7, and then a feature on the cavity's own faces: its
 /// floor moved up 1, the bottom edge of its x = 30 wall rounded 1, or its x = 38 wall moved in 0.5.
-/// SolidCraft 0.69.0 saved the three with the round's fit reduce, 6.828, just short of the cavity's
+/// Cryolite3D 0.69.0 saved the three with the round's fit reduce, 6.828, just short of the cavity's
 /// edge (it touches at `2 √2 / (√2 - 1)`). They open and recheck with nothing to say.
 ///
 /// Asked exactly, 7 builds open into the cavity, and the cavity's faces keep their names through
@@ -2308,7 +2308,7 @@ fn a_feature_on_a_cavity_beside_a_round_saved_by_0_69_0_stays_and_finds_its_face
 
 /// A 7.2 x 20 x 20 block with a closed cavity 3.2 x 16 x 8 in it, 2 in from the block's top and its
 /// x = 7.2 face, the edge between them rounded 7 with fit taper, and then nothing or a feature on
-/// the cavity's own faces, as in the test above. SolidCraft 0.69.0 saved the four.
+/// the cavity's own faces, as in the test above. Cryolite3D 0.69.0 saved the four.
 ///
 /// A round of 7 reaches the cavity (from `2 √2 / (√2 - 1)` = 6.828 on), and a taper leaves a tenth
 /// of each face it runs on, so the round comes down to `0.9 · 7.2` = 6.48 all along: clear of the
@@ -2534,7 +2534,7 @@ fn a_round_of_a_lofted_foot_saved_by_0_69_0_rebuilds_as_saved() {
     assert!((volume(&mut opened) - saved).abs() < 1e-3, "rebuilt as saved: {}", volume(&mut opened));
 }
 
-/// `pole-arcs-round-0.69.0.sc` was saved by SolidCraft 0.69.0 (#36945): the sphere of 50 joined
+/// `pole-arcs-round-0.69.0.sc` was saved by Cryolite3D 0.69.0 (#36945): the sphere of 50 joined
 /// with the box turned towards -X, the two arcs that meet at the pole rounded 4, which 0.69.0
 /// built 1.08 mm3 short. It opens as saved and is said to have come out differently; Undo shows
 /// the rebuilt body. The sphere is the same all round, so that body has the volume of the same
@@ -2594,7 +2594,7 @@ fn top_round_ridge(s: &mut Session, radius: f64) {
     );
 }
 
-/// SolidCraft 0.69.0 saved both files of the design above. It refused the rounds (each long side's
+/// Cryolite3D 0.69.0 saved both files of the design above. It refused the rounds (each long side's
 /// round takes the top whole) and reduced 10 to 9.99 (the block then 7240.603590157383) and
 /// 9.999999 to 9.999 (7237.777142770156). This build builds the limit, and a radius within the
 /// part's tolerance of it as the limit (the blend family's pending result versions,
@@ -2621,7 +2621,7 @@ fn a_reduced_top_round_at_half_the_width_saved_by_0_69_0_keeps_its_size() {
     }
 }
 
-/// `top-round-ridge-reduce-then-*-0.69.0.sc`, saved by SolidCraft 0.69.0: the design of
+/// `top-round-ridge-reduce-then-*-0.69.0.sc`, saved by Cryolite3D 0.69.0: the design of
 /// `top-round-ridge-reduce-0.69.0.sc` with one more step on its reduced round, none of which
 /// builds on the ridge: Delete Face on all four rounds (the plain block again), Offset Face 0.2
 /// on one long round (0.69.0's volume), and Offset Face 0.5 on the strip of top 0.02 wide that
@@ -2652,7 +2652,7 @@ fn drafted_tray_fixture(name: &str) -> String {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/tests/fixtures").join(name).to_string_lossy().into_owned()
 }
 
-/// `drafted-tray-chamfer-round-0.69.0.sc` was saved by SolidCraft 0.69.0 (#14073's tray): a
+/// `drafted-tray-chamfer-round-0.69.0.sc` was saved by Cryolite3D 0.69.0 (#14073's tray): a
 /// 100 x 70 rectangle extruded 10 with a 5 deg taper ("Tray"), its four uprights rounded R10
 /// ("Uprights"), the bottom loop chamfered 3 ("Bottom") and a 1 mm round along the chamfer's top
 /// chain ("Top"). It was saved at taper 0, where 0.69.0 builds the round, and the taper then set
@@ -2702,7 +2702,7 @@ fn a_round_along_a_chamfer_on_a_drafted_tray_saved_refused_by_0_69_0_now_builds(
     assert!((taken - 5.7885).abs() < 1e-3, "{taken}");
 }
 
-/// `tray-bottom-in-beside-chamfer-round-0.69.0.sc` was saved by SolidCraft 0.69.0: the same
+/// `tray-bottom-in-beside-chamfer-round-0.69.0.sc` was saved by Cryolite3D 0.69.0: the same
 /// tray untapered (0.69.0 builds its round), then its bottom face offset 1 mm in ("Bottom in"),
 /// so the put-back reblends the chamfer and the round along it one higher. 0.69.0 saved
 /// 61,583.2098 mm3. Opened now, it rebuilds as saved, with no "came out differently" note.
@@ -2831,7 +2831,7 @@ fn a_round_refused_past_a_dipping_wall_with_skewed_ends_rolls_on_its_top_edge() 
     }
 }
 
-/// `dipping-wall-round-0.69.0.sc` was saved by SolidCraft 0.69.0 from
+/// `dipping-wall-round-0.69.0.sc` was saved by Cryolite3D 0.69.0 from
 /// `a_round_past_a_dipping_wall_that_0_69_0_builds_keeps_its_result`'s design at R9: 11 faces,
 /// 1504.9015 mm³. Opened now, the round is built again (the blend family's pending file) and
 /// comes out as saved, with no "came out differently" note.
@@ -2852,7 +2852,7 @@ fn a_round_past_a_dipping_wall_saved_by_0_69_0_opens_unchanged() {
     assert!((volume - saved).abs() < 1e-6, "{volume} vs {saved}");
 }
 
-/// `dipping-wall-round-refused-0.69.0.sc` was saved by SolidCraft 0.69.0 from
+/// `dipping-wall-round-refused-0.69.0.sc` was saved by Cryolite3D 0.69.0 from
 /// `a_round_refused_past_a_dipping_wall_with_skewed_ends_rolls_on_its_top_edge`'s bracket, its
 /// foot rounded by the parameter R, set from 7.5 to 9 after: the release refused that, so it saved
 /// the bracket without the round, 1073.3335 mm³. Opened now, it is shown and kept as saved, the
@@ -2876,7 +2876,7 @@ fn a_round_refused_past_a_dipping_wall_saved_by_0_69_0_now_builds() {
     assert!((volume - saved - fill).abs() < 20.0 * 14.0 * 1e-5, "{volume} vs {}", saved + fill);
 }
 
-/// Two blocks 10 wide and 10 high, saved by SolidCraft 0.69.0 (`solidcraft-cli run --save
+/// Two blocks 10 wide and 10 high, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save
 /// --allow-errors`), their upright edge at the origin and top edge along x = 0 chamfered 0.8 and
 /// then the long top edge along y = 0 by the parameter `bevel`, raised from 0.3 to 2, which the
 /// release refused as too large for the faces beside it, keeping the block without it:
@@ -2907,8 +2907,8 @@ fn a_chamfer_0_69_0_refused_under_a_post_or_across_a_slot_stays_refused_when_ope
     }
 }
 
-/// The two chamfers reported on tangency-labs/solidcraft#35074, on a 60 x 20 x 20 block whose
-/// earlier chamfers run into the picked edge's end, both refused by SolidCraft 0.69.0: of 5 under a
+/// The two chamfers reported on Tera-Tech-Group/cryolite3d#35074, on a 60 x 20 x 20 block whose
+/// earlier chamfers run into the picked edge's end, both refused by Cryolite3D 0.69.0: of 5 under a
 /// pin of radius 0.8 on the band, which came loose from the block, and of 5 before a slot 2 deep
 /// from x = 40 to 48, past the edge's end, which also cut the edge beyond the slot (22410.58 mm³).
 /// Both are refused and leave the block as it was.
@@ -2940,7 +2940,7 @@ fn a_chamfer_that_would_free_a_pin_or_cut_past_a_slot_is_refused() {
     }
 }
 
-/// `fillet-pin-on-low-step-0.69.0.sc` was saved by SolidCraft 0.69.0 (#36291): a step 10 x 10 and
+/// `fillet-pin-on-low-step-0.69.0.sc` was saved by Cryolite3D 0.69.0 (#36291): a step 10 x 10 and
 /// 0.2 high on a 20 x 10 x 20 block, a pin 0.4 x 0.4 x 3 on it 0.5 to 0.9 from its top edge, and
 /// that edge rounded 1. The round rolls past the step's foot and took all the material under the
 /// pin, which was saved floating, a second solid. Opened now (the blend family's pending result
@@ -2970,7 +2970,7 @@ fn a_pin_left_floating_by_a_round_saved_by_0_69_0_is_said_and_rebuilds_joined() 
     assert!((got - want).abs() < 1e-6, "{got}, not {want}");
 }
 
-/// `fillet-past-step-peg-0.70.0.sc` was saved by SolidCraft 0.70.0 (#36434): a step 10 x 10 and
+/// `fillet-past-step-peg-0.70.0.sc` was saved by Cryolite3D 0.70.0 (#36434): a step 10 x 10 and
 /// 0.2 high on a 20 x 10 x 20 block, a peg 0.6 x 1 x 0.1 through its side wall, 0.05 clear of the
 /// floor, and the step's top edge rounded 1, rolled past the foot. The round's tool also took a
 /// notch out of the peg's foot past the wall. Opened now, Body1 is said to have come out
@@ -3021,7 +3021,7 @@ fn a_round_that_cuts_a_peg_loose_is_built_and_says_so() {
     }
 }
 
-/// `curvature-rounds-uneven-sheet-0.69.0.sc` was saved by SolidCraft 0.69.0: two walls 10 tall,
+/// `curvature-rounds-uneven-sheet-0.69.0.sc` was saved by Cryolite3D 0.69.0: two walls 10 tall,
 /// mirror images about x = 0 with a 1 deg turn between them (x from 20 to 0 to -20), trimmed with
 /// and stitched to a flat floor, and both floor edges rounded curvature-continuously at 2 in one
 /// call. The two rounds are mirror images, but 0.69.0 let one run on past the corner: 62.9088 and
@@ -3148,7 +3148,7 @@ fn a_round_that_has_to_roll_over_at_a_joint_of_its_chain_is_built() {
     assert!((removed - expected).abs() < 1e-6, "{removed} != {expected}");
 }
 
-/// `chain-round-reduce-0.69.0.sc` was saved by SolidCraft 0.69.0: the plate of [`stand_in`]
+/// `chain-round-reduce-0.69.0.sc` was saved by Cryolite3D 0.69.0: the plate of [`stand_in`]
 /// with a round of 1.6 along its top chain, `fit: reduce`, which 0.69.0 refused above 1.199 and
 /// saved at that. The whole 1.6 builds now in a new design. The saved one keeps its 1.199, as
 /// every reduced round keeps the size it was saved with, and nothing is said to have changed.
@@ -3170,7 +3170,7 @@ fn a_reduced_chain_round_saved_by_0_69_0_keeps_its_size() {
     assert!(warning(&opened, "F").contains("as it was saved"), "{}", warning(&opened, "F"));
 }
 
-/// `chain-round-refused-0.69.0.sc` was saved by SolidCraft 0.69.0: the plate of [`stand_in`]
+/// `chain-round-refused-0.69.0.sc` was saved by Cryolite3D 0.69.0: the plate of [`stand_in`]
 /// with a round along its top chain whose radius is the parameter `r`, built at 1 and then set to
 /// 2, which 0.69.0 refused, so it saved the plate without the round. The 2 mm round builds now.
 /// Opened, the plate is shown as saved, the rebuild says it came out differently and keeps it, and
@@ -3192,7 +3192,7 @@ fn a_chain_round_saved_refused_by_0_69_0_now_builds() {
     assert!((removed - expected).abs() < 1e-6, "{removed} != {expected}");
 }
 
-/// `chamfer-into-a-slanted-rounded-end-0.69.0.sc` was saved by SolidCraft 0.69.0 (#36730): a bar 16
+/// `chamfer-into-a-slanted-rounded-end-0.69.0.sc` was saved by Cryolite3D 0.69.0 (#36730): a bar 16
 /// wide, its top one spline that is flat for the first 8.8 and then bends up, its end cut 3 degrees
 /// off square and rounded 2 along the top, and the straight edge beside the flat part chamfered 0.4,
 /// running on round the end. 0.69.0 took the offset the end's upright edge needs all along it and
@@ -3385,7 +3385,7 @@ fn a_fillet_and_a_shell_after_a_chamfer_into_a_slanted_rounded_end_build() {
     }
 }
 
-/// The 3 degree bar with the fillet, and with the shell, saved by SolidCraft 0.69.0: each opens as
+/// The 3 degree bar with the fillet, and with the shell, saved by Cryolite3D 0.69.0: each opens as
 /// saved, and once rebuilt (Undo) still has its fillet or its shell, on the chamfer of the right
 /// size.
 #[test]
@@ -3408,7 +3408,7 @@ fn a_fillet_and_a_shell_after_that_chamfer_saved_by_0_69_0_rebuild() {
     }
 }
 
-/// `distance-angle-chamfer-into-a-slanted-rounded-end-0.69.0.sc` was saved by SolidCraft 0.69.0
+/// `distance-angle-chamfer-into-a-slanted-rounded-end-0.69.0.sc` was saved by Cryolite3D 0.69.0
 /// (#37076): the 3 degree bar of [`slanted_rounded_bar`], its top one spline, its straight edge
 /// chamfered 0.4 and 30 degrees on round the end. 0.69.0 took the end's upright edge's offsets all
 /// along it and removed 1.379 mm3. It opens as saved and is said to have come out differently; Undo
@@ -3573,7 +3573,7 @@ fn thin_shells_after_a_chamfer_into_a_leaning_rounded_end_build() {
     });
 }
 
-/// The bar with its end at -5 degrees and a 0.2 mm shell, saved by SolidCraft 0.69.0: it opens as
+/// The bar with its end at -5 degrees and a 0.2 mm shell, saved by Cryolite3D 0.69.0: it opens as
 /// saved, and its chamfer can still be edited: the shell builds on the new one, of the right size.
 #[test]
 fn a_thin_shell_after_that_chamfer_saved_by_0_69_0_rebuilds() {
@@ -3682,7 +3682,7 @@ fn sloped_block_with_two_rounds() -> f64 {
     integral(0.0, 2.0) + integral(2.0, 20.0)
 }
 
-/// #35675: `rounds-beside-a-short-arc-on-a-sloped-wall-0.69.0.sc`, saved by SolidCraft 0.69.0
+/// #35675: `rounds-beside-a-short-arc-on-a-sloped-wall-0.69.0.sc`, saved by Cryolite3D 0.69.0
 /// (`solidcraft-cli run --save`), is the block of [`sloped_block_with_two_rounds`]. The rounds
 /// reach `4 (1 - cos 60) = 2` from the walls, and the arc runs `4 cos 30 = 3.46` from them. 0.69.0
 /// compared that with the radius, 4, and rounded the arc too: one face more and 2.17 mm³ less.
@@ -3713,7 +3713,7 @@ fn rounds_0_69_0_ran_over_a_short_arc_on_a_sloped_wall_end_by_the_walls_angle() 
     holds(&mut s, "rebuilt", sloped_block_with_two_rounds(), 9);
 }
 
-/// `distance-angle-chamfer-into-a-slanted-rounded-end-then-fillet-0.69.0.sc` was saved by SolidCraft
+/// `distance-angle-chamfer-into-a-slanted-rounded-end-then-fillet-0.69.0.sc` was saved by Cryolite3D
 /// 0.69.0 (#37076): the 3 degree bar, its straight edge chamfered 0.4 and 45 degrees on round the
 /// end, the distance along the side, and the chamfer's upper edge rounded 0.1. There the chamfer
 /// was the wrong size; at the right one its upper edge turns slightly where the end's round begins.
@@ -3767,7 +3767,7 @@ fn a_sheet_round_cutting_into_a_hole_keeps_the_faces() {
     assert!(rel(total, 2448.0 + 55.42 * PI) < 1e-6, "{total}");
 }
 
-/// `sheet-round-into-a-hole-0.70.0.sc` was saved by SolidCraft 0.70.0 (`solidcraft-cli run
+/// `sheet-round-into-a-hole-0.70.0.sc` was saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`) from the sheet and the round above, `A` the sheet and `Body1` the face taken off it:
 /// the release built the round and kept nothing of the sheet but its two faces. Opened now (the
 /// blend family's pending result version), it is shown as saved, the rebuild says the sheet came
@@ -4192,7 +4192,7 @@ fn a_huge_pocket_whose_rounds_miss_each_other_still_builds() {
     assert!(rel(got, want) < 1e-9, "{got}, expected {want}");
 }
 
-/// `floor-round-beside-wider-rounds-0.70.0.sc`, the report's pocket (#38397) saved by SolidCraft
+/// `floor-round-beside-wider-rounds-0.70.0.sc`, the report's pocket (#38397) saved by Cryolite3D
 /// 0.70.0, which built it: it opens and rebuilds as saved.
 #[test]
 fn a_floor_round_a_hair_smaller_saved_by_0_70_0_rebuilds_as_saved() {
@@ -4296,7 +4296,7 @@ fn a_sheet_round_that_uses_up_a_narrow_face_builds() {
     assert!(rel(total, 502.0 + 34.5 * PI) < 1e-6, "{total}");
 }
 
-/// `open-block-round-by-hole-0.71.0.sc` was saved by SolidCraft 0.71.0 (`solidcraft-cli run
+/// `open-block-round-by-hole-0.71.0.sc` was saved by Cryolite3D 0.71.0 (`solidcraft-cli run
 /// --save`) from the cube and the round of #38009 above: the release built the round and kept
 /// three faces, 416.335 mm². Opened now, it is shown as saved, the rebuild says the sheet came out
 /// differently and keeps it, and Undo shows the round failed and the sheet's four faces, together

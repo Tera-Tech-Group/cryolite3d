@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#745",
-  "tangency-labs/solidcraft#3893"
+  "Tera-Tech-Group/cryolite3d#745",
+  "Tera-Tech-Group/cryolite3d#3893"
  ],
  "what": "Offset Face on a planar end of a body that has a spline-outlined boss far from the moved face",
  "source": "analytic",

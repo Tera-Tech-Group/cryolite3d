@@ -4,7 +4,7 @@
 //! meet within the tolerance, so neighbouring faces moved to the same place along their shared
 //! edge (meeting smoothly) keep sharing it. Across a sharp edge, faces moved with
 //! [`OffsetCorners::Extended`] stay joined, each extended until the offsets meet or trimmed where
-//! they cross (tangency-labs/solidcraft#32027, [`crate::surfaces::offset_faces_joined`]); with
+//! they cross (Tera-Tech-Group/cryolite3d#32027, [`crate::surfaces::offset_faces_joined`]); with
 //! [`OffsetCorners::Apart`] ([`offset_surface`]) they come apart. Faces that
 //! close up make a solid. An offset SMLib cannot make (one that would fold a face over) is its
 //! error, never a fitted surface.
@@ -249,7 +249,7 @@ mod tests {
         assert_eq!(edges(&out), 3, "the offset closes on its seam");
     }
 
-    // ---- corners (tangency-labs/solidcraft#32027) ------------------------------------------
+    // ---- corners (Tera-Tech-Group/cryolite3d#32027) ------------------------------------------
 
     /// The sheet of the chains `chains` (lines in the xy plane) extruded 40 along z: each face's
     /// normal is its line's direction crossed with z.
@@ -632,7 +632,7 @@ mod tests {
         assert_eq!((note.faces.as_slice(), note.defect.as_str(), note.edge), (all.as_slice(), OffsetKeptApart::EDGE_OF_THREE, Some(spine)), "{note}");
     }
 
-    // ---- apart never welds (tangency-labs/solidcraft#33587) --------------------------------
+    // ---- apart never welds (Tera-Tech-Group/cryolite3d#33587) --------------------------------
 
     /// Whether every edge of `b` has at most two uses and every shell's faces are joined through
     /// edges two of them share: no faces welded at a vertex or cut where another's corner lands
@@ -720,7 +720,7 @@ mod tests {
         offsets_of(&out, &faces);
     }
 
-    /// All six faces of the same box moved in (tangency-labs/solidcraft#33025): by −10 top and
+    /// All six faces of the same box moved in (Tera-Tech-Group/cryolite3d#33025): by −10 top and
     /// bottom land on z = 10, by −30 the two 100 × 20 sides land on y = 30, by −20 each side's
     /// corners land on the moved top's and bottom's edges. The faces' shared edges move to
     /// different places in each pair of neighbours (a top edge at (0, y, 20) goes to (0, y, −d)

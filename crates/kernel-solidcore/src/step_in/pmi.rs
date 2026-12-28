@@ -487,7 +487,7 @@ fn notes_and_drawings(ex: &Exchange) -> Vec<String> {
 struct About<'a> {
     /// The names of its zones' forms, each cut by [`form_start`].
     forms: BTreeSet<&'a str>,
-    /// What of it SolidCraft has no place for, in plain words.
+    /// What of it Cryolite3D has no place for, in plain words.
     lost: BTreeSet<&'static str>,
 }
 
@@ -569,10 +569,10 @@ fn zone_of(form: &str) -> Option<PmiZone> {
 /// The most modifiers read on one tolerance or datum. STEP has them in a set, and fewer kinds of them.
 const MODIFIER_LIMIT: usize = 64;
 
-/// The most datums a tolerance is read with: SolidCraft's frames name no more.
+/// The most datums a tolerance is read with: Cryolite3D's frames name no more.
 const DATUM_LIMIT: usize = 3;
 
-/// The Ⓜ or Ⓛ among modifiers, and the others, which SolidCraft has no place for, in plain words.
+/// The Ⓜ or Ⓛ among modifiers, and the others, which Cryolite3D has no place for, in plain words.
 /// Files write them in a list, or one alone without it.
 fn modifiers(params: &[Param]) -> (Option<PmiMaterial>, Vec<String>) {
     let all = params.iter().flat_map(|p| p.as_list().unwrap_or(std::slice::from_ref(p)));
@@ -597,7 +597,7 @@ fn modifiers(params: &[Param]) -> (Option<PmiMaterial>, Vec<String>) {
 }
 
 /// The most characters of a name from the file in a message, and the most letters a datum is read
-/// with (SolidCraft's own have one or two).
+/// with (Cryolite3D's own have one or two).
 const NAME_LEN: usize = 60;
 
 /// Why a datum with more letters than [`NAME_LEN`] is left out. Many features, sizes and tolerances
@@ -616,7 +616,7 @@ fn clip(name: &str) -> String {
 
 /// Why a tolerance with the conditions `lost` is left out.
 fn cannot_keep(lost: &[String]) -> String {
-    format!("SolidCraft can't keep {} yet: {}", if lost.len() == 1 { "this condition" } else { "these conditions" }, lost.join(", "))
+    format!("Cryolite3D can't keep {} yet: {}", if lost.len() == 1 { "this condition" } else { "these conditions" }, lost.join(", "))
 }
 
 /// A record in a message: by its name, when it has one, and its id.

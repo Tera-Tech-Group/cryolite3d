@@ -15,7 +15,7 @@ fn floor(s: &mut Session) -> Vec<f64> {
     areas
 }
 
-/// `midsurface-wall-twice-as-thick-0.71.0.sc` was saved by the SolidCraft 0.71.0 release CLI from
+/// `midsurface-wall-twice-as-thick-0.71.0.sc` was saved by the Cryolite3D 0.71.0 release CLI from
 /// the part of #38813: a 120 x 60 x 2 plate from (0, -30, 0) and on it a wall flush at y = 1.65,
 /// 3 thick for 36 mm, 6 thick for 38.4 mm and 3 thick again for 45.6 mm, with a Midsurface whose
 /// sheets are left apart. 0.71.0 left part of the floor beside the wall short of the wall's halfway
