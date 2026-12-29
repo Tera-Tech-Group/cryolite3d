@@ -672,7 +672,7 @@ fn hole_callout_symbols_are_searchable_paper_text_without_installed_fonts() {
 fn diameter_needs_no_font_search_and_keeps_the_letter_o_with_stroke_distinct() {
     let folder = Folder::new("diameter", &[]);
     let (runs, fonts) = mixed(paper_text_now(&folder.dirs(), "Ø ⌀12", None, "", AT, 5.0, 0.0, &TextStyle::default()).unwrap().unwrap());
-    let symbols = fonts.iter().find(|font| font.postscript_name == "SolidCraftDrawingSymbols").unwrap();
+    let symbols = fonts.iter().find(|font| font.postscript_name == "Cryolite3DDrawingSymbols").unwrap();
     let text: String = runs.iter().filter(|run| run.font == symbols.id).map(|run| run.text.as_str()).collect();
     assert_eq!(text, "⌀");
     assert_eq!(runs.iter().map(|run| run.text.as_str()).collect::<String>(), "Ø ⌀12");
