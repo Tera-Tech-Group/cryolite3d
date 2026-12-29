@@ -1,9 +1,9 @@
 //! The other Cryolite3D programs running from this installation, which an update must not find
 //! there (#33082, #30745, #22835).
 //!
-//! AI apps (Claude, Cursor, Codex, …) start Cryolite3D's MCP server, `solidcraft-cli mcp`, and keep
+//! AI apps (Claude, Cursor, Codex, …) start Cryolite3D's MCP server, `cryolite3d-cli mcp`, and keep
 //! it running for as long as they are open, often one per session. It runs the app's own program
-//! (`solidcraft --cli`, started by the `solidcraft-cli` launcher), so after the window is closed
+//! (`cryolite3d --cli`, started by the `cryolite3d-cli` launcher), so after the window is closed
 //! the installation is still in use: the Windows installer cannot replace its files and ends with
 //! 1603 (it then starts the old version again), and macOS cannot replace the app bundle.
 //!
@@ -13,7 +13,7 @@
 //! ones that did not. That is safe: an MCP server shows nothing and keeps no one's designs open
 //! in a window, and AI apps start it again when they next need it (on the new version).
 //!
-//! A server answering a call, and a command-line run (`solidcraft-cli run`, `exec`, ...), are at
+//! A server answering a call, and a command-line run (`cryolite3d-cli run`, `exec`, ...), are at
 //! work: they are not ended unless the user says so (Close them and update), since that would
 //! stop what they are doing. A server says whether it is answering a call (solidcraft_io::at_work);
 //! a program that says nothing is taken to be at work.
@@ -54,7 +54,7 @@ pub struct Other {
     /// Counted once in what is shown: an MCP server is a launcher and the app it started, and a
     /// window on Windows and Linux is the app and the copy that watches it for crashes.
     pub counted: bool,
-    /// A `solidcraft-cli` program: on Windows the package's launcher, which waits for the app it
+    /// A `cryolite3d-cli` program: on Windows the package's launcher, which waits for the app it
     /// started (elsewhere the launcher replaces itself with the app, so one running is a CLI).
     pub launcher: bool,
     /// The program outside Cryolite3D that started it (`Claude`, `Cursor`), for an MCP server.
@@ -79,9 +79,9 @@ pub fn installation(method: &super::install::Method, exe: &Path) -> Option<PathB
 /// Which of the programs Cryolite3D installs a file is.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Program {
-    /// The app (`solidcraft`), with a window or as the CLI (`--cli`).
+    /// The app (`cryolite3d`), with a window or as the CLI (`--cli`).
     App,
-    /// The CLI launcher beside it (`solidcraft-cli`).
+    /// The CLI launcher beside it (`cryolite3d-cli`).
     Launcher,
     /// A Quick Look extension in the macOS app bundle.
     QuickLook,
@@ -93,8 +93,8 @@ fn our_program(exe: &Path) -> Option<Program> {
     let path = exe.to_string_lossy().to_ascii_lowercase();
     let name = path.rsplit(['/', '\\']).next()?;
     match name.strip_suffix(".exe").unwrap_or(name) {
-        "solidcraft" => Some(Program::App),
-        "solidcraft-cli" => Some(Program::Launcher),
+        "cryolite3d" => Some(Program::App),
+        "cryolite3d-cli" => Some(Program::Launcher),
         "solidcraft-thumbnail-extension" | "solidcraft-preview-extension" => Some(Program::QuickLook),
         _ => None,
     }

@@ -2362,7 +2362,7 @@ mod tests {
             "/a%3f/../x",
             "/a/..#view",
             "/a/..?download=1",
-            "https://solidcraft.io/a/../x",
+            "https://norite.studio/cryolite3d/a/../x",
             "http://user:secret@solidcraft.io/x",
             "http://solidcraft.io.evil.example/x",
             "http://solidcraft.io:8080/x",
@@ -2386,14 +2386,14 @@ mod tests {
 
     #[test]
     fn design_links_allow_same_origin_paths_and_redirects() {
-        for origin in ["http://solidcraft.io", "https://solidcraft.io", "http://solidcraft.io:8080"] {
+        for origin in ["http://solidcraft.io", "https://norite.studio/cryolite3d", "http://solidcraft.io:8080"] {
             assert_eq!(design_url("/a/b.solidcraft", origin).map(|url| url.to_string()), Ok(format!("{origin}/a/b.solidcraft")));
             assert!(design_url(&format!("{origin}/x"), origin).is_ok());
             // Final response URLs follow the same origin and scheme rules as the request.
-            assert!(design_url("https://docs.solidcraft.io/x", origin).is_ok());
+            assert!(design_url("https://norite.studio/docs/cryolite3d/x", origin).is_ok());
             assert!(design_url("http://other/x", origin).is_err());
         }
-        assert!(design_url("http://solidcraft.io/x", "https://solidcraft.io").is_err());
+        assert!(design_url("http://solidcraft.io/x", "https://norite.studio/cryolite3d").is_err());
         assert!(design_url("http://SOLIDCRAFT.io:80/x", "http://solidcraft.io").is_ok());
     }
 

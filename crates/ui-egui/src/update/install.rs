@@ -13,12 +13,12 @@
 //! - Windows installer: the `.msi` uses `msiexec /i … /passive REBOOT=ReallySuppress`
 //!   as Cryolite3D exits, preventing an unattended system restart (#18774). A "just for me"
 //!   install adds `ALLUSERS=2 MSIINSTALLPERUSER=1`, so the update stays in the user's own context.
-//! - Windows portable `.zip` / standalone `.exe`: the running `solidcraft.exe` is renamed to
-//!   `solidcraft.exe.old` (Windows allows renaming a running executable), the new one takes its
+//! - Windows portable `.zip` / standalone `.exe`: the running `cryolite3d.exe` is renamed to
+//!   `cryolite3d.exe.old` (Windows allows renaming a running executable), the new one takes its
 //!   name, and Cryolite3D offers a restart; the `.old` file is deleted at the next start. A small
 //!   record beside the program says which files were moved aside, so a `.old` file the user made
 //!   is kept (the update then uses the next free name, `.old1`). A
-//!   standalone `.exe` takes the new `solidcraft.exe` out of the portable zip (a smaller
+//!   standalone `.exe` takes the new `cryolite3d.exe` out of the portable zip (a smaller
 //!   download), or the release's raw `.exe` when it has no zip; its CLI is not added beside it.
 //! - macOS: the `.dmg` is verified and held until the user chooses Quit and update. The
 //!   disk image opens after Cryolite3D exits, then the user drags the app to Applications.
@@ -61,7 +61,7 @@ pub enum Method {
     /// Swap the running executable (at this path) for the portable zip's one.
     PortableZip(PathBuf),
     /// Swap the running executable (at this path) for the downloaded `.exe`, or for the
-    /// `solidcraft.exe` in the downloaded portable zip.
+    /// `cryolite3d.exe` in the downloaded portable zip.
     Exe(PathBuf),
     /// Open the downloaded disk image.
     Dmg,
@@ -395,8 +395,8 @@ pub fn apply(method: &Method, package: &Path) -> Result<Outcome, String> {
         }
         Method::Exe(exe) if is_zip(package) => {
             let new = sibling(exe, ".new")?;
-            if !unzip_one(package, "solidcraft.exe", &new)? {
-                return Err("the portable zip has no solidcraft.exe".into());
+            if !unzip_one(package, "cryolite3d.exe", &new)? {
+                return Err("the portable zip has no cryolite3d.exe".into());
             }
             let _ = std::fs::remove_file(package);
             swap(exe, &new).inspect_err(|_| {
@@ -410,8 +410,8 @@ pub fn apply(method: &Method, package: &Path) -> Result<Outcome, String> {
         }
         Method::PortableZip(exe) => {
             let dir = exe.parent().ok_or_else(|| format!("{} has no folder", exe.display()))?;
-            let name = exe.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "solidcraft.exe".into());
-            let files = [name.as_str(), "solidcraft-cli.exe"];
+            let name = exe.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cryolite3d.exe".into());
+            let files = [name.as_str(), "cryolite3d-cli.exe"];
             let mut extracted = Vec::new();
             for file in files {
                 let to = dir.join(format!("{file}.update"));
@@ -432,7 +432,7 @@ pub fn apply(method: &Method, package: &Path) -> Result<Outcome, String> {
             Ok(Outcome::Restart(exe.clone()))
         }
         // /passive is non-interactive. Without REBOOT=ReallySuppress, Windows Installer may
-        // restart the user's computer to replace a still-running solidcraft-cli.exe (#18774).
+        // restart the user's computer to replace a still-running cryolite3d-cli.exe (#18774).
         // Windows Installer finds the installed version only in its own context, so a per-user
         // install is updated per-user; without the two properties the MSI defaults to all users.
         Method::Msi { per_user } => {
@@ -699,10 +699,10 @@ pub(super) fn file_ticks(path: &Path) -> Option<u64> {
     u64::try_from(since.as_nanos() / 100).ok()?.checked_add(UNIX_EPOCH_TICKS)
 }
 
-/// At start: delete the executables a previous update moved aside (`solidcraft.exe.old`), and no
+/// At start: delete the executables a previous update moved aside (`cryolite3d.exe.old`), and no
 /// other file of such a name.
 pub fn clean_up_after_update(exe: Option<&Path>) {
-    for file in [exe.map(Path::to_path_buf), exe.and_then(|e| e.parent()).map(|d| d.join("solidcraft-cli.exe"))].into_iter().flatten() {
+    for file in [exe.map(Path::to_path_buf), exe.and_then(|e| e.parent()).map(|d| d.join("cryolite3d-cli.exe"))].into_iter().flatten() {
         remove_moved_aside(&file);
     }
 }

@@ -414,7 +414,7 @@ downloads on first use, with `packaging/python/wheels.sh`. Every desktop package
 launcher as `solidcraft-cli` (one engine binary per package), so the package jobs write the real CLI
 alone. On Windows the launcher starts `cryolite3d.exe --cli`, which delay-loads `opengl32.dll`, so it
 runs on Server Core too; the real CLI is signed with the other binaries as `solidcraft-cli-full.exe`
-and zipped alone as `solidcraft-cli.exe`.
+and zipped alone as `cryolite3d-cli.exe`.
 
 | Package job | CLI archive |
 |---|---|

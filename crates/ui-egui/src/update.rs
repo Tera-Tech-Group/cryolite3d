@@ -4,9 +4,9 @@
 //! appears in the application bar beside Report a bug; it opens a small window with the version,
 //! the release notes and Download, Skip this version and Remind me later.
 //!
-//! A launcher (ArtCraft Launcher) can manage this copy: `CRYOLITE3D_MANAGED_BY=<its name>`, or its
-//! `installed.json` records this installation. The checks run as before, but the window only says
-//! to update Cryolite3D in that launcher: no Update now, no AppImage replacement, no Download.
+//! A launcher can manage this copy when `CRYOLITE3D_MANAGED_BY=<its name>` is set. The checks run
+//! as before, but the window only says to update Cryolite3D in that launcher: no Update now, no
+//! AppImage replacement, no Download. Cryolite3D does not read ArtCraft Launcher install records.
 //!
 //! The request is the only thing sent: no identifiers, no usage data. A short timeout keeps it
 //! from hanging, a failed check (offline, rate limited) stays silent and is retried later, and
@@ -242,7 +242,7 @@ pub fn detect(p: &Probe) -> InstallKind {
             if installed || under("ProgramFiles") || under("ProgramW6432") || under("ProgramFiles(x86)") {
                 return InstallKind::WindowsMsi;
             }
-            if exe.parent().is_some_and(|d| (p.exists)(&d.join("solidcraft-cli.exe"))) {
+            if exe.parent().is_some_and(|d| (p.exists)(&d.join("cryolite3d-cli.exe"))) {
                 return InstallKind::WindowsPortable;
             }
             InstallKind::WindowsExe
@@ -297,7 +297,7 @@ pub fn this_install() -> InstallKind {
     }
 }
 
-/// The folder the Windows installer recorded (solidcraft.wxs writes it for upgrades), if any:
+/// The folder the Windows installer recorded (cryolite3d.wxs writes it for upgrades), if any:
 /// under HKLM for an all-users install (`machine`), under HKCU for a "just for me" one.
 #[cfg(windows)]
 fn msi_install_dir(machine: bool) -> Option<PathBuf> {
@@ -317,7 +317,9 @@ fn msi_install_dir(_machine: bool) -> Option<PathBuf> {
 /// ("ArtCraft Launcher"). The window then points to it instead of replacing files itself.
 pub const MANAGED_ENV: &str = "CRYOLITE3D_MANAGED_BY";
 
-/// The ArtCraft Launcher's name, shown when its install record (not the variable) says it manages this copy.
+/// Kept so the old ArtCraft record format stays readable in tests and review. Cryolite3D does not
+/// consult it: [`managed_by`] ignores launcher files.
+#[allow(dead_code)]
 const LAUNCHER_NAME: &str = "ArtCraft Launcher";
 
 /// The key the launcher files Cryolite3D under in its `installed.json`.
@@ -348,6 +350,7 @@ fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
 /// Whether the launcher's `installed.json` (`bytes`) records this installation: its `solidcraft`
 /// entry's `path` (the exe, the AppImage, the `.app`, or the folder of an unpacked tarball) is one
 /// of `places` or contains one.
+#[allow(dead_code)]
 pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bool {
     let Ok(json) = serde_json::from_slice::<Value>(bytes) else { return false };
     let Some(path) = json.get("apps").and_then(|a| a.get(LAUNCHER_APP_ID)).and_then(|r| r.get("path")).and_then(Value::as_str) else {
@@ -362,6 +365,7 @@ pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bo
 
 /// Where the launcher keeps `installed.json` for this user, as the launcher itself works it out
 /// (`<local data>/artcraft-launcher`, or `ArtCraft Launcher` on Windows and macOS).
+#[allow(dead_code)]
 fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let var = |k: &str| env(k).filter(|v| !v.trim().is_empty()).map(PathBuf::from);
     let (base, dir) = match os {
@@ -372,8 +376,8 @@ fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Optio
     Some(base.join(dir).join("installed.json"))
 }
 
-/// What manages this copy, if anything: the variable's value, else "ArtCraft Launcher" when its
-/// install record names this installation. Read-only: nothing is written or created.
+/// What manages this copy, if anything: the `CRYOLITE3D_MANAGED_BY` value. Cryolite3D does not
+/// read launcher install records. `read` is unused.
 /// `read` returns a file's bytes.
 pub fn managed_by(
     os: &str,
@@ -388,16 +392,10 @@ pub fn managed_by(
             return Some(name.trim().to_string());
         }
     }
-    let mut places: Vec<PathBuf> = exe.map(Path::to_path_buf).into_iter().collect();
-    if let InstallKind::AppImage(p) | InstallKind::MacApp(p) = kind {
-        places.push(p.clone());
-    }
-    // The launcher runs an unpacked tarball with its own HOME, so the usual place is out of reach:
-    // `<launcher data>/apps/solidcraft/…` has the record two levels up.
-    let beside_apps = exe.into_iter().flat_map(Path::ancestors).find(|a| a.file_name().is_some_and(|n| n == "apps")).and_then(Path::parent);
-    let records = beside_apps.map(|d| d.join("installed.json")).into_iter().chain(launcher_record_path(os, env));
-    let ignore_case = matches!(os, "windows" | "macos");
-    records.filter_map(|path| read(&path)).any(|bytes| record_matches(&bytes, &places, ignore_case)).then(|| LAUNCHER_NAME.to_string())
+    // Cryolite3D is not managed by ArtCraft Launcher and does not read its installed.json,
+    // or any Cryolite3D install record. `read` is unused on purpose.
+    let _ = (os, exe, kind, read);
+    None
 }
 
 /// This machine's manager, looked up once.
@@ -491,7 +489,7 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
         InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
         InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
-        // The lone .exe updates from the portable zip: the same solidcraft.exe, compressed (the
+        // The lone .exe updates from the portable zip: the same cryolite3d.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
         InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),

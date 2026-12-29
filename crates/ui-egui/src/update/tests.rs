@@ -49,47 +49,47 @@ fn probe(os: &str, release: bool, env: &[(&str, &str)], exe: &str, files: &[&str
 fn install_kinds_are_told_apart() {
     let home = "/home/me/Apps/solidcraft";
     assert_eq!(probe("linux", false, &[("APPIMAGE", "/x.AppImage")], home, &[]), InstallKind::Dev, "dev builds never check");
-    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/solidcraft", &[]), InstallKind::Flatpak(APP_ID.into()));
+    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/cryolite3d", &[]), InstallKind::Flatpak(APP_ID.into()));
     let snap = |rev: &str| {
         probe(
             "linux",
             true,
             &[("SNAP", "/snap/solidcraft/12"), ("SNAP_NAME", "solidcraft"), ("SNAP_REVISION", rev)],
-            "/snap/solidcraft/12/usr/bin/solidcraft",
+            "/snap/solidcraft/12/usr/bin/cryolite3d",
             &[],
         )
     };
     assert_eq!(snap("12"), InstallKind::Snap { store: true });
     assert_eq!(snap("x3"), InstallKind::Snap { store: false }, "installed from a file with --dangerous");
     assert_eq!(
-        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/solidcraft", &[]),
+        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/cryolite3d", &[]),
         InstallKind::AppImage("/home/me/Cryolite3D.AppImage".into())
     );
     // An empty variable doesn't count.
-    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/solidcraft", &[]), InstallKind::LinuxTarball);
+    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/cryolite3d", &[]), InstallKind::LinuxTarball);
     assert_eq!(
-        probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
+        probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
         InstallKind::Deb { repo: false }
     );
     // The apt repository's source, in either format: apt updates it.
     for source in ["/etc/apt/sources.list.d/solidcraft.list", "/etc/apt/sources.list.d/solidcraft.sources"] {
         assert_eq!(
-            probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", source]),
+            probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", source]),
             InstallKind::Deb { repo: true }
         );
     }
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &[]), InstallKind::Other);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &[]), InstallKind::Other);
     assert_eq!(probe("linux", true, &[], home, &[]), InstallKind::LinuxTarball);
 
     let pf = [("ProgramFiles", "C:\\Program Files"), ("ProgramFiles(x86)", "C:\\Program Files (x86)")];
-    assert_eq!(probe("windows", true, &pf, "C:\\Program Files\\Cryolite3D\\solidcraft.exe", &[]), InstallKind::WindowsMsi);
-    assert_eq!(probe("windows", true, &pf, "c:\\program files\\Cryolite3D\\solidcraft.exe", &[]), InstallKind::WindowsMsi, "case-insensitive");
+    assert_eq!(probe("windows", true, &pf, "C:\\Program Files\\Cryolite3D\\cryolite3d.exe", &[]), InstallKind::WindowsMsi);
+    assert_eq!(probe("windows", true, &pf, "c:\\program files\\Cryolite3D\\cryolite3d.exe", &[]), InstallKind::WindowsMsi, "case-insensitive");
     // "C:\Program Files Extra" is not under "C:\Program Files".
-    assert_eq!(probe("windows", true, &pf, "C:\\Program Files Extra\\solidcraft.exe", &[]), InstallKind::WindowsExe);
-    let portable = "C:\\Users\\me\\solidcraft-0.10.0-windows-x64-portable\\solidcraft.exe";
-    let cli = "C:\\Users\\me\\solidcraft-0.10.0-windows-x64-portable\\solidcraft-cli.exe";
+    assert_eq!(probe("windows", true, &pf, "C:\\Program Files Extra\\cryolite3d.exe", &[]), InstallKind::WindowsExe);
+    let portable = "C:\\Users\\me\\solidcraft-0.10.0-windows-x64-portable\\cryolite3d.exe";
+    let cli = "C:\\Users\\me\\solidcraft-0.10.0-windows-x64-portable\\cryolite3d-cli.exe";
     // Path::parent splits on `\` only on Windows; this test describes the layout either way.
     if cfg!(windows) {
         assert_eq!(probe("windows", true, &pf, portable, &[cli]), InstallKind::WindowsPortable);
@@ -97,38 +97,38 @@ fn install_kinds_are_told_apart() {
     assert_eq!(probe("windows", true, &pf, "C:\\Users\\me\\Downloads\\Cryolite3D-0.10.0-windows-x64.exe", &[]), InstallKind::WindowsExe);
 
     assert_eq!(
-        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]),
+        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]),
         InstallKind::MacApp("/Applications/Cryolite3D.app".into())
     );
-    assert_eq!(probe("macos", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
-    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]), InstallKind::Dev);
-    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]), InstallKind::Dev);
+    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
     assert!(!InstallKind::Dev.checks() && !InstallKind::Web.checks() && InstallKind::Snap { store: true }.checks());
     assert!(!InstallKind::Flatpak(APP_ID.into()).checks(), "the Flatpak has no network permission; Flatpak updates it");
 }
 
 #[test]
 fn portable_windows_layout_is_recognised() {
-    let exe = PathBuf::from("/portable/solidcraft.exe");
+    let exe = PathBuf::from("/portable/cryolite3d.exe");
     let get = |k: &str| (k == "ProgramFiles").then(|| "C:\\Program Files".to_string());
-    let exists = |p: &Path| p == Path::new("/portable/solidcraft-cli.exe");
+    let exists = |p: &Path| p == Path::new("/portable/cryolite3d-cli.exe");
     assert_eq!(
         detect(&Probe { os: "windows", release_build: true, env: &get, exe: Some(exe), exists: &exists, msi_dir: None, msi_user_dir: None }),
         InstallKind::WindowsPortable
     );
 }
 
-/// #1870: the installer's wizard can put Cryolite3D anywhere, and it puts solidcraft-cli.exe
+/// #1870: the installer's wizard can put Cryolite3D anywhere, and it puts cryolite3d-cli.exe
 /// beside it as the portable zip does. The folder it recorded is what tells its copy apart.
 #[test]
 fn an_msi_install_outside_program_files_is_recognised() {
-    let exe = PathBuf::from(r"D:\Program Files\Cryolite3D\solidcraft.exe");
+    let exe = PathBuf::from(r"D:\Program Files\Cryolite3D\cryolite3d.exe");
     let get = |k: &str| match k {
         "ProgramFiles" | "ProgramW6432" => Some(r"C:\Program Files".to_string()),
         "ProgramFiles(x86)" => Some(r"C:\Program Files (x86)".to_string()),
         _ => None,
     };
-    // solidcraft-cli.exe is beside it.
+    // cryolite3d-cli.exe is beside it.
     let exists = |_: &Path| true;
     let kind = |msi_dir: Option<&str>| {
         detect(&Probe {
@@ -155,7 +155,7 @@ fn an_msi_install_outside_program_files_is_recognised() {
 /// looks the same; an all-users record of the same folder wins.
 #[test]
 fn per_user_msi_install_is_told_apart() {
-    let exe = PathBuf::from(r"C:\Users\a b\AppData\Local\Programs\Cryolite3D\solidcraft.exe");
+    let exe = PathBuf::from(r"C:\Users\a b\AppData\Local\Programs\Cryolite3D\cryolite3d.exe");
     let get = |k: &str| match k {
         "ProgramFiles" | "ProgramW6432" => Some(r"C:\Program Files".to_string()),
         "LOCALAPPDATA" => Some(r"C:\Users\a b\AppData\Local".to_string()),
@@ -1141,10 +1141,13 @@ fn a_pipe_table_reads_as_one_entry_per_row() {
 /// addresses are kept (a relative or other link shows as text that opens nothing).
 #[test]
 fn release_note_links_keep_their_web_targets() {
-    let spans = inline("[guide](https://docs.solidcraft.io/guide) and [file](file:///etc/passwd) and [rel](../x)");
+    let spans = inline("[guide](https://norite.studio/docs/cryolite3d/guide) and [file](file:///etc/passwd) and [rel](../x)");
     let links: Vec<(String, Option<String>)> =
         spans.into_iter().filter_map(|s| if let Span::Link { text, url } = s { Some((text, url)) } else { None }).collect();
-    assert_eq!(links, vec![("guide".into(), Some("https://docs.solidcraft.io/guide".into())), ("file".into(), None), ("rel".into(), None)]);
+    assert_eq!(
+        links,
+        vec![("guide".into(), Some("https://norite.studio/docs/cryolite3d/guide".into())), ("file".into(), None), ("rel".into(), None)]
+    );
 }
 
 #[test]
@@ -1322,9 +1325,9 @@ fn the_launchers_record_marks_the_install_it_made() {
         }
     };
     // The AppImage the launcher recorded; the running executable is inside its mount.
-    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/solidcraft")), &appimage, &read(record(path)));
-    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage").as_deref(), Some("ArtCraft Launcher"));
-    assert_eq!(seen.borrow().as_slice(), [PathBuf::from("/home/me/.local/share/artcraft-launcher/installed.json")]);
+    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/cryolite3d")), &appimage, &read(record(path)));
+    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage"), None, "ArtCraft Launcher records are not read");
+    assert!(seen.borrow().is_empty(), "no launcher record file is opened");
     // Another copy, a prefix that is not a folder of ours, the root and a relative path are not ours.
     assert_eq!(run("/home/me/Apps/Other.AppImage"), None);
     assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage.old"), None);
@@ -1344,7 +1347,7 @@ fn the_launchers_record_marks_the_install_it_made() {
         paths.borrow_mut().push(p.to_path_buf());
         None
     });
-    assert_eq!(paths.into_inner(), [PathBuf::from("/data/artcraft-launcher/installed.json")]);
+    assert!(paths.into_inner().is_empty(), "XDG data is not scanned for an ArtCraft Launcher record");
 }
 
 #[test]
@@ -1358,22 +1361,19 @@ fn the_record_matches_folders_bundles_and_windows_paths() {
             .then(|| record("/home/me/.local/share/artcraft-launcher/apps/solidcraft"))
     };
     let home = |k: &str| (k == "HOME").then(|| "/home/me/.local/share/artcraft-launcher/apps/solidcraft/home".to_string());
-    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read).as_deref(), Some("ArtCraft Launcher"));
+    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read), None);
     // macOS: the bundle.
     let bundle = PathBuf::from("/Applications/Cryolite3D.app");
     let mac = InstallKind::MacApp(bundle.clone());
-    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/solidcraft");
+    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D");
     let home = |k: &str| (k == "HOME").then(|| "/Users/me".to_string());
-    let read = |p: &Path| {
-        assert_eq!(p, Path::new("/Users/me/Library/Application Support/ArtCraft Launcher/installed.json"));
-        Some(record("/Applications/Cryolite3D.app"))
-    };
-    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read).as_deref(), Some("ArtCraft Launcher"));
+    let read = |_: &Path| -> Option<Vec<u8>> { panic!("macOS must not open ArtCraft Launcher's installed.json") };
+    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read), None);
     // Windows: case and the verbatim prefix don't matter, and the record is under LOCALAPPDATA.
     let local = |k: &str| (k == "LOCALAPPDATA").then(|| r"C:\Users\me\AppData\Local".to_string());
-    let exe = Path::new(r"C:\Users\me\AppData\Local\Programs\Cryolite3D\solidcraft.exe");
+    let exe = Path::new(r"C:\Users\me\AppData\Local\Programs\Cryolite3D\cryolite3d.exe");
     let read = nothing_else(record(r"\\?\c:\users\me\appdata\local\programs\solidcraft\SOLIDCRAFT.EXE"));
-    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read).as_deref(), Some("ArtCraft Launcher"));
+    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None);
     let read = nothing_else(record(r"C:\Users\me\AppData\Local\Programs\Cryolite3D2"));
     assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None, "a folder whose name only starts the same");
     // Linux paths are case-sensitive.
@@ -2133,29 +2133,29 @@ fn windows_idle() -> Vec<solidcraft_io::at_work::Report> {
 /// supervisor), two MCP servers that Claude started (launcher + app each), one from Codex, another
 /// window, and programs that are not ours or not from this installation.
 fn windows_machine() -> Vec<solidcraft_io::processes::Process> {
-    let app = r"C:\Program Files\Cryolite3D\solidcraft.exe";
-    let cli = r"C:\Program Files\Cryolite3D\solidcraft-cli.exe";
+    let app = r"C:\Program Files\Cryolite3D\cryolite3d.exe";
+    let cli = r"C:\Program Files\Cryolite3D\cryolite3d-cli.exe";
     vec![
         process(1, None, r"C:\Windows\explorer.exe", &["explorer.exe"], "explorer.exe"),
         // This window and the supervisor that started it.
-        process(10, Some(1), app, &[app], "solidcraft.exe"),
-        process(11, Some(10), app, &[app], "solidcraft.exe"),
-        process(12, Some(11), app, &[app, "--gpu-probe", "dx12"], "solidcraft.exe"),
+        process(10, Some(1), app, &[app], "cryolite3d.exe"),
+        process(11, Some(10), app, &[app], "cryolite3d.exe"),
+        process(12, Some(11), app, &[app, "--gpu-probe", "dx12"], "cryolite3d.exe"),
         // Claude's two servers and Codex's one.
         process(20, Some(1), r"C:\Users\u\AppData\Local\AnthropicClaude\claude.exe", &["claude.exe"], "claude.exe"),
-        process(21, Some(20), cli, &[cli, "mcp"], "solidcraft-cli.exe"),
-        process(22, Some(21), app, &[app, "--cli", "mcp"], "solidcraft.exe"),
-        process(23, Some(20), cli, &[cli, "mcp"], "solidcraft-cli.exe"),
-        process(24, Some(23), app, &[app, "--cli", "mcp"], "solidcraft.exe"),
+        process(21, Some(20), cli, &[cli, "mcp"], "cryolite3d-cli.exe"),
+        process(22, Some(21), app, &[app, "--cli", "mcp"], "cryolite3d.exe"),
+        process(23, Some(20), cli, &[cli, "mcp"], "cryolite3d-cli.exe"),
+        process(24, Some(23), app, &[app, "--cli", "mcp"], "cryolite3d.exe"),
         process(30, Some(1), r"C:\Users\u\AppData\Local\codex\codex.exe", &["codex.exe"], "codex.exe"),
-        process(31, Some(30), cli, &[cli, "mcp"], "solidcraft-cli.exe"),
-        process(32, Some(31), app, &[app, "--cli", "mcp"], "solidcraft.exe"),
+        process(31, Some(30), cli, &[cli, "mcp"], "cryolite3d-cli.exe"),
+        process(32, Some(31), app, &[app, "--cli", "mcp"], "cryolite3d.exe"),
         // Another window, with its supervisor.
-        process(40, Some(1), app, &[app, "--new-instance"], "solidcraft.exe"),
-        process(41, Some(40), app, &[app, "--new-instance"], "solidcraft.exe"),
+        process(40, Some(1), app, &[app, "--new-instance"], "cryolite3d.exe"),
+        process(41, Some(40), app, &[app, "--new-instance"], "cryolite3d.exe"),
         // Not ours: another program with a similar name, and a Cryolite3D from another folder.
-        process(50, Some(1), r"C:\Program Files\Cryolite3DTools\solidcraft.exe", &["x", "--cli"], "solidcraft.exe"),
-        process(51, Some(1), r"D:\Portable\Cryolite3D\solidcraft.exe", &["x", "--cli", "mcp"], "solidcraft.exe"),
+        process(50, Some(1), r"C:\Program Files\Cryolite3DTools\cryolite3d.exe", &["x", "--cli"], "cryolite3d.exe"),
+        process(51, Some(1), r"D:\Portable\Cryolite3D\cryolite3d.exe", &["x", "--cli", "mcp"], "cryolite3d.exe"),
         process(52, Some(1), r"C:\Program Files\Cryolite3D\uninstall-helper.exe", &["x"], "uninstall-helper.exe"),
     ]
 }
@@ -2194,7 +2194,7 @@ fn a_macos_bundle_counts_the_cli_the_app_runs_as_an_mcp_server() {
         process(5, Some(1), app, &[app], "Cryolite3D"),
         process(6, Some(5), app, &[app, "--crash-watch"], "Cryolite3D"),
         process(7, Some(1), "/usr/local/bin/claude", &["claude"], "claude"),
-        process(8, Some(7), app, &["/usr/local/bin/solidcraft-cli", "--cli", "mcp"], "Cryolite3D"),
+        process(8, Some(7), app, &["/usr/local/bin/cryolite3d-cli", "--cli", "mcp"], "Cryolite3D"),
         process(9, Some(1), "/Applications/Cryolite3D Old.app/Contents/MacOS/Cryolite3D", &["x", "--cli", "mcp"], "Cryolite3D"),
     ];
     let found = others::find(&list, 5, Path::new("/Applications/Cryolite3D.app"), &idle(&[8]));
@@ -2202,7 +2202,7 @@ fn a_macos_bundle_counts_the_cli_the_app_runs_as_an_mcp_server() {
     assert_eq!((found[0].pid, found[0].role, found[0].counted), (8, others::Role::Background, true));
     assert_eq!(others::describe(&found), "1 MCP server (started by claude)");
     assert_eq!(others::installation(&install::Method::Dmg, Path::new(app)), Some(PathBuf::from("/Applications/Cryolite3D.app")));
-    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/solidcraft")), None);
+    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/cryolite3d")), None);
 }
 
 /// A fake system for [`others::close`]: who was asked, who was ended, who still runs.
@@ -2341,8 +2341,8 @@ fn on_unix_a_window_is_never_signalled_and_the_update_waits_for_the_user_to_clos
     assert!(!log.iter().any(|l| l.ends_with(" 40") || l.ends_with(" 41")), "{log:?}");
 }
 
-/// Real programs that look like Cryolite3D's: copies of a sleeper named `solidcraft-cli` (a CLI,
-/// as an MCP client starts it) and `solidcraft` (a window), in a folder that stands for the
+/// Real programs that look like Cryolite3D's: copies of a sleeper named `cryolite3d-cli` (a CLI,
+/// as an MCP client starts it) and `cryolite3d` (a window), in a folder that stands for the
 /// installation. The update finds both; the CLI, which says nothing of its work, is at work: left
 /// alone unasked, and asked to end with SIGTERM once the user says so. The window is left running.
 #[cfg(unix)]
@@ -2358,7 +2358,7 @@ fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_
     let sleep = build.0.join("sleeper");
     let out = std::process::Command::new("rustc").arg("-o").arg(&sleep).arg(&source).output().unwrap();
     assert!(out.status.success(), "rustc: {}", String::from_utf8_lossy(&out.stderr));
-    for name in ["solidcraft-cli", "solidcraft"] {
+    for name in ["cryolite3d-cli", "cryolite3d"] {
         std::fs::copy(&sleep, install.0.join(name)).unwrap();
     }
     struct Kill(std::process::Child);
@@ -2368,8 +2368,8 @@ fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_
             let _ = self.0.wait();
         }
     }
-    let mut server = Kill(std::process::Command::new(install.0.join("solidcraft-cli")).arg("600").spawn().unwrap());
-    let window = Kill(std::process::Command::new(install.0.join("solidcraft")).arg("601").spawn().unwrap());
+    let mut server = Kill(std::process::Command::new(install.0.join("cryolite3d-cli")).arg("600").spawn().unwrap());
+    let window = Kill(std::process::Command::new(install.0.join("cryolite3d")).arg("601").spawn().unwrap());
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
     let found = loop {
         // The server says nothing (no report): it is at work.
@@ -2571,11 +2571,11 @@ fn the_installation_quitting_frees_is_one_an_updater_replaces_in_place() {
         at_quit::root(&InstallKind::MacApp(PathBuf::from("/Applications/Cryolite3D.app")), mac),
         Some(PathBuf::from("/Applications/Cryolite3D.app"))
     );
-    let win = Path::new(r"C:\Users\u\AppData\Local\ArtCraft Launcher\apps\solidcraft\solidcraft.exe");
+    let win = Path::new(r"C:\Users\u\AppData\Local\ArtCraft Launcher\apps\solidcraft\cryolite3d.exe");
     assert_eq!(at_quit::root(&InstallKind::WindowsExe, win), win.parent().map(Path::to_path_buf));
     assert_eq!(at_quit::root(&InstallKind::LinuxTarball, Path::new("/opt/solidcraft/solidcraft")), Some(PathBuf::from("/opt/solidcraft")));
     for kind in [InstallKind::Dev, InstallKind::Web, InstallKind::AppImage("/x.AppImage".into()), InstallKind::Deb { repo: true }, InstallKind::Rpm] {
-        assert_eq!(at_quit::root(&kind, Path::new("/usr/bin/solidcraft")), None, "{kind:?}");
+        assert_eq!(at_quit::root(&kind, Path::new("/usr/bin/cryolite3d")), None, "{kind:?}");
     }
 }
 

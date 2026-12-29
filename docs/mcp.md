@@ -730,8 +730,8 @@ added under the previous name keeps working, see the [compatibility notes](https
 
 If a terminal doesn't find `solidcraft-cli` (older Windows installers don't put its folder on
 `PATH`; see below for where it is), give its full path (by default
-`C:\Program Files\Cryolite3D\solidcraft-cli.exe`):
-`claude mcp add solidcraft -- "C:\Program Files\Cryolite3D\solidcraft-cli.exe" mcp`.
+`C:\Program Files\Cryolite3D\cryolite3d-cli.exe`):
+`claude mcp add solidcraft -- "C:\Program Files\Cryolite3D\cryolite3d-cli.exe" mcp`.
 
 Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
 
@@ -743,7 +743,7 @@ Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
 }
 ```
 
-On Windows the installer puts `solidcraft-cli.exe` next to `solidcraft.exe` in
+On Windows the installer puts `cryolite3d-cli.exe` next to `cryolite3d.exe` in
 `C:\Program Files\Cryolite3D` (the portable zip has both too). Give the full path, with each
 backslash doubled in JSON. This configuration declares two servers: `solidcraft` models
 headless (no window; steadier for timings), `solidcraft-live` drives the app you have open, so
@@ -754,11 +754,11 @@ export; it must already exist.
 {
   "mcpServers": {
     "solidcraft": {
-      "command": "C:\\Program Files\\Cryolite3D\\solidcraft-cli.exe",
+      "command": "C:\\Program Files\\Cryolite3D\\cryolite3d-cli.exe",
       "args": ["mcp", "--allow-path", "C:\\Users\\NAME\\Cryolite3D-Agent"]
     },
     "solidcraft-live": {
-      "command": "C:\\Program Files\\Cryolite3D\\solidcraft-cli.exe",
+      "command": "C:\\Program Files\\Cryolite3D\\cryolite3d-cli.exe",
       "args": ["mcp", "--connect", "127.0.0.1:7878", "--allow-path", "C:\\Users\\NAME\\Cryolite3D-Agent"]
     }
   }
@@ -766,7 +766,7 @@ export; it must already exist.
 ```
 
 Start the app with its control channel for `solidcraft-live`, from PowerShell:
-`& "C:\Program Files\Cryolite3D\solidcraft.exe" --control 7878`, or once for every launch:
+`& "C:\Program Files\Cryolite3D\cryolite3d.exe" --control 7878`, or once for every launch:
 `setx CRYOLITE3D_CONTROL_PORT 7878`.
 
 Open `claude_desktop_config.json` with Claude Desktop's **Settings > Developer > Edit Config**

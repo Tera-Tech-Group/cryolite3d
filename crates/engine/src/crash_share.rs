@@ -540,7 +540,7 @@ mod tests {
                 "at C:\\Program Files\\Cryolite3D\\cryolite3d.exe+0x10",
                 "driver.dll+0x1234",
                 "at C:\\Users\\ada\\Private Alpha Beta Gamma Delta Epsilon Zeta Eta\\driver.dll+0x20 (address 0x120)",
-                "at C:\\Program.gz Secret Project\\Cryolite3D\\solidcraft.exe+0x10"
+                "at C:\\Program.gz Secret Project\\Cryolite3D\\cryolite3d.exe+0x10"
             ]
         });
         let shared = for_draft(&report);
@@ -549,7 +549,7 @@ mod tests {
         assert_eq!(shared.backtrace[2], "at cryolite3d.exe (app folder)+0x10");
         assert_eq!(shared.backtrace[3], "driver.dll+0x1234");
         assert_eq!(shared.backtrace[4], "at driver.dll (user folder)+0x20 (address 0x120)");
-        assert_eq!(shared.backtrace[5], "at solidcraft.exe (app folder)+0x10", "a folder's `.gz` does not end the path");
+        assert_eq!(shared.backtrace[5], "at cryolite3d.exe (app folder)+0x10", "a folder's `.gz` does not end the path");
         assert!(!shared.backtrace.join(" ").contains("ada"));
     }
 

@@ -2,8 +2,8 @@
 //!
 //! Programs the window did not start keep running from the installation after it closes: the MCP
 //! servers AI apps keep, a command-line run, and on macOS the Quick Look extensions the system
-//! keeps for Finder. An updater that replaces Cryolite3D's files then can't (the ArtCraft Launcher,
-//! a dragged disk image), and most people don't know how to end them. So once a quit is answered
+//! keeps for Finder. An updater that replaces Cryolite3D's files then can't, and most people don't
+//! know how to end them. So once a quit is answered
 //! (unsaved designs saved or discarded), the window looks for them before it closes, on a thread
 //! of its own (others.rs):
 //!

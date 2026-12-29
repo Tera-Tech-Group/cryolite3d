@@ -942,7 +942,7 @@ git config --global diff.solidcraft.textconv "solidcraft-cli textconv"
 Git never runs a program that a repository names, which is why the second step is needed on each
 computer. If `solidcraft-cli` is not on your `PATH`, put its full path in the quotes, with forward
 slashes. A path with a space needs single quotes of its own inside the double quotes, for example
-`"'C:/Program Files/Cryolite3D/solidcraft-cli.exe' textconv"`. `git diff --no-textconv` shows the
+`"'C:/Program Files/Cryolite3D/cryolite3d-cli.exe' textconv"`. `git diff --no-textconv` shows the
 raw change again. The Snap and Flatpak builds can't read the files Git hands to textconv, so use
 the AppImage, a `.deb` or `.rpm` package, or a release download for this.
 

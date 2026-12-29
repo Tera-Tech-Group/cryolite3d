@@ -38,7 +38,7 @@ The original checkout remains on its original branch throughout the process.
 | Target | Cargo Package | Output | Supported Host |
 |---|---|---|---|
 | GUI | `solidcraft` | Native executable (`solidcraft` / `cryolite3d.exe`) | Windows / Linux |
-| CLI | `solidcraft-cli` | Native executable (`solidcraft-cli` / `solidcraft-cli.exe`) | Windows / Linux |
+| CLI | `solidcraft-cli` | Native executable (`solidcraft-cli` / `cryolite3d-cli.exe`) | Windows / Linux |
 | Web | `solidcraft-web` | WebAssembly | Windows / Linux |
 
 ### Deployment Locations
@@ -48,7 +48,7 @@ Native executables are deployed to the repository root:
 | Platform | GUI | CLI |
 |---|---|---|
 | Linux | `solidcraft` | `solidcraft-cli` |
-| Windows | `cryolite3d.exe` | `solidcraft-cli.exe` |
+| Windows | `cryolite3d.exe` | `cryolite3d-cli.exe` |
 
 Before replacing an existing executable, the script creates a timestamped backup under:
 

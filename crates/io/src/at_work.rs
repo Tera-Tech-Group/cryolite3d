@@ -72,7 +72,7 @@ impl Report {
 }
 
 /// The reports' folder: `at-work` in Cryolite3D's per-user cache folder (`%LOCALAPPDATA%\Cryolite3D`,
-/// `~/Library/Caches/Cryolite3D`, or `$XDG_CACHE_HOME/solidcraft`), as `solidcraft_engine::recovery::cache_dir` has it.
+/// `~/Library/Caches/Cryolite3D`, or `$XDG_CACHE_HOME/cryolite3d`), as `solidcraft_engine::recovery::cache_dir` has it.
 pub fn dir() -> Option<PathBuf> {
     let env = |k: &str| std::env::var_os(k).filter(|d| !d.is_empty()).map(PathBuf::from);
     let cache = if cfg!(windows) {
@@ -80,7 +80,7 @@ pub fn dir() -> Option<PathBuf> {
     } else if cfg!(target_os = "macos") {
         env("HOME")?.join("Library/Caches/Cryolite3D")
     } else {
-        env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))?.join("solidcraft")
+        env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))?.join("cryolite3d")
     };
     Some(cache.join(FOLDER))
 }
