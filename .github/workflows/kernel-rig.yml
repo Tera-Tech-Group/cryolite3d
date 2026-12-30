@@ -225,7 +225,7 @@ jobs:
           echo "tree=$(git rev-parse 'HEAD^{tree}')" | tee -a "$GITHUB_OUTPUT"
       - name: Size parallel compiles to the job's memory
         run: scripts/ci/build-jobs.sh
-      - uses: dtolnay/rust-toolchain@1.99.1
+      - uses: dtolnay/rust-toolchain@1.100.1
       # No sticky disk on GitHub-hosted runners. warm_target.py no-ops until a previous run
       # has left an index in target/, which the Actions cache restores when it has one.
       - name: Mark what changed since the build directory's tree

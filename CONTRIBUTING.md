@@ -17,10 +17,28 @@ Before choosing a task, check the [command inventory](docs/features.md) and
 
 Questions, ideas or want to say what you're working on? Join the [Discord](https://norite.studio/docs/cryolite3d).
 
+## New kernel work goes in scx
+
+[scx](https://github.com/tangency-labs/scx) will become Cryolite3D's default kernel
+([the plan](https://github.com/Tera-Tech-Group/cryolite3d/issues/42580)). solidcore ships until then, so
+fixes to it are still welcome.
+
+- **Want kernel work, for yourself or your agent?** Start with
+  [scx's ready issues](https://github.com/tangency-labs/scx/issues?q=is%3Aissue+is%3Aopen+label%3A%22state%3A+ready%22)
+  and [how to claim one](https://github.com/tangency-labs/scx/blob/main/docs/15-issue-tracking.md#claim-an-issue).
+  Most of them haven't been checked on scx's latest main, so run the shape first. If it already works, say so
+  on the issue and it gets closed.
+- **Bug fixes to solidcore:** yes, as before, in `solidcore/`.
+- **App work, and anything that isn't tied to one kernel:** yes, as before.
+- **Big new kernel features you haven't started:** please build them in scx.
+- **Big kernel pull requests already open here:** finish them here or move them to scx, your choice.
+
+The next section is for fixes to solidcore and for kernel pull requests that are already open here.
+
 ## Kernel work goes in solidcore/
 
-Kernel work is welcome: booleans, fillets, chamfers, shell, offsets, sweeps and lofts, curves and
-surfaces, STEP/IGES import and export, tessellation. It goes in `solidcore/`, the vendored solidcore
+Kernel work in this repository (booleans, fillets, chamfers, shell, offsets, sweeps and lofts, curves and
+surfaces, STEP/IGES import and export, tessellation) goes in `solidcore/`, the vendored solidcore
 kernel, following [`solidcore/docs/layers.md`](solidcore/docs/layers.md) and
 `.agents/skills/solidcraft-layers/SKILL.md`. Cryolite3D's own `crates/kernel`, `crates/smlib` and
 `crates/geom` only shrink toward the seam (ops, tess, record); please don't grow them.
@@ -93,10 +111,10 @@ contributors without write access can't push to them. To update one:
 
 ## Get it running (about 10 minutes on a fast machine)
 
-You need [rustup](https://rustup.rs/). The repository pins Rust 1.99.1 in
+You need [rustup](https://rustup.rs/). The repository pins Rust 1.100.1 in
 `rust-toolchain.toml`, the version CI builds with, and rustup installs it with rustfmt, clippy and
 the `wasm32-unknown-unknown` target the first time you run `cargo` here. The code itself builds on
-Rust 1.98 or newer (`rust-version` in Cargo.toml, required by the TypeScript parser in `craft-script`). For the web build
+Rust 1.100 or newer (`rust-version` in Cargo.toml). For the web build
 you also need [`trunk`](https://github.com/trunk-rs/trunk)
 ([documentation](https://trunk-rs.github.io/trunk/)).
 
@@ -311,8 +329,9 @@ at a time in a batch of their own, as under nextest, unless you choose tests or 
 (test arguments after `--`, or `RUST_TEST_THREADS`).
 Tests run beside each other on a busy machine, so a test must not depend on wall-clock timing.
 
-**Ready pull requests test what they touch.** CI maps changed files to workspace packages and
-runs Clippy, the test build and tests for those and their dependents. The
+**Ready pull requests test what they change.** CI maps changed files to workspace packages, runs
+Clippy and the test build for those and their dependents, and runs the tests of the changed ones
+only. The merge batch runs the dependents' tests too, once for all its pull requests. The
 [package selector](scripts/ci/affected.py) and [CI workflow](.github/workflows/ci.yml) define
 which changes require native checks; documentation, packaging, other-workflow and bot-script-only
 changes run the repository checks only, on pull requests and on `main`. Workspace-wide changes,

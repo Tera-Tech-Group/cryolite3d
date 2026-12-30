@@ -196,107 +196,147 @@ const NO_READ_BACK: &[&str] = &[];
 /// same text after that renumbering.
 /// On this branch, `ring_arc_spline_10_digits.step` moves the same way with that change: 3
 /// `DIRECTION` lines, by at most 3.4e-16 a number.
+/// Four `tests/step-regressions` exports move with #36256, which proves an imported edge's gap from
+/// its trim by the composed bound where it was bisected. Measured as the exports' text with and
+/// without it, only line #8, the uncertainty (the widest tolerance, set from that gap), differs:
+/// `block_bore_rim_edge_without_curve.step` 1.9208422717179193e-6 -> 1.9091174181777193e-6,
+/// `thin_plate_spline_round.step` 1.0166965944475413e-4 -> 1.0164963260401626e-4,
+/// `thread_crest_band.step` 7.33824834479552e-5 -> 7.332980942880122e-5 and
+/// `torus_ring_flat_one_loop.step` 2.5115022963742735e-4 -> 2.512526447711912e-4.
+/// The same four move with #42762, which gives such an edge 1e-9 mm of room over its proved gap.
+/// Measured the same way, again only line #8 differs, and each number is 2e-9 higher.
+/// The gap between an edge and its pcurve is now also measured in the middle of each of a spline's
+/// knot spans, where the kernel does not prove it (#42078). Measured as the exports' text just
+/// before and just after, three rows move, in line #8 alone, the uncertainty, which is the widest
+/// edge tolerance, three times a measured gap: `discord-2026-10-30-fillet.step` 0.03501656377241419 ->
+/// 0.035140351871938716 and both `rod_doubled_edge.step` exports 0.2140708595187045 ->
+/// 0.214283057298345. The new points show those edges 4.1e-5 mm and 7.1e-5 mm further off, so the
+/// tolerance that covers them is wider. Every point, curve, surface and face is the same text.
+/// On this branch, `lens-loft-rims-the-kernel-trims-hold.step` moves the same way with that change:
+/// 2 `DIRECTION` lines, by at most 3.9e-31 a number (components of about 1e-15).
+///
+/// `lofted-bend-arc-on-a-loft-row.step` moved when main came in: the pcurve of its circle at
+/// z = 57 has 201 points in place of 65 and is up to 9.66e-6 mm from the circle, not 9.68e-5 mm, and
+/// the edge's tolerance stays the file's 2e-5 mm. Worked out from the exported text alone,
+/// at 20,001 equal parameters, the circle was up to 9.68e-5 mm from its face with 65 points and is
+/// up to 9.66e-6 mm from it with 201 (4.14e-2 mm with the row's plain straight line).
 /// Cryolite3D writes `Cryolite3D` as the FILE_NAME preprocessor, so every digest differs from
-/// the SolidCraft header bytes.
+/// the Cryolite3D header bytes.
 #[rustfmt::skip]
 const DIGESTS: &[(&str, &str)] = &[
-    ("solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step", "00b0b6d6fc31e422"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-side-edge-bulging-into-its-gap.step", "69737bce66be59e8"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-starting-at-a-vertex-coarse-tolerance.step", "1b9ce58963d9c521"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/cylinder-cross-hole-occ.step", "7587e77f3295d469"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step", "0b993f0d58516900"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/rod_doubled_edge.step", "7017ae4ad46a70cb"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step", "5d02991369dbe395"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-side-edge-bulging-into-its-gap.step", "a163efa94dec6023"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-starting-at-a-vertex-coarse-tolerance.step", "d24337364b1c676a"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/cylinder-cross-hole-occ.step", "3d5e36248565489c"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step", "f5811bd6d80e9a6b"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/lens-loft-rims-the-kernel-trims-hold.step", "cd70e3c221083ef9"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/lofted-bend-arc-on-a-loft-row.step", "f57f0918bda6f4d4"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/rod_doubled_edge.step", "415c6e6b30885a31"),
     // #431: remeasuring the 24 over-wide edges and their vertices changes only #8, the
     // exported uncertainty, from 0.00010310795324751082 mm to 9.994469179163577E-5 mm.
-    ("solidcore/crates/solidcore-step/tests/fixtures/rounded-cube-conic-corners.step", "407279d93d473eee"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/ruled-spline-patch-reparametrised.step", "43101d33f7992a4f"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/stepped_tapered_hole.step", "d901d6024ad4662d"),
-    ("tests/kernel-cases/import/1721-closed-bspline-tube-face/input.step", "eb6b2f169dec5e11"),
-    ("tests/kernel-cases/import/2043-outer-bound-opposing-surface-sense/input.step", "e63c1ba36b4b0b06"),
-    ("tests/kernel-cases/import/258-cone-point-vertex/input.step", "36272c9ee8f40e5b"),
-    ("tests/kernel-cases/import/258-cone-to-point/input.step", "d3abaf5282f873ce"),
-    ("tests/kernel-cases/import/258-tiny-pin/input.step", "fec699e138c27c12"),
-    ("tests/kernel-cases/import/3098-bspline-edges-over-tiny-knot-span/input.step", "7c35fdf28ce8c01d"),
-    ("tests/kernel-cases/import/3208-extruded-ellipse-face-over-parameter-seam/input.step", "32af46bd111518bd"),
-    ("tests/kernel-cases/import/3352-vertex-off-its-edge-curve/input.step", "4b76193d80320fc4"),
-    ("tests/kernel-cases/import/3730-void-oriented-shell-false/input.step", "600f60dd6609b09d"),
-    ("tests/kernel-cases/import/3880-cylinder-seam-edge/input.step", "646e0489a601a306"),
-    ("tests/kernel-cases/import/3880-nurbs-hemisphere-dome/input.step", "78fa991599f971d4"),
-    ("tests/kernel-cases/import/3963-closed-spline-edge-vertex-past-start/input.step", "b845149064787022"),
-    ("tests/kernel-cases/import/4005-cylinder-written-as-near-zero-cone/input.step", "e1c49e1952459c5f"),
-    ("tests/kernel-cases/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step", "0a2ea3e635570e98"),
-    ("tests/step-conformance/cone_point.step", "ada4a1ffaa4ed23e"),
-    ("tests/step-conformance/cone_point_vertex.step", "3730091ee6b06001"),
-    ("tests/step-conformance/cylinder.step", "3226e0e376229a57"),
-    ("tests/step-conformance/cylinder_inch.step", "9f0d2df02f1fa84f"),
-    ("tests/step-conformance/cylinder_nurbs.step", "9bcd6344a7a0e645"),
-    ("tests/step-conformance/cylinder_placed.step", "57dfcbc80760a152"),
-    ("tests/step-conformance/cylinder_seam.step", "42d7458d9371d45e"),
-    ("tests/step-conformance/cylinder_twice.step", "b4a8e365b8b4fd0d"),
-    ("tests/step-conformance/dome.step", "ee8bd09d482daf2b"),
-    ("tests/step-conformance/dome_nurbs.step", "86208a969ae4f1f2"),
-    ("tests/step-conformance/far_cylinder.step", "f5f6f095cc6f8b4b"),
-    ("tests/step-conformance/grooved_shaft.step", "0a0018c8f307a0c7"),
-    ("tests/step-conformance/plate_100_holes.step", "61ea1dbb29a0b2b6"),
-    ("tests/step-conformance/sheet_disc.step", "72cc88a7bbf1978c"),
-    ("tests/step-conformance/tiny_pin.step", "76d92de935b55d6a"),
-    ("tests/step-conformance/torus_ring_nurbs.step", "30b073d291451472"),
-    ("tests/step-conformance/washer.step", "c5a2c38c946ca064"),
-    ("tests/step-regressions/ball_screw_flank.step", "34f3f0773e232a4b"),
-    ("tests/step-regressions/ball_through_hole_and_flat_axes_turned.step", "859509a51292a459"),
-    ("tests/step-regressions/ball_through_hole_beside_flat_axes_turned.step", "5894ac0a0ee0553e"),
-    ("tests/step-regressions/ball_through_hole_seams_in_two_and_three_edges.step", "0fd60b543d4829d5"),
-    ("tests/step-regressions/ball_two_flats_seam_runs_on_to_a_pole.step", "cab799f57ac418f8"),
-    ("tests/step-regressions/ball_two_holes_one_touching_the_seam.step", "e5caacda697d76d0"),
-    ("tests/step-regressions/bar_stepped_end_sloped.step", "3b13031ebbb2afb8"),
-    ("tests/step-regressions/bent_strip_micrometre_cuts.step", "dd7210b0be954e41"),
-    ("tests/step-regressions/block_bore_rim_edge_without_curve.step", "07c7da94640f5654"),
-    ("tests/step-regressions/block_edge_off_its_face.step", "1d5bfe7ac2f9041c"),
-    ("tests/step-regressions/block_hole_two_half_arc_rims.step", "7ebe9762b59de149"),
-    ("tests/step-regressions/block_hole_two_half_arc_rims_reversed.step", "3a3d20c1ba0d8965"),
-    ("tests/step-regressions/block_vertex_off_its_edges.step", "8fb6f05f37604085"),
-    ("tests/step-regressions/box_edge_short_of_its_vertex.step", "139a85a77ec4db0d"),
-    ("tests/step-regressions/box_top_face_above_its_edges.step", "3cf05013355cbb42"),
-    ("tests/step-regressions/cone_band_rims_same_winding.step", "9a03f803a1abd9c9"),
-    ("tests/step-regressions/cone_band_split_rim_same_winding.step", "463009f550e2d366"),
-    ("tests/step-regressions/cr_edgetol_0001.step", "b44dae77f1ca978e"),
-    ("tests/step-regressions/curve_warnings_block.step", "84772ed52fc9a071"),
-    ("tests/step-regressions/cylinder_rim_off_its_wall.step", "2ff2d9b5f413f10d"),
-    ("tests/step-regressions/cylinder_rim_two_edges_at_spline_seam.step", "519f5529f277ba27"),
-    ("tests/step-regressions/cylinder_spline_rims.step", "0394687d5428e7b0"),
-    ("tests/step-regressions/cylinders_offset_by_a_strip.step", "bdbdeda59c65871b"),
-    ("tests/step-regressions/elliptic_ring_ends_a_rounding_apart.step", "f02c90694712fea0"),
-    ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start.step", "354b9c870a09b1bb"),
-    ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start_above.step", "489a6dc77a028bb7"),
-    ("tests/step-regressions/elliptic_ring_stretched_ends_a_rounding_apart.step", "07a519cf85c81b08"),
-    ("tests/step-regressions/elliptic_segment.step", "efffa6f9922bd4aa"),
-    ("tests/step-regressions/grooved_shaft_one_cylinder_face.step", "3d97544fa0eda33c"),
-    ("tests/step-regressions/grooved_shaft_without_outer_bound.step", "4aa99e28d7ff9b90"),
-    ("tests/step-regressions/hole_round_revolved.step", "d0b598dbccfbc72b"),
-    ("tests/step-regressions/net_steps_back_within_tolerance.step", "3a2dfdab651ffd20"),
-    ("tests/step-regressions/ring_arc_spline_10_digits.step", "d9e235ebd6500b05"),
-    ("tests/step-regressions/ring_spline_ends_apart.step", "a6bfcc1c342f3e8f"),
-    ("tests/step-regressions/ring_spline_ends_apart_two_faces.step", "171cdb46a485ecff"),
-    ("tests/step-regressions/rod_cross_hole_rim_off_curve_start.step", "b24b6061f348aa9d"),
-    ("tests/step-regressions/rod_doubled_edge.step", "7017ae4ad46a70cb"),
-    ("tests/step-regressions/rounded_cylinder_spline_8_digits.step", "e94abe23da0917f0"),
-    ("tests/step-regressions/rounded_disc_cut_vertices_off.step", "02b625810d833bbd"),
-    ("tests/step-regressions/stepped_block_lens.step", "d5a80b8d113d75ff"),
-    ("tests/step-regressions/stepped_block_plain.step", "4892fe2095daca32"),
-    ("tests/step-regressions/stepped_block_wide_lens.step", "3d1a19d077a936e7"),
-    ("tests/step-regressions/swept_tube_last_wall.step", "54420878a19dc821"),
-    ("tests/step-regressions/thin_plate_spline_round.step", "84b1a92d75bcd74d"),
-    ("tests/step-regressions/thread_crest_band.step", "77a145b5fe690d5e"),
-    ("tests/step-regressions/tiny_rounds_coarse_tolerance.step", "640251dca42ce4cf"),
-    ("tests/step-regressions/tiny_rounds_stepped_bar.step", "90150bb36c1985d8"),
-    ("tests/step-regressions/torus_patch_and_rest.step", "6da25ce5e5607f86"),
-    ("tests/step-regressions/torus_patch_and_rest_revolved.step", "d904f8e89cd2c991"),
-    ("tests/step-regressions/torus_ring_flat_one_loop.step", "2cd7e5c6f6801741"),
-    ("tests/step-regressions/tube_fitted_edge_seam_vertex.step", "8afd4b42efa0f500"),
-    ("tests/step-regressions/tube_patch_shorter_than_its_face.step", "c6060ddc5b4757dd"),
-    ("tests/step-regressions/tube_windows_covering_every_angle.step", "41afa2c08b0055d1"),
-    ("tests/step-regressions/wavy_wall_breaks_close_together.step", "3b1895e1a1384f05"),
-    ("(assembly)", "a128f8294e1ed030"),
+    // Then only that line again, to 4.263145094738702E-5 mm: it is twice the widest edge's proved
+    // distance from its trims. That distance is 2.1315725455e-5 mm (the largest at 20,001
+    // parameters, at the edge's end) and `certified_lift` now proves 2.1315725474e-5 for it. The
+    // widest it proved before, 4.99723e-5, was on an edge 1.3748e-5 off: the value its halving
+    // happened to stop at under the 5e-5 it was asked for.
+    ("solidcore/crates/solidcore-step/tests/fixtures/rounded-cube-conic-corners.step", "bf4bf6835be3e886"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/ruled-spline-patch-reparametrised.step", "2ab4b20e67da1d6a"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/stepped_tapered_hole.step", "dfba907fbd37efb2"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/u-section-loft-half-circle-rims.step", "ce59dba4e23d0950"),
+    ("tests/kernel-cases/import/1721-closed-bspline-tube-face/input.step", "f55e475a97e6fc98"),
+    ("tests/kernel-cases/import/2043-outer-bound-opposing-surface-sense/input.step", "a4b0fec26512f855"),
+    ("tests/kernel-cases/import/258-cone-point-vertex/input.step", "cffc334cd839f926"),
+    ("tests/kernel-cases/import/258-cone-to-point/input.step", "87830e5e5d824221"),
+    ("tests/kernel-cases/import/258-tiny-pin/input.step", "3e2f1b0a57364b65"),
+    ("tests/kernel-cases/import/3098-bspline-edges-over-tiny-knot-span/input.step", "e4bc576aa8df989a"),
+    ("tests/kernel-cases/import/3208-extruded-ellipse-face-over-parameter-seam/input.step", "d925d6e2d7c753fa"),
+    ("tests/kernel-cases/import/3352-vertex-off-its-edge-curve/input.step", "13f271db3b5eece7"),
+    ("tests/kernel-cases/import/3730-void-oriented-shell-false/input.step", "a9ae947390285cfe"),
+    ("tests/kernel-cases/import/3880-cylinder-seam-edge/input.step", "b9784efcb770fad1"),
+    ("tests/kernel-cases/import/3880-nurbs-hemisphere-dome/input.step", "dacbc0a3552be709"),
+    ("tests/kernel-cases/import/3963-closed-spline-edge-vertex-past-start/input.step", "c47e035eaac39ae9"),
+    ("tests/kernel-cases/import/4005-cylinder-written-as-near-zero-cone/input.step", "45b8d363d799f8f0"),
+    ("tests/kernel-cases/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step", "0536a7de75306433"),
+    ("tests/step-conformance/cone_point.step", "3b37a55a54826861"),
+    ("tests/step-conformance/cone_point_vertex.step", "149692078eb308d8"),
+    ("tests/step-conformance/cylinder.step", "553309a3e65f8b8e"),
+    ("tests/step-conformance/cylinder_inch.step", "e1ce5bf784bd1880"),
+    ("tests/step-conformance/cylinder_nurbs.step", "42de067a39f7f74c"),
+    ("tests/step-conformance/cylinder_placed.step", "898478a133dce315"),
+    ("tests/step-conformance/cylinder_seam.step", "b60a283129af5519"),
+    ("tests/step-conformance/cylinder_twice.step", "ab4a283074f75fd2"),
+    ("tests/step-conformance/dome.step", "29849c064c61dc14"),
+    ("tests/step-conformance/dome_nurbs.step", "df9b43d1a59d00af"),
+    ("tests/step-conformance/far_cylinder.step", "c7182d0fc34571b0"),
+    ("tests/step-conformance/grooved_shaft.step", "75ca9b64939ad7e6"),
+    ("tests/step-conformance/plate_100_holes.step", "65f7840ff2a19047"),
+    ("tests/step-conformance/sheet_disc.step", "cf2b249acd719565"),
+    ("tests/step-conformance/tiny_pin.step", "d1f6bfc23f66e54d"),
+    ("tests/step-conformance/torus_ring_nurbs.step", "07abc558d865feb7"),
+    ("tests/step-conformance/washer.step", "3c03e85536ca0fb7"),
+    ("tests/step-regressions/ball_screw_flank.step", "15ea1277b7339f02"),
+    ("tests/step-regressions/ball_through_hole_and_flat_axes_turned.step", "4e6b84db7b3a8dc4"),
+    ("tests/step-regressions/ball_through_hole_beside_flat_axes_turned.step", "181beb71c36cec65"),
+    ("tests/step-regressions/ball_through_hole_seams_in_two_and_three_edges.step", "59b990ca76b7ea8a"),
+    ("tests/step-regressions/ball_two_flats_seam_runs_on_to_a_pole.step", "ac641b8da17808d7"),
+    ("tests/step-regressions/ball_two_holes_one_touching_the_seam.step", "5b50e1879221c959"),
+    ("tests/step-regressions/bar_stepped_end_sloped.step", "9321edb557e6fba3"),
+    ("tests/step-regressions/bent_strip_micrometre_cuts.step", "8874302889a04b64"),
+    ("tests/step-regressions/block_bore_rim_edge_without_curve.step", "4dfddae543204a57"),
+    ("tests/step-regressions/block_edge_off_its_face.step", "ec77aad46e4d67cd"),
+    ("tests/step-regressions/block_hole_two_half_arc_rims.step", "7f4a648928f0c5a8"),
+    ("tests/step-regressions/block_hole_two_half_arc_rims_reversed.step", "ff13e4841fd6b528"),
+    ("tests/step-regressions/block_vertex_off_its_edges.step", "0d7ed3c3a0dde2c0"),
+    ("tests/step-regressions/box_edge_short_of_its_vertex.step", "48be0d57168efbac"),
+    ("tests/step-regressions/box_top_face_above_its_edges.step", "5199929b31028823"),
+    ("tests/step-regressions/cone_band_rims_same_winding.step", "965316f7dce060a6"),
+    ("tests/step-regressions/cone_band_split_rim_same_winding.step", "9d5e70fcd44060ad"),
+    ("tests/step-regressions/cr_edgetol_0001.step", "e3406ee40ccdfb19"),
+    ("tests/step-regressions/curve_warnings_block.step", "e65e43577abb23f6"),
+    ("tests/step-regressions/cylinder_rim_off_its_wall.step", "74b91fde399c92f0"),
+    ("tests/step-regressions/cylinder_rim_two_edges_at_spline_seam.step", "bd0afd6201326154"),
+    ("tests/step-regressions/cylinder_spline_rims.step", "09f9eb96001ac8bb"),
+    ("tests/step-regressions/cylinders_offset_by_a_strip.step", "b3e359e2fd5ca6c6"),
+    ("tests/step-regressions/elliptic_ring_ends_a_rounding_apart.step", "c9f405e7ffa04265"),
+    ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start.step", "1b0e9a2447a38916"),
+    ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start_above.step", "c061b713cc32a40c"),
+    ("tests/step-regressions/elliptic_ring_stretched_ends_a_rounding_apart.step", "3b58f50f91dc45dd"),
+    ("tests/step-regressions/elliptic_segment.step", "df9c065cb182964d"),
+    ("tests/step-regressions/grooved_shaft_one_cylinder_face.step", "747677f61238e15d"),
+    ("tests/step-regressions/grooved_shaft_without_outer_bound.step", "e8b52b3c314cf40f"),
+    ("tests/step-regressions/hole_round_revolved.step", "700c86e3dec6272c"),
+    ("tests/step-regressions/net_steps_back_within_tolerance.step", "a73ddd646251abb1"),
+    ("tests/step-regressions/ring_arc_spline_10_digits.step", "90da08ba4d63da76"),
+    ("tests/step-regressions/ring_spline_ends_apart.step", "5c4eccd4de4442fe"),
+    ("tests/step-regressions/ring_spline_ends_apart_two_faces.step", "dcb475e42b54428e"),
+    ("tests/step-regressions/rod_cross_hole_rim_off_curve_start.step", "be6493ef95ec5150"),
+    ("tests/step-regressions/rod_doubled_edge.step", "415c6e6b30885a31"),
+    ("tests/step-regressions/rounded_cylinder_spline_8_digits.step", "d14adf8ecd40cb93"),
+    ("tests/step-regressions/rounded_disc_cut_vertices_off.step", "7a43b7a79cff260e"),
+    ("tests/step-regressions/stepped_block_lens.step", "08aa62c922b171d2"),
+    ("tests/step-regressions/stepped_block_plain.step", "444a346a276a2a3d"),
+    ("tests/step-regressions/stepped_block_wide_lens.step", "f9629621b8dd20cc"),
+    ("tests/step-regressions/swept_tube_last_wall.step", "859cd35314121f80"),
+    ("tests/step-regressions/thin_plate_spline_round.step", "8f7ffe4587cb8e08"),
+    ("tests/step-regressions/thread_crest_band.step", "fe8fe9e144ab809b"),
+    ("tests/step-regressions/tiny_rounds_coarse_tolerance.step", "e5d0198ee2d623fa"),
+    ("tests/step-regressions/tiny_rounds_stepped_bar.step", "24875908e23e31b1"),
+    ("tests/step-regressions/torus_patch_and_rest.step", "5e60327182b61bc7"),
+    ("tests/step-regressions/torus_patch_and_rest_revolved.step", "6193a62e16430f82"),
+    ("tests/step-regressions/torus_ring_flat_one_loop.step", "e7a684cd3fda086b"),
+    ("tests/step-regressions/tube_fitted_edge_seam_vertex.step", "7849cb9448066ed5"),
+    ("tests/step-regressions/tube_patch_shorter_than_its_face.step", "755d089ebdf2a70c"),
+    ("tests/step-regressions/tube_windows_covering_every_angle.step", "1316f683b5c0bd50"),
+    ("tests/step-regressions/two_prisms_overlapping_at_an_edge.step", "9f60bd5dca1e7c85"),
+    // Only line #8, the uncertainty, moved, from 0.0009953353737478536 to 0.0009099312474820228 mm:
+    // twice the widest edge's proved distance from its trims. The two wavy edges stand 4.1288e-4 mm
+    // off their trims on the wall (the largest at 20,001 parameters); `certified_lift` now proves
+    // 4.4069e-4 for those where it proved 4.9767e-4, the value its halving stopped at under the
+    // 5e-4 it was asked for. The widest is now the same two edges' trims on the flat end faces:
+    // they lie on those faces to rounding, but the plane's bound, which this change doesn't
+    // touch, still stops at 4.5497e-4.
+    ("tests/step-regressions/wavy_wall_breaks_close_together.step", "fbc55652c1ba260f"),
+    ("(assembly)", "86173d4e44182a16"),
 ];
 
 /// Each body's (face count, volume) as read.
@@ -363,7 +403,7 @@ fn fixed_input_digest(name: &str, live: &[solidcraft_kernel::ImportedBody], head
     // digest (post-#20422, and since #28481 the same on every platform).
     if name == "solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step" {
         assert_eq!(digest(&bytes), "a73a65d345ff79c3", "{name}: fixed input export changed");
-        return Some("f6a05adbd46d2d49".to_string());
+        return Some("f5811bd6d80e9a6b".to_string());
     }
     // `torus_patch_and_rest.scbrep` is the record read before #28481: the writer stays
     // byte-identical on it, while `DIGESTS` pins the live digest, whose export shares one direction
@@ -383,7 +423,7 @@ fn fixed_input_digest(name: &str, live: &[solidcraft_kernel::ImportedBody], head
     // `2f95767146353f33`, while `DIGESTS` pins the live Linux digest, which the importer's changes since then moved.
     if name == "tests/step-regressions/thread_crest_band.step" {
         assert_eq!(digest(&bytes), "2f95767146353f33", "{name}: fixed input export changed");
-        return Some("31553eedc077cfad".to_string());
+        return Some("fe8fe9e144ab809b".to_string());
     }
     Some(digest(&bytes))
 }

@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 pub const APP_ID: &str = "studio.norite.cryolite3d";
 /// Nightly builds use a distinct id so they do not replace the stable install.
 pub const APP_ID_NIGHTLY: &str = "studio.norite.cryolite3d.nightly";
-/// Cryolite3D does not adopt SolidCraft, SolveCraft, or earlier Tangency / storyteller ids.
+/// Cryolite3D does not adopt Cryolite3D, SolveCraft, or earlier Tangency / storyteller ids.
 /// First launch must not copy or replace those profiles.
 pub const PREVIOUS_APP_IDS: [&str; 0] = [];
 
@@ -108,7 +108,7 @@ mod tests {
         let ours = home.join(".var/app/studio.norite.cryolite3d/data/cryolite3d");
         let id = std::ffi::OsStr::new(APP_ID);
         assert!(PREVIOUS_APP_IDS.is_empty());
-        assert!(flatpak_twins(&ours, id, home).is_empty(), "no SolidCraft or storyteller profile is adopted");
+        assert!(flatpak_twins(&ours, id, home).is_empty(), "no Cryolite3D or storyteller profile is adopted");
         assert!(flatpak_twins(&home.join(".local/share/solidcraft"), id, home).is_empty());
         assert!(flatpak_twins(&home.join(".local/share/cryolite3d"), id, home).is_empty());
         assert!(flatpak_twins(&ours, std::ffi::OsStr::new("org.example.Other"), home).is_empty());
