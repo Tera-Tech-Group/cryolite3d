@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/fillet-spline-end-knot-too-many-0.69.0.sc` | Cryolite3D | made for the test, not from anyone's model: a box with one edge rounded by a spline radius, saved with Cryolite3D 0.69.0 | MIT OR Apache-2.0 |

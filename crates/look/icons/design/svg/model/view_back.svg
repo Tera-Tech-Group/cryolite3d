@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Back View</title>
+  <circle cx="32" cy="22" r="8" fill="#8e9faf"/>
+  <path d="M16 30L48 30L48 52L16 52Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 36L42 36L42 46L22 46Z" fill="#b8c3cf"/>
+  <path d="M22 36L42 36L42 46L22 46Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

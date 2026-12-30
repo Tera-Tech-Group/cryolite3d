@@ -15,6 +15,9 @@
 //! The written file is then read again: the same bodies, each with the same face count and its
 //! volume within 1e-6 (relative) of the first read.
 //!
+//! The merge queue runs this test, and so does a pull request that touches STEP code or one of
+//! these files (`step_export_paths` in `.github/workflows/ci.yml`).
+//!
 //! `STEP_EXPORT_BYTES_PRINT=1` prints the table instead of checking it.
 
 // The adapter's own tests and examples, written against the router's name for it.
@@ -179,14 +182,32 @@ const NO_READ_BACK: &[&str] = &[];
 /// 0.21407085951831023 -> 0.2140708595187045 (3.9e-13 mm, 1.8e-12 relative). It is the widest edge
 /// tolerance, three times a measured gap, so the change is rounding in that measurement. Every
 /// point, curve, surface and face is the same text.
+/// A circle or ellipse edge now keeps the Y axis the body holds when it is read and written, where
+/// it was made again from the axis and X (#29354). Measured as the exports' text just before and
+/// just after, twelve rows move, in `DIRECTION` lines alone and by at most 3.4e-16 a number:
+/// `discord-2026-10-30-fillet.step` (9 lines), `curve_warnings_block.step` (1),
+/// `hole_round_revolved.step` (6), `swept_tube_last_wall.step` (3), `torus_patch_and_rest.step` (6),
+/// `torus_patch_and_rest_revolved.step` (2), `ball_through_hole_and_flat_axes_turned.step` (5),
+/// `ball_through_hole_seams_in_two_and_three_edges.step` (5),
+/// `ball_two_flats_seam_runs_on_to_a_pole.step` (2), `elliptic_ring_ends_a_rounding_apart.step` (3) and
+/// both `rod_doubled_edge.step` exports (3, by at most 6.7e-16). In the last, a circle's axis is
+/// (0.9999999999999999, 0, 0) where it was exactly (1, 0, 0), a direction the writer had shared, so
+/// the text has one `DIRECTION` more and later entities move up by one. Every other line is the
+/// same text after that renumbering.
+/// On this branch, `ring_arc_spline_10_digits.step` moves the same way with that change: 3
+/// `DIRECTION` lines, by at most 3.4e-16 a number.
+/// Cryolite3D writes `Cryolite3D` as the FILE_NAME preprocessor, so every digest differs from
+/// the SolidCraft header bytes.
 #[rustfmt::skip]
 const DIGESTS: &[(&str, &str)] = &[
     ("solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step", "00b0b6d6fc31e422"),
     ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-side-edge-bulging-into-its-gap.step", "69737bce66be59e8"),
     ("solidcore/crates/solidcore-step/tests/fixtures/cone-wall-starting-at-a-vertex-coarse-tolerance.step", "1b9ce58963d9c521"),
     ("solidcore/crates/solidcore-step/tests/fixtures/cylinder-cross-hole-occ.step", "7587e77f3295d469"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step", "8e40ead16cb414d4"),
-    ("solidcore/crates/solidcore-step/tests/fixtures/rod_doubled_edge.step", "465acc02525a6e18"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step", "0b993f0d58516900"),
+    ("solidcore/crates/solidcore-step/tests/fixtures/rod_doubled_edge.step", "7017ae4ad46a70cb"),
+    // #431: remeasuring the 24 over-wide edges and their vertices changes only #8, the
+    // exported uncertainty, from 0.00010310795324751082 mm to 9.994469179163577E-5 mm.
     ("solidcore/crates/solidcore-step/tests/fixtures/rounded-cube-conic-corners.step", "407279d93d473eee"),
     ("solidcore/crates/solidcore-step/tests/fixtures/ruled-spline-patch-reparametrised.step", "43101d33f7992a4f"),
     ("solidcore/crates/solidcore-step/tests/fixtures/stepped_tapered_hole.step", "d901d6024ad4662d"),
@@ -222,10 +243,10 @@ const DIGESTS: &[(&str, &str)] = &[
     ("tests/step-conformance/torus_ring_nurbs.step", "30b073d291451472"),
     ("tests/step-conformance/washer.step", "c5a2c38c946ca064"),
     ("tests/step-regressions/ball_screw_flank.step", "34f3f0773e232a4b"),
-    ("tests/step-regressions/ball_through_hole_and_flat_axes_turned.step", "2ed7125fdd2dbc09"),
+    ("tests/step-regressions/ball_through_hole_and_flat_axes_turned.step", "859509a51292a459"),
     ("tests/step-regressions/ball_through_hole_beside_flat_axes_turned.step", "5894ac0a0ee0553e"),
-    ("tests/step-regressions/ball_through_hole_seams_in_two_and_three_edges.step", "b97ce0a54aac05bd"),
-    ("tests/step-regressions/ball_two_flats_seam_runs_on_to_a_pole.step", "f6e3561d26ca47df"),
+    ("tests/step-regressions/ball_through_hole_seams_in_two_and_three_edges.step", "0fd60b543d4829d5"),
+    ("tests/step-regressions/ball_two_flats_seam_runs_on_to_a_pole.step", "cab799f57ac418f8"),
     ("tests/step-regressions/ball_two_holes_one_touching_the_seam.step", "e5caacda697d76d0"),
     ("tests/step-regressions/bar_stepped_end_sloped.step", "3b13031ebbb2afb8"),
     ("tests/step-regressions/bent_strip_micrometre_cuts.step", "dd7210b0be954e41"),
@@ -234,38 +255,47 @@ const DIGESTS: &[(&str, &str)] = &[
     ("tests/step-regressions/block_hole_two_half_arc_rims.step", "7ebe9762b59de149"),
     ("tests/step-regressions/block_hole_two_half_arc_rims_reversed.step", "3a3d20c1ba0d8965"),
     ("tests/step-regressions/block_vertex_off_its_edges.step", "8fb6f05f37604085"),
+    ("tests/step-regressions/box_edge_short_of_its_vertex.step", "139a85a77ec4db0d"),
+    ("tests/step-regressions/box_top_face_above_its_edges.step", "3cf05013355cbb42"),
     ("tests/step-regressions/cone_band_rims_same_winding.step", "9a03f803a1abd9c9"),
     ("tests/step-regressions/cone_band_split_rim_same_winding.step", "463009f550e2d366"),
     ("tests/step-regressions/cr_edgetol_0001.step", "b44dae77f1ca978e"),
-    ("tests/step-regressions/curve_warnings_block.step", "c89503b840906c28"),
+    ("tests/step-regressions/curve_warnings_block.step", "84772ed52fc9a071"),
     ("tests/step-regressions/cylinder_rim_off_its_wall.step", "2ff2d9b5f413f10d"),
     ("tests/step-regressions/cylinder_rim_two_edges_at_spline_seam.step", "519f5529f277ba27"),
     ("tests/step-regressions/cylinder_spline_rims.step", "0394687d5428e7b0"),
     ("tests/step-regressions/cylinders_offset_by_a_strip.step", "bdbdeda59c65871b"),
+    ("tests/step-regressions/elliptic_ring_ends_a_rounding_apart.step", "f02c90694712fea0"),
     ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start.step", "354b9c870a09b1bb"),
     ("tests/step-regressions/elliptic_ring_seam_opposite_spline_start_above.step", "489a6dc77a028bb7"),
+    ("tests/step-regressions/elliptic_ring_stretched_ends_a_rounding_apart.step", "07a519cf85c81b08"),
     ("tests/step-regressions/elliptic_segment.step", "efffa6f9922bd4aa"),
     ("tests/step-regressions/grooved_shaft_one_cylinder_face.step", "3d97544fa0eda33c"),
     ("tests/step-regressions/grooved_shaft_without_outer_bound.step", "4aa99e28d7ff9b90"),
-    ("tests/step-regressions/hole_round_revolved.step", "8e9469090bbec84a"),
+    ("tests/step-regressions/hole_round_revolved.step", "d0b598dbccfbc72b"),
     ("tests/step-regressions/net_steps_back_within_tolerance.step", "3a2dfdab651ffd20"),
+    ("tests/step-regressions/ring_arc_spline_10_digits.step", "d9e235ebd6500b05"),
+    ("tests/step-regressions/ring_spline_ends_apart.step", "a6bfcc1c342f3e8f"),
+    ("tests/step-regressions/ring_spline_ends_apart_two_faces.step", "171cdb46a485ecff"),
     ("tests/step-regressions/rod_cross_hole_rim_off_curve_start.step", "b24b6061f348aa9d"),
-    ("tests/step-regressions/rod_doubled_edge.step", "465acc02525a6e18"),
+    ("tests/step-regressions/rod_doubled_edge.step", "7017ae4ad46a70cb"),
+    ("tests/step-regressions/rounded_cylinder_spline_8_digits.step", "e94abe23da0917f0"),
     ("tests/step-regressions/rounded_disc_cut_vertices_off.step", "02b625810d833bbd"),
     ("tests/step-regressions/stepped_block_lens.step", "d5a80b8d113d75ff"),
     ("tests/step-regressions/stepped_block_plain.step", "4892fe2095daca32"),
     ("tests/step-regressions/stepped_block_wide_lens.step", "3d1a19d077a936e7"),
-    ("tests/step-regressions/swept_tube_last_wall.step", "00959fc99fa2c90e"),
+    ("tests/step-regressions/swept_tube_last_wall.step", "54420878a19dc821"),
     ("tests/step-regressions/thin_plate_spline_round.step", "84b1a92d75bcd74d"),
     ("tests/step-regressions/thread_crest_band.step", "77a145b5fe690d5e"),
     ("tests/step-regressions/tiny_rounds_coarse_tolerance.step", "640251dca42ce4cf"),
     ("tests/step-regressions/tiny_rounds_stepped_bar.step", "90150bb36c1985d8"),
-    ("tests/step-regressions/torus_patch_and_rest.step", "b0118f7dce32d42f"),
-    ("tests/step-regressions/torus_patch_and_rest_revolved.step", "9aa7ec5d26dc71a9"),
+    ("tests/step-regressions/torus_patch_and_rest.step", "6da25ce5e5607f86"),
+    ("tests/step-regressions/torus_patch_and_rest_revolved.step", "d904f8e89cd2c991"),
     ("tests/step-regressions/torus_ring_flat_one_loop.step", "2cd7e5c6f6801741"),
     ("tests/step-regressions/tube_fitted_edge_seam_vertex.step", "8afd4b42efa0f500"),
     ("tests/step-regressions/tube_patch_shorter_than_its_face.step", "c6060ddc5b4757dd"),
     ("tests/step-regressions/tube_windows_covering_every_angle.step", "41afa2c08b0055d1"),
+    ("tests/step-regressions/wavy_wall_breaks_close_together.step", "3b1895e1a1384f05"),
     ("(assembly)", "a128f8294e1ed030"),
 ];
 
@@ -333,27 +363,27 @@ fn fixed_input_digest(name: &str, live: &[solidcraft_kernel::ImportedBody], head
     // digest (post-#20422, and since #28481 the same on every platform).
     if name == "solidcore/crates/solidcore-step/tests/fixtures/discord-2026-10-30-fillet.step" {
         assert_eq!(digest(&bytes), "a73a65d345ff79c3", "{name}: fixed input export changed");
-        return Some("8e40ead16cb414d4".to_string());
+        return Some("f6a05adbd46d2d49".to_string());
     }
     // `torus_patch_and_rest.scbrep` is the record read before #28481: the writer stays
     // byte-identical on it, while `DIGESTS` pins the live digest, whose export shares one direction
     // fewer now that two of them round apart.
     if name == "tests/step-regressions/torus_patch_and_rest.step" {
         assert_eq!(digest(&bytes), "53f942fe6c191fbb", "{name}: fixed input export changed");
-        return Some("b0118f7dce32d42f".to_string());
+        return Some("5e60327182b61bc7".to_string());
     }
     // `cylinder_rim_off_its_wall.scbrep` is the record read before solidcore#3508 covered its
     // vertices' gaps from their faces: the writer stays byte-identical on it, while `DIGESTS` pins
     // the live Linux digest, whose only change is line #8, the uncertainty.
     if name == "tests/step-regressions/cylinder_rim_off_its_wall.step" {
         assert_eq!(digest(&bytes), "ac967c75ee8ab845", "{name}: fixed input export changed");
-        return Some("2ff2d9b5f413f10d".to_string());
+        return Some("74b91fde399c92f0".to_string());
     }
     // `thread_crest_band.scbrep` is the record read before later importer changes: the writer's output on it is
     // `2f95767146353f33`, while `DIGESTS` pins the live Linux digest, which the importer's changes since then moved.
     if name == "tests/step-regressions/thread_crest_band.step" {
         assert_eq!(digest(&bytes), "2f95767146353f33", "{name}: fixed input export changed");
-        return Some("77a145b5fe690d5e".to_string());
+        return Some("31553eedc077cfad".to_string());
     }
     Some(digest(&bytes))
 }
@@ -414,6 +444,7 @@ fn step_export_keeps_its_bytes_and_reads_back() {
         author: "a".into(),
         organization: "o".into(),
         description: "d".into(),
+        ..Default::default()
     };
     let out = step_export_products(&products, 0, &header).unwrap();
     table.push(("(assembly)".into(), digest(&out)));

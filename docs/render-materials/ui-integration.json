@@ -19,7 +19,7 @@
       "policy": "Fixed integration base; this audit does not merge or rebase upstream."
     },
     "design_reference": {
-      "repository": "tangency-labs/solidcraft",
+      "repository": "Tera-Tech-Group/cryolite3d",
       "ref": "main",
       "commit": "728f753b8094e1a54c5cc8b7e453982afa028023",
       "version": "0.18.4",

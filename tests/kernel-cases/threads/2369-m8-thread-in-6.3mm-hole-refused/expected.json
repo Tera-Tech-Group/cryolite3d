@@ -1,9 +1,9 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#2369",
-  "tangency-labs/solidcraft#2688",
-  "tangency-labs/solidcraft#2853",
-  "tangency-labs/solidcraft#1018"
+  "Tera-Tech-Group/cryolite3d#2369",
+  "Tera-Tech-Group/cryolite3d#2688",
+  "Tera-Tech-Group/cryolite3d#2853",
+  "Tera-Tech-Group/cryolite3d#1018"
  ],
  "what": "a modelled M8 thread on a 6.3 mm hole: the hole is set to the thread's minor diameter first, then cut",
  "source": "analytic",

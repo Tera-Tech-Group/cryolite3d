@@ -1,8 +1,8 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#2705",
-  "tangency-labs/solidcraft#1018",
-  "tangency-labs/solidcraft#2853"
+  "Tera-Tech-Group/cryolite3d#2705",
+  "Tera-Tech-Group/cryolite3d#1018",
+  "Tera-Tech-Group/cryolite3d#2853"
  ],
  "what": "a modelled M14 thread on a 14.6 mm boss: the boss is set to the thread's major diameter first, then cut",
  "source": "analytic",

@@ -100,6 +100,7 @@ const SLICERS: &[&str] = &[
     "ideamaker",
     "lychee",
     "qidi",
+    "snapmaker",
     "chitubox",
     "creatware",
     "slic3r",
@@ -1953,7 +1954,7 @@ mod tests {
         assert!(h.widget("Set by your organization").is_some(), "the dialog says who set the tolerance");
         // Another tolerance reaching the export is replaced by the organization's and not saved.
         h.app.services.pick_save = Some(Box::new(|_, _| Box::pin(std::future::ready(None))));
-        crate::dialogs_view_dxf::run(&mut h.app, false, 0.5, false).unwrap();
+        crate::dialogs_view_dxf::run(&mut h.app, false, 0.5, false, false).unwrap();
         h.frame();
         assert_eq!(h.app.preferences.view_dxf_tolerance, 0.005);
         assert_eq!(saved(&h.app)["view_dxf_tolerance"], json!(0.1));
@@ -2320,9 +2321,9 @@ mod update_max_version_tests {
     fn update_max_version_windows_support_starts_at_0_70() {
         let admx = include_str!("../../../packaging/windows/policies/solidcraft.admx");
         let policy = admx.split("<policy name=\"UpdateMaxVersion\"").nth(1).unwrap().split("</policy>").next().unwrap();
-        assert!(policy.contains("SUPPORTED_SolidCraft_0_70"));
+        assert!(policy.contains("SUPPORTED_Cryolite3D_0_70"));
         let adml = include_str!("../../../packaging/windows/policies/en-US/solidcraft.adml");
-        assert!(adml.contains("id=\"SUPPORTED_SolidCraft_0_70\">Cryolite3D 0.70 or later"));
+        assert!(adml.contains("id=\"SUPPORTED_Cryolite3D_0_70\">Cryolite3D 0.70 or later"));
     }
 
     #[test]

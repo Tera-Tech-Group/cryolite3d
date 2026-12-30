@@ -46,12 +46,12 @@ Shrink while the same failure, with the same message, still happens. Re-run afte
 - Check screenshots for other windows, file names and anything personal.
 
 ## 6. Search, then write
-- Search before writing: `gh issue list -R tangency-labs/solidcraft --state all --search "fillet radius"` with two or three words from the error and the command. If one matches, add the minimal script and your version to it as a comment, instead of filing a new one.
+- Search before writing: `gh issue list -R Tera-Tech-Group/cryolite3d --state all --search "fillet radius"` with two or three words from the error and the command. If one matches, add the minimal script and your version to it as a comment, instead of filing a new one.
 - Write the report with `reference/report-template.md`. Title `<Area>: <what fails>`, such as `Fillet: a radius above half the edge's face fails with "…"`.
 - Show the user the finished report. File it only after they approve, in one of these ways:
   - **From the app**, when you drive it (the control channel, or MCP through `solidcraft-cli mcp --connect`): `diagnostics.report_issue`, below.
   - **By the user**, with **Report a bug** in the app's title bar: a form for a ticket on tickets.solidcraft.io, where they paste your report and choose the attachments. If they turned on **Report a bug opens a public GitHub draft instead** in Preferences, it opens a public GitHub issue draft, not the form.
-  - **As a GitHub issue**, headless or when the user prefers it: `gh issue create -R tangency-labs/solidcraft --label bug --title "…" --body-file report.md`.
+  - **As a GitHub issue**, headless or when the user prefers it: `gh issue create -R Tera-Tech-Group/cryolite3d --label bug --title "…" --body-file report.md`.
 
 ## 7. Filing from the app
 `call_command {"id":"diagnostics.report_issue","params":{"title":"…","description":"…","design":false}}`

@@ -1,7 +1,7 @@
 // The old address's side of moving designs out of the browser's storage for
 // https://norite.studio/docs/cryolite3d/app/ (browsers keep storage per address).
 //
-// In a frame of the exact origin NEW_ORIGIN (its move-designs.html, in tangency-labs/solidcraft-app)
+// In a frame of the exact origin NEW_ORIGIN (its move-designs.html, in Tera-Tech-Group/cryolite3d-app)
 // this answers that page's requests and shows nothing. Opened on its own it lists the designs with
 // a button to save each as a file, for browsers that keep a frame's storage apart from the
 // address's own (Safari may; it couldn't be tested). Framed by anything else it does nothing.

@@ -34,6 +34,15 @@ impl Brep {
         r
     }
 
+    /// [`Brep::stitch`] of the faces a file's import read: in a part with very long edges, the long
+    /// ones are sewn by the sampled distance of their trims, every other as [`Brep::stitch`] sews it.
+    pub fn stitch_imported(&self, tolerance: f64) -> Result<(Brep, bool)> {
+        let r = core::merge::stitch_imported(self.core(), tolerance).map(|(b, closed)| (Brep::made_core(b), closed));
+        // (`imported`, so that a replay sews it the same way)
+        trace::call("stitch", &[self], &r, |(b, _)| vec![b.id], || json!({"tolerance": tolerance, "imported": true}));
+        r
+    }
+
     /// A sheet of one face on the B-spline surface a control net gives, over its whole natural
     /// box (`solidcore_ops::net_sheet::sheet_from_net`: `points[i][j]` the point of u index `i`
     /// and v index `j`, `degree` `[u, v]`, full knot vectors or none for clamped uniform, weights
@@ -72,7 +81,7 @@ impl Brep {
     }
 
     /// This sheet's faces moved by `distance` along their normals as one sheet
-    /// (tangency-labs/solidcraft#32027): across a sharp edge the faces are extended until their
+    /// (Tera-Tech-Group/cryolite3d#32027): across a sharp edge the faces are extended until their
     /// offsets meet, or trimmed where they cross; faces that close give the offset solid. A tagged
     /// input's [`Brep::history`] names each face's source. Faces that do not face one way across
     /// their shared edges are the caller's to turn first.

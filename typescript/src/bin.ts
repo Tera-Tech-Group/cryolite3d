@@ -61,7 +61,7 @@ try {
   process.exit(await main(process.argv.slice(2)));
 } catch (e) {
   // Cryolite3D's and the compiler's messages name the element and its line: no stack needed
-  if (e instanceof Error && (e.name === "CompileError" || e.name === "SolidCraftError")) {
+  if (e instanceof Error && (e.name === "CompileError" || e.name === "Cryolite3DError")) {
     console.error(`error: ${e.message}`);
     process.exit(1);
   }

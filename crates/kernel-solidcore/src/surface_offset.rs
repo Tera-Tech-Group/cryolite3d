@@ -4,7 +4,7 @@
 //! meet within the tolerance, so neighbouring faces moved to the same place along their shared
 //! edge (meeting smoothly) keep sharing it. Across a sharp edge, faces moved with
 //! [`OffsetCorners::Extended`] stay joined, each extended until the offsets meet or trimmed where
-//! they cross (tangency-labs/solidcraft#32027, [`crate::surfaces::offset_faces_joined`]); with
+//! they cross (Tera-Tech-Group/cryolite3d#32027, [`crate::surfaces::offset_faces_joined`]); with
 //! [`OffsetCorners::Apart`] ([`offset_surface`]) they come apart. Faces that
 //! close up make a solid. An offset SMLib cannot make (one that would fold a face over) is its
 //! error, never a fitted surface.
@@ -249,7 +249,7 @@ mod tests {
         assert_eq!(edges(&out), 3, "the offset closes on its seam");
     }
 
-    // ---- corners (tangency-labs/solidcraft#32027) ------------------------------------------
+    // ---- corners (Tera-Tech-Group/cryolite3d#32027) ------------------------------------------
 
     /// The sheet of the chains `chains` (lines in the xy plane) extruded 40 along z: each face's
     /// normal is its line's direction crossed with z.
@@ -433,6 +433,32 @@ mod tests {
         }
     }
 
+    /// A 15 mm arc turns 45° between two tangent lines. Raising the middle section 3 mm
+    /// bends the loft but keeps both seams smooth. The three four-sided faces still share
+    /// two edges after offsetting, leaving eight free edges and no faces kept apart (#38604).
+    #[test]
+    fn extended_corners_report_no_gap_when_the_loft_sews_back_together() {
+        use solidcore_record::{Plane, Seg2, Vec2};
+        use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, SQRT_2};
+        let section = |x, z| {
+            let arc = Seg2::Arc { center: Vec2::new(15.0 * (1.0 - SQRT_2), z - 15.0), radius: 15.0, start: FRAC_PI_2, sweep: -FRAC_PI_4 };
+            let first = Seg2::Line { a: Vec2::new(-60.0, z), b: arc.start() };
+            let last = Seg2::Line { a: arc.end(), b: Vec2::new(20.0 * SQRT_2, z - 20.0 * SQRT_2) };
+            (Plane::YZ.offset(x), vec![first, arc, last])
+        };
+        let (a, m, b) = (section(0.0, -3.0), section(100.0, 0.0), section(200.0, -3.0));
+        for sections in [vec![a.clone(), b.clone()], vec![a, m, b]] {
+            let sheet = crate::surfaces::loft_sheet(&sections).unwrap();
+            let (out, notes) = offset_surface_with(&sheet, &[2, 1, 0], -0.5, 0.01, OffsetCorners::Extended).unwrap();
+            for b in [&sheet, &out] {
+                assert_eq!((b.shell_count(), b.face_count(), edges(b)), (1, 3, 10));
+                assert_eq!(sewn_soundly(b), (true, 8));
+            }
+            offsets_of(&out, &[2, 1, 0]);
+            assert!(notes.is_empty(), "{} sections: {notes:?}", sections.len());
+        }
+    }
+
     /// Rows 16 and 21: the L moved and turned keeps its area; an L and a face apart from it are
     /// two shells, the L joined and the face moved alone (5600 + 4000), each face the offset of
     /// its own.
@@ -606,7 +632,7 @@ mod tests {
         assert_eq!((note.faces.as_slice(), note.defect.as_str(), note.edge), (all.as_slice(), OffsetKeptApart::EDGE_OF_THREE, Some(spine)), "{note}");
     }
 
-    // ---- apart never welds (tangency-labs/solidcraft#33587) --------------------------------
+    // ---- apart never welds (Tera-Tech-Group/cryolite3d#33587) --------------------------------
 
     /// Whether every edge of `b` has at most two uses and every shell's faces are joined through
     /// edges two of them share: no faces welded at a vertex or cut where another's corner lands
@@ -694,7 +720,7 @@ mod tests {
         offsets_of(&out, &faces);
     }
 
-    /// All six faces of the same box moved in (tangency-labs/solidcraft#33025): by −10 top and
+    /// All six faces of the same box moved in (Tera-Tech-Group/cryolite3d#33025): by −10 top and
     /// bottom land on z = 10, by −30 the two 100 × 20 sides land on y = 30, by −20 each side's
     /// corners land on the moved top's and bottom's edges. The faces' shared edges move to
     /// different places in each pair of neighbours (a top edge at (0, y, 20) goes to (0, y, −d)

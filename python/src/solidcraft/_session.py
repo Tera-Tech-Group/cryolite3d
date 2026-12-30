@@ -7,17 +7,24 @@ import atexit
 import json
 import os
 import sys
-from typing import Any, Sequence
+from typing import Any, Collection, Sequence
 
 from ._encode import plain
-from ._mcp import Client, SolidCraftError
+from ._mcp import Client, Cryolite3DError
+from ._types import _UNSET
 
 try:
     from ._generated import VERSION
+    from ._generated.commands import NULLABLE as COMMAND_NULLABLE
     from ._generated.commands import INDEX, Commands
+    from ._generated.tools import NULLABLE as TOOL_NULLABLE
     from ._generated.tools import Tools
 except ImportError as e:  # pragma: no cover - a source checkout before `cargo xtask python`
     raise ImportError("solidcraft's generated bindings are missing: run `cargo xtask python` in the Cryolite3D checkout") from e
+
+
+def _arguments(args: dict[str, Any], extra: dict[str, Any], nullable: Collection[str]) -> dict[str, Any]:
+    return {k: plain(v, k) for k, v in {**args, **extra}.items() if v is not _UNSET and (v is not None or k in nullable)}
 
 
 class Session(Tools):
@@ -56,13 +63,13 @@ class Session(Tools):
         return self.tool_call(name, args, {})
 
     def tool_call(self, name: str, args: dict[str, Any], extra: dict[str, Any]) -> Any:
-        merged = {k: plain(v, k) for k, v in {**args, **extra}.items() if v is not None}
+        merged = _arguments(args, extra, TOOL_NULLABLE.get(name, ()))
         result, notes, images = self._t.call_tool(name, merged)
         self.notes, self.images = notes, images
         return result
 
     def _command(self, command: str, params: dict[str, Any], extra: dict[str, Any]) -> Any:
-        merged = {k: plain(v, k) for k, v in {**params, **extra}.items() if v is not None}
+        merged = _arguments(params, extra, COMMAND_NULLABLE.get(command, ()))
         return self.tool_call("execute", {"command": command, "params": merged}, {})
 
     def call(self, command: str, **params: Any) -> Any:
@@ -78,13 +85,13 @@ class Session(Tools):
     def _snapshot(self) -> dict[str, dict]:
         try:
             m = self.tool_call("measure", {"summary": True}, {})
-        except SolidCraftError:
+        except Cryolite3DError:
             return {}
         parts: dict[str, str] = {}
         try:
             comps = self._command("component.list", {"compact": True, "bodies": True}, {}).get("components", [])
             parts = {b: c["name"] for c in comps if c.get("parent") is not None for b in c.get("bodies", [])}
-        except (SolidCraftError, AttributeError):
+        except (Cryolite3DError, AttributeError):
             pass
         out = {}
         for b in (m or {}).get("bodies", []):
@@ -214,17 +221,21 @@ def session(report: bool | None = None) -> Session:
     """The session daemon's design when one runs (``solidcraft-session serve``), else a headless
     one. ``report`` (default: ``$CRYOLITE3D_REPORT``, on with a daemon) prints what changed when
     the script ends."""
-    from ._daemon import Remote, daemon_running
+    from ._daemon import ENDED, connect_daemon
 
     if report is None:
         env = os.environ.get("CRYOLITE3D_REPORT")
         report = env.strip().lower() in ("1", "true", "yes", "on") if env is not None else None
-    if daemon_running():
-        s = Session(Remote(), report=True if report is None else report, owns=False)
+    remote = connect_daemon()
+    if remote is not None:
+        if remote.ended:
+            remote.close()
+            raise Cryolite3DError(ENDED)
+        s = Session(remote, report=True if report is None else report, owns=False)
     else:
         s = headless(report=bool(report))
     atexit.register(s.close)
     return s
 
 
-__all__ = ["Session", "SolidCraftError", "headless", "connect", "session", "find"]
+__all__ = ["Session", "Cryolite3DError", "headless", "connect", "session", "find"]

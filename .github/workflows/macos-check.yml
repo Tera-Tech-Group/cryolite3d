@@ -2,8 +2,7 @@
 # Linux and for Windows, so code under `#[cfg(target_os = "macos")]` was first compiled by the
 # release build.
 #
-# Only for an approved pull request (approved-for-ci) that changes something macOS: a file named for
-# it, a line of app, crate or vendored code or of a Cargo.toml that names it or its libraries, or
+# Only for an approved pull request (approved-for-ci) that changes something macOS: a file named for it, a line of app, crate or vendored code or of a Cargo.toml that names it or its libraries, or
 # their versions in Cargo.lock. That is fewer than one merge a day. It needs a real Mac, since some
 # dependencies compile C against Apple's SDK.
 #

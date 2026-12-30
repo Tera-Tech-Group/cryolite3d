@@ -46,7 +46,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'tangency-labs/solidcraft'
+    if: github.repository == 'Tera-Tech-Group/cryolite3d'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

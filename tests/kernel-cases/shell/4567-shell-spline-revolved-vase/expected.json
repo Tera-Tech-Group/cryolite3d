@@ -1,9 +1,9 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#4567",
-  "tangency-labs/solidcraft#5076",
-  "tangency-labs/solidcraft#5050",
-  "tangency-labs/solidcraft#4743"
+  "Tera-Tech-Group/cryolite3d#4567",
+  "Tera-Tech-Group/cryolite3d#5076",
+  "Tera-Tech-Group/cryolite3d#5050",
+  "Tera-Tech-Group/cryolite3d#4743"
  ],
  "what": "a vase revolved from a fit-point spline wall, shelled 2 mm from its flat top: truck refused any free-form wall ('offset: only bodies with planes, cylinders, cones, spheres and tori')",
  "source": "analytic",

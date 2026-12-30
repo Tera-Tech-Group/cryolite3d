@@ -131,7 +131,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # https://app.solidcraft.io/ is tangency-labs/solidcraft-app's Pages site, which publishes the
+  # https://app.solidcraft.io/ is Tera-Tech-Group/cryolite3d-app's Pages site, which publishes the
   # same web zip as /app/ above. Tell it when the stable release changes, so both addresses move
   # together: its own hourly check runs hours late. It deploys on every push to its main.
   app-site:
@@ -155,7 +155,7 @@ jobs:
           install -d -m 700 "$RUNNER_TEMP/ssh"
           (umask 077 && printf '%s\n' "$APP_DEPLOY_KEY" > "$RUNNER_TEMP/ssh/app")
           export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/app -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
-          git clone -q --depth 1 git@github.com:tangency-labs/solidcraft-app.git "$RUNNER_TEMP/app"
+          git clone -q --depth 1 git@github.com:Tera-Tech-Group/cryolite3d-app.git "$RUNNER_TEMP/app"
           cd "$RUNNER_TEMP/app"
           if [ "$(cat release.txt 2>/dev/null || true)" = "$stable" ]; then
             echo "solidcraft-app already has $stable"
