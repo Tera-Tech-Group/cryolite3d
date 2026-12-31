@@ -221,7 +221,7 @@ const NO_READ_BACK: &[&str] = &[];
 /// at 20,001 equal parameters, the circle was up to 9.68e-5 mm from its face with 65 points and is
 /// up to 9.66e-6 mm from it with 201 (4.14e-2 mm with the row's plain straight line).
 /// Cryolite3D writes `Cryolite3D` as the FILE_NAME preprocessor, so every digest differs from
-/// the Cryolite3D header bytes.
+/// the SolidCraft header bytes.
 #[rustfmt::skip]
 const DIGESTS: &[(&str, &str)] = &[
     ("solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step", "5d02991369dbe395"),

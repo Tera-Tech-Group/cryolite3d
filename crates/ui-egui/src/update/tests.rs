@@ -389,6 +389,7 @@ fn the_policy_interval_reaches_the_scheduler_in_the_app() {
     let dir = scratch();
     let (feed, _version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.policy = crate::policy::Policy::from_json(r#"{"UpdateCheckInterval": 6}"#);
     h.app.updater.feed = Some(feed);
     let now = unix_now();
@@ -467,6 +468,7 @@ fn a_new_launch_checks_even_when_the_last_check_was_today() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     // Yesterday's version was started and checked this morning: no check due until tomorrow.
     let now = unix_now();
     h.app.preferences.update.last_check = now - 3600.0;
@@ -491,6 +493,7 @@ fn the_window_never_locks_its_context_inside_its_own_lock_while_a_check_runs() {
     let (feed, version) = next_release_feed(&dir.0);
     let (release, nested) = egui::Context::record_nested_locks(|| {
         let mut h = crate::scenario::Harness::new();
+        h.app.preferences.check_updates = true;
         h.app.updater.feed = Some(feed);
         h.frame();
         wait_for_check(&mut h);
@@ -819,6 +822,7 @@ fn the_title_bar_offers_the_new_version_and_opens_the_update_window() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     let report = crate::scenario::rect_of("titlebar:report").unwrap();
     assert!(crate::scenario::rect_of("titlebar:update").is_none(), "nothing offered before a check");
     h.app.updater.feed = Some(feed);
@@ -966,6 +970,7 @@ fn the_pill_shortens_in_a_narrow_title_bar() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1007,6 +1012,7 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1043,14 +1049,14 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
 #[test]
 fn the_memo_survives_with_the_preferences() {
     let mut p = crate::prefs::Prefs::default();
-    assert!(p.check_updates);
+    assert!(!p.check_updates, "startup update checks are off until the person turns them on");
     p.update.skipped = "0.10.0".into();
     p.update.remind_after = 5.0;
     let back: crate::prefs::Prefs = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
     assert_eq!(back, p);
     // Older preferences without these fields load with the defaults.
     let old: crate::prefs::Prefs = serde_json::from_str(r#"{"theme":"light"}"#).unwrap();
-    assert!(old.check_updates && old.update == Memo::default());
+    assert!(!old.check_updates && old.update == Memo::default());
 }
 
 #[test]
@@ -1168,7 +1174,7 @@ fn releases_under_either_owner_are_accepted() {
     assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
     assert_eq!(r.assets.len(), 1, "{owner}");
     // Any other owner, repository, host or scheme is dropped.
-    for owner in ["evil/solidcraft", "Tera-Tech-Group/cryolite3d-evil", "tangency-labs.evil/solidcraft", "bherbruck/other"] {
+    for owner in ["tangency-labs/solidcraft", "bherbruck/solidcraft", "evil/solidcraft", "Tera-Tech-Group/cryolite3d-evil", "bherbruck/other"] {
         let r = parse(owner);
         assert_eq!(r.page, RELEASES_PAGE, "{owner}");
         assert!(r.assets.is_empty(), "{owner}");
@@ -1387,6 +1393,7 @@ fn open_update_window(managed: Option<&str>) -> (crate::scenario::Harness, Scrat
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     let get: HttpGet = Arc::new(|_| Err(FetchError::Failed("offline".into())));
     let download: install::HttpDownload = Arc::new(|_, _, _| Err(FetchError::Failed("offline".into())));
     h.app.services.http_get = Some(get);
@@ -1432,6 +1439,7 @@ fn periodic_checks_refresh_the_offered_label() {
     let dir = scratch();
     let (feed, first) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed.clone());
     h.frame();
     wait_for_check(&mut h);
@@ -1860,6 +1868,7 @@ fn every_other_build_keeps_the_updater() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
+    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     assert!(available(&mut h.app));
     assert!(crate::help::available(&h.app, "updates"));
