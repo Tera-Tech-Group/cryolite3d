@@ -690,7 +690,7 @@ Who starts what:
 - **Help > Connect AI assistants…** and `solidcraft-cli mcp setup` write the `solidcraft-cli`
   launcher's full path into each assistant's settings, since an assistant starts it later, without
   the window (from the AppImage, the `~/.local/bin` wrapper, as the AppImage's own folder goes away
-  when it closes; from the Flatpak, `flatpak run --command=solidcraft-cli io.tangencylabs.solidcraft`,
+  when it closes; from the Flatpak, `flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`,
   as `/app` exists only inside its sandbox).
 - **The Python client** (`uvx solidcraft`) takes `CRYOLITE3D_CLI`, then its own download, then a
   `solidcraft-cli` on `PATH` or the installed app's launcher of the same minor version or newer,
