@@ -8,7 +8,7 @@ upgrade notes for each system, the web app's builds and links, self-hosting and 
 An update keeps the choice: the installer, and Cryolite3D's own **Install** button, update an
 install for all users for all users and an install just for you just for you. Both can be on one
 computer; each is updated and uninstalled on its own, and while both are there your own
-`.sc` files and `cryolite3d://` links open the copy installed just for you.
+`.sc` files and `solidcraft://` links open the copy installed just for you.
 
 Silent installs, for scripts and deployment tools:
 

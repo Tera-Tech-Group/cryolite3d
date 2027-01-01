@@ -1,11 +1,11 @@
-# Workshop links (`cryolite3d://`)
+# Workshop links (`solidcraft://`)
 
 Every item page on the Workshop (<https://norite.studio>) has an **Open in Cryolite3D**
 button. It is a plain link the browser hands to the desktop app:
 
 ```
-cryolite3d://workshop/<kind>/<owner>/<name>[@<major.minor.patch>]
-cryolite3d://workshop/<kind>/<id>[@<major.minor.patch>]      (the first format, still read)
+solidcraft://workshop/<kind>/<owner>/<name>[@<major.minor.patch>]
+solidcraft://workshop/<kind>/<id>[@<major.minor.patch>]      (the first format, still read)
 ```
 
 `kind` is `model`, `plugin` or `part` (`library` also means a parts library). The full format is
@@ -60,5 +60,5 @@ checked (same size, time and inode). A `block` revocation matches the version as
 (`v1.2.0` and `1.2.0+build` are `1.2.0`).
 
 The portable Windows zip and the plain `.exe` register nothing; links need the MSI. From a
-terminal, `cryolite3d --open-url 'cryolite3d://workshop/plugin/maker/gears'` does the same as
+terminal, `cryolite3d --open-url 'solidcraft://workshop/plugin/maker/gears'` does the same as
 clicking the button.

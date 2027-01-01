@@ -119,7 +119,7 @@ class AppRunCli(unittest.TestCase):
 
     def test_workshop_links_get_a_hidden_entry_of_their_own(self):
         # The shipped entries: the visible one opens files as it always has (%f, no scheme), and
-        # cryolite3d:// links have a hidden entry that passes the link after --open-url.
+        # solidcraft:// links have a hidden entry that passes the link after --open-url.
         linux = ROOT / "assets/platforms/linux"
         shipped = (linux / "studio.norite.cryolite3d.desktop").read_text()
         handler = (linux / "studio.norite.cryolite3d.workshop-links.desktop").read_text()

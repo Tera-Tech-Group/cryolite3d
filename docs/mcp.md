@@ -1106,14 +1106,14 @@ does not advertise `screenshot_threads`, as that app would draw the thread marks
 In addition to tools, the MCP server exposes read-only resources, resource templates, subscriptions, workflow prompts, and argument completions:
 
 - **Static resources** (`resources/list`):
-  - `cryolite3d://design` (`application/json`) — full `document.inspect` JSON with measurements.
-  - `cryolite3d://commands` (`application/json`) — the complete engine command catalog as JSON.
+  - `solidcraft://design` (`application/json`) — full `document.inspect` JSON with measurements.
+  - `solidcraft://commands` (`application/json`) — the complete engine command catalog as JSON.
 - **Resource templates** (`resources/templates/list`) for targeted reads without dumping the whole design:
-  - `cryolite3d://body/{name}` — geometry, physical properties, and component of one body.
-  - `cryolite3d://sketch/{name}` — plane, DOF, curves, points, constraints, and profiles of one sketch (by name or feature id).
-  - `cryolite3d://feature/{id}` — definition, inputs, and error/warning state of one timeline feature (by numeric id or name).
-  - `cryolite3d://command/{id}` — parameter docs and input/output JSON Schemas for one command.
-  - `cryolite3d://skill/{skill}/{file}` — any bundled skill Markdown document (for example `cryolite3d://skill/solidcraft-modeling/reference.md`).
+  - `solidcraft://body/{name}` — geometry, physical properties, and component of one body.
+  - `solidcraft://sketch/{name}` — plane, DOF, curves, points, constraints, and profiles of one sketch (by name or feature id).
+  - `solidcraft://feature/{id}` — definition, inputs, and error/warning state of one timeline feature (by numeric id or name).
+  - `solidcraft://command/{id}` — parameter docs and input/output JSON Schemas for one command.
+  - `solidcraft://skill/{skill}/{file}` — any bundled skill Markdown document (for example `solidcraft://skill/solidcraft-modeling/reference.md`).
 - **Workflow prompts** (`prompts/list`, `prompts/get`) grounded in the bundled skills:
   - `model-part` (`part?`, `material?`) — plan, build in staged batches, and verify a new parametric part.
   - `edit-design` (`goal?`, `target?`) — map an open design and apply parametric in-place edits.
@@ -1126,24 +1126,24 @@ In addition to tools, the MCP server exposes read-only resources, resource templ
 
 The server advertises `"resources": {"subscribe": true, "listChanged": true}` in its `initialize` capabilities so clients can follow changes with `resources/subscribe` and `resources/unsubscribe`:
 
-- **`resources/subscribe`** (`{"uri": "cryolite3d://design"}`) registers the URI for the current
+- **`resources/subscribe`** (`{"uri": "solidcraft://design"}`) registers the URI for the current
   session and returns `{}`. Any URI `resources/read` serves can be subscribed to, including one
-  made from a resource template (for example `cryolite3d://body/{name}`). Re-subscribing an
+  made from a resource template (for example `solidcraft://body/{name}`). Re-subscribing an
   already subscribed URI is idempotent. Missing or non-string/empty `uri` values fail with JSON-RPC
   `-32602` (`Invalid params`); unknown URIs fail
   with `-32002` (`Resource not found`). Each session allows at most 256 concurrent subscriptions
   (exceeding the limit returns `-32602`).
-- **`resources/unsubscribe`** (`{"uri": "cryolite3d://design"}`) removes the URI from the session's
+- **`resources/unsubscribe`** (`{"uri": "solidcraft://design"}`) removes the URI from the session's
   subscriptions and returns `{}` (idempotent for known URIs that are not currently subscribed;
   `-32602` for missing/invalid `uri`, `-32002` for unknown URIs).
 - **`notifications/resources/list_changed`** (`{"jsonrpc":"2.0","method":"notifications/resources/list_changed"}`)
   is emitted when the active design identity changes (`new_design`, `open`, or switching tabs) or
   when the set of bodies, sketches, or features changes (for example after `execute`, `batch`,
   `undo`, or `redo`).
-- **`notifications/resources/updated`** (`{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"cryolite3d://design"}}`)
+- **`notifications/resources/updated`** (`{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"solidcraft://design"}}`)
   is emitted for each subscribed design resource affected by a revision change (including parameter
   edits that keep the same bodies and features). Resources unaffected by design edits
-  (`cryolite3d://commands`, `cryolite3d://command/{id}` and `cryolite3d://skill/{skill}/{file}`)
+  (`solidcraft://commands`, `solidcraft://command/{id}` and `solidcraft://skill/{skill}/{file}`)
   do not receive spurious `updated` notifications on design edits.
 - **No spurious notifications:** read-only calls (`inspect_design`, `measure`, `body_topology`,
   `list_commands`, `describe_command`, `version`, `running`, `pending`, `skill_reference`,
@@ -1155,13 +1155,13 @@ The server advertises `"resources": {"subscribe": true, "listChanged": true}` in
   and `notifications/resources/updated` without waiting for the next MCP tool call.
 
 ```text
-→ {"jsonrpc":"2.0","id":1,"method":"resources/subscribe","params":{"uri":"cryolite3d://design"}}
+→ {"jsonrpc":"2.0","id":1,"method":"resources/subscribe","params":{"uri":"solidcraft://design"}}
 ← {"jsonrpc":"2.0","id":1,"result":{}}
 → {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"execute","arguments":{"command":"solid.box","params":{"length":10,"width":10,"height":10}}}}
 ← {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"..."}]}}
 ← {"jsonrpc":"2.0","method":"notifications/resources/list_changed"}
-← {"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"cryolite3d://design"}}
-→ {"jsonrpc":"2.0","id":3,"method":"resources/unsubscribe","params":{"uri":"cryolite3d://design"}}
+← {"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"solidcraft://design"}}
+→ {"jsonrpc":"2.0","id":3,"method":"resources/unsubscribe","params":{"uri":"solidcraft://design"}}
 ← {"jsonrpc":"2.0","id":3,"result":{}}
 ```
 

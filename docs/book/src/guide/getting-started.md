@@ -34,10 +34,10 @@ The installer (`cryolite3d-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks
 is for:
 
 - **Install for all users (needs admin)**, the default: into `C:\Program Files\Norite\Cryolite3D`, with
-  the Start menu entry, `.sc` files and `cryolite3d://` links set up for everyone on the computer.
+  the Start menu entry, `.sc` files and `solidcraft://` links set up for everyone on the computer.
   Windows asks for an administrator's permission.
 - **Install just for me**: into `%LocalAppData%\Programs\Norite\Cryolite3D`, with the Start menu entry,
-  `.sc` files, `cryolite3d://` links and `cryolite3d-cli` on the PATH set up for your account
+  `.sc` files, `solidcraft://` links and `cryolite3d-cli` on the PATH set up for your account
   only. No administrator is needed.
 
 Silent installs, updates and having both kinds on one computer are covered in the

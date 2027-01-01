@@ -7,7 +7,7 @@
 | Apps | Cryolite3D (the index and the shared client crate are app-agnostic, so other Craft apps can use them) |
 | Discussion | [#22331](https://github.com/Tera-Tech-Group/cryolite3d/issues/22331) |
 | Extends | [RFC 0002](0002-plugins.md) (plugins; this RFC is its phase 6, "curated, signed index") |
-| Related | [RFC 0015](0015-plugin-ui-workspaces.md) (plugin UI), [#20425](https://github.com/Tera-Tech-Group/cryolite3d/pull/20425) (`min_host_version` and `optional_capabilities`), [#5586](https://github.com/Tera-Tech-Group/cryolite3d/pull/5586) (install from a GitHub link), [#7558](https://github.com/Tera-Tech-Group/cryolite3d/issues/7558) (extras and accessory packs: what users want), [RFC 0018 / #22338](https://github.com/Tera-Tech-Group/cryolite3d/pull/22338) (Send to App; the same `cryolite3d://` link handler) |
+| Related | [RFC 0015](0015-plugin-ui-workspaces.md) (plugin UI), [#20425](https://github.com/Tera-Tech-Group/cryolite3d/pull/20425) (`min_host_version` and `optional_capabilities`), [#5586](https://github.com/Tera-Tech-Group/cryolite3d/pull/5586) (install from a GitHub link), [#7558](https://github.com/Tera-Tech-Group/cryolite3d/issues/7558) (extras and accessory packs: what users want), [RFC 0018 / #22338](https://github.com/Tera-Tech-Group/cryolite3d/pull/22338) (Send to App; the same `solidcraft://` link handler) |
 
 The **Workshop** is a community site for sharing Cryolite3D models and plugins at <https://norite.studio>: an image grid with 3D previews. People publish there. The site is the index the app reads, and the review and the trust tiers live there. The index and its signing are ours (`tangency-labs`). The app's Workshop browser is a client of the site, and so is the "Open in Cryolite3D" button on every model and plugin page. Custom is the "not in the Workshop" banner for a repository the user adds by hand in the app.
 
@@ -32,7 +32,7 @@ These are proposed here and are open for comment until the RFC is accepted.
 8. **Offline is the normal case.** An installed package works with no network. The index is cached. Browsing offline shows the cache with its date (section 10).
 9. **Official, Community and Unverified items follow our clean-room and licence rules** (section 12). Custom items are the user's own risk, and the app says so.
 10. **No new Preferences rows.** Workshop settings live on the Workshop's own page.
-11. **An "Open in Cryolite3D" button** on every model and plugin page (and in a repository README) opens the item in the app through one opt-in `cryolite3d://` handler, shared with RFC 0018. The app shows the tier, the author and the permissions, and asks before it opens or installs anything. Loading the page installs and downloads nothing (section 13.1).
+11. **An "Open in Cryolite3D" button** on every model and plugin page (and in a repository README) opens the item in the app through one opt-in `solidcraft://` handler, shared with RFC 0018. The app shows the tier, the author and the permissions, and asks before it opens or installs anything. Loading the page installs and downloads nothing (section 13.1).
 
 ## 1. Goals and non-goals
 
@@ -393,13 +393,13 @@ The proposed home is `https://norite.studio`, which also hosts the browsable lis
 **The redirect page.** `https://norite.studio/install` is one static page.
 - It has no tracking, no login, no cookies, no storage, no third-party script, font or image, and no server code: the parameters are read in the visitor's browser and never sent anywhere. It is served with `Referrer-Policy: no-referrer` and a content security policy that allows only itself. The badge image is fetched from the same host, and we do not count its requests.
 - It validates the parameters with the grammar below. An invalid link shows a plain message naming the problem and does nothing else.
-- For a valid link it shows what will be opened (the repository or id, the kind, the version if given) and three things: **Open in Cryolite3D** (a button, never an automatic redirect, that opens the `cryolite3d://` link below), **Open in the web app** (section 11: today only themes can be installed there; for a plugin or generator the web app shows the item's details and says it needs the desktop app), and **Get Cryolite3D** (the download page). If Cryolite3D is not installed the page offers the web app or the download, as in the next point.
+- For a valid link it shows what will be opened (the repository or id, the kind, the version if given) and three things: **Open in Cryolite3D** (a button, never an automatic redirect, that opens the `solidcraft://` link below), **Open in the web app** (section 11: today only themes can be installed there; for a plugin or generator the web app shows the item's details and says it needs the desktop app), and **Get Cryolite3D** (the download page). If Cryolite3D is not installed the page offers the web app or the download, as in the next point.
 - If Cryolite3D is not installed, nothing happens when the button is pressed. The page therefore also shows the manual steps: install Cryolite3D, open the Workshop, choose Add custom source, paste `owner/repo`.
 
-**The link.** The button opens `cryolite3d://install?...` with the same parameters.
+**The link.** The button opens `solidcraft://install?...` with the same parameters.
 
 ```
-install-link = "cryolite3d://install?" param *( "&" param )     ; each name at most once; order free
+install-link = "solidcraft://install?" param *( "&" param )     ; each name at most once; order free
 param        = repo / id / kind / ref
 repo         = "repo=" owner "/" name        ; "/" may be written %2F
 id           = "id=" 1*64( lowercase-letter / digit / "-" / "_" )
@@ -414,7 +414,7 @@ name         = 1*100( letter / digit / "-" / "_" / "." )     ; not "." or ".."
 - `id` must be a Workshop item's id. The app checks it against the cached index and, when it is not there, asks the Workshop for that one item's small record once the user has continued in the app (a single request, no identifiers; a missing id is refused). `kind` must equal the item's kind.
 - Unknown parameters, repeated parameters, an empty value and a link over 256 bytes are refused, with a message that names the parameter. Checking a link fetches nothing: it is syntax only. Loading the Workshop page, or pressing the button, installs and downloads nothing.
 
-**One handler for both RFCs.** The `cryolite3d://` handler that [RFC 0018](0018-send-to-app.md) proposes for reporting back from a local program is the same operating-system registration this RFC needs. We register it once. It dispatches on the route in the link (`app-report` for RFC 0018, `install` here), and each route has its own rules:
+**One handler for both RFCs.** The `solidcraft://` handler that [RFC 0018](0018-send-to-app.md) proposes for reporting back from a local program is the same operating-system registration this RFC needs. We register it once. It dispatches on the route in the link (`app-report` for RFC 0018, `install` here), and each route has its own rules:
 - RFC 0018's security rules apply to every route. The handler is opt-in (the installer asks, and the Workshop page has a button to register it later; no new Preferences row). Any web page or program can open such a link, so a link only ever asks the app to show something. It never runs a command, installs anything, opens a design or changes a setting. Links are rate limited (one pending install screen at a time, the rest dropped), and a link that fails validation is dropped with a message in the window.
 - The `app-report` route is ignored when Cryolite3D is not running, as RFC 0018 says. The `install` route may start Cryolite3D, or bring the running window forward, because opening the install screen is the whole point of the button and it only shows information. That difference is stated in the route table of the handler, not left to each route.
 
@@ -447,7 +447,7 @@ The site comes first. The in-app Workshop is a client of it, and there is no rus
 |---|---|
 | 0 | The shared crate `craft-workshop`: index and listing types and schema, signature verification, snapshot rules (sequence, expiry), the compatibility chooser, tests with fixed snapshots, and `cryolite3d-cli workshop check <dir>` for authors. The index repository, empty. |
 | 1 | **The site, `workshop.solidcraft.io`:** browsable pages for plugins, generators, themes and models, author profiles, likes, comments and makes on model and plugin pages, featured, trending and new lists, categories, moderation (section 9.2), GitHub sign-in for publishing and community actions, the publish flow and its automated checks (section 4.3), the signed index and its signing process (key held offline), the review queue and the tiers, reports, delisting and revocation, and the badge and install pages (section 13.1). Browsing needs no account or cookies and has no tracking. |
-| 2 | **The handler and the in-app Workshop on desktop:** the shared `cryolite3d://` handler with RFC 0018, the "Open in Cryolite3D" flow, the Workshop rail entry and browse, item and installed pages, install with tier headers and the second step for high-risk grants, index-based update checks, revocation applied at start and daily, `workshop.*` commands. Themes first, then plugins. |
+| 2 | **The handler and the in-app Workshop on desktop:** the shared `solidcraft://` handler with RFC 0018, the "Open in Cryolite3D" flow, the Workshop rail entry and browse, item and installed pages, install with tier headers and the second step for high-risk grants, index-based update checks, revocation applied at start and daily, `workshop.*` commands. Themes first, then plugins. |
 | 3 | Models in the app: open a model from the site, "Get more in the Workshop" under Samples. |
 | 4 | Part generators: the `generators` declaration, `generator.find`, the insert-by-code form, design records and fallbacks. Index checks for `sources`. |
 | 5 | Web build: browse, then themes from the site, then plugins and generators with RFC 0002 phase 5. |

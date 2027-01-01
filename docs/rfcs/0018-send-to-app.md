@@ -35,7 +35,7 @@ These are proposed here and are open for comment until the RFC is accepted.
 
 **Where it stands.** The maintainers have agreed to start with Part 1, a user-added Send to App target next to Slicer, local only. The first implementation is the host-only step of section 4 (no plugin, no `launch` permission), in [#22350](https://github.com/Tera-Tech-Group/cryolite3d/pull/22350). Two parts of this RFC are held:
 - **The plugin `launch` permission** (sections 5 and 7) is **pending security review**, because it lets a plugin ask the host to start programs.
-- **The app report-back callback** (section 9) is **parked**, because it needs the `cryolite3d://` handler and a token design that are not wanted yet.
+- **The app report-back callback** (section 9) is **parked**, because it needs the `solidcraft://` handler and a token design that are not wanted yet.
 
 ## 1. Goals and non-goals
 
@@ -66,7 +66,7 @@ This is how the code on main behaves; the RFC builds on it.
 - **A folder of the user's choice:** `copy_to` (and "Keep in a folder" in the window) saves `<design name>-v1.3mf`, `-v2.3mf`, … and never overwrites; `copy_overwrite` keeps one file instead (#18311).
 - **Web:** disabled, "can't be started from the browser". The one exception is the EasyPrint row, which uploads after the user agrees.
 - **Plugins:** there is no permission that starts a program or opens a link. `net` is reserved and refused at install. A plugin gets command groups, folder grants (`grant:<name>/<path>`), `clock` and `input_folder`. RFC 0017 says an installable is sandboxed WebAssembly or data, with "no native executables, no separate processes".
-- **A way back:** there is no `cryolite3d://` link handler. The only thing a local program can talk to is the control channel, which listens on 127.0.0.1 only, needs a token from a file, is on by default on desktop and can be turned off under Preferences > Assistant.
+- **A way back:** there is no `solidcraft://` link handler. The only thing a local program can talk to is the control channel, which listens on 127.0.0.1 only, needs a token from a file, is on by default on desktop and can be turned off under Preferences > Assistant.
 
 ## 3. Part 1: the quick solution that works today
 
@@ -252,7 +252,7 @@ A toast that says "started" is the least that can be said. An upload app can kno
 - Nothing new listens. If the user turned the control channel off (Preferences > Assistant), reporting back is unavailable and the toast says "started".
 - The trade-off: a channel that is on becomes reachable by one more kind of caller, with one scoped, expiring ability. The access token never leaves Cryolite3D.
 
-**B. A `cryolite3d://` link, opt-in, later.** The app opens `cryolite3d://app-report?send=<id>&token=<token>&status=ok&url=<https link>`. For this we register a link handler with the operating system (a desktop entry on Linux, the app's bundle on macOS, the registry on Windows). That is a bigger step, so:
+**B. A `solidcraft://` link, opt-in, later.** The app opens `solidcraft://app-report?send=<id>&token=<token>&status=ok&url=<https link>`. For this we register a link handler with the operating system (a desktop entry on Linux, the app's bundle on macOS, the registry on Windows). That is a bigger step, so:
 - It is **off until the user turns it on** in the Send to App window, which also says what it does.
 - **Any web page or program can open such a link,** so the handler does exactly what A does and nothing more: it checks the send id and the token, sets a status, and drops anything else. It never opens a design, runs a command or installs anything. This route, `app-report`, also never starts Cryolite3D from nothing: if Cryolite3D is not running, the link is ignored. The handler is shared with [RFC 0017](0017-workshop.md) (section 13.1), whose `install` route may start the app, but only to show the install screen; nothing installs without the user's click there.
 - Forwarding the link to the running window is different on each operating system, and the installers are in packaging's area (`.agents/skills/solidcraft-packaging/SKILL.md`). This is why B comes later and is the open question in section 14.
@@ -261,7 +261,7 @@ A toast that says "started" is the least that can be said. An upload app can kno
 
 - The report token is random, single-use, ten minutes, bound to one send, and useless for any other command.
 - A process that can read the child's environment is the same user's process, which could already read the exported file.
-- A hostile page opening a `cryolite3d://` link can only try tokens it cannot guess; failures are ignored silently and are rate limited.
+- A hostile page opening a `solidcraft://` link can only try tokens it cannot guess; failures are ignored silently and are rate limited.
 - No report text is rendered as markup, as a path or as a command, and the link needs two deliberate clicks.
 - With `report_back` off (the default), nothing here is active.
 
@@ -301,7 +301,7 @@ A phase is done when its tests pass and the screenshots (English and German, lan
 
 ## 14. Open questions
 
-1. **Option B (`cryolite3d://`).** Is registering a link handler worth it, given the installers and the single-window forwarding it needs, or is A enough?
+1. **Option B (`solidcraft://`).** Is registering a link handler worth it, given the installers and the single-window forwarding it needs, or is A enough?
 2. **Pinning a program.** Is the canonical path enough, or should the approval also pin the program's size and hash and ask again when it changes (which would ask on every update of the app)?
 3. **Which placeholders.** `{file}`, `{name}`, `{dir}` and `{format}` are proposed. Is a design version or a stable design id a placeholder worth adding?
 4. **One program, two kinds.** Does a "Send to App" entry that takes the same program as a slicer confuse people? We propose one program may be in the list as both.

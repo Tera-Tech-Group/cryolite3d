@@ -95,7 +95,7 @@ The CLI is `cryolite3d-cli`; there is no forwarding binary under the old name. M
 claude mcp add cryolite3d -- cryolite3d-cli mcp
 ```
 
-Resources are listed as `cryolite3d://design` and `cryolite3d://commands`.
+Resources are listed as `solidcraft://design` and `solidcraft://commands`.
 
 ## Package IDs
 

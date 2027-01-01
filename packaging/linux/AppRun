@@ -29,14 +29,14 @@ set -u
 
 APPDIR="$(dirname "$(readlink -f "$0")")"
 DESK_ID=studio.norite.cryolite3d
-# The hidden entry that handles cryolite3d:// links (Workshop links, docs/workshop-links.md).
+# The hidden entry that handles solidcraft:// links (Workshop links, docs/workshop-links.md).
 HANDLER_ID=studio.norite.cryolite3d.workshop-links
 CLI_MARKER="# cryolite3d-cli wrapper written by the Cryolite3D AppImage"
 # Marks a .desktop entry this script wrote. An entry without it is the user's
 # (hand-edited, or written by an older release) and is never overwritten (#9679).
 DESK_MARKER="X-Cryolite3D-Generated=true"
 # Compatibility shim (docs/compatibility.md): desktop ids of earlier releases.
-OLD_DESK_IDS="ai.storyteller.solidcraft studio.norite.cryolite3d"
+OLD_DESK_IDS="ai.storyteller.solidcraft io.tangencylabs.solidcraft"
 
 # The wrapper in ~/.local/bin: $1 is the AppImage's path, $2 the home folder.
 install_cli() {
@@ -175,7 +175,7 @@ integrate() {
   # left alone for good, so it can never trigger such a rewrite.
   mkdir -p "$apps" 2>/dev/null || return 0
   write_entry "$DESK_ID" "$src_desktop" '%F' || return 0
-  # cryolite3d:// links: a hidden entry of its own, so the visible one above opens files exactly
+  # solidcraft:// links: a hidden entry of its own, so the visible one above opens files exactly
   # as it always has. The link is the one argument the app reads after --open-url.
   if [ -f "$src_handler" ]; then
     write_entry "$HANDLER_ID" "$src_handler" '--open-url %u' || return 0

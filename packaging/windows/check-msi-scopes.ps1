@@ -184,7 +184,7 @@ function Assert-Machine([string] $Version) {
   Check (Test-Path "$MachineDir\cryolite3d.exe") "all users: $MachineDir\cryolite3d.exe"
   Check (Test-Path "$MachineDir\cryolite3d-cli.exe") 'all users: cryolite3d-cli.exe'
   Check (Test-Path $MachineMenu) 'all users: Start menu shortcut in ProgramData'
-  Check ((Get-Command-Value 'HKLM:\Software\Classes\cryolite3d\shell\open\command') -like '*--open-url*') 'all users: cryolite3d:// under HKLM\Software\Classes'
+  Check ((Get-Command-Value 'HKLM:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'all users: solidcraft:// under HKLM\Software\Classes'
   Check ((Get-Command-Value 'HKLM:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'all users: .sc under HKLM\Software\Classes'
   foreach ($type in @(@('.scprt', 'Solidcraft.Part', 'part'), @('.scasm', 'Solidcraft.Assembly', 'assembly'), @('.scdwg', 'Solidcraft.Drawing', 'drawing'), @('.scdwgt', 'Solidcraft.DrawingTemplate', 'drawing-template'))) {
     Check ((Get-Command-Value "HKLM:\Software\Classes\$($type[0])") -eq $type[1]) "all users: $($type[0]) under HKLM\Software\Classes"
@@ -197,7 +197,7 @@ function Assert-Machine([string] $Version) {
 }
 function Assert-NoMachine {
   Check (-not (Test-Path "$MachineDir\cryolite3d.exe")) 'no all-users files'
-  Check (-not (Test-Path 'HKLM:\Software\Classes\cryolite3d')) 'no cryolite3d:// under HKLM'
+  Check (-not (Test-Path 'HKLM:\Software\Classes\solidcraft')) 'no solidcraft:// under HKLM'
   Check (-not (Test-Path 'HKLM:\Software\Cryolite3D')) 'no HKLM\Software\Cryolite3D'
   Check ((Get-PathEntries 'Machine' $MachineDir) -eq 0) 'not on the system PATH'
   Check ((Get-Installed 4).Count -eq 0) 'no all-users product'
@@ -206,7 +206,7 @@ function Assert-User([string] $Version) {
   Check (Test-Path "$UserDir\cryolite3d.exe") "just for me: $UserDir\cryolite3d.exe"
   Check (Test-Path "$UserDir\cryolite3d-cli.exe") 'just for me: cryolite3d-cli.exe'
   Check (Test-Path $UserMenu) "just for me: Start menu shortcut in the user's profile"
-  Check ((Get-Command-Value 'HKCU:\Software\Classes\cryolite3d\shell\open\command') -like '*--open-url*') 'just for me: cryolite3d:// under HKCU\Software\Classes'
+  Check ((Get-Command-Value 'HKCU:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'just for me: solidcraft:// under HKCU\Software\Classes'
   Check ((Get-Command-Value 'HKCU:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'just for me: .sc under HKCU\Software\Classes'
   foreach ($type in @(@('.scprt', 'Solidcraft.Part', 'part'), @('.scasm', 'Solidcraft.Assembly', 'assembly'), @('.scdwg', 'Solidcraft.Drawing', 'drawing'), @('.scdwgt', 'Solidcraft.DrawingTemplate', 'drawing-template'))) {
     Check ((Get-Command-Value "HKCU:\Software\Classes\$($type[0])") -eq $type[1]) "just for me: $($type[0]) under HKCU\Software\Classes"
@@ -220,7 +220,7 @@ function Assert-User([string] $Version) {
 }
 function Assert-NoUser {
   Check (-not (Test-Path "$UserDir\cryolite3d.exe")) 'no per-user files'
-  Check (-not (Test-Path 'HKCU:\Software\Classes\cryolite3d')) 'no cryolite3d:// under HKCU'
+  Check (-not (Test-Path 'HKCU:\Software\Classes\solidcraft')) 'no solidcraft:// under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\.sc')) 'no .sc under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\Solidcraft.Design')) 'no Solidcraft.Design under HKCU'
   Check (-not (Test-Path 'HKCU:\Software\Classes\.scprt')) 'no .scprt under HKCU'
@@ -291,8 +291,8 @@ $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIden
 $p = Start-Process msiexec -ArgumentList '/i', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1', '/l*v', 'C:\sc-scope-test\user-install.log' -Wait -PassThru
 $r.perUserExit = $p.ExitCode
 $r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\Norite\Cryolite3D\cryolite3d.exe"
-$r.perUserHandler = Test-Path 'HKCU:\Software\Classes\cryolite3d\shell\open\command'
-$r.machineHandler = Test-Path 'HKLM:\Software\Classes\cryolite3d'
+$r.perUserHandler = Test-Path 'HKCU:\Software\Classes\solidcraft\shell\open\command'
+$r.machineHandler = Test-Path 'HKLM:\Software\Classes\solidcraft'
 $p = Start-Process msiexec -ArgumentList '/x', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1' -Wait -PassThru
 $r.perUserUninstallExit = $p.ExitCode
 # The default (all users) still needs an administrator: without one it must fail, not install.
@@ -322,7 +322,7 @@ if (Test-Path $resultFile) {
   Get-Content $resultFile | Write-Output
   Check (-not $r.admin) "standard user $($r.user) is not an administrator"
   Check ($r.perUserExit -eq 0) "standard user: just-for-me install succeeds without an administrator (exit $($r.perUserExit))"
-  Check ($r.perUserExe -and $r.perUserHandler -and -not $r.machineHandler) 'standard user: files and cryolite3d:// in the profile and HKCU only'
+  Check ($r.perUserExe -and $r.perUserHandler -and -not $r.machineHandler) 'standard user: files and solidcraft:// in the profile and HKCU only'
   Check ($r.perUserUninstallExit -eq 0) 'standard user: uninstall'
   Check ($r.perMachineExit -ne 0) "standard user: the default all-users install still needs an administrator (exit $($r.perMachineExit))"
 } else {
