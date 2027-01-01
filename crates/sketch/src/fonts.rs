@@ -14,7 +14,7 @@ mod names;
 static DEFAULT_FONT: &[u8] = include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/assets/fonts/liberation-sans/LiberationSans-Regular.ttf"));
 /// The drawing symbols shared by paper text and the desktop and web interfaces.
 pub static DRAWING_SYMBOL_FONT: &[u8] =
-    include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/assets/fonts/drawing-symbols/Cryolite3DDrawingSymbols.ttf"));
+    include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf"));
 
 /// Family name of the built-in font (also what an empty or absent font name means).
 pub const DEFAULT_FONT_FAMILY: &str = "Liberation Sans";
