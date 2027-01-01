@@ -326,7 +326,7 @@ fn gate() -> std::sync::MutexGuard<'static, Gate> {
 }
 
 /// How many messages this process's MCP servers are answering at this moment: 0 while they wait
-/// for the next one. `cryolite3d-cli mcp` reports it, so that the app, quitting or updating, can
+/// for the next one. `solidcraft-cli mcp` reports it, so that the app, quitting or updating, can
 /// tell a server at work from one that only waits (`solidcraft_io::at_work`).
 pub fn requests_in_progress() -> usize {
     gate().answering

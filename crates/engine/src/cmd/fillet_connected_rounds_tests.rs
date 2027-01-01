@@ -2618,7 +2618,7 @@ fn narrow_shoulder_round_commutes_with_through_holes() {
     assert_eq!(measured["bodies"][0]["faces"], expected["bodies"][0]["faces"]);
 }
 
-/// The rail above, drilled before its rounds, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// The rail above, drilled before its rounds, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`): the rounds built at 1 mm and were then edited to 4 mm, which that
 /// release refused, so the file keeps the rail with its edges sharp. Opening shows it as saved.
 /// The rebuild now makes the rounds and shows the body rounded, which is said; Undo shows it as saved.
@@ -2750,7 +2750,7 @@ fn top_round_follows_two_rounds_beside_a_flush_boss() {
 }
 
 /// [`stepped_block_with_flush_boss`] with a round boss and its foot at 16.3, saved by Cryolite3D
-/// 0.70.0 (`cryolite3d-cli run --save`), which left the ledge. Opening shows it as saved. The
+/// 0.70.0 (`solidcraft-cli run --save`), which left the ledge. Opening shows it as saved. The
 /// rebuild says that the body came out differently and keeps the saved one; Undo shows the smooth
 /// round.
 #[test]

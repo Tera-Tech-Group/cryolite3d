@@ -54,7 +54,7 @@ fn a_round_0_69_0_made_in_two_faces_rebuilds_the_same_and_a_pin_still_ends_on_it
 }
 
 /// #33644: `corner-round-past-a-foot-round-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0
-/// (`cryolite3d-cli run --allow-errors --save`), is an arm 5 high with a boss of radius 18 and height
+/// (`solidcraft-cli run --allow-errors --save`), is an arm 5 high with a boss of radius 18 and height
 /// 20 about (-54, -90). The arm is 72 x 25 (y -65 to -40), and below it 36 x 25 (x -72 to -36) down
 /// to y = -90 and half the boss's circle. The boss's foot on the arm's top is rounded 5 (`Foot`), and
 /// the arm's inner corner (-36, -65) by the parameter `Corner` (`Inner corner`). That was 10, which

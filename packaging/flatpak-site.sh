@@ -150,8 +150,8 @@ Homepage=https://github.com/$GITHUB_REPOSITORY
 META
 cat >"$site/flatpak/index.html" <<HTML
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cryolite3D Flatpak repository</title></head><body><main><h1>Cryolite3D Flatpak repository</h1><p>Latest published release: <strong>$tag</strong></p><p><a href="solidcraft.flatpakrepo">Add the Cryolite3D repository</a></p><p>Flathub provides the required Freedesktop runtime. Add both remotes to the same user installation:</p><pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists cryolite3d $base_url/flatpak/solidcraft.flatpakrepo
-flatpak install --user cryolite3d $published_id
+flatpak remote-add --user --if-not-exists solidcraft $base_url/flatpak/solidcraft.flatpakrepo
+flatpak install --user solidcraft $published_id
 flatpak run $published_id</pre></main></body></html>
 HTML
 touch "$site/.nojekyll"

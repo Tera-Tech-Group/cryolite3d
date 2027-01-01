@@ -338,7 +338,7 @@ fn binary_id(package: &str, kind: &str, name: &str) -> String {
 }
 
 /// The package name in a cargo package id: `path+file:///…/crates/engine#solidcraft-engine@0.45.0`,
-/// or `path+file:///…/cryolite3d-cli#0.45.0` where the folder has the package's name.
+/// or `path+file:///…/solidcraft-cli#0.45.0` where the folder has the package's name.
 fn package_name(package_id: &str) -> String {
     let (url, fragment) = package_id.split_once('#').unwrap_or((package_id, ""));
     match fragment.split_once('@') {
@@ -574,10 +574,10 @@ mod tests {
     #[test]
     fn binary_ids_match_nextest() {
         assert_eq!(binary_id("solidcraft-kernel", "lib", "solidcraft_kernel"), "solidcraft-kernel");
-        assert_eq!(binary_id("cryolite3d-cli", "test", "naming_corpus"), "solidcraft-cli::naming_corpus");
+        assert_eq!(binary_id("solidcraft-cli", "test", "naming_corpus"), "solidcraft-cli::naming_corpus");
         assert_eq!(binary_id("solidcraft", "bin", "solidcraft"), "solidcraft::bin/solidcraft");
         assert_eq!(package_name("path+file:///w/crates/engine#solidcraft-engine@0.45.0"), "solidcraft-engine");
-        assert_eq!(package_name("path+file:///w/apps/solidcraft-cli#0.45.0"), "cryolite3d-cli");
+        assert_eq!(package_name("path+file:///w/apps/solidcraft-cli#0.45.0"), "solidcraft-cli");
     }
 
     /// libtest's pretty output for `results`, (name, passed), with each failure's captured

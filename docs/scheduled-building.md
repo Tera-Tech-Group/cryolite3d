@@ -37,8 +37,8 @@ The original checkout remains on its original branch throughout the process.
 
 | Target | Cargo Package | Output | Supported Host |
 |---|---|---|---|
-| GUI | `cryolite3d` | Native executable (`cryolite3d` / `cryolite3d.exe`) | Windows / Linux |
-| CLI | `cryolite3d-cli` | Native executable (`cryolite3d-cli` / `cryolite3d-cli.exe`) | Windows / Linux |
+| GUI | `solidcraft` | Native executable (`solidcraft` / `cryolite3d.exe`) | Windows / Linux |
+| CLI | `solidcraft-cli` | Native executable (`solidcraft-cli` / `solidcraft-cli.exe`) | Windows / Linux |
 | Web | `solidcraft-web` | WebAssembly | Windows / Linux |
 
 ### Deployment Locations
@@ -47,8 +47,8 @@ Native executables are deployed to the repository root:
 
 | Platform | GUI | CLI |
 |---|---|---|
-| Linux | `cryolite3d` | `cryolite3d-cli` |
-| Windows | `cryolite3d.exe` | `cryolite3d-cli.exe` |
+| Linux | `solidcraft` | `solidcraft-cli` |
+| Windows | `cryolite3d.exe` | `solidcraft-cli.exe` |
 
 Before replacing an existing executable, the script creates a timestamped backup under:
 
@@ -163,7 +163,7 @@ For scheduled execution as a standard user running via `cron`, the safest approa
     - or
     mkdir -p "/var/www/html/solidcraft"
     - or
-    mkdir C:\inetpub\wwwroot\cryolite3d
+    mkdir C:\inetpub\wwwroot\solidcraft
 
 2. Configure your web server (such as Nginx or Apache) to serve static assets and WebAssembly files directly from your user directory, eliminating the need for any privileged file copying.
 
@@ -204,7 +204,7 @@ The WebAssembly deployment directory can be configured through the `WEB_INSTALL_
 The default is:
 
 ```text
-C:\inetpub\wwwroot\cryolite3d
+C:\inetpub\wwwroot\solidcraft
 ```
 
 Native GUI and CLI executables are deployed to the repository root.
@@ -275,9 +275,9 @@ To execute the build pipeline automatically:
    - **Program/script:** `powershell.exe`
    - **Add arguments:**
      ```text
-     -ExecutionPolicy Bypass -File "C:\cryolite3d\scripts\update-solidcraft.ps1"
+     -ExecutionPolicy Bypass -File "C:\solidcraft\scripts\update-solidcraft.ps1"
      ```
-   - **Start in:** `C:\cryolite3d`
+   - **Start in:** `C:\solidcraft`
 
 The scheduled task should run under an account with access to the repository, Git, Rust/Cargo, and the configured deployment directory.
 

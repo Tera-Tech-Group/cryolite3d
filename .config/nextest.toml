@@ -44,7 +44,7 @@ not (
     | (package(solidcraft-smlib) & test(=core::blend_tests::a_curvature_round_takes_each_wedges_equal_area_in_one_call))
     | (package(solidcraft-feature-shaft-spline) & test(=tests::hostile::hostile_numbers_through_every_public_function_never_panic_or_hang))
 ) & not (
-    (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+    (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
     | (package(solidcraft-engine) & (
         test(=tests::blend_fit::a_sliver_rim_along_a_round_on_an_extended_spline_wall_is_certified)
         | test(=tests::hostile_params_never_panic)
@@ -91,7 +91,7 @@ path = "junit.xml"
 inherits = "ci"
 default-filter = """
 not (
-    (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+    (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
     | (package(solidcraft-engine) & (
         test(=tests::blend_fit::a_sliver_rim_along_a_round_on_an_extended_spline_wall_is_certified)
         | test(=tests::hostile_params_never_panic)
@@ -210,8 +210,8 @@ filter = """
     | test(=blend_corner::tests::issue1557_connected_rounds_keep_their_radii)
     | test(=blend::tests::an_open_hole_s_rim_rounds_after_step_whatever_its_longer_arc_sweeps)
 ))
-| (package(cryolite3d-cli) & binary(naming_corpus) & test(=t4812_builds_side_by_side_place_alike_to_the_bit))
-| (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+| (package(solidcraft-cli) & binary(naming_corpus) & test(=t4812_builds_side_by_side_place_alike_to_the_bit))
+| (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
 | (package(solidcraft-ui-egui) & (
     test(=render_workspace::tests::progressive_image_controls_route_to_the_registered_host)
     | test(=preselect_tests::variable_fillet_round_trip)

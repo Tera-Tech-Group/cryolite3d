@@ -1,4 +1,4 @@
-//! Clients of one HTTP server share one design (`cryolite3d-cli mcp --http`), so a client's edit can
+//! Clients of one HTTP server share one design (`solidcraft-cli mcp --http`), so a client's edit can
 //! land on a design another client changed since it last called (#31720). The server says in the
 //! reply to that edit that the design was not as the client left it.
 //!

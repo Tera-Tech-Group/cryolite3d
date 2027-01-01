@@ -20,22 +20,22 @@ If you only want an interactive chat docked inside the desktop window—with vie
 per-message undo, and built-in **Ask / Edits / All** approvals—use the in-app
 [Agent chat](agent-chat.md) panel instead of configuring an external MCP client.
 
-Use `cryolite3d-cli mcp` (or `uvx cryolite3d mcp`) directly when you want an external coding agent
+Use `solidcraft-cli mcp` (or `uvx solidcraft mcp`) directly when you want an external coding agent
 (Claude Code, Codex, Cursor, Claude Desktop, OpenCode, VS Code, Zed, etc.) or your own program to
 drive Cryolite3D:
 
 | Mode | Command | When to use |
 |---|---|---|
-| **Auto (default)** | `uvx cryolite3d mcp` or `cryolite3d-cli mcp` | Everyday use with an external coding agent. Bridges to the running desktop app if **Preferences → Assistant → Agents through MCP → Let AI agents connect** is on; otherwise starts a headless session and upgrades to the app on the next call as long as no design work has happened yet. |
-| **Bridged (explicit)** | `cryolite3d-cli mcp --connect 127.0.0.1:7878` | Watch an agent model live in a specific desktop window (`cryolite3d --control 7878`), or start the MCP server before launching Cryolite3D without falling back to headless. Supports window screenshots, selection context, and desktop app management tools. |
-| **Headless** | `cryolite3d-cli mcp --headless` (or `--in part.sc`) | Deterministic automation, CI, multi-part batch generation, or machines without a desktop window. Runs in-process with no GUI; add `--structured` for programmatic clients and `--render-gpu` when headless GPU render jobs are needed. |
+| **Auto (default)** | `uvx solidcraft mcp` or `solidcraft-cli mcp` | Everyday use with an external coding agent. Bridges to the running desktop app if **Preferences → Assistant → Agents through MCP → Let AI agents connect** is on; otherwise starts a headless session and upgrades to the app on the next call as long as no design work has happened yet. |
+| **Bridged (explicit)** | `solidcraft-cli mcp --connect 127.0.0.1:7878` | Watch an agent model live in a specific desktop window (`solidcraft --control 7878`), or start the MCP server before launching Cryolite3D without falling back to headless. Supports window screenshots, selection context, and desktop app management tools. |
+| **Headless** | `solidcraft-cli mcp --headless` (or `--in part.sc`) | Deterministic automation, CI, multi-part batch generation, or machines without a desktop window. Runs in-process with no GUI; add `--structured` for programmatic clients and `--render-gpu` when headless GPU render jobs are needed. |
 
 ## Start it
 
-With [uv](https://docs.astral.sh/uv/) there is nothing to install first: `uvx cryolite3d mcp` runs
+With [uv](https://docs.astral.sh/uv/) there is nothing to install first: `uvx solidcraft mcp` runs
 the MCP server over stdio from the `cryolite3d` package on PyPI, whose wheel carries
-`cryolite3d-cli` on Linux (x86_64, aarch64), macOS and Windows (elsewhere the package finds an
-installed `cryolite3d-cli` on `PATH` or through `CRYOLITE3D_CLI`) (`pip install cryolite3d` installs the same `cryolite3d`
+`solidcraft-cli` on Linux (x86_64, aarch64), macOS and Windows (elsewhere the package finds an
+installed `solidcraft-cli` on `PATH` or through `CRYOLITE3D_CLI`) (`pip install solidcraft` installs the same `solidcraft`
 command). Any MCP client takes it as command `uvx`, args `["cryolite3d", "mcp"]`:
 
 ```json
@@ -46,52 +46,52 @@ command). Any MCP client takes it as command `uvx`, args `["cryolite3d", "mcp"]`
 }
 ```
 
-`uvx cryolite3d <args>` is `cryolite3d-cli <args>`, so every flag below works the same way.
-Claude Code: `claude mcp add cryolite3d -- uvx cryolite3d mcp`.
+`uvx solidcraft <args>` is `solidcraft-cli <args>`, so every flag below works the same way.
+Claude Code: `claude mcp add solidcraft -- uvx solidcraft mcp`.
 
 ```sh
 # Headless: an in-process design session, no window (screenshots are drawn on the GPU).
-cryolite3d-cli mcp
+solidcraft-cli mcp
 
 # Headless, starting from a design file or a command script.
-cryolite3d-cli mcp --in part.sc
+solidcraft-cli mcp --in part.sc
 
 # Bridged to the running app, so you can watch the agent model. Turn on the app's control
 # channel first (see below); then no flag is needed on either side:
 cryolite3d &
-cryolite3d-cli mcp          # finds the running app; headless when none runs (--headless forces that)
+solidcraft-cli mcp          # finds the running app; headless when none runs (--headless forces that)
 
 # A fixed port, or a second app: name it.
-cryolite3d --control 7878 &
-cryolite3d-cli mcp --connect 127.0.0.1:7878
+solidcraft --control 7878 &
+solidcraft-cli mcp --connect 127.0.0.1:7878
 
 # Local Streamable HTTP server: multiple local clients share one warm headless session
 # (for example a large .sc assembly kept hot in RAM, optionally with --render-gpu).
-cryolite3d-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
+solidcraft-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
 ```
 
 ### Streamable HTTP (`--http`)
 
-`cryolite3d-cli mcp --http <addr>` serves the standard MCP Streamable HTTP transport on `/mcp` so
+`solidcraft-cli mcp --http <addr>` serves the standard MCP Streamable HTTP transport on `/mcp` so
 multiple local MCP clients (Claude Code sessions, Codex, Python scripts) can share **one**
 persistent warm Cryolite3D session in RAM without reloading a large `.sc` assembly per client:
 
 ```sh
 # Fixed loopback port + generated bearer token written to an info file
 # (stderr logs the ready URL and info-file path; generated tokens are never printed to stderr).
-cryolite3d-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
+solidcraft-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
 
 # Separate blank designs for independent clients:
-cryolite3d-cli mcp --headless --http 127.0.0.1:0 --http-session-designs --http-info-file ~/.cache/solidcraft-mcp.json
+solidcraft-cli mcp --headless --http 127.0.0.1:0 --http-session-designs --http-info-file ~/.cache/solidcraft-mcp.json
 
 # Ephemeral loopback port + connection metadata file:
 # writes {"url": "http://127.0.0.1:<port>/mcp", "token": "...", "pid": ...}.
-cryolite3d-cli mcp --http 127.0.0.1:0 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc
+solidcraft-cli mcp --http 127.0.0.1:0 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc
 
 # Explicit bearer token from a file or environment variable (no --http-info-file required;
 # preferred over command-line arguments).
-cryolite3d-cli mcp --http 127.0.0.1:8765 --http-token-file ~/.config/solidcraft/mcp.token --in assembly.sc
-CRYOLITE3D_MCP_TOKEN="..." cryolite3d-cli mcp --http 127.0.0.1:8765 --in assembly.sc
+solidcraft-cli mcp --http 127.0.0.1:8765 --http-token-file ~/.config/solidcraft/mcp.token --in assembly.sc
+CRYOLITE3D_MCP_TOKEN="..." solidcraft-cli mcp --http 127.0.0.1:8765 --in assembly.sc
 ```
 
 Security model:
@@ -162,7 +162,7 @@ See `ui.pick` in the [control protocol](control-protocol.md) for pixel and ray p
 
 ### Reuse a headless session from another program
 
-For a program that makes many parts, keep one `cryolite3d-cli mcp --headless`
+For a program that makes many parts, keep one `solidcraft-cli mcp --headless`
 process running and use its stdio connection for successive tool calls. The
 server holds one active design, including its parameters and history, until
 the process exits. Use `new_design` or `open` between independent jobs,
@@ -187,7 +187,7 @@ async def main():
     output = Path("headless-parts").resolve()
     output.mkdir()  # A fresh directory: do not overwrite an earlier job.
     server = StdioServerParameters(
-        command="cryolite3d-cli",
+        command="solidcraft-cli",
         args=["mcp", "--headless", "--allow-path", str(output),
               "--require-allow-path"],
     )
@@ -239,7 +239,7 @@ The desktop app opens its control channel on `127.0.0.1:27878` (or the next free
 one is taken) when Preferences > Assistant > Agents through MCP > "Let AI agents connect" is on. It is
 off for a new install; the setting and its port take effect at once. It is reachable from this
 computer only, and every connection must show the token made fresh for that launch, readable only
-by your user account ([control-protocol.md](control-protocol.md#token)). `cryolite3d-cli mcp` with
+by your user account ([control-protocol.md](control-protocol.md#token)). `solidcraft-cli mcp` with
 no arguments finds the app from each app's own token and process files: the running app started
 last ([control-protocol.md](control-protocol.md#finding-the-port)). The app still writes its port
 to `control/current.port` in the same folder, for programs that read it. `--control PORT` and `CRYOLITE3D_CONTROL_PORT` still choose the port and apply
@@ -254,7 +254,7 @@ A bridged server starts even when no app listens on that port yet, so an MCP cli
 launches it before the app (or after the app was closed) keeps its tools. The server's
 instructions then say the app was not running, and every tool call answers with an error that
 starts `no Cryolite3D app is listening at HOST:PORT` and says how to start it
-(`cryolite3d --control PORT`). The first call after the app starts connects to it, reading that
+(`solidcraft --control PORT`). The first call after the app starts connects to it, reading that
 launch's token. When the app quits or crashes mid-session, the next call says the same; a call
 that was running when it went away says the app did not answer and may have quit or crashed,
 after running the call or not, so inspect the design before sending a change again.
@@ -292,12 +292,12 @@ refused there too.
 ### Which files the agent can reach
 
 An agent connected over MCP can read, write and delete files in every folder you can, as if you ran
-the commands yourself. That holds for `cryolite3d-cli mcp` in every mode: headless, bridged to the
+the commands yourself. That holds for `solidcraft-cli mcp` in every mode: headless, bridged to the
 app, over stdio and over `--http`. To limit it to some folders, name them when the server starts:
 
 ```sh
-cryolite3d-cli mcp                    # every folder you can use
-cryolite3d-cli mcp --allow-path ~/designs --allow-path ~/exports   # only these, and the ones listed below
+solidcraft-cli mcp                    # every folder you can use
+solidcraft-cli mcp --allow-path ~/designs --allow-path ~/exports   # only these, and the ones listed below
 ```
 
 `--allow-any-path` lifts the limit again when `--allow-path` is given too, and changes nothing
@@ -398,7 +398,7 @@ to a file elsewhere is reachable through it; don't keep such links in a folder y
 
 When a `save` (or any other call) is refused with `… outside the folders this agent may use …`,
 add the folder to the server's `args` in your MCP client's configuration (the `mcpServers`
-entries below, or what `cryolite3d-cli mcp setup` wrote), for example
+entries below, or what `solidcraft-cli mcp setup` wrote), for example
 `"args": ["mcp", "--allow-path", "/Users/NAME/Documents/Designs"]`, or take every `--allow-path` out
 to lift the limit, and restart the client.
 An agent should ask you to do that rather than save through the app's control port, which
@@ -421,7 +421,7 @@ behaves as described below. Any one of these turns it on:
   the [control channel](control-protocol.md)) when the agent first lists or calls a tool, and
   keeps the answer for the session, so the tools it listed keep their shape: a change applies to
   agent sessions started after it. An app that is not running yet is asked again on the next call.
-- `cryolite3d-cli mcp --compact`.
+- `solidcraft-cli mcp --compact`.
 - The environment variable `CRYOLITE3D_MCP_COMPACT=1` (`true`, `yes` and `on` work too; `0`,
   `false`, `no`, `off` or empty leave it off; any other value is an error at start-up).
 
@@ -439,13 +439,13 @@ The command line can only turn it on: with the preference on, a server started w
 - Tool results that are JSON are compact, not pretty-printed.
 
 ```sh
-cryolite3d-cli mcp --connect 127.0.0.1:7878 --compact
-CRYOLITE3D_MCP_COMPACT=1 cryolite3d-cli mcp --connect 127.0.0.1:7878
+solidcraft-cli mcp --connect 127.0.0.1:7878 --compact
+CRYOLITE3D_MCP_COMPACT=1 solidcraft-cli mcp --connect 127.0.0.1:7878
 ```
 
 ### Core tools
 
-`cryolite3d-cli mcp` lists eleven tools: `find_commands` and `call_command`, which reach every
+`solidcraft-cli mcp` lists eleven tools: `find_commands` and `call_command`, which reach every
 command, and `batch`, `run_script`, `measure`, `inspect_design`, `body_topology`, `screenshot`, `skill_reference`,
 `conjure_mode` and `pending` (when connected to the running desktop app for an external client, the six `assistant_*`
 tools are listed alongside them as well; headless sessions and the in-app Assistant omit them).
@@ -460,7 +460,7 @@ every request, and most of the tools it never calls. Measured with Claude Sonnet
 the core listing and its instructions cost about 6,800 tokens against 18,900 for the full one.
 
 ```sh
-cryolite3d-cli mcp --all-tools
+solidcraft-cli mcp --all-tools
 ```
 
 - `find_commands {query, limit?, detail?, fields?}` ranks the commands by the query's words (in the id
@@ -507,7 +507,7 @@ every step costs a little time and no tokens; a model paying per token leaves it
 answering `step_mode: true` in its `mcp.options` reply. Off by default.
 
 ```sh
-cryolite3d-cli mcp --step-mode
+solidcraft-cli mcp --step-mode
 ```
 
 ### Conjure mode
@@ -519,8 +519,8 @@ Call `conjure_mode {}` from any standard MCP session (or start with `--conjure`)
 - **Focused Conjure toolset (`tools/list`):** exposes `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`, `screenshot`, `capture_views`, `cross_section`, `compare_picture`, `finalize_part`, `conjure_mode`, `pending`, `undo`, `redo`, `checkpoint`, `restore_checkpoint`, `open`, and `skill_reference` (plus `solidcraft-conjure` in `skill_reference`, and `conjure-part` / `conjure-edit` in `prompts/list`).
 
 ```sh
-cryolite3d-cli mcp --headless --conjure
-cryolite3d-cli mcp --headless --conjure --conjure-text-only
+solidcraft-cli mcp --headless --conjure
+solidcraft-cli mcp --headless --conjure --conjure-text-only
 ```
 
 `--step-log FILE` (or `CRYOLITE3D_MCP_STEP_LOG=FILE`) appends one JSON line to `FILE` for every
@@ -539,7 +539,7 @@ written is dropped; the log never fails a step.
 
 ### Structured results
 
-`cryolite3d-cli mcp --structured` is for programs that call the tools, such as a Python client,
+`solidcraft-cli mcp --structured` is for programs that call the tools, such as a Python client,
 rather than for chat clients. Every tool result then also carries its reply as data, in MCP's
 `structuredContent`:
 
@@ -567,7 +567,7 @@ External MCP clients connected to the desktop app can also use:
 - `preferences {}` reads the display and unit preferences: `default_units`, `theme`, `language`, `up_axis`, `ui_scale`, `zoom_to_cursor`, `smooth_wheel_zoom` and `show_frame_rate`. Named keys set them and return the updated values.
 - `agent_cursor {}` reads cursor settings; `show`, `speed` (1–5 or `"instant"`), and `follow_camera` change them.
 
-Several clients can share one window, each through its own `cryolite3d-cli mcp` process. After a
+Several clients can share one window, each through its own `solidcraft-cli mcp` process. After a
 client makes a design with `new_design` and `new_tab: true` (or `file.new` with `new_tab: true`
 through `execute` or `call_command`), or shows one with `document.activate`, that tab is its own.
 A call to a tool that takes `document` and names none (`execute`, `batch`, `save`, `export`,
@@ -672,14 +672,14 @@ not read-only, `destructiveHint` and `openWorldHint` are true.
 
 ### Client configuration
 
-`cryolite3d-cli` is on `PATH` after every package install: the Windows installer adds its folder, the deb, rpm and FreeBSD packages install it in `/usr/bin`, the Homebrew cask links it, the AppImage writes a small `cryolite3d-cli` launcher into `~/.local/bin` on its first run (also the command Cryolite3D and `mcp setup` put into your AI apps when they run from the AppImage; without that launcher they change nothing there), and the macOS app links it into `/opt/homebrew/bin` or `/usr/local/bin` when it starts (Help > Install cryolite3d-cli command does it with an administrator prompt when those are not writable). Two packages keep it out of `PATH` by design: Snap exposes it as `solidcraft.cli`, and Flatpak runs it as `flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`; use those as the client's `command` (with `mcp` as the arguments).
+`cryolite3d-cli` is on `PATH` after every package install: the Windows installer adds its folder, the deb, rpm and FreeBSD packages install it in `/usr/bin`, the Homebrew cask links it, the AppImage writes a small `cryolite3d-cli` launcher into `~/.local/bin` on its first run (also the command Cryolite3D and `mcp setup` put into your AI apps when they run from the AppImage; without that launcher they change nothing there), and the macOS app links it into `/opt/homebrew/bin` or `/usr/local/bin` when it starts (Help > Install cryolite3d-cli command does it with an administrator prompt when those are not writable). Two packages keep it out of `PATH` by design: Snap exposes it as `cryolite3d.cli`, and Flatpak runs it as `flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`; use those as the client's `command` (with `mcp` as the arguments).
 
 #### The CLI in each package
 
 There is one program. The Cryolite3D app is also the command-line tool: started with `--cli`
 first (`cryolite3d --cli mcp`, `Cryolite3D --cli run …` on macOS) it runs the CLI with no window and no
 graphics. Each package ships `cryolite3d-cli` beside the app as a small launcher that starts the app
-that way, with the same arguments, input, output and exit code, so `cryolite3d-cli mcp` and every
+that way, with the same arguments, input, output and exit code, so `solidcraft-cli mcp` and every
 existing setup keep working:
 
 | Package | `cryolite3d-cli` |
@@ -690,10 +690,10 @@ existing setup keep working:
 | AppImage | `usr/bin/cryolite3d-cli` inside it, and the `~/.local/bin/cryolite3d-cli` wrapper it writes |
 | Linux and FreeBSD tar.gz | `bin/cryolite3d-cli` |
 | Flatpak | `/app/bin/cryolite3d-cli` (`flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`) |
-| Snap | `$SNAP/usr/bin/cryolite3d-cli` (`solidcraft.cli`) |
+| Snap | `$SNAP/usr/bin/solidcraft-cli` (`solidcraft.cli`) |
 | Nix | `$out/bin/cryolite3d-cli` (the standalone CLI, built beside the app) |
 
-On Windows `cryolite3d.exe` is a window program; started with `--cli` from `cryolite3d-cli.exe`
+On Windows `cryolite3d.exe` is a window program; started with `--cli` from `solidcraft-cli.exe`
 it attaches to that console, Ctrl+C ends it, and it loads none of the window's graphics libraries,
 so it also runs on Windows Server Core. The CLI-only downloads (`solidcraft-cli-<version>-<platform>`)
 hold the standalone CLI with no app, for servers and CI.
@@ -701,14 +701,14 @@ hold the standalone CLI with no app, for servers and CI.
 Who starts what:
 
 - **The in-app agent chat** starts the app's own program with `--cli` as its agent's MCP server, so
-  it never looks for a `cryolite3d-cli` file. `CRYOLITE3D_CLI` overrides it.
-- **Help > Connect AI assistants…** and `cryolite3d-cli mcp setup` write the `cryolite3d-cli`
+  it never looks for a `solidcraft-cli` file. `CRYOLITE3D_CLI` overrides it.
+- **Help > Connect AI assistants…** and `solidcraft-cli mcp setup` write the `solidcraft-cli`
   launcher's full path into each assistant's settings, since an assistant starts it later, without
   the window (from the AppImage, the `~/.local/bin` wrapper, as the AppImage's own folder goes away
   when it closes; from the Flatpak, `flatpak run --command=cryolite3d-cli studio.norite.cryolite3d`,
   as `/app` exists only inside its sandbox).
-- **The Python client** (`uvx cryolite3d`) takes `CRYOLITE3D_CLI`, then its own download, then a
-  `cryolite3d-cli` on `PATH` or the installed app's launcher of the same minor version or newer,
+- **The Python client** (`uvx solidcraft`) takes `CRYOLITE3D_CLI`, then its own download, then a
+  `solidcraft-cli` on `PATH` or the installed app's launcher of the same minor version or newer,
   and downloads the CLI only without one (see [Python API](python-api.md)).
 
 The quickest way: **Help > Connect AI assistants…** in the app. It looks for the assistants
@@ -717,13 +717,13 @@ button for each one that does not. For an assistant not in the list it shows the
 copy into that assistant's MCP settings. From a terminal:
 
 ```sh
-cryolite3d-cli mcp setup            # every client found on this computer
-cryolite3d-cli mcp setup --dry-run  # show what it would write, change nothing
-cryolite3d-cli mcp setup --client opencode --live
+solidcraft-cli mcp setup            # every client found on this computer
+solidcraft-cli mcp setup --dry-run  # show what it would write, change nothing
+solidcraft-cli mcp setup --client opencode --live
 ```
 
 (`mcp install` is the same.) It adds a `cryolite3d` server, using the full path of the
-`cryolite3d-cli` that runs it, so nothing has to be on `PATH`. In the Flatpak it writes the
+`solidcraft-cli` that runs it, so nothing has to be on `PATH`. In the Flatpak it writes the
 `flatpak run` command above instead, so the client must find `flatpak` on its `PATH`. A client counts
 as installed when its configuration folder exists, and no client program is started. Supported:
 
@@ -755,7 +755,7 @@ Cryolite3D also does this by itself: when the app starts it adds the `cryolite3d
 installed client (and refreshes its path after an update), and says once which clients it
 connected. It leaves alone an entry whose program or arguments you changed. Unticking
 **Preferences > Assistant > Add Cryolite3D to AI apps** turns it off, which removes the entries
-that run `cryolite3d-cli mcp`. Runs
+that run `solidcraft-cli mcp`. Runs
 with `--control` or `CRYOLITE3D_CONTROL_PORT` (automation) leave your clients alone.
 
 To configure a client by hand instead, these are the entries. OpenCode (`opencode.json`):
@@ -763,38 +763,38 @@ To configure a client by hand instead, these are the entries. OpenCode (`opencod
 ```json
 {
   "mcp": {
-    "cryolite3d": { "type": "local", "command": ["/path/to/cryolite3d-cli", "mcp"], "enabled": true }
+    "solidcraft": { "type": "local", "command": ["/path/to/cryolite3d-cli", "mcp"], "enabled": true }
   }
 }
 ```
 
-Claude Code (project `.mcp.json`, or `claude mcp add cryolite3d -- cryolite3d-cli mcp`; a setup
+Claude Code (project `.mcp.json`, or `claude mcp add solidcraft -- solidcraft-cli mcp`; a setup
 added under the previous name keeps working, see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#mcp)):
 
 ```json
 {
   "mcpServers": {
-    "cryolite3d": { "command": "cryolite3d-cli", "args": ["mcp"] }
+    "solidcraft": { "command": "solidcraft-cli", "args": ["mcp"] }
   }
 }
 ```
 
-If a terminal doesn't find `cryolite3d-cli` (older Windows installers don't put its folder on
+If a terminal doesn't find `solidcraft-cli` (older Windows installers don't put its folder on
 `PATH`; see below for where it is), give its full path (by default
-`C:\Program Files\Cryolite3D\cryolite3d-cli.exe`):
-`claude mcp add cryolite3d -- "C:\Program Files\Cryolite3D\cryolite3d-cli.exe" mcp`.
+`C:\Program Files\Cryolite3D\solidcraft-cli.exe`):
+`claude mcp add solidcraft -- "C:\Program Files\Cryolite3D\solidcraft-cli.exe" mcp`.
 
 Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
 
 ```json
 {
   "mcpServers": {
-    "cryolite3d": { "command": "/path/to/cryolite3d-cli", "args": ["mcp", "--connect", "127.0.0.1:7878"] }
+    "solidcraft": { "command": "/path/to/solidcraft-cli", "args": ["mcp", "--connect", "127.0.0.1:7878"] }
   }
 }
 ```
 
-On Windows the installer puts `cryolite3d-cli.exe` next to `cryolite3d.exe` in
+On Windows the installer puts `solidcraft-cli.exe` next to `cryolite3d.exe` in
 `C:\Program Files\Cryolite3D` (the portable zip has both too). Give the full path, with each
 backslash doubled in JSON. This configuration declares two servers: `cryolite3d` models
 headless (no window; steadier for timings), `solidcraft-live` drives the app you have open, so
@@ -805,11 +805,11 @@ export; it must already exist.
 {
   "mcpServers": {
     "cryolite3d": {
-      "command": "C:\\Program Files\\Cryolite3D\\cryolite3d-cli.exe",
+      "command": "C:\\Program Files\\Cryolite3D\\solidcraft-cli.exe",
       "args": ["mcp", "--allow-path", "C:\\Users\\NAME\\Cryolite3D-Agent"]
     },
     "solidcraft-live": {
-      "command": "C:\\Program Files\\Cryolite3D\\cryolite3d-cli.exe",
+      "command": "C:\\Program Files\\Cryolite3D\\solidcraft-cli.exe",
       "args": ["mcp", "--connect", "127.0.0.1:7878", "--allow-path", "C:\\Users\\NAME\\Cryolite3D-Agent"]
     }
   }
@@ -839,7 +839,7 @@ Quit Claude Desktop completely (from the notification area) and start it again t
 
 They cover the workflow, the command shapes, how to verify with `measure`, and the known traps. With them an agent builds a part in a few `batch` calls and reads far less output. To install them for Claude Code, copy the folders into `~/.claude/skills/`; [skills/README.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/skills/README.md) has the details.
 
-The `skill_reference` tool returns all six skills from the copies built into Cryolite3D, so an agent without file access can follow them: `{"skill": "solidcraft-modeling"}` returns its `reference.md` (or `SKILL.md` for skills without `reference.md`). `solidcraft-modeling`, `solidcraft-mechanisms`, and `solidcraft-sheetmetal` include `reference.md`, `solidcraft-checking` includes `reference/porting.md`, `solidcraft-reporting` includes `reference/report-template.md`, and every skill includes `SKILL.md` (editing uses modeling's reference). It never reads a path from disk, and an unknown skill or file is refused with the available choices. An agent that drives `cryolite3d-cli` from a shell, with no MCP session, reads the same copies with `cryolite3d-cli skill`: alone it lists the skills, and `cryolite3d-cli skill solidcraft-modeling reference.md` prints one file. Cryolite3D's own chat turns the agent's file tools off, so this is how its agent reads the skills there. The instructions the server sends at `initialize` point agents at `skill_reference` first, then say how to plan the numbers, build in a few `batch` calls and verify each stage with `measure`; the same pointer is in the system note Cryolite3D's own chat gives its agent.
+The `skill_reference` tool returns all six skills from the copies built into Cryolite3D, so an agent without file access can follow them: `{"skill": "solidcraft-modeling"}` returns its `reference.md` (or `SKILL.md` for skills without `reference.md`). `solidcraft-modeling`, `solidcraft-mechanisms`, and `solidcraft-sheetmetal` include `reference.md`, `solidcraft-checking` includes `reference/porting.md`, `solidcraft-reporting` includes `reference/report-template.md`, and every skill includes `SKILL.md` (editing uses modeling's reference). It never reads a path from disk, and an unknown skill or file is refused with the available choices. An agent that drives `solidcraft-cli` from a shell, with no MCP session, reads the same copies with `solidcraft-cli skill`: alone it lists the skills, and `solidcraft-cli skill solidcraft-modeling reference.md` prints one file. Cryolite3D's own chat turns the agent's file tools off, so this is how its agent reads the skills there. The instructions the server sends at `initialize` point agents at `skill_reference` first, then say how to plan the numbers, build in a few `batch` calls and verify each stage with `measure`; the same pointer is in the system note Cryolite3D's own chat gives its agent.
 
 ## Quoted booleans
 
@@ -938,7 +938,7 @@ rollback still goes as one request and gets no per-step delta, which `delta_note
 | `body_topology` | `body`, `faces?` (`all`, `cylinders`; default `all`), `face_normal?`: [x,y,z], `edges?`: {min_length?, max_length?} | Edges (index, midpoint, length, ends) and faces (index, name, area, centroid, normal, `point`, and for a cylindrical face its `cylinder`: `origin`, `axis`, `radius`; `surface_type`: `plane`, `cylinder`, `cone`, `sphere`, `torus`, `spline` or `other`, as the kernel recognises the face; for a cone, sphere or torus face its `cone`: `apex`, `axis`, `half_angle_deg`, its `sphere`: `center`, `radius`, or its `torus`: `center`, `axis`, `major`, `minor`). An edge midpoint is the `[x,y,z]` that picks that edge for fillet and chamfer. A face's `point` lies on it and picks it (its centroid may not: that of a face with a hole is in the hole); a face's `name` picks it for the commands that take faces (`face.delete`, `solid.shell`, `solid.draft`, `solid.offset_face`, `solid.split_face`, `solid.replace_face`, and `face` of `sheet.convert`). `faces: "cylinders"` replies `cylinders` instead of `edges` and `faces`: one entry per cylinder, `{radius, origin, axis, extent, names}`, the halves the kernel splits a cylinder into merged (same radius, same axis line; `origin` and `axis` as the first half's `cylinder` gives them), `extent` the `[min, max]` distance along `axis` from `origin` that the body's points on the cylinder span (the faces' `point`s and the ends of the edges lying on it; left out when none were found), and `names` the merged faces' names, any of which picks the face. Enough to check where every hole and boss is, in a few lines instead of the whole topology. `face_normal` returns only planar faces with the given outward direction (instead of `faces`). The edge filter returns only edges in the inclusive length range (mm). Use both filters together, or either alone to omit the other kind of geometry. |
 | `set_parameter` | `name`, `value` or `expression` (number or expression), `unit?`, `comment?`, `screenshot?`, `auto_rollback?` (both false by default, true in [Conjure mode](#conjure-mode)) | Create or change a user parameter and recompute. `expression` is another name for `value` (the one `parameters.change` uses): give one of them, or both only when they agree; neither, or two that differ, is an error. Reports `recomputed` (features rebuilt), `restored` (features whose earlier result for the same inputs was reused, e.g. a value set back), features that now fail (`errors`) and, when there are any, the features whose warning the change gave, changed or ended (`warnings`: `[{feature, warning}]`, the warning now, `null` when the change ended it; a feature that fails is in `errors` only). An expression `new_name = expression` renames the parameter as it sets it; in any other tool's expression parameter it adds the user parameter `new_name` and the input uses it (`defined`, `definitions` in the reply). |
 | `check_parameters` | `set: {name: value}` (a number or an expression each, as `set_parameter`'s `value`), `report?` (`measure`, `cylinders`, `errors`; default all three), `bodies?` (a list of body names: only those are measured and their cylinders listed; default all), `summary?` (`measure` as the `measure` tool's `summary: true`; default false) | Try parameter values without keeping them: one `edit.checkpoint`, every value set in one `parameters.change {changes}` (one rebuild; an app without `changes` gets one change per name), the reports read, then `edit.restore_checkpoint`, so the design, its parameters and its undo history are exactly as before. The reply has `values` (each parameter's value with the tried expressions in), `recomputed`, `measure` (volume, bbox, bodies and faces per body, as the `measure` tool reports them), `errors` and `warnings` (the features that fail or warn: `{feature, name, error}`) with `parameter_errors` (the parameters that don't evaluate), `cylinders` (every cylindrical face of every body as `{body, radius, origin, axis, faces, name, area}`; the halves a kernel splits one cylinder into are one entry, `origin` is the axis point closest to the world origin and `axis` points so that its first non-zero component is positive) and `restored: true`. On a large design, `bodies` with the bodies a change touches and `summary: true` keep the reply small. A name the design has no parameter of, a value that is not a number or a string, an expression that does not evaluate, an unknown report item or a `bodies` that is not a list of names is an error, and nothing changes; a body name the design does not have after the change is an error after the design is put back. If the design cannot be put back, or someone else changed it meanwhile, the call is an error with `restored: false`, `restore_error`, a note that the tried values can still be in the design, and `previous` (each parameter's expression from before, when the app lists its parameters): set them back before saving. Replaces the loop `set_parameter`, `measure`, `body_topology`, `set_parameter` back, which cost every agent session three to five calls and up to 16 s of rebuilds. Not a `batch` step. |
-| `screenshot` | `view?` (iso, top, front, back, bottom, left, right, home, fit, or a named view saved with `view.save`), `camera?` (`{target, yaw, pitch, distance, fov?}`, or `{eye, target, up?, fov?}`, as `view.apply`), `fit?`, `path?`, `width?`, `height?`, `source?` (window, model), `grid?`, `axes?`, `threads?`, `labels?`, `transparent?` (default false), `isolate?`, `hide?`, `opacity?` | A PNG image content block. `transparent: true` leaves the pixels around the model clear (no background, as `cryolite3d-cli snapshot --transparent`); it implies `source: model`, and `source: window` or `labels` with it is an error. Headless: a render with the viewport's pipelines on a headless GPU device (see `cryolite3d-cli gpu`; with no adapter, the CPU rasterizer, without analysis colours), fitted to the model, or from the named view or camera; the reply's `renderer` says which (`gpu`, `gpu-software`, `cpu`, with a `warning` for `cpu`). Bridged: the app window (default) or a model render with the app's camera; a named view or camera moves the app's viewport there first (`execute` `view.apply` does the same without a screenshot). `grid: false` and `axes: false` leave the ground grid (it lies on Z 0 and cuts through a part that straddles it) and the origin's axes out of a model render; axes hidden with `browser.visibility` stay out whatever `axes` says. Bridged, a screenshot that gives `grid` or `axes` is a model render, which follows the app's Grid and Origin switches for what it does not give; `source: "window"` with either is an error. `threads: true` draws the marks of [cosmetic threads](cosmetic-threads.md) in a headless render, which leaves them out by default. Bridged, a model render draws them as the app does unless `threads: false`; a screenshot that gives `threads` is a model render, and `source: "window"` with it is an error. A window that is minimised or on another macOS Space presents no frame: with no `source` the reply is a model render and says so (`fallback`); `source: "window"` is an error saying why, at once. Agents that don't need the app's chrome can ask for `source: "model"`. Use `labels: "bodies"` to identify the parts in a model render. This also selects the model source when connected. Giving `source: "window"` with labels is an error. `fit: true` frames the whole model from the direction the camera then looks (after `camera`, a saved named view or `home`), as `view: "fit"` does; a standard view already frames it, and a headless render with no camera starts framed. A model render shows what the design shows (`browser.visibility`, `browser.opacity`); `isolate`, `hide` and `opacity` change that for one picture only ([below](#showing-bodies-for-one-screenshot)). |
+| `screenshot` | `view?` (iso, top, front, back, bottom, left, right, home, fit, or a named view saved with `view.save`), `camera?` (`{target, yaw, pitch, distance, fov?}`, or `{eye, target, up?, fov?}`, as `view.apply`), `fit?`, `path?`, `width?`, `height?`, `source?` (window, model), `grid?`, `axes?`, `threads?`, `labels?`, `transparent?` (default false), `isolate?`, `hide?`, `opacity?` | A PNG image content block. `transparent: true` leaves the pixels around the model clear (no background, as `solidcraft-cli snapshot --transparent`); it implies `source: model`, and `source: window` or `labels` with it is an error. Headless: a render with the viewport's pipelines on a headless GPU device (see `solidcraft-cli gpu`; with no adapter, the CPU rasterizer, without analysis colours), fitted to the model, or from the named view or camera; the reply's `renderer` says which (`gpu`, `gpu-software`, `cpu`, with a `warning` for `cpu`). Bridged: the app window (default) or a model render with the app's camera; a named view or camera moves the app's viewport there first (`execute` `view.apply` does the same without a screenshot). `grid: false` and `axes: false` leave the ground grid (it lies on Z 0 and cuts through a part that straddles it) and the origin's axes out of a model render; axes hidden with `browser.visibility` stay out whatever `axes` says. Bridged, a screenshot that gives `grid` or `axes` is a model render, which follows the app's Grid and Origin switches for what it does not give; `source: "window"` with either is an error. `threads: true` draws the marks of [cosmetic threads](cosmetic-threads.md) in a headless render, which leaves them out by default. Bridged, a model render draws them as the app does unless `threads: false`; a screenshot that gives `threads` is a model render, and `source: "window"` with it is an error. A window that is minimised or on another macOS Space presents no frame: with no `source` the reply is a model render and says so (`fallback`); `source: "window"` is an error saying why, at once. Agents that don't need the app's chrome can ask for `source: "model"`. Use `labels: "bodies"` to identify the parts in a model render. This also selects the model source when connected. Giving `source: "window"` with labels is an error. `fit: true` frames the whole model from the direction the camera then looks (after `camera`, a saved named view or `home`), as `view: "fit"` does; a standard view already frames it, and a headless render with no camera starts framed. A model render shows what the design shows (`browser.visibility`, `browser.opacity`); `isolate`, `hide` and `opacity` change that for one picture only ([below](#showing-bodies-for-one-screenshot)). |
 | `compare_picture` | `reference`, `view?`, `camera?`, `bodies?`, `crop_px?`, `crop_fraction?`, `part_fills_crop?`, `fit?` (width, height, both; default width), `rows?` | Compare the model's outline with the part in a reference picture (a PNG or JPEG inside the server's folders, read through the same path rules as `screenshot`). A JPEG's EXIF orientation is applied, so a phone photo is measured as every viewer shows it (#19138). The compare is outline only: holes are not compared — both the picture's and the model's holes are filled. The model's outline is `inspect.silhouette` seen from `view` (default front) or `camera`; the picture's part is found by growing the background in from the border through small colour steps, filling holes and keeping the largest piece, so a backdrop's shading stays background and labels on a board drop out; a part touching the border, a white part on a light grey backdrop, and a part on a transparent background all separate. `crop_px` (`[x, y, w, h]` in pixels) or `crop_fraction` (the same as fractions 0..1) takes one view off a board; with `part_fills_crop: true` the crop box is the part itself and no background search runs, for a crop that tightly frames the part; `fit` names the dimension the one uniform scale comes from, never stretched per axis (`both` scales by width and reports `aspect_mismatch`). Returns an image content block (the overlay PNG: model red, picture blue) and text: `overlap` (0..1) and the model's top, bottom, left and right edges against the picture's in mm at nine stations, positive where the model reaches past the picture, null where a station misses one of the two. As a `batch` step it runs `inspect.compare_picture` without the overlay. |
 | `export` | `path`, `format?` (step, stp, iges, igs, 3mf, 3mf-tagged, stl, stla, obj, glb, usd, usda, usdc, usdz, 3dm, urdf, mjcf, sdf, scad), `bodies?`, `quality?` (standard, fine, finest; default standard), `chord?` (mm, 0.001–1000; instead of quality), `writer?` (STEP and IGES: cryolite3d, the default, or cadmpeg), `instance_suffix?` (STEP, default true; forwarded by batch export steps), `sketch_curves?` (STEP and IGES: true, or sketches by name or id, writes their curves too; default false), `sketch_curves_only?` (with `sketch_curves`: the curves without the bodies; default false), `lay_on_print_faces?` (STL, ASCII STL and 3MF, default false), `mesh_prefix?`, `place_meshes?`, `effort?`, `velocity?`, `face_ids?` (GLB, default false), `hierarchy?`, `mimic?`, `physics?` (OpenUSD, default false), `render_setup?` (OpenUSD, default none), `images?` (URDF and OpenUSD, default false), `purpose?` (OpenUSD: interchange, the default, or distribution), `exact_brep?` (OpenUSD, default from `purpose`), `floating_base?`, `physics_scene?`, `couplings?` (joints, the default, or mimic), `follower_margin?`, `self_collision?`, `read_back?` (default false), `base_frame?` (OpenUSD physics), `link_names?` (OpenUSD: occurrence, the default, or component), `tendons?` (MJCF: true, or route names: each route as a spatial tendon through sites at its anchors), `expand_linked?` (URDF, MJCF and SDF, default false), `pose?` (URDF, MJCF and SDF: `current`, the default, or `reference`; an SDF takes `reference` only with `kinematics` or `expand_linked`), `name?` (SDF: the model's name, default the folder's name; OpenUSD: the root prim's name), `static?` (SDF, default true; false with `kinematics`), `kinematics?` (SDF, default false), `gravity?` (SDF, default true), `mesh_uris?` (SDF: relative, the default, model, file or both), `model_uris?` (SDF, older: true is `mesh_uris: "model"`), `simple_collisions?` (SDF with `kinematics`, default false) | STEP, IGES, 3MF or mesh export; STEP assembly occurrence names keep `:1`, `:2`, … suffixes by default (`instance_suffix: false` omits the trailing `:n` suffix for downstream tools); GLB writes binary glTF in metres with Y up, with each body's colours, metallic, roughness and opacity (alpha blended when not opaque) and the Glass a render setup gives it (glTF transmission, IOR and volume), and each occurrence a named node holding its part's bodies (`hierarchy: false`: every body flat in world coordinates, as 0.40 did; `face_ids: true`: every vertex has the number of its B-rep face as the attribute `_FACE_ID`); URDF writes the whole assembly with its meshes next to it, or where `mesh_prefix` points with `place_meshes` (`docs/urdf.md`), MJCF (`format: mjcf`) the same assembly as a MuJoCo model (`docs/mjcf.md`), and SDF (`format: sdf`) a Gazebo model folder (`docs/sdf.md`); OpenUSD writes each body's exact shape beside its mesh, the assembly as prims; Rhino (`3dm`, Rhino 8) writes each body where the design shows it, as its exact shape when every face is planar and every edge straight, else as its mesh, with warnings for what the file leaves out. OpenUSD's `physics: true` also writes the joints, grounded parts and each component's mass as physics, for a simulator, motion links as PhysX gear and rack-and-pinion joints (`couplings: mimic`: each as a mimic constraint on the joint it drives, inside the articulation); `floating_base: true` leaves grounded parts free, and `physics_scene: false` leaves the physics scene out. The reply's `joint_settings` then says of each number saved on a joint which attributes hold it or why it was left out, and with `read_back: true`, which reads the written file again, whether the file holds each one the same, another or none; `motion.simulate` replies the same list for its run. `render_setup` names the saved render setup whose image textures a `.usdz` package holds. `images: true` also writes the pictures shown on the model (OpenUSD: in a `.usdz` package only). OpenUSD's `purpose: distribution` writes meshes only, with the pictures shown on the model (`images` then defaults to true and `exact_brep` to false); a given `images` or `exact_brep` overrides the purpose. `writer: cadmpeg` writes STEP and IGES through cadmpeg instead of Cryolite3D's own writers. `lay_on_print_faces: true` writes each body that has a print face (`body.print_face`) laid on it, as a slicer export lays it, and the reply's `print_faces` names the bodies laid; other formats refuse it. |
 | `undo`, `redo` | `screenshot?` (default false, true in [Conjure mode](#conjure-mode)) | Undo / redo one change. |
@@ -1074,7 +1074,7 @@ numbers. The JSON text block contains `labels: "bodies"` and three arrays.
   Bodies hidden in the design are omitted.
 
 Every entry identifies its `body`. Placed parts also include `occurrence` and `occurrence_name`
-as in `view.pick`. The same option is available in `cryolite3d-cli snapshot --labels bodies`.
+as in `view.pick`. The same option is available in `solidcraft-cli snapshot --labels bodies`.
 
 ### Showing bodies for one screenshot
 
@@ -1149,7 +1149,7 @@ The server advertises `"resources": {"subscribe": true, "listChanged": true}` in
   `list_commands`, `describe_command`, `version`, `running`, `pending`, `skill_reference`,
   `crash_reports`), failed edits, rolled-back batches, and a `check_parameters` that put the design back leave the
   revision unchanged and emit neither notification.
-- **Live desktop changes (`--connect`):** once initialized or subscribed, `cryolite3d-cli mcp`
+- **Live desktop changes (`--connect`):** once initialized or subscribed, `solidcraft-cli mcp`
   also observes `document.revision` on the connected desktop app while idle, so edits made directly
   in the Cryolite3D window or by the built-in Assistant emit `notifications/resources/list_changed`
   and `notifications/resources/updated` without waiting for the next MCP tool call.
@@ -1239,7 +1239,7 @@ A design saved elsewhere after the checkpoint keeps that newer file.
 
 A long batch, such as a polyline of hundreds of points, can be written to a JSON file and run with
 `path` instead of `commands`, so the steps don't have to go through the chat. The file holds an array
-of steps or `{"commands": [...]}`, the format `cryolite3d-cli run` takes and `cryolite3d-cli script`
+of steps or `{"commands": [...]}`, the format `solidcraft-cli run` takes and `solidcraft-cli script`
 writes. The server reads it (at most 32 MB), within the folders the agent may use, and runs the steps
 as if they had been sent inline: the same tool steps, rollback and reply. `path` and `commands` can't
 both be given, and a file that can't be read, isn't JSON or has no steps fails before anything is sent.
@@ -1345,7 +1345,7 @@ still succeeds. Combine numeric and visual checks after each stage:
 
 ### Reusing a persistent headless session
 
-For automated pipelines that generate or inspect many parts, start one `cryolite3d-cli mcp --headless`
+For automated pipelines that generate or inspect many parts, start one `solidcraft-cli mcp --headless`
 process and reuse its stdio connection across jobs with `new_design` or `open` between parts—see
 [Reuse a headless session from another program](#reuse-a-headless-session-from-another-program).
 Add `--structured` when your host program prefers parsed `structuredContent`, and
@@ -1353,11 +1353,11 @@ Add `--structured` when your host program prefers parsed `structuredContent`, an
 
 ## Camera and close-up recipe
 
-The `camera` of `screenshot` (the object `view.apply`, `view.save` and `cryolite3d-cli snapshot --camera` take too) is an orbit camera, `{target, yaw, pitch, distance, fov?}`, in millimetres and **radians**. Unlike the `angle` of `solid.move`, a bare number is not degrees here. The eye is at `target + distance * (-sin(yaw) * cos(pitch), -cos(yaw) * cos(pitch), sin(pitch))`, looking at `target` with Z up on the screen. So `yaw: 0, pitch: 0` is the front view: the eye at -Y, looking along +Y, with +X to the right. A yaw of π/2 looks from -X, π from +Y and -π/2 from +X. The pitch is the elevation angle up from the XY plane, and π/2 looks straight down with +X to the right and +Y up; `view.apply` refuses a pitch past ±π/2. A positive `roll` turns the picture clockwise. `view.apply` (and so `screenshot`) also takes a camera by the point it looks from: `{eye, target, up?, fov?}` in world millimetres, where `up` is a world direction the screen's up leans to (default `[0, 0, 1]`; not along the line of sight) and `roll` may stand in its place. `yaw`, `pitch`, `distance` and `frame` are not given with `eye`; the reply gives the camera back as angles in the design's frame or the viewport's up axis. The eye, target and screen orientation stay the same with either up axis. With Z up, `{eye: [200, -200, 150], target: [0, 0, 0]}` is `{target: [0, 0, 0], yaw: -π/4, pitch: 0.488, distance: 320.2}`, a view from the front right above. `up` is refused in the angle form, where the up axis comes from the design settings. The app's View angles readout (`view.angle_readout`) shows the same yaw, pitch and roll in degrees. `fov` is the vertical field of view in radians. `0`, or no `fov`, is an orthographic view whose visible half-height is 0.4 × `distance`; with a perspective `fov` the half-height at the target is `distance * tan(fov / 2)`. `inspect.section` removes what lies on the side its normal points to: it keeps the points `p` with `n · p < d`, where `d = n · origin` (`flip: true` keeps the other side, the plane staying put). `offset` moves the cut against the normal you give, so a positive offset cuts more away: from a face's outward normal it goes into the part. To look into the cut, put the eye on the removed side. With `add: true` the plane joins the section's others (up to six): each plane removes what lies beyond it, so the section keeps only what every plane keeps (a quarter for two planes square to each other), and a plane added on a face at offset 0 changes nothing; `replace: <id>` moves that plane to the new `plane` and keeps the others, `remove: <id>` takes one plane out, `hide` and `show` (an id or a list) keep a plane in the section without cutting, `folder: false` hides the browser's Analysis folder (the planes on show stop cutting until `folder: true`; meanwhile `hide` and `show` change only which come back), and the reply's `planes` lists every plane with its id and `hidden`, and `folder` the ids that come back with the hidden folder (null while it is shown). Each change is an undo step (`edit.undo` brings the section back), and none is saved with the design.
+The `camera` of `screenshot` (the object `view.apply`, `view.save` and `solidcraft-cli snapshot --camera` take too) is an orbit camera, `{target, yaw, pitch, distance, fov?}`, in millimetres and **radians**. Unlike the `angle` of `solid.move`, a bare number is not degrees here. The eye is at `target + distance * (-sin(yaw) * cos(pitch), -cos(yaw) * cos(pitch), sin(pitch))`, looking at `target` with Z up on the screen. So `yaw: 0, pitch: 0` is the front view: the eye at -Y, looking along +Y, with +X to the right. A yaw of π/2 looks from -X, π from +Y and -π/2 from +X. The pitch is the elevation angle up from the XY plane, and π/2 looks straight down with +X to the right and +Y up; `view.apply` refuses a pitch past ±π/2. A positive `roll` turns the picture clockwise. `view.apply` (and so `screenshot`) also takes a camera by the point it looks from: `{eye, target, up?, fov?}` in world millimetres, where `up` is a world direction the screen's up leans to (default `[0, 0, 1]`; not along the line of sight) and `roll` may stand in its place. `yaw`, `pitch`, `distance` and `frame` are not given with `eye`; the reply gives the camera back as angles in the design's frame or the viewport's up axis. The eye, target and screen orientation stay the same with either up axis. With Z up, `{eye: [200, -200, 150], target: [0, 0, 0]}` is `{target: [0, 0, 0], yaw: -π/4, pitch: 0.488, distance: 320.2}`, a view from the front right above. `up` is refused in the angle form, where the up axis comes from the design settings. The app's View angles readout (`view.angle_readout`) shows the same yaw, pitch and roll in degrees. `fov` is the vertical field of view in radians. `0`, or no `fov`, is an orthographic view whose visible half-height is 0.4 × `distance`; with a perspective `fov` the half-height at the target is `distance * tan(fov / 2)`. `inspect.section` removes what lies on the side its normal points to: it keeps the points `p` with `n · p < d`, where `d = n · origin` (`flip: true` keeps the other side, the plane staying put). `offset` moves the cut against the normal you give, so a positive offset cuts more away: from a face's outward normal it goes into the part. To look into the cut, put the eye on the removed side. With `add: true` the plane joins the section's others (up to six): each plane removes what lies beyond it, so the section keeps only what every plane keeps (a quarter for two planes square to each other), and a plane added on a face at offset 0 changes nothing; `replace: <id>` moves that plane to the new `plane` and keeps the others, `remove: <id>` takes one plane out, `hide` and `show` (an id or a list) keep a plane in the section without cutting, `folder: false` hides the browser's Analysis folder (the planes on show stop cutting until `folder: true`; meanwhile `hide` and `show` change only which come back), and the reply's `planes` lists every plane with its id and `hidden`, and `folder` the ids that come back with the hidden folder (null while it is shown). Each change is an undo step (`edit.undo` brings the section back), and none is saved with the design.
 
 To look closely at one part of a large model, such as a STEP assembly, work in a headless session. These steps change only the open design in memory:
 
-1. Open the model with `cryolite3d-cli mcp --in assembly.step` (or the `open` tool, which also takes `up` and `names`, see step 4 and [STEP import](step-import.md)). `inspect_design` lists the bodies with their names and bounding boxes.
+1. Open the model with `solidcraft-cli mcp --in assembly.step` (or the `open` tool, which also takes `up` and `names`, see step 4 and [STEP import](step-import.md)). `inspect_design` lists the bodies with their names and bounding boxes.
 2. Remove what is in the way with `solid.remove`, e.g. `{"bodies": ["Cover"]}`.
 3. Cut the region out of the rest with `solid.box`, e.g. `{"corner": [40, 0, -45], "length": 20, "width": 50, "height": 45, "operation": "intersect", "targets": ["Housing", "Plate"]}`. Each listed body is trimmed to the box, and one that lies wholly outside the box is removed. The box itself is not kept.
 4. If the model lies on its back (many STEP files have +Y up), open it with `up: "y"` (the `open` tool, `doc.open`, `file.insert_step`), which turns the file's bodies a quarter turn about X (Y becomes Z). One already open is stood Z up with `solid.move`, listing every body you keep, e.g. `{"bodies": ["Housing", "Plate"], "axis": [1, 0, 0], "angle": 90}`. It turns the bodies about the world origin, and a bare angle is in degrees. A turn of +90° about X takes +Y to +Z.
@@ -1441,7 +1441,7 @@ or `config.table` without `reply: "short"` when the full records are needed.
 
 ## Troubleshooting
 
-- **`cryolite3d-cli` is running although Cryolite3D is closed.** Usually an AI app started it: each one
+- **`solidcraft-cli` is running although Cryolite3D is closed.** Usually an AI app started it: each one
   with a `cryolite3d` MCP server runs `cryolite3d-cli mcp` itself, so the process can appear as
   soon as that app starts, and closing Cryolite3D doesn't end it. Cryolite3D adds that entry to
   the AI apps it finds ([client configuration](#client-configuration)). To end the process now,
@@ -1454,7 +1454,7 @@ or `config.table` without `reply: "short"` when the full records are needed.
   depend on an AI app: stop it where you started it.
 - **Check whether you are connected to the live app or headless (`version`).** Call `version {}`:
   it returns `{version, commit, mode}` where `mode` is `"app"` when bridged to the desktop window
-  and `"headless"` when running in-process. Remember that `cryolite3d-cli mcp` without `--connect`
+  and `"headless"` when running in-process. Remember that `solidcraft-cli mcp` without `--connect`
   or `--headless` automatically bridges only while the headless session has no design work yet—if
   you started creating features before opening Cryolite3D (or before turning on **Preferences →
   Assistant → Agents through MCP → Let AI agents connect**), it stays headless. Start Cryolite3D
@@ -1479,7 +1479,7 @@ or `config.table` without `reply: "short"` when the full records are needed.
     return an error in headless mode.
   - `screenshot` with `source: "window"` and `execute` `view.pick` with `pixels` require a
     connected desktop app (`view.pick` with world `rays` works headless too; headless screenshots
-    render offscreen on the GPU or fall back to CPU with `renderer: "cpu"`—run `cryolite3d-cli gpu`
+    render offscreen on the GPU or fall back to CPU with `renderer: "cpu"`—run `solidcraft-cli gpu`
     to check available adapters).
   - In bridged desktop mode, a rollback `batch` is confined to one design tab (tab switches,
     `open`, `file.import`, and `new_tab: true` are refused unless `rollback: false`), and relative
@@ -1497,7 +1497,7 @@ or `config.table` without `reply: "short"` when the full records are needed.
 ## Demo: an enclosure built over MCP
 
 `examples/demo/enclosure_mcp.py` is a small MCP client. It drives a running app (`cryolite3d
---control PORT`) through `cryolite3d-cli mcp --connect` and builds an electronics enclosure one
+--control PORT`) through `solidcraft-cli mcp --connect` and builds an electronics enclosure one
 `execute` call at a time (`enclosure_steps.json`): a rounded box, shelled open at the top, a
 USB port cut through a side wall, four screw bosses, and then a change of the `width`
 parameter that the timeline rebuilds. `examples/demo/record.sh` records the run with ffmpeg,
@@ -1585,7 +1585,7 @@ The interactive Trace Region card shares one tolerance by default. With
 **Set tolerance per region** on, the slider edits the active region and each
 additional region starts at 20%. Programmatic calls use `regions` directly.
 
-Command catalogue entries (`engine.commands`, `cryolite3d-cli commands`, and MCP
+Command catalogue entries (`engine.commands`, `solidcraft-cli commands`, and MCP
 `list_commands` with `compact: false`) include `ribbon`, a list of default built-in
 placements `{tab, group, label, in_menu}`. Names are English captions; `in_menu`
 marks a group menu entry rather than a promoted button. For example, `sketch.create`

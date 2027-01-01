@@ -61,7 +61,7 @@ fn a_round_run_out_onto_cone_frusta_saved_by_0_67_1_is_rebuilt_on_the_cones() {
 }
 
 /// `variable-round-slight-law-corner-0.69.0.sc` was saved by the Cryolite3D 0.69.0 release CLI
-/// (`cryolite3d-cli run --save`) from the 60 x 40 x 25 box at (-30, -20, 0) with its edge at
+/// (`solidcraft-cli run --save`) from the 60 x 40 x 25 box at (-30, -20, 0) with its edge at
 /// (-30, 0, 25) rounded 1.5 -> 2.31 -> 3 from (-30, -20, 25), the radius's corner at the middle
 /// (`smooth: false`). 0.69.0 built the round smoothly across that corner as one face, 59953.89382
 /// mm³ and 7 faces (its CLI measured both when saving the fixture). This build splits the round

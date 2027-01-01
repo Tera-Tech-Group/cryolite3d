@@ -21,7 +21,7 @@ WebAssembly **component**, not just a core Wasm module.
 Use only a separately supplied test distribution built for this host's `craft:plugin@0.2.0` WIT, or
 for `craft:plugin@0.1.0`, which the host still runs. Its manifests say
 `"capabilities": ["commands@0.2"]` (or `commands@0.1`). Kits from the earlier
-`cryolite3d:plugin@1.0.0` preview are refused at inspection with a message saying what they were
+`solidcraft:plugin@1.0.0` preview are refused at inspection with a message saying what they were
 built for; editing their manifest alone does not update compiled components, which must be rebuilt
 against the new WIT. Check the distribution's `BUILD-INFO.json`
 and file checksums before starting. This guide does not supply that distribution.
@@ -100,7 +100,7 @@ relative to the directory from which you run the CLI:
 [{"command":"plugin.inspect","params":{"path":"plugins/example-box"}}]
 ```
 
-Run `bin\cryolite3d-cli.exe run inspect.json --results --json-out inspection.json`.
+Run `bin\solidcraft-cli.exe run inspect.json --results --json-out inspection.json`.
 Copy the `approval` value from the first result into a separate `run.json`:
 
 ```json
@@ -115,7 +115,7 @@ Copy the `approval` value from the first result into a separate `run.json`:
 }]
 ```
 
-Then run `bin\cryolite3d-cli.exe run run.json --results --save box.sc`.
+Then run `bin\solidcraft-cli.exe run run.json --results --save box.sc`.
 Changing even whitespace in the manifest requires inspecting and reviewing it again.
 A desktop control client must send `plugin.run` as a standalone `engine.execute`
 request; desktop batches and scripts refuse it before applying any earlier edits.
@@ -200,7 +200,7 @@ For a standalone CLI:
    command that should use these ceilings, for example:
 
    ```text
-   bin\cryolite3d-cli.exe --plugin-limits plugin-limits.json run inspect-plugin.json --results
+   bin\solidcraft-cli.exe --plugin-limits plugin-limits.json run inspect-plugin.json --results
    ```
 
    Here `inspect-plugin.json` is the inspection script for the package you are reviewing,
@@ -249,7 +249,7 @@ paths depend on Cargo's target configuration.
   the open design. The manifest must request the group in `runtime.permissions.command_groups`,
   and the user must grant it. This test build has no grant UI, so such commands are refused.
 - **"needs commands 0.2; update Cryolite3D or the plugin":** the plugin was built for a newer
-  capability than this build has. Use a matching build. "was built for cryolite3d:plugin@1.0.0"
+  capability than this build has. Use a matching build. "was built for solidcraft:plugin@1.0.0"
   means a kit from the earlier preview: rebuild it against `craft:plugin@0.1.0`.
 - **Desktop asks for a standalone request:** send one `engine.execute` containing
   `plugin.run`, outside `engine.batch` and `engine.script`.

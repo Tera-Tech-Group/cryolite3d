@@ -8,7 +8,7 @@ fn error_of(s: &Session, name: &str) -> Option<String> {
 }
 
 /// `delete-face-chamfered-hole-wall-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0
-/// (`cryolite3d-cli run --save`): a 40 x 30 x 20 plate (`Pad`), a hole of radius 10 through it at
+/// (`solidcraft-cli run --save`): a 40 x 30 x 20 plate (`Pad`), a hole of radius 10 through it at
 /// (20, 15) (`Hole`), its top rim chamfered 1 (`Bevel`) and a Delete Face on the hole's wall
 /// (`Delete`), which 0.69.0 refused ("to remove a tangent chain of rounds..."). Its model was
 /// saved up to the chamfer: the plate less the hole and the chamfer's ring, the frustum from
@@ -42,7 +42,7 @@ fn a_chamfered_holes_wall_delete_0_69_0_refused_runs_the_cone_to_its_apex_when_o
     assert!(rel(volume(&mut s), chamfered) < 1e-6, "the chamfered plate is as saved: {}", volume(&mut s));
 }
 
-/// `delete-face-cone-past-floor-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `delete-face-cone-past-floor-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save`): a 40 x 30 x 5 plate, a hole of radius 10 and 4 deep in its top, its rim chamfered 1,
 /// and a Delete Face on the hole's wall and floor. 0.69.0 closed the chamfer's cone at its apex,
 /// 6 below the plate, and saved that with no error: 6000 - π · 11² · 11 / 3 (#36310). Opened,
@@ -66,7 +66,7 @@ fn a_blind_holes_cone_0_69_0_ran_through_the_underside_is_trimmed_when_opened() 
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// `delete-face-sloping-end-round-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `delete-face-sloping-end-round-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --allow-errors --save`): a 100 x 80 x 10 plate (`Plate`), a block of 60 x 30 x 20 on it (`Block`),
 /// its two 30 wide ends drafted about the plate's top to slope in by 15 over its height (`Slope`), its
 /// whole foot rounded 5 (`Foot`) and a Delete Face on the round under the end at +x (`Unround`), which
@@ -94,7 +94,7 @@ fn a_round_under_a_sloping_end_0_69_0_refused_to_delete_comes_off_when_opened() 
 }
 
 /// `delete-face-hole-into-the-boss-then-drilled-0.71.0.sc`, saved by Cryolite3D 0.71.0
-/// (`cryolite3d-cli run --save`): a 100 x 100 x 8 plate, a boss of radius 16 and 4 high on it, a
+/// (`solidcraft-cli run --save`): a 100 x 100 x 8 plate, a boss of radius 16 and 4 high on it, a
 /// hole of radius 2 from below that ends inside the boss, 2 over the plate's top, a Delete Face on
 /// the boss's side and top, and a hole of radius 5 through the plate beside it. 0.71.0 closed the
 /// top over the hole from below, whose wall and floor stand out of it, and saved that with no error:

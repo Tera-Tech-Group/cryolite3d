@@ -81,7 +81,7 @@ fn shelled_thin_wide_tube_keeps_its_volume() {
     }
 }
 
-/// `step-closed-surface-model-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --in
+/// `step-closed-surface-model-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --in
 /// closed_surface_box.step --save`): imports a STEP `MANIFOLD_SURFACE_SHAPE_REPRESENTATION`
 /// holding a `SHELL_BASED_SURFACE_MODEL` of one `CLOSED_SHELL` (20 × 20 × 20 mm box, which
 /// 0.69.0 read as a solid) and cuts a 10 × 10 × 20 mm corner notch (`solid.box` cut -> 6000 mm³,

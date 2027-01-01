@@ -103,7 +103,7 @@ pub fn export(model: &ExportModel, format: Format, options: &ExportOptions) -> R
   `write_cadir`; `crates/kernel` and `crates/kernel-api` drop `cadmpeg-ir`.
 - `crates/io` depends on `crates/cadmpeg` behind a feature `cadmpeg`, **off by default**. Library crates
   (`engine`, `doc` and the rest) depend on io without it and only pass the feature through. The shipped apps (the
-  desktop app, `cryolite3d-cli`, the web app) turn it on. Cargo unifies features, so a default-on feature would
+  desktop app, `solidcraft-cli`, the web app) turn it on. Cargo unifies features, so a default-on feature would
   come back through any crate that asks for io's defaults; opt-in is what keeps it out of crates that depend on
   Cryolite3D's libraries.
 - With the feature off, FreeCAD, Rhino, OpenUSD and IGES leave the format lists, and everything else builds and

@@ -4,7 +4,7 @@
 //!
 //! The crates are workspaces of their own (a plugin author's crate is not part of Cryolite3D),
 //! with their own lockfiles. `--run` also wraps each module as a component and runs
-//! `cryolite3d-cli plugin test --require-cases` on its package, as the guide's last steps do.
+//! `solidcraft-cli plugin test --require-cases` on its package, as the guide's last steps do.
 
 use std::path::{Path, PathBuf};
 
@@ -71,7 +71,7 @@ pub fn run(root: &Path, run_tests: bool) -> Result<(), String> {
             with_component(&installed, &component, || {
                 let mut c = crate::cargo();
                 c.args(["run", "--profile", "ci", "-p", "solidcraft-cli", "--", "plugin", "test", "--require-cases"]).arg(&package);
-                crate::run(c, &format!("cryolite3d-cli plugin test {}", package.display()))
+                crate::run(c, &format!("solidcraft-cli plugin test {}", package.display()))
             })?;
         }
     }

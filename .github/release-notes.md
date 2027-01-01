@@ -3,7 +3,7 @@ parameter to watch the timeline rebuild. [Documentation](https://norite.studio/d
 · [try it in the browser](https://norite.studio/cryolite3d/app) ·
 [contributing](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/CONTRIBUTING.md) ·
 [issues](https://github.com/Tera-Tech-Group/cryolite3d/issues). AI agents can model with it over MCP:
-`cryolite3d-cli mcp` ([how](https://norite.studio/docs/cryolite3d/guide/mcp.html)).
+`solidcraft-cli mcp` ([how](https://norite.studio/docs/cryolite3d/guide/mcp.html)).
 
 **What's new** in Cryolite3D {version} is listed below, and the
 [roadmap detail](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/roadmap-detail.md#known-limitations) lists
@@ -37,9 +37,9 @@ Documentation, the browser app and the Flatpak feed use the Cryolite3D project P
   and run `sudo snap install --dangerous ./<file>` with that filename. Local Snap installs do not
   update automatically ([installation instructions](https://norite.studio/docs/cryolite3d/guide/getting-started.html#linux-snap)).
 - **FreeBSD:** `tar -xzf solidcraft-{version}-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
-- **Web:** `cryolite3d-web-{version}.zip` is a static site to host yourself.
+- **Web:** `solidcraft-web-{version}.zip` is a static site to host yourself.
 - `SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing`.
-- Files without a version in the name (`cryolite3d-windows-x64.msi`, `cryolite3d-linux-x86_64.AppImage`, …)
+- Files without a version in the name (`solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …)
   are the same packages under fixed names, for download links that always fetch the latest release.
 
 For Flatpak feed installation and updates, add Flathub for the required runtime before
@@ -64,7 +64,7 @@ still need an internet connection. [Linux installation details](https://norite.s
 The builds aren't signed yet. On macOS, right-click `Cryolite3D.app` in Applications and choose
 **Open** the first time (or run `xattr -dr com.apple.quarantine /Applications/Cryolite3D.app`).
 On Windows, SmartScreen may say "Windows protected your PC": **More info**, then **Run anyway**.
-Licences are built in (Help ▸ About ▸ Licences, `cryolite3d-cli licences`); the packages also
+Licences are built in (Help ▸ About ▸ Licences, `solidcraft-cli licences`); the packages also
 install `THIRD-PARTY-LICENSES.txt`.
 
 </details>

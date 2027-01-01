@@ -212,7 +212,7 @@ were at level one, whose fixed Huffman codes left about twice as much on disk: t
 at level one and takes 0.93 MB and 46 ms at level six; that of a shelled housing part
 (571 KB encoded) went from 74 KB and 0.8 ms to 38 KB and 3.3 ms. Reading back is no
 slower (13.0 ms and 9.6 ms for the large design). As whole files, the large design went
-from 1.96 MB to 1.08 MB and its save from 232 ms to 265 ms (`cryolite3d-cli bench-open
+from 1.96 MB to 1.08 MB and its save from 232 ms to 265 ms (`solidcraft-cli bench-open
 --save`, a `ci` build, the median of seven); the housing part went from 146 KB to 109 KB
 with no measurable change to its save (about 0.2 s, most of it not compression). Level
 nine gives 1.00 MB and 303 ms for the large design. Every release reads any Deflate level,
@@ -268,7 +268,7 @@ next open evaluates the design again. Where Cryolite3D can run, change the prope
 which keeps the cache:
 
 ```sh
-cryolite3d-cli exec --in part.scprt --save part.scprt document.metadata.set '{"values": {"description": "Bracket"}}'
+solidcraft-cli exec --in part.scprt --save part.scprt document.metadata.set '{"values": {"description": "Bracket"}}'
 ```
 
 A model with a custom Rib or Web growth direction uses `solidcraft-model-cache/13` and
@@ -486,7 +486,7 @@ build: a stale picture or mesh there only shows an older look. Core Graphics sca
 Metal draws the meshes only when the view changes; nothing evaluates or tessellates the model.
 A design with neither cache keeps the generic icon and card.
 
-`cryolite3d-cli thumbnail part.sc --out part.png` writes this picture to a file through the same
+`solidcraft-cli thumbnail part.sc --out part.png` writes this picture to a file through the same
 `crates/design-preview` reader, with the same checks. An older design may hold the 240 x 150 picture
 of `solidcraft-thumbnail/1`; the command writes it as it is, and its reply gives the picture's real size.
 

@@ -60,7 +60,7 @@ body is its mesh alone, the pictures shown on the model go into a `.usdz` packag
 the whole design turned to stand in it under one prim. A body with no colour gets a grey material, the
 app's own default body colour, as a viewer may show a body without one in a look of its own. Use it for a
 `.usdz` to send to an iPhone or iPad, whose AR Quick Look shows the part at true size. On the command line
-it is `cryolite3d-cli run --in part.sc --out part.usdz --purpose distribution`. File → Export OpenUSD writes the file for CAD. An export that
+it is `solidcraft-cli run --in part.sc --out part.usdz --purpose distribution`. File → Export OpenUSD writes the file for CAD. An export that
 writes physics keeps Z up whatever its purpose. An export that asks for `physics` but cannot write it
 (it names `bodies`, or the design has no components placed rigidly) writes no physics, says so in a warning
 and follows its purpose.
@@ -741,7 +741,7 @@ desktop app you can raise both:
   both limits for that run only, over the preference, without saving anything. SIZE is a number
   with MB or GB (`2GB`, `1.5GB`, `1500MB`; 1 GB is 1024 MB), at most 16GB. A size below a default
   leaves that limit at its default. A size the app can't read stops it from starting, with the
-  reason. `cryolite3d-cli` takes the same flag with any command.
+  reason. `solidcraft-cli` takes the same flag with any command.
 
 Neither setting changes the **64 MB** limit for DXF and SVG drawings inserted into a sketch. A
 larger drawing is refused with its size and that limit.
@@ -969,7 +969,7 @@ read-only on disk opens read-only too, with `read_only_on_disk: true` in the res
 `overwrite: true`. `file.save` and `file.save_as` never replace a file that is read-only on disk.
 `file.save` works again as soon as the file is writable.
 
-`cryolite3d-cli run SCRIPT --save FILE` still saves when a fresh lock shows the design is open
+`solidcraft-cli run SCRIPT --save FILE` still saves when a fresh lock shows the design is open
 in another Cryolite3D window. It prints a warning to standard error, even with `--quiet`.
 The other window keeps showing the design it opened. Its next save uses the changed-on-disk
 check described above.
@@ -986,7 +986,7 @@ that save on its own.
 
 A `.sc` design, a `.scdwg` drawing or a `.scdwgt` drawing template is a container (a ZIP file),
 which Git shows only as changed binary data. To see its changes as text in `git diff`,
-`git log -p` and `git show`, have Git run `cryolite3d-cli textconv` on it. Add these lines to the repository's `.gitattributes` and commit
+`git log -p` and `git show`, have Git run `solidcraft-cli textconv` on it. Add these lines to the repository's `.gitattributes` and commit
 them.
 
 ```text
@@ -1001,13 +1001,13 @@ them.
 Then run this once on each computer.
 
 ```text
-git config --global diff.solidcraft.textconv "cryolite3d-cli textconv"
+git config --global diff.solidcraft.textconv "solidcraft-cli textconv"
 ```
 
 Git never runs a program that a repository names, which is why the second step is needed on each
-computer. If `cryolite3d-cli` is not on your `PATH`, put its full path in the quotes, with forward
+computer. If `solidcraft-cli` is not on your `PATH`, put its full path in the quotes, with forward
 slashes. A path with a space needs single quotes of its own inside the double quotes, for example
-`"'C:/Program Files/Cryolite3D/cryolite3d-cli.exe' textconv"`. `git diff --no-textconv` shows the
+`"'C:/Program Files/Cryolite3D/solidcraft-cli.exe' textconv"`. `git diff --no-textconv` shows the
 raw change again. The Snap and Flatpak builds can't read the files Git hands to textconv, so use
 the AppImage, a `.deb` or `.rpm` package, or a release download for this.
 
@@ -1024,7 +1024,7 @@ textconv shows what was edited. To see what that did to the shape, compare two s
 
 ```sh
 git show HEAD~1:bracket.sc > old.sc
-cryolite3d-cli compare old.sc bracket.sc
+solidcraft-cli compare old.sc bracket.sc
 ```
 
 It lists each body that was added, removed or changed, with its volume before and after, and counts

@@ -669,11 +669,11 @@ jobs:
             if [ "$full" = true ] || [ -n "$packages" ]; then native=true; fi
             select_own_tests "$RUNNER_TEMP/ci-paths"
           fi
-          # The reference tests replay recipes through cryolite3d-cli: needed when it, or anything
+          # The reference tests replay recipes through solidcraft-cli: needed when it, or anything
           # it depends on, is selected.
           oracle=$native
           if { [ "$EVENT_NAME" = pull_request ] || [ "$EVENT_NAME" = merge_group ]; } && [ "$full" != true ]; then
-            case " $packages " in *" cryolite3d-cli "*) ;; *) oracle=false ;; esac
+            case " $packages " in *" solidcraft-cli "*) ;; *) oracle=false ;; esac
           fi
           # The pull request fast lane: the Windows app and shader jobs (Windows Clippy does run), the
           # reference tests and the doc tests run on main
@@ -1538,7 +1538,7 @@ jobs:
           elif [ "$FULL" != true ]; then
             read -ra pkgs <<< "$PACKAGES"
             # The two tests added below, and the CLI the clients' tests run, when nothing else is picked.
-            if [ "$NAMING_CORPUS" = true ] || [ -n "$NAMING_CORPUS_DESIGNS" ] || [ "${#pkgs[@]}" -eq 0 ]; then pkgs+=(cryolite3d-cli); fi
+            if [ "$NAMING_CORPUS" = true ] || [ -n "$NAMING_CORPUS_DESIGNS" ] || [ "${#pkgs[@]}" -eq 0 ]; then pkgs+=(solidcraft-cli); fi
             if [ "$STEP_EXPORT" = true ]; then pkgs+=(solidcraft-kernel-solidcore); fi
             if [ -n "$EXTRA" ]; then pkgs+=(solidcraft-engine); fi
             for p in $PACKAGES; do picked="$picked | package(=$p)"; done
@@ -1551,7 +1551,7 @@ jobs:
           # request that adds or changes a design of the corpus runs it on those designs
           # (NAMING_CORPUS_DESIGNS), so such a design fails there and not in a batch.
           if { [ "$EVENT_NAME" = pull_request ] || [ "$profile" = ci-merge ]; } && { [ "$NAMING_CORPUS" = true ] || [ -n "$NAMING_CORPUS_DESIGNS" ]; }; then
-            base="($base) | (package(=cryolite3d-cli) & binary(=naming_corpus))"
+            base="($base) | (package(=solidcraft-cli) & binary(=naming_corpus))"
           fi
           # A pull request that touches STEP code or STEP test files also runs the STEP export byte
           # test (1 to 2.5 minutes), one of the heavy tests `default()` leaves out: a changed digest then
@@ -1612,7 +1612,7 @@ jobs:
           cli="${CARGO_TARGET_DIR:-target}/ci/cryolite3d-cli"
           if [ "$FULL" != true ] && [ "$WARM_DISK" != true ]; then
             case " $PACKAGES " in
-              *" cryolite3d-cli "*|*" solidcraft-ui-egui "*|*" xtask "*) ;;
+              *" solidcraft-cli "*|*" solidcraft-ui-egui "*|*" xtask "*) ;;
               *) echo "No package that feeds the command table changed."; exit 0 ;;
             esac
           fi

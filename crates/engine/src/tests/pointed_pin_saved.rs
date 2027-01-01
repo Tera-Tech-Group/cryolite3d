@@ -7,7 +7,7 @@ fn error_of(s: &Session, name: &str) -> Option<String> {
     s.model.results.iter().find(|r| r.id == id).and_then(|r| r.error.clone())
 }
 
-/// `delete-face-pin-top-under-overhang-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli
+/// `delete-face-pin-top-under-overhang-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run --save`): the bracket of `a_chamfered_pins_top_under_an_overhang_keeps_the_plain_refusal`
 /// made from sketches. A 40 x 30 x 5 plate, a pin of radius 5 from z = 5 to 15 at (20, 15), its top
 /// edge chamfered 1, a 5 x 30 wall at x 0..5 from z = 5 to 20 and a 2 thick roof over the whole
@@ -43,7 +43,7 @@ fn a_pointed_pin_under_an_overhang_saved_by_0_69_0_is_kept_and_its_refusal_said_
     assert!(rel(volume(&mut s), rebuilt) < 1e-6, "the rebuild keeps the chamfered pin: {} vs {rebuilt}", volume(&mut s));
 }
 
-/// `delete-face-pointed-pin-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save`):
+/// `delete-face-pointed-pin-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`):
 /// the same plate and chamfered pin with nothing over it, then a Delete Face on the pin's top. The
 /// tip meets nothing, so the rebuild gives the solid 0.69.0 saved, face for face:
 /// the design opens with no message, and its body still follows the timeline.
@@ -69,7 +69,7 @@ fn a_pointed_pin_saved_by_0_69_0_opens_with_no_message() {
     assert!(rel(rebuilt, pin) < 1e-6, "{rebuilt} vs {pin}");
 }
 
-/// `delete-face-pointed-pin-filleted-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `delete-face-pointed-pin-filleted-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save`): the same pointed pin, its chamfer sized by the parameter `w` (1 mm), with a 0.5 mm
 /// fillet (`Round`) on the edge between the pin's wall and its cone. The fillet names that edge by
 /// the two faces, so the pin must keep it in one piece: the design opens with no message, and at
@@ -91,7 +91,7 @@ fn a_fillet_on_a_pointed_pin_saved_by_0_69_0_follows_the_chamfer_size() {
     assert!(rel(volume(&mut s), 6790.466193) < 1e-6, "{}", volume(&mut s));
 }
 
-/// `leaning-cone-apex-at-origin-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`cryolite3d-cli run
+/// `leaning-cone-apex-at-origin-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run
 /// --save`): `solid.cone` of radius 3250 and height 7800, leant so that its axis is (0, -0.6, 0.8)
 /// and its apex lies at the origin, and a box from z = -1300 up (#41119). The cone it saved has its
 /// apex as nine points a few 1e-12 apart, and 0.73.0 refused to intersect the two ("Face Loop has

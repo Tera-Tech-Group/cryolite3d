@@ -224,7 +224,7 @@ docker compose -f packaging/docker/compose.yaml up -d --build   # build the imag
 Then open `http://localhost:8080/`. On another machine the browser only saves designs over HTTPS,
 so put a reverse proxy with a certificate in front (Caddy, Traefik, nginx); the app works under
 any URL path, such as `https://example.com/cad/`. To build the image without Compose, from the
-repository root: `docker build -f packaging/docker/Dockerfile -t solidcraft-web .`
+repository root: `docker build -f packaging/docker/Dockerfile -t cryolite3d-web .`
 
 ### 3D mouse in the browser
 

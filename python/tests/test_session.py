@@ -1,4 +1,4 @@
-"""The client against a real headless Cryolite3D (`CRYOLITE3D_CLI`, or `cryolite3d-cli` on PATH)."""
+"""The client against a real headless Cryolite3D (`CRYOLITE3D_CLI`, or `solidcraft-cli` on PATH)."""
 
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ def client_process(monkeypatch, response):
 
 def test_client_releases_the_process_when_initialization_fails(monkeypatch):
     process = client_process(monkeypatch, '{"id":1,"error":{"message":"initialization refused"}}')
-    with pytest.raises(sc.Cryolite3DError, match="initialization refused"):
-        Client([], cli="cryolite3d-cli")
+    with pytest.raises(sc.SolidCraftError, match="initialization refused"):
+        Client([], cli="solidcraft-cli")
     assert process.stdin.closed and process.stdout.closed
     process.wait.assert_called_once()
 
@@ -43,7 +43,7 @@ def test_client_releases_the_process_when_initialization_fails(monkeypatch):
 @pytest.mark.parametrize("exit_code", [None, 0])
 def test_client_closes_both_pipes_even_if_the_server_already_exited(monkeypatch, exit_code):
     process = client_process(monkeypatch, '{"id":1,"result":{}}')
-    client = Client([], cli="cryolite3d-cli")
+    client = Client([], cli="solidcraft-cli")
     process.poll.return_value = exit_code
     client.close()
     assert process.stdin.closed and process.stdout.closed
@@ -52,8 +52,8 @@ def test_client_closes_both_pipes_even_if_the_server_already_exited(monkeypatch,
 
 def test_client_waits_for_a_server_it_had_to_kill(monkeypatch):
     process = client_process(monkeypatch, '{"id":1,"result":{}}')
-    process.wait.side_effect = [subprocess.TimeoutExpired("cryolite3d-cli", 10), -1]
-    Client([], cli="cryolite3d-cli").close()
+    process.wait.side_effect = [subprocess.TimeoutExpired("solidcraft-cli", 10), -1]
+    Client([], cli="solidcraft-cli").close()
     process.kill.assert_called_once()
     assert process.wait.call_count == 2
     assert process.stdin.closed and process.stdout.closed
@@ -128,7 +128,7 @@ def test_mistakes_fail_where_they_were_written(d):
         d.cmd.solid.box(length=1, width=1, height=1, bogus=3)
     with pytest.raises(sc.EncodeError, match="length is nan"):
         d.cmd.solid.box(length=float("nan"), width=1, height=1)
-    with pytest.raises(sc.Cryolite3DError, match="no_such"):
+    with pytest.raises(sc.SolidCraftError, match="no_such"):
         d.call("solid.no_such_command")
 
 
@@ -151,21 +151,21 @@ def test_client_headless_and_connect_resolve_pinned_cli(monkeypatch, mode):
         return process
 
     monkeypatch.setattr(subprocess, "Popen", fake_popen)
-    monkeypatch.setattr(sc._mcp, "find_cli", lambda pinned=False: "/pinned/cryolite3d-cli" if pinned else "/default/cryolite3d-cli")
+    monkeypatch.setattr(sc._mcp, "find_cli", lambda pinned=False: "/pinned/solidcraft-cli" if pinned else "/default/solidcraft-cli")
     monkeypatch.setattr(sc._session, "Session", lambda client, report=False: client)
 
     sc.headless(cli=mode).close()
     sc.connect("127.0.0.1:1", cli=mode).close()
     Client([], cli="./package").close()
 
-    assert launched[0][0] == "/pinned/cryolite3d-cli"
-    assert launched[1][0] == "/pinned/cryolite3d-cli"
+    assert launched[0][0] == "/pinned/solidcraft-cli"
+    assert launched[1][0] == "/pinned/solidcraft-cli"
     assert launched[2][0] == "./package"
 
 
 def test_find_cli_pinned_honors_bundled_binary_and_reports_missing_version(tmp_path, monkeypatch):
     monkeypatch.setattr(sc._mcp, "__file__", str(tmp_path / "_mcp.py"))
-    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/override/cryolite3d-cli")
+    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/override/solidcraft-cli")
 
     bundled = tmp_path / "bin" / sc._download.EXE
     bundled.parent.mkdir()
@@ -174,16 +174,16 @@ def test_find_cli_pinned_honors_bundled_binary_and_reports_missing_version(tmp_p
 
     bundled.unlink()
     monkeypatch.setattr(sc._download, "package_version", lambda: "")
-    with pytest.raises(sc.Cryolite3DError, match="no generated bindings"):
+    with pytest.raises(sc.SolidCraftError, match="no generated bindings"):
         sc.find_cli(pinned=True)
     monkeypatch.setenv("CRYOLITE3D_CLI", "package")
-    with pytest.raises(sc.Cryolite3DError, match="no generated bindings"):
+    with pytest.raises(sc.SolidCraftError, match="no generated bindings"):
         sc.find_cli()
 
     monkeypatch.setattr(sc._download, "package_version", lambda: "99.99.99")
     monkeypatch.setattr(sc._download, "cached", lambda version: None)
     monkeypatch.setenv("CRYOLITE3D_NO_DOWNLOAD", "1")
-    with pytest.raises(sc.Cryolite3DError, match="99.99.99.*CRYOLITE3D_NO_DOWNLOAD"):
+    with pytest.raises(sc.SolidCraftError, match="99.99.99.*CRYOLITE3D_NO_DOWNLOAD"):
         sc.find_cli(pinned=True)
 
 

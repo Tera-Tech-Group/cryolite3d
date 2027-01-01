@@ -7,7 +7,7 @@
 //! ([`ScxBody`]). Nothing here makes a record: solidcore reads one from the neutral model where
 //! something still asks for it.
 //!
-//! Only a build with `cryolite3d-cli`'s `kernel-scx` feature, off by default, holds it; there
+//! Only a build with `solidcraft-cli`'s `kernel-scx` feature, off by default, holds it; there
 //! `--kernel scx` or `CRYOLITE3D_KERNEL=scx` chooses it. Without this crate's `scx` feature the
 //! crate is empty and no scx crate is compiled.
 

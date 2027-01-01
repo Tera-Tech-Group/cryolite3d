@@ -2,7 +2,7 @@
 
 Cryolite3D reads STEP (ISO 10303-21; AP203, AP214 and AP242 geometry) with its own reader in `crates/kernel-solidcore/src/step_in` (written from the public standards; no third-party STEP code). The reader tells which protocol a file declares, and for AP242 which edition, 1 to 4, from the identifier after the schema name (`solidcore-record`'s `step::protocol`). A file is read the same whatever it declares: an AP242 file without a known edition, or a file with no known schema, is read with a warning. A STEP file becomes an **Import** base feature on the timeline: it holds the file's B-rep (the STEP text is kept in the design, so the design reopens without the file) and later features — fillets, holes, cuts sketched on its faces, shells — build on its bodies.
 
-- **Open**: File → Open (`doc.open`) accepts `.step`/`.stp` in any case and starts a new design; `cryolite3d part.step`; `cryolite3d-cli eval part.step`, `cryolite3d-cli run script.json --in part.step`; the MCP `open` tool.
+- **Open**: File → Open (`doc.open`) accepts `.step`/`.stp` in any case and starts a new design; `cryolite3d part.step`; `solidcraft-cli eval part.step`, `solidcraft-cli run script.json --in part.step`; the MCP `open` tool.
 - **Insert** into the current design: File → Insert STEP… or SOLID → INSERT (`file.insert_step {path}`).
 - **Drag and drop** a STEP file on the window: inserted when the design has features, opened otherwise.
 - **Packed files**: `.stpZ`, `.stepZ`, `.step.gz` and `.stp.gz` open, insert and drop the same way. `crates/io/src/step_package.rs` unpacks them in memory before either reader sees them, so the import is the one the unpacked file gives. The first bytes say whether a file is a ZIP archive, GZip or plain text, not its name. A ZIP archive holds exactly one STEP file (a `.step`, `.stp` or `.p21` name, or contents that start as a STEP file does; other files beside it are ignored); none, several, an encrypted entry or an unsafe path is refused, as is a file that unpacks to more than the limit for STEP files (512 MB unless raised), counted while it unpacks. A packed file is never linked: `file.insert_step` brings it in as a copy. `.stpA` and `.stpxZ` are refused, with a message that says what they are; a plain `.stpx` is read ([STEP XML](#step-xml)).
@@ -26,8 +26,8 @@ index to import all bodies.
 
 This example selects the second body in `frame.step`, which imports as `Beam`.
 Use the body name from `bodies[0]` in the import reply as `model.faces`'s `body`.
-Save the script as `faces.json` and run `cryolite3d-cli run faces.json --results`.
-Run `cryolite3d-cli eval faces.json` to report the selected body's measurements.
+Save the script as `faces.json` and run `solidcraft-cli run faces.json --results`.
+Run `solidcraft-cli eval faces.json` to report the selected body's measurements.
 
 ```json
 {

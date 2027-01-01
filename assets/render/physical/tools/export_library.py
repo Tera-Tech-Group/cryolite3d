@@ -112,7 +112,7 @@ def library_command(path: Path) -> dict:
     return {'command': 'library.export', 'params': {
         'path': str(path), 'id': PACK_ID, 'name': 'Physical references - select grade and conditions',
         'format': 'solidcraft-library/2', 'overwrite': False,
-        'provenance': {'license': 'MIT OR Apache-2.0', 'author': 'Cryolite3D contributors',
+        'provenance': {'license': 'MIT OR Apache-2.0', 'author': 'SolidCraft contributors',
                        'source_url': 'https://github.com/0xlillith/solidcraft/tree/assets/material-physical-properties/assets/render/physical'}}}
 
 

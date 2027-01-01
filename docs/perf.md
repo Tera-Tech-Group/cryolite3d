@@ -24,9 +24,9 @@ per category) and the individual spans as a Chrome trace-event file for chrome:/
 ui.perfetto.dev (at most 200,000 spans; later ones still count in the table).
 
 ```sh
-cryolite3d-cli run part.step --profile --profile-out trace.json   # table on stderr
-cryolite3d-cli run part.solidcraft --profile --quiet
-cryolite3d-cli bench-open part.step --profile
+solidcraft-cli run part.step --profile --profile-out trace.json   # table on stderr
+solidcraft-cli run part.solidcraft --profile --quiet
+solidcraft-cli bench-open part.step --profile
 ```
 
 Over the control channel or MCP: `diagnostics.profile {"reset": true, "enabled": true}`, do the
@@ -65,7 +65,7 @@ plan, and the shared display starts from the plans its body keeps.
 part at import, none for the display, in either order; without the change the display made three
 more) and compares the meshes with freshly planned ones, to the bit.
 
-`cryolite3d-cli bench-open FILE --display normal --profile` with `CRYOLITE3D_NO_MODEL_CACHE=1`, main
+`solidcraft-cli bench-open FILE --display normal --profile` with `CRYOLITE3D_NO_MODEL_CACHE=1`, main
 (5b14efd7fd) and the change alternating, Linux container with 4 threads of an Intel Xeon at 2.30 GHz,
 `ci` build, medians (range). Both files are generated, every part away from the origin: 190 parts
 (150 drilled blocks, 40 covers with a spline top), three times each; and two blocks with 400 holes,
@@ -84,10 +84,10 @@ twice each.
 
 The whole run of the first file goes only from 8.15 s to 7.81 s: the checks, which used to run beside
 the display's planning, now end after it (the window doesn't wait for them). The check itself plans
-finer than before, so an import nobody draws pays for a plan it does not use: `cryolite3d-cli eval`
+finer than before, so an import nobody draws pays for a plan it does not use: `solidcraft-cli eval`
 takes 2.33 s instead of 2.15 s on the file with 400 holes and the same on one with spline faces.
 
-No model changed: `cryolite3d-cli eval` of four generated files gives the same bodies, measurements
+No model changed: `solidcraft-cli eval` of four generated files gives the same bodies, measurements
 and messages with both builds.
 
 ## STEP import: solids are read on up to 32 threads, not at most eight (2026-12-17)
@@ -105,7 +105,7 @@ follows the kernel pool's measurements on many-core servers (#34241); counts abo
 measured here. `an_import_reads_its_solids_on_up_to_32_threads` checks the count, and that twenty
 different solids shared between 12, 16 and 20 workers import exactly as on one thread.
 
-Cold imports with `cryolite3d-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
+Cold imports with `solidcraft-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
 change alternating, on Linux, Intel Core i7-12800H, 20 threads, `profiling` build. Wall time and
 peak resident memory (`/usr/bin/time -v`):
 
@@ -257,7 +257,7 @@ Tests:
 - `a_panic_beside_is_caught_and_the_callers_work_is_done` covers a panic in the work beside, and
   `settings_of_a_thread_without_fixes_set_aside_the_worker_threads_own` the settings it runs under.
 
-Cold `cryolite3d-cli run` imports of one file each (`CRYOLITE3D_NO_MODEL_CACHE=1`, `profiling`
+Cold `solidcraft-cli run` imports of one file each (`CRYOLITE3D_NO_MODEL_CACHE=1`, `profiling`
 build, then `inspect.measure`), before and after alternating, 3 runs each, on macOS, Apple M2 Max
 (12 cores), 64 GB. Before is #33062 with main merged in, which this change starts from:
 
@@ -330,7 +330,7 @@ read a whole spline 32,514 times before and reads it at most 6 times now
 `a_spline_checked_once_encloses_each_cell_as_checking_it_per_cell_does` compares every box, rate
 and refusal of both paths, bit for bit, over more than 3,000 ranges.
 
-Cold imports with `cryolite3d-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
+Cold imports with `solidcraft-cli bench-open` and `CRYOLITE3D_NO_MODEL_CACHE=1`, main and the
 change alternating, on Linux, Intel Core i7-12800H, 20 threads, `profiling` build. The V0 files are
 one user's FreeCAD designs of a Voron V0 printer:
 
@@ -392,7 +392,7 @@ of it both ways, alternating, five runs each in one process (Windows 11, Intel C
 
 Both bodies are the same: `a_record_with_its_enclosing_shell_first_keeps_its_order_proven`
 (`crates/smlib`) compares their exports and volume and counts the containment tests, none when the
-order is kept. A file built the same way, opened with `cryolite3d-cli bench-open`, took
+order is kept. A file built the same way, opened with `solidcraft-cli bench-open`, took
 3.63 s to import before (3.61–3.90 s, three runs) and 1.76 s after (1.73–1.94 s).
 
 ## STEP import: periodic-seam completion skips enclosing-shell ray tests (2026-12-07)
@@ -446,7 +446,7 @@ Two parts of that search were slower than they needed to be:
    emblem. The parts are now a 64th of the drawing's extent: a short segment is one box, a long
    line is still cut up.
 
-`sketch.insert_svg` through `cryolite3d-cli run`, alternating the old and the new search in one
+`sketch.insert_svg` through `solidcraft-cli run`, alternating the old and the new search in one
 build, three runs each, medians (Apple M2 Max, `profiling` build, machine with a load average of 42 from other
 work, so the times are high; the ratio is what the change is):
 
@@ -498,7 +498,7 @@ against 155–195 ms to read it without the fit; a 1,000,000-edge one 700 ms aga
 all of it beside the window, in the operations panel's row, so nothing of it is on the window
 thread.
 
-`sketch.insert_svg` through `cryolite3d-cli run`, `profiling` build, a quiet machine (load 17),
+`sketch.insert_svg` through `solidcraft-cli run`, `profiling` build, a quiet machine (load 17),
 three runs each, medians:
 
 | Drawing | As drawn | Simplify 0.05 mm |
@@ -518,7 +518,7 @@ warning, never coarser than the distance asked for.
 ## Building for measurements: the `profiling` profile (2026-10-29, #8185)
 
 `cargo build --profile profiling -p solidcraft -p solidcraft-cli` builds `release` without
-its thin LTO and incrementally, into `target/profiling/` (run `target/profiling/cryolite3d-cli`,
+its thin LTO and incrementally, into `target/profiling/` (run `target/profiling/solidcraft-cli`,
 not the one in `target/release/`). Iterate with it, and take the numbers a pull
 request reports with `--release`.
 
@@ -565,7 +565,7 @@ before. The polyline is the same, bit for bit: `edge_polyline_tests` compares it
 previous division (points, order and number of evaluations) on the intersection curves of a
 drilled cylinder and on a circle.
 
-Release `cryolite3d-cli` from `main` (73493b94) and the same with the change, 3 alternating
+Release `solidcraft-cli` from `main` (73493b94) and the same with the change, 3 alternating
 pairs (before/after, after/before, before/after), each run a new process timed with
 `/usr/bin/time -v`, started once the 1-minute load average was below 2.5. Medians, with the
 range of the 3 runs. 2018 laptop: Intel Core i7-8565U (4 cores / 8 threads, 15 W), 7.4 GB,
@@ -592,7 +592,7 @@ not traced here; `tess::edges`, the display plans' own edge division, already ev
 point once). In the rover, the second shell (which names every body's faces, so meshes them all)
 goes from 7.8 s to 5.7 s.
 
-No model changed. `cryolite3d-cli eval` of the five designs (the bicycle as `bench-agent` saved
+No model changed. `solidcraft-cli eval` of the five designs (the bicycle as `bench-agent` saved
 it) is the same with both binaries apart from the per-feature milliseconds: bodies, volumes,
 areas, centres, bounding boxes, topology counts and warnings. `bench-open` meshes the same
 triangle counts, and the bicycles both binaries save differ only in the document's name.
@@ -610,10 +610,10 @@ difference of the two placements: the same triangles, faces and edge flags, move
 made once, by whichever instance is drawn first. Only a rotation and translation is shared
 this way (anything else meshes itself), and anything that changes what a body shows (split
 lines; any operation, which makes a new body) drops the link. Measurements, booleans and export
-read the instance's own geometry as before, so `cryolite3d-cli eval` of an assembly is unchanged.
+read the instance's own geometry as before, so `solidcraft-cli eval` of an assembly is unchanged.
 
 Two generated assemblies (Cryolite3D designs with placed copies of components, exported as STEP
-AP214 assemblies), `cryolite3d-cli bench-open`, release build, shared 16-core Linux box:
+AP214 assemblies), `solidcraft-cli bench-open`, release build, shared 16-core Linux box:
 
 | file | bodies | mesh phase before | after | CPU before | after | peak RSS before | after |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -628,7 +628,7 @@ way is the next step.
 A design an agent builds over MCP is made of many small commands: a cylinder per spoke, a box
 per chain plate, one part built at the origin and its component moved into place. Each command
 did work over the whole design, so the 1,000th command cost far more than the first and a
-1,300-body design took minutes to build and to show. `cryolite3d-cli bench-agent` builds such a
+1,300-body design took minutes to build and to show. `solidcraft-cli bench-agent` builds such a
 design (a generated bicycle: about 1,260 commands, 1,280 bodies, 1,250 features, wheels built at
 the origin and moved), timing each command and then what a window needs to draw its result (the
 world state and its display meshes), and finally opens the saved design like `bench-open`. The
@@ -652,7 +652,7 @@ What grew with the design, per command:
   one pass now. The desktop also stops gathering expression completions (eleven parameter
   tables) on every change while no text box has focus.
 
-`cryolite3d-cli bench-agent`, release build, 16-core Linux shared with other builds (load
+`solidcraft-cli bench-agent`, release build, 16-core Linux shared with other builds (load
 average 15-20), one run each:
 
 | per command, by design size | before: command | before: display | after: command | after: display |
@@ -664,7 +664,7 @@ average 15-20), one run each:
 | whole build (1,260 commands) | 241 s | | 16.3 s | |
 
 The command column still grows (the timeline's fingerprints and parameter values are walked
-once per command), but slowly. `cryolite3d-cli eval` output for the design corpus, the examples,
+once per command), but slowly. `solidcraft-cli eval` output for the design corpus, the examples,
 the regression scripts, the generated bicycle and a 3,300-feature agent-built design is
 unchanged apart from the timings.
 
@@ -837,7 +837,7 @@ the following medians of the three nine-sample medians (milliseconds, fast mode)
 | STEP decode | 1.479 | 1.318 |
 | STEP atomic save | 7.213 | 7.087 |
 
-Three alternating fresh-process `cryolite3d-cli bench-open` runs of each STEP encoding
+Three alternating fresh-process `solidcraft-cli bench-open` runs of each STEP encoding
 returned the same 512 bodies and 6,144 triangles. Median read-plus-parse was 2.274 ms
 for JSON and 2.151 ms for the container; median evaluation was 218.559/236.915 ms and
 display meshing 203.160/197.790 ms respectively. Geometry dominates and these variable
@@ -1041,8 +1041,8 @@ straight-line projection and exact surface-refinement reuse changes:
 | Local Pi case assembly, 25 features, 2,990 bodies | 14.75 s | 11.57 s | 21.6% |
 
 These are geometry rebuild times, not complete desktop opening times. The public fixture
-can be generated with `cryolite3d-cli run examples/acceptance/sensor_enclosure.json
---save sensor.sc --quiet`, then measured with `cryolite3d-cli bench-open
+can be generated with `solidcraft-cli run examples/acceptance/sensor_enclosure.json
+--save sensor.sc --quiet`, then measured with `solidcraft-cli bench-open
 sensor.sc`. Each benchmark starts a new process; this does not measure a warm
 timeline-cache hit. The local assembly is private and is not part of the repository.
 
@@ -1084,7 +1084,7 @@ ready: 13.04 s geometry, 2.20 s placement, 0.53 s meshing and 0.07 s thumbnails.
 the optimized `ci` profile and actual Vulkan rendering, with isolated settings and caches.
 Linux and Windows timings are separate measurements and must not be compared as a speedup.
 
-`cryolite3d-cli bench-open design.sc` reports JSON lines for file reading,
+`solidcraft-cli bench-open design.sc` reports JSON lines for file reading,
 JSON decoding and migrations (including input-name repair), timeline evaluation, individual
 features, and world placement/display meshing. `--parse-only` stops before geometry evaluation.
 The parse timer includes document validation and repair, not just the JSON parser.
@@ -1345,7 +1345,7 @@ highlight triangles and hidden outlines into a single mesh/edge pass per body.
 
 # Recompute performance
 
-`cryolite3d-cli bench-edit <script> <param> "(<old>) * 1.02"` builds a design from its script
+`solidcraft-cli bench-edit <script> <param> "(<old>) * 1.02"` builds a design from its script
 (timing the build), then times a parameter edit, setting the parameter back to its old
 expression, undo and redo. Each cell is before → after the evaluation cache, with the number of
 features recomputed in parentheses. Release build, on a machine shared with other build jobs (load average about 45; the
@@ -1415,7 +1415,7 @@ A side is now proved against the 3D sketch path's own curves (`CurveSource::Path
 `path_pieces`): each span of a drawn spline, each arc, each line, one proof a curve. The
 surface is fitted to the same points as before, and the kernel's proof is the same.
 
-`cryolite3d-cli run` of a script that draws the splines and builds the surface, `profiling`
+`solidcraft-cli run` of a script that draws the splines and builds the surface, `profiling`
 builds of `main` (0796c7d6c6) and of this change run alternately, three runs each, on an Apple
 M3 Pro (11 cores, load average 6 to 12 from the system's file indexing). Medians and ranges of
 the `surface.boundary` command:
@@ -1502,7 +1502,7 @@ of it, then that copy's export read back as the mirror image. A reflection goes 
 `SmBrep::Transform`'s decomposition and mirror steps, and the mirror step makes the trim curves
 of every face again (`solidcore-kernel`'s `topology::brep::mirror`). A user's IGES surface body
 of about 3,000 spline faces took 30 minutes to mirror (`solid.mirror`, 1,797.7 s through
-`cryolite3d-cli run`), and moving it took 0.02 s.
+`solidcraft-cli run`), and moving it took 0.02 s.
 
 A mirror keeps lengths and angles, so a record of planes, splines, lines and conics is reflected
 as it is moved: every point and control point is reflected and every parameter, pcurve and
@@ -1579,7 +1579,7 @@ nothing dropped the entries nothing referred to any more. It now also holds at m
 first, and always keeps the newest result, so a single evaluation is never thrown away in the same
 breath.
 
-Release `cryolite3d-cli`, `eval <design> --quiet`, wall time of the whole process and peak RSS
+Release `solidcraft-cli`, `eval <design> --quiet`, wall time of the whole process and peak RSS
 from `/usr/bin/time -v`, alternating the baseline and patched binaries, median of 12 runs each
 (8 for the 400-hole plate and the vent plate), no other build or test running (Fedora Linux, AMD
 Ryzen 7 5700X, 8 cores / 16 threads, 32 GB):
@@ -1616,7 +1616,7 @@ apart from the per-feature milliseconds. The
 kernel's test suite passes, including four new tests for the prism route and its identity rule.
 
 Reproduce after compiling a release build, without other builds running: time
-`target/release/cryolite3d-cli eval <design>` with `/usr/bin/time -v`, alternating the
+`target/release/solidcraft-cli eval <design>` with `/usr/bin/time -v`, alternating the
 baseline and patched binaries, and compare the middle of the runs. The corpus (20 generated designs:
 hole plates, box grids, assemblies, many-sketch parts) and the measuring scripts are in
 https://github.com/sahenjp/solidcraft-perf under `perf/`.
@@ -1651,7 +1651,7 @@ No thumbnail or base64 image is added to the design JSON. A regression test veri
 source bytes remain unchanged, a cached picture works even without a parseable source
 file, and changing the source invalidates the cache.
 
-`cryolite3d-cli bench-open` also accepts STEP/IGES. For exchange files its `parse` phase
+`solidcraft-cli bench-open` also accepts STEP/IGES. For exchange files its `parse` phase
 includes constructing and checking the imported B-rep, not merely decoding STEP syntax.
 
 The live test loaded both cached recent cards in 21 ms and inserted the 2 MB lightweight
@@ -2213,7 +2213,7 @@ grid of 3 mm holes and a lofted spline bump (so its body is drawn from its mesh)
 and placed 22 × 22 × 4 times, 1,936 bodies in all:
 
 ```sh
-cryolite3d-cli run examples/perf/large-assembly.json --save large-assembly.sc
+solidcraft-cli run examples/perf/large-assembly.json --save large-assembly.sc
 ```
 
 It takes about 30 s and saves a 250 KB design. Its front, top and iso drawing views were refused

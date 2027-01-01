@@ -105,20 +105,20 @@ already expects, one observed failure at a time:
 
 ## Setup
 
-You need Python 3.10+ and Cryolite3D 0.40 (built and tested on 0.40.0-rc). `cryolite3d-cli` must be on PATH,
+You need Python 3.10+ and Cryolite3D 0.40 (built and tested on 0.40.0-rc). `solidcraft-cli` must be on PATH,
 or set `SCX_CLI` to its path.
 
 Against a running Cryolite3D window (you watch the model work):
 
 ```bash
-cryolite3d --control 7879
+solidcraft --control 7879
 ```
 
 ```json
 { "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--port", "7879"] } } }
 ```
 
-Headless, for scripts and benchmarks (scx starts its own Cryolite3D through `cryolite3d-cli`):
+Headless, for scripts and benchmarks (scx starts its own Cryolite3D through `solidcraft-cli`):
 
 ```json
 { "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--headless"] } } }

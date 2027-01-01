@@ -1,6 +1,6 @@
-"""The ``cryolite3d-cli`` of this package's own release, downloaded once and kept in the user cache.
+"""The ``solidcraft-cli`` of this package's own release, downloaded once and kept in the user cache.
 
-The package carries no binary. When neither ``$CRYOLITE3D_CLI`` nor a recent enough ``cryolite3d-cli``
+The package carries no binary. When neither ``$CRYOLITE3D_CLI`` nor a recent enough ``solidcraft-cli``
 on ``PATH`` is there, the client fetches this platform's CLI archive from the GitHub release of its
 exact version, checks it against that release's ``SHA256SUMS.txt`` (a mismatch is refused and
 nothing is run), and keeps the binary under the user cache folder for the next run:
@@ -31,7 +31,7 @@ from pathlib import Path
 
 REPO = "Tera-Tech-Group/cryolite3d"
 EXE = "cryolite3d-cli.exe" if os.name == "nt" else "cryolite3d-cli"
-HINT = "install Cryolite3D from solidcraft.io or set CRYOLITE3D_CLI to the path of cryolite3d-cli"
+HINT = "install Cryolite3D from solidcraft.io or set CRYOLITE3D_CLI to the path of solidcraft-cli"
 
 
 class DownloadError(RuntimeError):
@@ -55,7 +55,7 @@ def disabled() -> bool:
 
 
 def asset_names(version: str) -> list[str]:
-    """This platform's archives holding ``cryolite3d-cli`` in the release, best first: the CLI on its
+    """This platform's archives holding ``solidcraft-cli`` in the release, best first: the CLI on its
     own, then the whole package (releases before 0.52 have only that). Empty when there is none."""
     machine = platform.machine().lower()
     if sys.platform.startswith("linux"):
@@ -127,7 +127,7 @@ def _sha256(path: Path) -> str:
 
 
 def _extract(archive: Path, name: str, dest: Path) -> None:
-    """Copies the archive's one ``cryolite3d-cli`` (any folder) to ``dest``, byte for byte."""
+    """Copies the archive's one ``solidcraft-cli`` (any folder) to ``dest``, byte for byte."""
     if name.endswith(".zip"):
         with zipfile.ZipFile(archive) as z:
             members = [m for m in z.infolist() if not m.is_dir() and m.filename.rsplit("/", 1)[-1] == EXE]

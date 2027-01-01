@@ -1,1 +1,1 @@
-| `assets/locales/pending/gdt-hole-axis.json` | Cryolite3D contributors | Original GD&T hole-axis pick labels and translations | MIT OR Apache-2.0 |
+| `assets/locales/pending/gdt-hole-axis.json` | SolidCraft contributors | Original GD&T hole-axis pick labels and translations | MIT OR Apache-2.0 |

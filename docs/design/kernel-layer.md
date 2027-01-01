@@ -433,7 +433,7 @@ Each conversion is counted per call site, so the rig shows what each stage still
   under a name the router handles itself or a name already taken.
 - **scx's adapter is in this tree, in progress** (#42580). `crates/kernel-scx` is a workspace
   member on `kernel-api` and scx's own crates. `compiled_kernels` adds it only with
-  `cryolite3d-cli`'s `kernel-scx` feature, off by default, and `cargo xtask layers` lets no other
+  `solidcraft-cli`'s `kernel-scx` feature, off by default, and `cargo xtask layers` lets no other
   crate name it (`ROOT_KERNELS`). The crate's own `scx` feature brings scx in: without it the crate
   is empty and a build of the workspace compiles no scx crate.
 
@@ -1149,9 +1149,9 @@ versions. This covers the in-app bug report, a crash report, the system block a 
   non-solidcore backend's `operation` starts with its adapter's crate path (§6). A report also
   names the backend that made each body the failing feature read, which the router knows.
 - **Triage replays on solidcore first.** A report on a non-default route is replayed with
-  `cryolite3d-cli --kernel solidcore run replay.json --in <design>.sc`, then on the reported
+  `solidcraft-cli --kernel solidcore run replay.json --in <design>.sc`, then on the reported
   route. `CRYOLITE3D_KERNEL_ROUTE` must be unset for the solidcore replay (for example
-  `env -u CRYOLITE3D_KERNEL_ROUTE cryolite3d-cli --kernel solidcore run ...`): the router adds it to
+  `env -u CRYOLITE3D_KERNEL_ROUTE solidcraft-cli --kernel solidcore run ...`): the router adds it to
   the command line's route, so a route left in the environment sends operations elsewhere again. That separates the cases:
   - fails on both routes: an app or solidcore bug, triaged as today;
   - fails only on the reported route: a bug in that backend or its adapter, labelled with the
@@ -1309,7 +1309,7 @@ waited would show. This design fits that unchanged:
 | Level | How | Default | When |
 |---|---|---|---|
 | Build | Cargo features on `solidcraft-kernel`: `backend-solidcore` (always on), one `backend-<name>` per other kernel whose authors bring an adapter, and `backend-loopback` (tests only). The apps forward them. | solidcore only | phase 1 has the solidcore feature only |
-| Run, whole session | `CRYOLITE3D_KERNEL=<name>` or `cryolite3d-cli --kernel <name>`: every routable `OpKind` the named backend supports goes to it; the rest stay on solidcore | unset (solidcore) | **later**, not phase 1 |
+| Run, whole session | `CRYOLITE3D_KERNEL=<name>` or `solidcraft-cli --kernel <name>`: every routable `OpKind` the named backend supports goes to it; the rest stay on solidcore | unset (solidcore) | **later**, not phase 1 |
 | Run, per operation | `CRYOLITE3D_KERNEL_ROUTE=fillet=<name>,boolean=solidcore`, or `--kernel-route route.toml`; this wins over `CRYOLITE3D_KERNEL` | none | **later**, not phase 1 |
 | Shipped route | `crates/kernel/route.toml`, compiled in: the per-operation choices measurement supports | all solidcore | **later**; changes are the owner's (§13) |
 | Per design | the design's recorded route (§5), offered when the design opens on a build that has those backends | follow the running route | **future** |

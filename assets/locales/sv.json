@@ -4072,7 +4072,7 @@
   "ui.agent_chat_new": "Ny chatt",
   "ui.agent_chat_new_confirm": "Starta en ny chatt? Den nuvarande rensas.",
   "ui.agent_chat_next_picture": "Nästa bild",
-  "ui.agent_chat_no_cli": "Cryolite3D kunde inte hitta sitt eget program att starta som agentens verktyg, så agenten kan inte nå konstruktionen. Installera Cryolite3D igen eller ange CRYOLITE3D_CLI till sökvägen för cryolite3d-cli och anslut sedan igen.",
+  "ui.agent_chat_no_cli": "Cryolite3D kunde inte hitta sitt eget program att starta som agentens verktyg, så agenten kan inte nå konstruktionen. Installera Cryolite3D igen eller ange CRYOLITE3D_CLI till sökvägen för solidcraft-cli och anslut sedan igen.",
   "ui.agent_chat_no_control": "Agentchattens slutpunkt startade inte, så agenten kan inte nå konstruktionen.",
   "ui.agent_chat_no_images": "Den här agenten tar inte emot bilder",
   "ui.agent_chat_no_picture": "Det finns ingen bild i urklipp",

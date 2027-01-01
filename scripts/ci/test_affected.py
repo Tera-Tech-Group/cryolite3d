@@ -246,7 +246,7 @@ class RealWorkspace(unittest.TestCase):
     def test_oracle_cases_select_the_cli_and_xtask_not_the_kernel(self):
         full, pk = affected.select(self.meta, ["tests/oracle/box/recipe.json"])
         self.assertFalse(full)
-        self.assertIn("cryolite3d-cli", pk)
+        self.assertIn("solidcraft-cli", pk)
         self.assertIn("xtask", pk)
         self.assertNotIn("solidcraft-kernel", pk)
 

@@ -35,16 +35,14 @@ use solidcraft_theme::Tokens;
 pub const STORE_BUILD: bool = cfg!(feature = "mas");
 
 /// The repository releases come from.
-pub const REPO: &str = "tangency-labs/solidcraft";
+pub const REPO: &str = "Tera-Tech-Group/cryolite3d";
 /// The one request an update check makes.
-pub const LATEST_API: &str = "https://api.github.com/repos/tangency-labs/solidcraft/releases/latest";
+pub const LATEST_API: &str = "https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest";
 /// Where Download goes when no package fits this installation.
-pub const RELEASES_PAGE: &str = "https://github.com/Tera-Tech-Group/cryolite3d/releases/latest";
-/// Release pages and assets must be on GitHub, under this repository. The repository moved to the
-/// `tangency-labs` organisation, so releases may still name either owner (older releases and the
-/// links GitHub redirects keep the old one).
-const RELEASE_PREFIXES: [&str; 2] =
-    ["https://github.com/Tera-Tech-Group/cryolite3d/releases/", "https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
+pub const RELEASES_PAGE: &str = "https://norite.studio/cryolite3d";
+/// Release pages and assets must be on this repository. Cryolite3D's GitHub releases are not
+/// Cryolite3D packages and are refused.
+const RELEASE_PREFIXES: [&str; 1] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
 
 /// A release page or asset URL: github.com, one of the two owners, exactly `solidcraft`, then
 /// `/releases/` (the trailing slash rules out look-alike names such as `solidcraft-evil`).
@@ -300,7 +298,7 @@ pub fn this_install() -> InstallKind {
     }
 }
 
-/// The folder the Windows installer recorded (solidcraft.wxs writes it for upgrades), if any:
+/// The folder the Windows installer recorded (cryolite3d.wxs writes it for upgrades), if any:
 /// under HKLM for an all-users install (`machine`), under HKCU for a "just for me" one.
 #[cfg(windows)]
 fn msi_install_dir(machine: bool) -> Option<PathBuf> {
@@ -320,7 +318,9 @@ fn msi_install_dir(_machine: bool) -> Option<PathBuf> {
 /// ("ArtCraft Launcher"). The window then points to it instead of replacing files itself.
 pub const MANAGED_ENV: &str = "CRYOLITE3D_MANAGED_BY";
 
-/// The ArtCraft Launcher's name, shown when its install record (not the variable) says it manages this copy.
+/// Kept so the old ArtCraft record format stays readable in tests and review. Cryolite3D does not
+/// consult it: [`managed_by`] ignores launcher files.
+#[allow(dead_code)]
 const LAUNCHER_NAME: &str = "ArtCraft Launcher";
 
 /// The key the launcher files Cryolite3D under in its `installed.json`.
@@ -335,6 +335,7 @@ const MAX_RECORD_FILE: u64 = 1 << 20;
 
 /// `a` is `b` or inside it. Slashes, a trailing separator and Windows' `\\?\` prefix don't count;
 /// case counts only where the file system ignores it.
+#[allow(dead_code)]
 fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
     let norm = |p: &Path| {
         let mut t = p.to_string_lossy().replace('\\', "/");
@@ -351,6 +352,7 @@ fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
 /// Whether the launcher's `installed.json` (`bytes`) records this installation: its `solidcraft`
 /// entry's `path` (the exe, the AppImage, the `.app`, or the folder of an unpacked tarball) is one
 /// of `places` or contains one.
+#[allow(dead_code)]
 pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bool {
     let Ok(json) = serde_json::from_slice::<Value>(bytes) else { return false };
     let Some(path) = json.get("apps").and_then(|a| a.get(LAUNCHER_APP_ID)).and_then(|r| r.get("path")).and_then(Value::as_str) else {
@@ -365,6 +367,7 @@ pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bo
 
 /// Where the launcher keeps `installed.json` for this user, as the launcher itself works it out
 /// (`<local data>/artcraft-launcher`, or `ArtCraft Launcher` on Windows and macOS).
+#[allow(dead_code)]
 fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let var = |k: &str| env(k).filter(|v| !v.trim().is_empty()).map(PathBuf::from);
     let (base, dir) = match os {
@@ -391,16 +394,10 @@ pub fn managed_by(
             return Some(name.trim().to_string());
         }
     }
-    let mut places: Vec<PathBuf> = exe.map(Path::to_path_buf).into_iter().collect();
-    if let InstallKind::AppImage(p) | InstallKind::MacApp(p) = kind {
-        places.push(p.clone());
-    }
-    // The launcher runs an unpacked tarball with its own HOME, so the usual place is out of reach:
-    // `<launcher data>/apps/solidcraft/…` has the record two levels up.
-    let beside_apps = exe.into_iter().flat_map(Path::ancestors).find(|a| a.file_name().is_some_and(|n| n == "apps")).and_then(Path::parent);
-    let records = beside_apps.map(|d| d.join("installed.json")).into_iter().chain(launcher_record_path(os, env));
-    let ignore_case = matches!(os, "windows" | "macos");
-    records.filter_map(|path| read(&path)).any(|bytes| record_matches(&bytes, &places, ignore_case)).then(|| LAUNCHER_NAME.to_string())
+    // Cryolite3D is not managed by ArtCraft Launcher and does not read its installed.json,
+    // or any Cryolite3D install record. `read` is unused on purpose.
+    let _ = (os, exe, kind, read);
+    None
 }
 
 /// This machine's manager, looked up once.
@@ -460,18 +457,18 @@ impl InstallKind {
             InstallKind::Flatpak(id) => Some(format!("flatpak update {id}")),
             InstallKind::Snap { store: true } => Some("sudo snap refresh solidcraft".into()),
             InstallKind::Snap { store: false } => {
-                Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.snap")))
+                Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("solidcraft-linux-x86_64.snap")))
             }
             InstallKind::Deb { repo: true } => Some("sudo apt update && sudo apt upgrade".into()),
-            InstallKind::Deb { repo: false } => Some(format!("sudo apt install ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.deb"))),
-            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.rpm"))),
+            InstallKind::Deb { repo: false } => Some(format!("sudo apt install ./{}", asset.unwrap_or("solidcraft-linux-x86_64.deb"))),
+            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("solidcraft-linux-x86_64.rpm"))),
             _ => None,
         }
     }
 }
 
 /// The release asset that installs or replaces this installation, by its fixed name
-/// (docs/releasing.md: `cryolite3d-windows-x64.msi`, `cryolite3d-linux-x86_64.AppImage`, …), or
+/// (docs/releasing.md: `solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …), or
 /// the versioned name for the packages without one. `arch` is `std::env::consts::ARCH`.
 pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<String> {
     let unix = match arch {
@@ -486,19 +483,19 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
     };
     let version = version.trim_start_matches('v');
     Some(match kind {
-        InstallKind::AppImage(_) => format!("cryolite3d-linux-{}.AppImage", unix?),
-        InstallKind::Flatpak(_) => format!("cryolite3d-linux-{}.flatpak", unix?),
-        InstallKind::Snap { .. } => format!("cryolite3d-linux-{}.snap", unix?),
-        InstallKind::Deb { .. } => format!("cryolite3d-linux-{}.deb", unix?),
-        InstallKind::Rpm => format!("cryolite3d-linux-{}.rpm", unix?),
+        InstallKind::AppImage(_) => format!("solidcraft-linux-{}.AppImage", unix?),
+        InstallKind::Flatpak(_) => format!("solidcraft-linux-{}.flatpak", unix?),
+        InstallKind::Snap { .. } => format!("solidcraft-linux-{}.snap", unix?),
+        InstallKind::Deb { .. } => format!("solidcraft-linux-{}.deb", unix?),
+        InstallKind::Rpm => format!("solidcraft-linux-{}.rpm", unix?),
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
-        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("cryolite3d-windows-{}.msi", windows?),
-        InstallKind::WindowsPortable => format!("cryolite3d-windows-{}-portable.zip", windows?),
+        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
+        InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
         // The lone .exe updates from the portable zip: the same cryolite3d.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
-        InstallKind::WindowsExe => format!("cryolite3d-windows-{}-portable.zip", windows?),
-        InstallKind::MacApp(_) => format!("cryolite3d-macos-{}.dmg", unix?),
+        InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),
+        InstallKind::MacApp(_) => format!("solidcraft-macos-{}.dmg", unix?),
         InstallKind::Dev | InstallKind::Web | InstallKind::Other => return None,
     })
 }
@@ -989,7 +986,7 @@ fn fetch_approved(feed: Option<&Path>, http: Option<&HttpGet>, url: Option<&str>
         && url.is_none()
         && let (Some(get), Some(cap)) = (http, cap)
     {
-        let tag_url = format!("https://api.github.com/repos/tangency-labs/solidcraft/releases/tags/v{cap}");
+        let tag_url = format!("https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/tags/v{cap}");
         match get(&tag_url).and_then(|body| Release::parse(&body)) {
             Ok(release) if approved(&release, Some(cap)) => return Ok(release),
             Err(e @ FetchError::RateLimited { .. }) => return Err(e),

@@ -39,7 +39,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let provenance = if let Some(source) = source {
         serde_json::from_slice::<serde_json::Value>(&fs::read(source.join("provenance.json"))?)?
     } else {
-        json!({"author":"Cryolite3D contributors","source":"Original SURF-027 procedural wood illustration; repository ATTRIBUTION.md","license":"MIT OR Apache-2.0"})
+        json!({"author":"SolidCraft contributors","source":"Original SURF-027 procedural wood illustration; repository ATTRIBUTION.md","license":"MIT OR Apache-2.0"})
     };
     fs::create_dir(output)?;
     let mut session = Session::default();

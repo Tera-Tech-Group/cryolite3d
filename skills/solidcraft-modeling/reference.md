@@ -167,13 +167,13 @@ After `set_parameter L=120` the volume is 35335.2 mm³, and the holes stay in th
 
 ## Command scripts: the same commands from a shell
 
-Without an MCP session, put the commands in a file and run it with `cryolite3d-cli`. The file has a batch's shape, `{"commands":[{"command":ID,"params":{...}}]}`: the worked example above is a whole script.
+Without an MCP session, put the commands in a file and run it with `solidcraft-cli`. The file has a batch's shape, `{"commands":[{"command":ID,"params":{...}}]}`: the worked example above is a whole script.
 
 ```
-cryolite3d-cli eval plate.json                                  # build and measure, write nothing
-cryolite3d-cli run plate.json --out plate.step --save plate.sc  # build, then write the files
-cryolite3d-cli run --in plate.sc --param L=120 --out long.step  # the saved design at another value
-cryolite3d-cli commands --id solid.extrude                      # one command's parameters and schema
+solidcraft-cli eval plate.json                                  # build and measure, write nothing
+solidcraft-cli run plate.json --out plate.step --save plate.sc  # build, then write the files
+solidcraft-cli run --in plate.sc --param L=120 --out long.step  # the saved design at another value
+solidcraft-cli commands --id solid.extrude                      # one command's parameters and schema
 ```
 
 - **Check:** `eval` prints what `measure` returns. Compare `volume_mm3` and `faces` with your expected values before you write a file.

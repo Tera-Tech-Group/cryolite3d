@@ -23,17 +23,17 @@ Which command answers each check, with a single-cylinder engine and a robot arm 
 
 ## Scripts
 
-An MCP `batch` and a command script (`{"commands": [...]}`, run by `cryolite3d-cli run`) take the same command list. Build with a script when the design goes into a repo or must be rebuilt later: a script rebuilds the design from scratch on every run. Subagents share the session's one MCP design, so agents that run in parallel use `cryolite3d-cli` only.
+An MCP `batch` and a command script (`{"commands": [...]}`, run by `solidcraft-cli run`) take the same command list. Build with a script when the design goes into a repo or must be rebuilt later: a script rebuilds the design from scratch on every run. Subagents share the session's one MCP design, so agents that run in parallel use `solidcraft-cli` only.
 
 In `$SKILL/scripts/`:
 - `python3 $SKILL/scripts/run.py script.json [--in <design>] [--save <name>.json]` runs a script and prints `FAIL`, a `WARN` line per feature warning, a `SKETCH` line per sketch above dof 0 and a `BODY` line per body, for the end state and for each `document.inspect` inside the script.
 - `scb.py` gives a generator a `Script` with sketch helpers that come out at dof 0 (`hexagon`, `circle`, `rounded_rectangle`, `place`) and `cmd` for any other command. It rejects repeated sketch, feature and body names. Import it with `sys.path.insert(0, "<$SKILL>/scripts")`.
 - `uv run --no-project --with build123d python $SKILL/scripts/compare_step.py actual.step expected.step` gives the exact volume of the difference between two STEP files and where it sits. It and the tests run OpenCASCADE through build123d as a separate tool, the way `tools/freecad-oracle` runs FreeCAD: Cryolite3D does not use, link, vendor or ship any of it.
-- `cryolite3d-cli snapshot <design or script> --out shot.png --view iso` renders a PNG to look at.
+- `solidcraft-cli snapshot <design or script> --out shot.png --view iso` renders a PNG to look at.
 
 ## Checks in Python
 
-When you can run Python, a check that walks values or compares many numbers is shorter as a script with the `solidcraft` package from PyPI (`pip install solidcraft`) than as MCP tool calls, and its asserts can go straight into a test. Use the MCP tools directly without Python or for a single look. It runs an installed Cryolite3D app (`Cryolite3D --cli`) or `cryolite3d-cli` on `PATH`, the same minor version or newer, and downloads its own version's CLI once without one ([docs/python-api.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/python-api.md)):
+When you can run Python, a check that walks values or compares many numbers is shorter as a script with the `solidcraft` package from PyPI (`pip install solidcraft`) than as MCP tool calls, and its asserts can go straight into a test. Use the MCP tools directly without Python or for a single look. It runs an installed Cryolite3D app (`Cryolite3D --cli`) or `solidcraft-cli` on `PATH`, the same minor version or newer, and downloads its own version's CLI once without one ([docs/python-api.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/python-api.md)):
 
 ```python
 import solidcraft as sc
@@ -71,5 +71,5 @@ with sc.headless("bracket.sc") as d:
 - `taper` positive widens along the extrude direction, negative narrows it, also with `direction: negative`.
 - `sketch.polygon.circumscribed` with 6 sides and `angle: 0` puts vertices up and down and flat sides facing ±x.
 - A pattern of a join or cut feature repeats that join or cut. Put every join before the cuts that must stay open: a later join fills them.
-- When a timeline feature fails, `cryolite3d-cli run` writes nothing and the error names the feature. `run --in` and `snapshot` also accept a command script in place of a design.
+- When a timeline feature fails, `solidcraft-cli run` writes nothing and the error names the feature. `run --in` and `snapshot` also accept a command script in place of a design.
 - To build in the user's open app, see the bridged mode in [docs/mcp.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/mcp.md): the app and the server both start with extra flags, so ask the user.

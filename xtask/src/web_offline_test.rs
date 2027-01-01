@@ -1461,8 +1461,8 @@ fn registration_script(root: &Path) -> Result<String, String> {
 }
 
 /// The stand-in's script and wasm for the compute worker, named as Trunk names the app's.
-const STAND_IN_GLUE: &str = "cryolite3d-web-0123456789abcdef.js";
-const STAND_IN_WASM: &str = "cryolite3d-web-0123456789abcdef_bg.wasm";
+const STAND_IN_GLUE: &str = "solidcraft-web-0123456789abcdef.js";
+const STAND_IN_WASM: &str = "solidcraft-web-0123456789abcdef_bg.wasm";
 
 /// Start the stand-in's compute worker as the app does (`compute-worker.js`, sent the app's script
 /// and wasm) and read which build's script it ran.
@@ -1617,7 +1617,7 @@ struct TempDir(PathBuf);
 
 impl TempDir {
     fn new() -> Result<TempDir, String> {
-        let dir = std::env::temp_dir().join(format!("cryolite3d-web-offline-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("solidcraft-web-offline-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
         Ok(TempDir(dir))

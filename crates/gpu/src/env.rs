@@ -18,7 +18,7 @@ pub const POLICY: &str = "CRYOLITE3D_GPU";
 pub const CPU_TESS: &str = "CRYOLITE3D_CPU_TESS";
 
 /// What to tell someone whose machine has no adapter under the policy.
-const NO_ADAPTER_HINT: &str = "set CRYOLITE3D_GPU to choose another policy; `cryolite3d-cli gpu` lists the adapters this machine offers";
+const NO_ADAPTER_HINT: &str = "set CRYOLITE3D_GPU to choose another policy; `solidcraft-cli gpu` lists the adapters this machine offers";
 
 /// The policy `value` (the variable's value, `None` when unset) names: [`Policy::Auto`] when unset,
 /// an error naming the variable when it names none.
@@ -110,7 +110,7 @@ mod tests {
     fn a_missing_adapter_is_explained_with_the_apps_variable() {
         let e = explain(&GpuError::NoAdapter("hardware"));
         assert!(
-            e.starts_with(&GpuError::NoAdapter("hardware").to_string()) && e.contains("CRYOLITE3D_GPU") && e.contains("cryolite3d-cli gpu"),
+            e.starts_with(&GpuError::NoAdapter("hardware").to_string()) && e.contains("CRYOLITE3D_GPU") && e.contains("solidcraft-cli gpu"),
             "{e}"
         );
         assert_eq!(explain(&GpuError::DeviceLost), GpuError::DeviceLost.to_string());

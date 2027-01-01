@@ -30,14 +30,14 @@ From there, [A tour of the window](ui-tour.md) shows what's where, and
 
 ### Installing on Windows
 
-The installer (`cryolite3d-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who Cryolite3D
+The installer (`solidcraft-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who Cryolite3D
 is for:
 
 - **Install for all users (needs admin)**, the default: into `C:\Program Files\Norite\Cryolite3D`, with
   the Start menu entry, `.sc` files and `solidcraft://` links set up for everyone on the computer.
   Windows asks for an administrator's permission.
 - **Install just for me**: into `%LocalAppData%\Programs\Norite\Cryolite3D`, with the Start menu entry,
-  `.sc` files, `solidcraft://` links and `cryolite3d-cli` on the PATH set up for your account
+  `.sc` files, `solidcraft://` links and `solidcraft-cli` on the PATH set up for your account
   only. No administrator is needed.
 
 Silent installs, updates and having both kinds on one computer are covered in the
@@ -92,20 +92,20 @@ flatpak run studio.norite.cryolite3d
 ### Linux Snap
 
 On Ubuntu and other distributions with snapd, download the latest release's
-[Snap package for x86-64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/cryolite3d-linux-x86_64.snap)
-or [Snap package for ARM64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/cryolite3d-linux-aarch64.snap).
+[Snap package for x86-64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-x86_64.snap)
+or [Snap package for ARM64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-aarch64.snap).
 Open a terminal in the download folder and install the package for your computer.
 
 For x86-64:
 
 ```sh
-sudo snap install --dangerous ./cryolite3d-linux-x86_64.snap
+sudo snap install --dangerous ./solidcraft-linux-x86_64.snap
 ```
 
 For ARM64:
 
 ```sh
-sudo snap install --dangerous ./cryolite3d-linux-aarch64.snap
+sudo snap install --dangerous ./solidcraft-linux-aarch64.snap
 ```
 
 Snap installs don't update automatically; the [installing reference](install-reference.md#linux-snap)
@@ -143,7 +143,7 @@ browser quirks are in the [installing and hosting reference](install-reference.m
 
 ## CLI
 
-`cryolite3d-cli` runs the same commands without a window:
+`solidcraft-cli` runs the same commands without a window:
 
 ```sh
 cargo run --release -p solidcraft-cli -- commands                       # every command, as JSON
@@ -166,7 +166,7 @@ A script is a list of commands:
 ]}
 ```
 
-![The bracket example, rendered by cryolite3d-cli snapshot](../generated/bracket.png)
+![The bracket example, rendered by solidcraft-cli snapshot](../generated/bracket.png)
 
 Units are millimetres and degrees unless an expression says otherwise (`"1 in"`, `"30 deg"`),
 and Z is up.

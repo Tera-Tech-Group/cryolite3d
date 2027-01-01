@@ -69,7 +69,7 @@ fn a_hole_that_touches_a_bore_a_hair_before_its_wall_ends_is_cut() {
 }
 
 /// `hole-touches-bore-refused-0.74.0.sc`: the part above at 0.0125, whose hole 0.74.0 refused; saved so
-/// (`cryolite3d-cli run --save --allow-errors`), without the hole. It opens as saved; the hole is now
+/// (`solidcraft-cli run --save --allow-errors`), without the hole. It opens as saved; the hole is now
 /// cut and shown so, naming the Drill that builds now; Undo gives the saved body, kept beside the
 /// timeline, and Redo the cut one again.
 #[test]

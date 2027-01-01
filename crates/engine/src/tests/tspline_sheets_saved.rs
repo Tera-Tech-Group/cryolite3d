@@ -58,7 +58,7 @@ fn opens_saves_and_rebuilds(name: &str, sheets: usize, check: impl Fn(&mut Sessi
     }
 }
 
-/// `tspline-sheets-<release>.sc`, saved by `cryolite3d-cli run --save`: 4 x 4 grids with the middle
+/// `tspline-sheets-<release>.sc`, saved by `solidcraft-cli run --save`: 4 x 4 grids with the middle
 /// control point pulled up, from 8 x 6 mm to 500 x 500 mm.
 /// - `Small`: a plain sheet of 8 x 6, under the size where the tolerance changed.
 /// - `Split`: 40 x 30, one square split in four.
@@ -163,7 +163,7 @@ fn later_steps_0_69_0_and_0_70_0_built_across_a_small_gap_beside_a_tspline_sheet
     });
 }
 
-/// `tspline-attached-curvature-0.72.0.sc`, saved by `cryolite3d-cli run --save`: `Plate`, its edge a
+/// `tspline-attached-curvature-0.72.0.sc`, saved by `solidcraft-cli run --save`: `Plate`, its edge a
 /// line of 40 and then an arc of radius 25 that turns 30 degrees towards the sheet, and `Sheet`, flat,
 /// attached to both at Curvature. The sheet is thickened by 1 (`Wall`) and its far edge rounded by 0.25
 /// (`Round`).

@@ -416,7 +416,7 @@ fn document_only_atomic_tool_fallback_keeps_existing_checkpoint_rollback_behavio
     assert!(backend.calls.iter().any(|(_, command)| command == "edit.restore_checkpoint"));
 }
 
-/// Screenshots are drawn on the GPU by the renderer the host installs (`cryolite3d-cli mcp`); the
+/// Screenshots are drawn on the GPU by the renderer the host installs (`solidcraft-cli mcp`); the
 /// tests install the same one. `false`, with the reason printed, on a machine without a GPU
 /// adapter: the screenshots are then left out of the test.
 fn renders() -> bool {
@@ -1205,7 +1205,7 @@ fn agent_builds_box_fillet_hole() {
     if renders() {
         tool(&mut s, "screenshot", json!({"path": shot.to_string_lossy(), "width": 64, "height": 64}));
         assert!(std::fs::metadata(&shot).unwrap().len() > 100);
-        // `transparent: true` leaves the background out, as `cryolite3d-cli snapshot --transparent`:
+        // `transparent: true` leaves the background out, as `solidcraft-cli snapshot --transparent`:
         // some pixels are clear, where the ordinary picture has none.
         let clear = dir.join("shot-transparent.png");
         tool(&mut s, "screenshot", json!({"path": clear.to_string_lossy(), "width": 64, "height": 64, "transparent": true}));
@@ -3760,7 +3760,7 @@ fn a_picture_still_being_drawn_keeps_its_folder_until_a_later_one_succeeds() {
 fn compare_picture_returns_the_overlay_as_an_image() {
     use image::ImageEncoder as _;
     use std::io::Cursor;
-    // A scoped server, like `cryolite3d-cli mcp`: the reference must be inside the folders.
+    // A scoped server, like `solidcraft-cli mcp`: the reference must be inside the folders.
     let base = solidcraft_engine::io::vfs::temp_dir().join(format!("solidcraft-mcp-compare-{}", std::process::id()));
     let recovery = base.join("recovery");
     std::fs::create_dir_all(&recovery).unwrap();
@@ -6820,7 +6820,7 @@ fn batch_runs_a_script_file() {
         assert_eq!(r["completed"], 1, "{r}");
     }
 
-    // `{commands}`, as `cryolite3d-cli script` writes it; a failing step rolls the batch back.
+    // `{commands}`, as `solidcraft-cli script` writes it; a failing step rolls the batch back.
     let script = json!({"commands": [{"command": "solid.box", "params": {"length": 5, "width": 5, "height": 5}}, {"command": "parameters.change", "params": {"name": "h2", "expression": "1 +"}}]});
     let r = raw_tool(&mut s, "batch", json!({"path": file(&root, "script.json", &script.to_string())}));
     assert_eq!(r["result"]["isError"], true, "{r}");
@@ -6850,7 +6850,7 @@ fn batch_runs_a_script_file() {
 }
 
 /// #34235: a script file's `timeline.add` steps get the design format its `about` names, as
-/// `cryolite3d-cli run` and `engine.script` give them, so `batch` with `path` replays the file as
+/// `solidcraft-cli run` and `engine.script` give them, so `batch` with `path` replays the file as
 /// they do; a step that names its own format, and every other step, is left as written.
 #[test]
 fn a_script_file_gives_its_steps_its_format() {

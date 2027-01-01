@@ -410,7 +410,7 @@ pub(crate) struct Render {
     pub axes: Option<bool>,
     pub threads: Option<bool>,
     pub labels: Option<RenderLabels>,
-    /// Leave the background out: clear pixels around the model, as `cryolite3d-cli snapshot --transparent`.
+    /// Leave the background out: clear pixels around the model, as `solidcraft-cli snapshot --transparent`.
     pub transparent: Option<bool>,
     pub supersample: Option<u32>,
     /// Bodies shown, hidden or faded in this picture only ([`solidcraft_engine::view::picture_shown`]).

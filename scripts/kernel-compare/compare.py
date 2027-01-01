@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the same parts on two builds of cryolite3d-cli and report where the second one is worse (#42580).
+"""Run the same parts on two builds of solidcraft-cli and report where the second one is worse (#42580).
 
 Usage: compare.py --old CLI --new CLI --out DIR [--jobs N] [--timeout S] [--names OLD NEW] CASES...
 

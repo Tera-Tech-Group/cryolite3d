@@ -49,38 +49,38 @@ fn probe(os: &str, release: bool, env: &[(&str, &str)], exe: &str, files: &[&str
 fn install_kinds_are_told_apart() {
     let home = "/home/me/Apps/solidcraft";
     assert_eq!(probe("linux", false, &[("APPIMAGE", "/x.AppImage")], home, &[]), InstallKind::Dev, "dev builds never check");
-    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/solidcraft", &[]), InstallKind::Flatpak(APP_ID.into()));
+    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/cryolite3d", &[]), InstallKind::Flatpak(APP_ID.into()));
     let snap = |rev: &str| {
         probe(
             "linux",
             true,
             &[("SNAP", "/snap/solidcraft/12"), ("SNAP_NAME", "solidcraft"), ("SNAP_REVISION", rev)],
-            "/snap/solidcraft/12/usr/bin/solidcraft",
+            "/snap/solidcraft/12/usr/bin/cryolite3d",
             &[],
         )
     };
     assert_eq!(snap("12"), InstallKind::Snap { store: true });
     assert_eq!(snap("x3"), InstallKind::Snap { store: false }, "installed from a file with --dangerous");
     assert_eq!(
-        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/solidcraft", &[]),
+        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/cryolite3d", &[]),
         InstallKind::AppImage("/home/me/Cryolite3D.AppImage".into())
     );
     // An empty variable doesn't count.
-    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/solidcraft", &[]), InstallKind::LinuxTarball);
+    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/cryolite3d", &[]), InstallKind::LinuxTarball);
     assert_eq!(
-        probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
+        probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
         InstallKind::Deb { repo: false }
     );
     // The apt repository's source, in either format: apt updates it.
     for source in ["/etc/apt/sources.list.d/solidcraft.list", "/etc/apt/sources.list.d/solidcraft.sources"] {
         assert_eq!(
-            probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", source]),
+            probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", source]),
             InstallKind::Deb { repo: true }
         );
     }
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &[]), InstallKind::Other);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &[]), InstallKind::Other);
     assert_eq!(probe("linux", true, &[], home, &[]), InstallKind::LinuxTarball);
 
     let pf = [("ProgramFiles", "C:\\Program Files"), ("ProgramFiles(x86)", "C:\\Program Files (x86)")];
@@ -97,12 +97,12 @@ fn install_kinds_are_told_apart() {
     assert_eq!(probe("windows", true, &pf, "C:\\Users\\me\\Downloads\\Cryolite3D-0.10.0-windows-x64.exe", &[]), InstallKind::WindowsExe);
 
     assert_eq!(
-        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]),
+        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]),
         InstallKind::MacApp("/Applications/Cryolite3D.app".into())
     );
-    assert_eq!(probe("macos", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
-    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]), InstallKind::Dev);
-    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]), InstallKind::Dev);
+    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
     assert!(!InstallKind::Dev.checks() && !InstallKind::Web.checks() && InstallKind::Snap { store: true }.checks());
     assert!(!InstallKind::Flatpak(APP_ID.into()).checks(), "the Flatpak has no network permission; Flatpak updates it");
 }
@@ -232,7 +232,7 @@ fn per_user_msi_install_is_told_apart() {
     assert_eq!(kind(Some(r"C:\Users\a b\AppData\Local\Programs\"), Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(here), Some(r"C:\Users\a b\AppData\Local\Programs")), InstallKind::WindowsMsi);
     assert_eq!(kind(None, None), InstallKind::WindowsPortable);
-    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("cryolite3d-windows-x64.msi"));
+    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("solidcraft-windows-x64.msi"));
 }
 
 /// The assets of v0.10.0, as published.
@@ -244,22 +244,22 @@ fn release() -> Release {
         "solidcraft-0.10.0-linux-x86_64.tar.gz",
         "solidcraft-0.10.0-linux-aarch64.tar.gz",
         "Cryolite3D-0.10.0-windows-x64.exe",
-        "cryolite3d-linux-aarch64.AppImage",
-        "cryolite3d-linux-aarch64.deb",
-        "cryolite3d-linux-x86_64.AppImage",
-        "cryolite3d-linux-x86_64.deb",
-        "cryolite3d-linux-x86_64.flatpak",
-        "cryolite3d-linux-x86_64.rpm",
-        "cryolite3d-linux-x86_64.snap",
-        "cryolite3d-macos-aarch64.dmg",
-        "cryolite3d-macos-universal.dmg",
-        "cryolite3d-macos-x86_64.dmg",
-        "cryolite3d-windows-arm64-portable.zip",
-        "cryolite3d-windows-arm64.msi",
-        "cryolite3d-windows-x64-portable.zip",
-        "cryolite3d-windows-x64.msi",
-        "cryolite3d-windows-x86-portable.zip",
-        "cryolite3d-windows-x86.msi",
+        "solidcraft-linux-aarch64.AppImage",
+        "solidcraft-linux-aarch64.deb",
+        "solidcraft-linux-x86_64.AppImage",
+        "solidcraft-linux-x86_64.deb",
+        "solidcraft-linux-x86_64.flatpak",
+        "solidcraft-linux-x86_64.rpm",
+        "solidcraft-linux-x86_64.snap",
+        "solidcraft-macos-aarch64.dmg",
+        "solidcraft-macos-universal.dmg",
+        "solidcraft-macos-x86_64.dmg",
+        "solidcraft-windows-arm64-portable.zip",
+        "solidcraft-windows-arm64.msi",
+        "solidcraft-windows-x64-portable.zip",
+        "solidcraft-windows-x64.msi",
+        "solidcraft-windows-x86-portable.zip",
+        "solidcraft-windows-x86.msi",
     ];
     let assets: Vec<Value> = names
         .iter()
@@ -286,46 +286,46 @@ fn a_lone_exe_falls_back_to_the_raw_exe_when_a_release_has_no_portable_zip() {
 fn each_installation_gets_its_own_file() {
     let r = release();
     let name = |k: InstallKind, arch: &str| r.asset_for(&k, arch).map(|a| a.name.clone());
-    assert_eq!(name(InstallKind::AppImage("/a".into()), "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.AppImage"));
-    assert_eq!(name(InstallKind::AppImage("/a".into()), "aarch64").as_deref(), Some("cryolite3d-linux-aarch64.AppImage"));
-    assert_eq!(name(InstallKind::Deb { repo: false }, "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.deb"));
-    assert_eq!(name(InstallKind::Rpm, "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.rpm"));
+    assert_eq!(name(InstallKind::AppImage("/a".into()), "x86_64").as_deref(), Some("solidcraft-linux-x86_64.AppImage"));
+    assert_eq!(name(InstallKind::AppImage("/a".into()), "aarch64").as_deref(), Some("solidcraft-linux-aarch64.AppImage"));
+    assert_eq!(name(InstallKind::Deb { repo: false }, "x86_64").as_deref(), Some("solidcraft-linux-x86_64.deb"));
+    assert_eq!(name(InstallKind::Rpm, "x86_64").as_deref(), Some("solidcraft-linux-x86_64.rpm"));
     assert_eq!(name(InstallKind::LinuxTarball, "aarch64").as_deref(), Some("solidcraft-0.10.0-linux-aarch64.tar.gz"));
-    assert_eq!(name(InstallKind::WindowsMsi, "x86_64").as_deref(), Some("cryolite3d-windows-x64.msi"));
-    assert_eq!(name(InstallKind::WindowsMsi, "aarch64").as_deref(), Some("cryolite3d-windows-arm64.msi"));
-    assert_eq!(name(InstallKind::WindowsMsi, "x86").as_deref(), Some("cryolite3d-windows-x86.msi"));
-    assert_eq!(name(InstallKind::WindowsPortable, "x86_64").as_deref(), Some("cryolite3d-windows-x64-portable.zip"));
+    assert_eq!(name(InstallKind::WindowsMsi, "x86_64").as_deref(), Some("solidcraft-windows-x64.msi"));
+    assert_eq!(name(InstallKind::WindowsMsi, "aarch64").as_deref(), Some("solidcraft-windows-arm64.msi"));
+    assert_eq!(name(InstallKind::WindowsMsi, "x86").as_deref(), Some("solidcraft-windows-x86.msi"));
+    assert_eq!(name(InstallKind::WindowsPortable, "x86_64").as_deref(), Some("solidcraft-windows-x64-portable.zip"));
     // The lone .exe updates from the portable zip (the same app, compressed).
-    assert_eq!(name(InstallKind::WindowsExe, "x86_64").as_deref(), Some("cryolite3d-windows-x64-portable.zip"));
-    assert_eq!(name(InstallKind::WindowsExe, "aarch64").as_deref(), Some("cryolite3d-windows-arm64-portable.zip"));
-    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("cryolite3d-macos-aarch64.dmg"));
-    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("cryolite3d-macos-x86_64.dmg"));
+    assert_eq!(name(InstallKind::WindowsExe, "x86_64").as_deref(), Some("solidcraft-windows-x64-portable.zip"));
+    assert_eq!(name(InstallKind::WindowsExe, "aarch64").as_deref(), Some("solidcraft-windows-arm64-portable.zip"));
+    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("solidcraft-macos-aarch64.dmg"));
+    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("solidcraft-macos-x86_64.dmg"));
     assert_eq!(name(InstallKind::Other, "x86_64"), None);
     assert_eq!(name(InstallKind::Deb { repo: false }, "riscv64"), None);
     // Download: the file, or the page when there is none or a package manager updates it.
     assert_eq!(
         r.download_url(&InstallKind::WindowsMsi, "x86_64"),
-        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/cryolite3d-windows-x64.msi"
+        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/solidcraft-windows-x64.msi"
     );
     assert_eq!(r.download_url(&InstallKind::Other, "x86_64"), "https://github.com/Tera-Tech-Group/cryolite3d/releases/tag/v0.10.0");
     assert_eq!(r.download_url(&InstallKind::Flatpak(APP_ID.into()), "x86_64"), r.page);
     assert_eq!(r.download_url(&InstallKind::Snap { store: true }, "x86_64"), r.page);
     assert_eq!(
         r.download_url(&InstallKind::Snap { store: false }, "x86_64"),
-        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/cryolite3d-linux-x86_64.snap"
+        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/solidcraft-linux-x86_64.snap"
     );
     assert_eq!(
-        InstallKind::Snap { store: false }.update_command(Some("cryolite3d-linux-x86_64.snap")).as_deref(),
-        Some("sudo snap install --dangerous ./cryolite3d-linux-x86_64.snap")
+        InstallKind::Snap { store: false }.update_command(Some("solidcraft-linux-x86_64.snap")).as_deref(),
+        Some("sudo snap install --dangerous ./solidcraft-linux-x86_64.snap")
     );
     assert_eq!(InstallKind::Flatpak(APP_ID.into()).update_command(None).as_deref(), Some("flatpak update studio.norite.cryolite3d"));
     assert_eq!(
-        InstallKind::Deb { repo: false }.update_command(Some("cryolite3d-linux-x86_64.deb")).as_deref(),
-        Some("sudo apt install ./cryolite3d-linux-x86_64.deb")
+        InstallKind::Deb { repo: false }.update_command(Some("solidcraft-linux-x86_64.deb")).as_deref(),
+        Some("sudo apt install ./solidcraft-linux-x86_64.deb")
     );
     // From the apt repository: apt updates it, and Download opens the release page.
     let repo = InstallKind::Deb { repo: true };
-    assert_eq!(repo.update_command(Some("cryolite3d-linux-x86_64.deb")).as_deref(), Some("sudo apt update && sudo apt upgrade"));
+    assert_eq!(repo.update_command(Some("solidcraft-linux-x86_64.deb")).as_deref(), Some("sudo apt update && sudo apt upgrade"));
     assert_eq!(r.download_url(&repo, "x86_64"), r.page);
     assert_eq!(InstallKind::WindowsMsi.update_command(None), None);
 }
@@ -342,8 +342,8 @@ fn release_answers_are_checked() {
     // Links elsewhere are dropped: the page falls back to the releases page, foreign assets go.
     let r = Release::parse(
         json!({"tag_name": "v1.0.0", "html_url": "https://evil.example/x", "assets": [
-            {"name": "cryolite3d-windows-x64.msi", "browser_download_url": "https://evil.example/a.msi"},
-            {"name": "cryolite3d-windows-x86.msi", "browser_download_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v1.0.0/cryolite3d-windows-x86.msi"},
+            {"name": "solidcraft-windows-x64.msi", "browser_download_url": "https://evil.example/a.msi"},
+            {"name": "solidcraft-windows-x86.msi", "browser_download_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v1.0.0/solidcraft-windows-x86.msi"},
         ]})
         .to_string()
         .as_bytes(),
@@ -1106,7 +1106,7 @@ fn the_memo_survives_with_the_preferences() {
 
 #[test]
 fn release_notes_read_as_markdown() {
-    let md = "## What's new\n\n**Why 0.10:** a minor\nbump.\n\n- **Surface tools.** Revolve and `cryolite3d-cli mcp`\n  continued ([#925](https://x/925)).\n  - nested\n* Fix by @a in https://github.com/Tera-Tech-Group/cryolite3d/pull/1064\n\nSee https://example.com/x.";
+    let md = "## What's new\n\n**Why 0.10:** a minor\nbump.\n\n- **Surface tools.** Revolve and `solidcraft-cli mcp`\n  continued ([#925](https://x/925)).\n  - nested\n* Fix by @a in https://github.com/Tera-Tech-Group/cryolite3d/pull/1064\n\nSee https://example.com/x.";
     let b = parse_markdown(md);
     assert_eq!(b.first(), Some(&Block::Heading(vec![Span::Text("What's new".into())])));
     assert_eq!(b.get(1), Some(&Block::Paragraph(vec![Span::Strong("Why 0.10:".into()), Span::Text(" a minor bump.".into())])));
@@ -1117,7 +1117,7 @@ fn release_notes_read_as_markdown() {
             vec![
                 Span::Strong("Surface tools.".into()),
                 Span::Text(" Revolve and ".into()),
-                Span::Code("cryolite3d-cli mcp".into()),
+                Span::Code("solidcraft-cli mcp".into()),
                 Span::Text(" continued (".into()),
                 Span::Link { text: "#925".into(), url: Some("https://x/925".into()) },
                 Span::Text(").".into()),
@@ -1207,25 +1207,24 @@ fn releases_under_either_owner_are_accepted() {
         let base = format!("https://github.com/{owner}/releases");
         Release::parse(
             json!({"tag_name": "v1.0.0", "html_url": format!("{base}/tag/v1.0.0"), "assets": [
-                {"name": "cryolite3d-windows-x64.msi", "browser_download_url": format!("{base}/download/v1.0.0/cryolite3d-windows-x64.msi")},
+                {"name": "solidcraft-windows-x64.msi", "browser_download_url": format!("{base}/download/v1.0.0/solidcraft-windows-x64.msi")},
             ]})
             .to_string()
             .as_bytes(),
         )
         .unwrap()
     };
-    for owner in ["bherbruck/solidcraft", "tangency-labs/solidcraft"] {
-        let r = parse(owner);
-        assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
-        assert_eq!(r.assets.len(), 1, "{owner}");
-    }
+    let owner = "Tera-Tech-Group/cryolite3d";
+    let r = parse(owner);
+    assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
+    assert_eq!(r.assets.len(), 1, "{owner}");
     // Any other owner, repository, host or scheme is dropped.
-    for owner in ["evil/solidcraft", "tangency-labs/solidcraft-evil", "tangency-labs.evil/solidcraft", "bherbruck/other"] {
+    for owner in ["tangency-labs/solidcraft", "bherbruck/solidcraft", "evil/solidcraft", "Tera-Tech-Group/cryolite3d-evil", "bherbruck/other"] {
         let r = parse(owner);
         assert_eq!(r.page, RELEASES_PAGE, "{owner}");
         assert!(r.assets.is_empty(), "{owner}");
     }
-    assert!(!is_release_url("http://github.com/tangency-labs/solidcraft/releases/x"));
+    assert!(!is_release_url("http://github.com/Tera-Tech-Group/cryolite3d/releases/x"));
     assert!(!is_release_url("https://github.com.evil.example/tangency-labs/solidcraft/releases/x"));
     assert!(!is_release_url("https://github.com/Tera-Tech-Group/cryolite3d/issues/1"));
 }
@@ -1377,9 +1376,9 @@ fn the_launchers_record_marks_the_install_it_made() {
         }
     };
     // The AppImage the launcher recorded; the running executable is inside its mount.
-    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/solidcraft")), &appimage, &read(record(path)));
-    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage").as_deref(), Some("ArtCraft Launcher"));
-    assert_eq!(seen.borrow().as_slice(), [PathBuf::from("/home/me/.local/share/artcraft-launcher/installed.json")]);
+    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/cryolite3d")), &appimage, &read(record(path)));
+    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage"), None, "ArtCraft Launcher records are not read");
+    assert!(seen.borrow().is_empty(), "no launcher record file is opened");
     // Another copy, a prefix that is not a folder of ours, the root and a relative path are not ours.
     assert_eq!(run("/home/me/Apps/Other.AppImage"), None);
     assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage.old"), None);
@@ -1399,7 +1398,7 @@ fn the_launchers_record_marks_the_install_it_made() {
         paths.borrow_mut().push(p.to_path_buf());
         None
     });
-    assert_eq!(paths.into_inner(), [PathBuf::from("/data/artcraft-launcher/installed.json")]);
+    assert!(paths.into_inner().is_empty(), "XDG data is not scanned for an ArtCraft Launcher record");
 }
 
 #[test]
@@ -1413,22 +1412,19 @@ fn the_record_matches_folders_bundles_and_windows_paths() {
             .then(|| record("/home/me/.local/share/artcraft-launcher/apps/solidcraft"))
     };
     let home = |k: &str| (k == "HOME").then(|| "/home/me/.local/share/artcraft-launcher/apps/solidcraft/home".to_string());
-    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read).as_deref(), Some("ArtCraft Launcher"));
+    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read), None);
     // macOS: the bundle.
     let bundle = PathBuf::from("/Applications/Cryolite3D.app");
     let mac = InstallKind::MacApp(bundle.clone());
-    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/solidcraft");
+    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D");
     let home = |k: &str| (k == "HOME").then(|| "/Users/me".to_string());
-    let read = |p: &Path| {
-        assert_eq!(p, Path::new("/Users/me/Library/Application Support/ArtCraft Launcher/installed.json"));
-        Some(record("/Applications/Cryolite3D.app"))
-    };
-    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read).as_deref(), Some("ArtCraft Launcher"));
+    let read = |_: &Path| -> Option<Vec<u8>> { panic!("macOS must not open ArtCraft Launcher's installed.json") };
+    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read), None);
     // Windows: case and the verbatim prefix don't matter, and the record is under LOCALAPPDATA.
     let local = |k: &str| (k == "LOCALAPPDATA").then(|| r"C:\Users\me\AppData\Local".to_string());
     let exe = Path::new(r"C:\Users\me\AppData\Local\Programs\Cryolite3D\cryolite3d.exe");
-    let read = nothing_else(record(r"\\?\c:\users\me\appdata\local\programs\solidcraft\CRYOLITE3D.EXE"));
-    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read).as_deref(), Some("ArtCraft Launcher"));
+    let read = nothing_else(record(r"\\?\c:\users\me\appdata\local\programs\solidcraft\SOLIDCRAFT.EXE"));
+    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None);
     let read = nothing_else(record(r"C:\Users\me\AppData\Local\Programs\Cryolite3D2"));
     assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None, "a folder whose name only starts the same");
     // Linux paths are case-sensitive.
@@ -1795,7 +1791,7 @@ const FEED: &str = "https://updates.example.org/solidcraft/latest.json";
 /// The least a feed has to say: a tag, the checksum list and one package, on the organization's server.
 fn feed_json(with_sums: bool) -> Vec<u8> {
     let mut assets = vec![
-        json!({"name": "cryolite3d-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/cryolite3d-linux-x86_64.AppImage", "size": 3}),
+        json!({"name": "solidcraft-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/solidcraft-linux-x86_64.AppImage", "size": 3}),
     ];
     if with_sums {
         assets.push(json!({"name": "SHA256SUMS.txt", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/SHA256SUMS.txt"}));
@@ -2281,7 +2277,7 @@ fn a_macos_bundle_counts_the_cli_the_app_runs_as_an_mcp_server() {
     assert_eq!((found[0].pid, found[0].role, found[0].counted), (8, others::Role::Background, true));
     assert_eq!(others::describe(&found), "1 MCP server (started by claude)");
     assert_eq!(others::installation(&install::Method::Dmg, Path::new(app)), Some(PathBuf::from("/Applications/Cryolite3D.app")));
-    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/solidcraft")), None);
+    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/cryolite3d")), None);
 }
 
 /// A fake system for [`others::close`]: who was asked, who was ended, who still runs.
@@ -2437,7 +2433,7 @@ fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_
     let sleep = build.0.join("sleeper");
     let out = std::process::Command::new("rustc").arg("-o").arg(&sleep).arg(&source).output().unwrap();
     assert!(out.status.success(), "rustc: {}", String::from_utf8_lossy(&out.stderr));
-    for name in ["cryolite3d-cli", "solidcraft"] {
+    for name in ["solidcraft-cli", "solidcraft"] {
         std::fs::copy(&sleep, install.0.join(name)).unwrap();
     }
     struct Kill(std::process::Child);
@@ -2654,7 +2650,7 @@ fn the_installation_quitting_frees_is_one_an_updater_replaces_in_place() {
     assert_eq!(at_quit::root(&InstallKind::WindowsExe, win), win.parent().map(Path::to_path_buf));
     assert_eq!(at_quit::root(&InstallKind::LinuxTarball, Path::new("/opt/solidcraft/solidcraft")), Some(PathBuf::from("/opt/solidcraft")));
     for kind in [InstallKind::Dev, InstallKind::Web, InstallKind::AppImage("/x.AppImage".into()), InstallKind::Deb { repo: true }, InstallKind::Rpm] {
-        assert_eq!(at_quit::root(&kind, Path::new("/usr/bin/solidcraft")), None, "{kind:?}");
+        assert_eq!(at_quit::root(&kind, Path::new("/usr/bin/cryolite3d")), None, "{kind:?}");
     }
 }
 

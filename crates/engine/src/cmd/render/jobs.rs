@@ -756,7 +756,7 @@ fn prepare_setup(
     let host = s.render_job_host().ok_or_else(|| {
         crate::EngineError::Disabled(
             command.into(),
-            "no image host is installed; this command requires an image host, which cryolite3d-cli run and exec do not install; use a headless MCP session or cryolite3d-cli render"
+            "no image host is installed; this command requires an image host, which solidcraft-cli run and exec do not install; use a headless MCP session or solidcraft-cli render"
                 .into(),
         )
     })?;

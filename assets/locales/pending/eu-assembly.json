@@ -23,7 +23,7 @@
     "ai.prefs.control_listening": "127.0.0.1:{port} helbidean entzuten",
     "ai.prefs.control_not_listening": "Ez du entzuten",
     "ai.prefs.control_port": "Ataka",
-    "ai.prefs.control_port_note": "AA agenteek ordenagailu honetan (127.0.0.1) konektatzeko erabiltzen duten ataka. 27878 da lehenetsia: erabilita dagoenean, hurrengo libre dagoena hartzen da. Beste edozein ataka zehazki erabiltzen da. Zuzendu zure MCP bezeroa ataka berera, adibidez: cryolite3d-cli mcp --connect 127.0.0.1:27878.",
+    "ai.prefs.control_port_note": "AA agenteek ordenagailu honetan (127.0.0.1) konektatzeko erabiltzen duten ataka. 27878 da lehenetsia: erabilita dagoenean, hurrengo libre dagoena hartzen da. Beste edozein ataka zehazki erabiltzen da. Zuzendu zure MCP bezeroa ataka berera, adibidez: solidcraft-cli mcp --connect 127.0.0.1:27878.",
     "ai.prefs.control_port_taken": "{port} ataka beste programa batek (edo Cryolite3D-en beste leiho batek) erabiltzen du. Aukeratu beste ataka bat.",
     "ai.prefs.follow_camera": "Jarraitu kamerari",
     "ai.prefs.follow_camera_off": "Kameraren jarraipen automatikoa desaktibatuta dago.",

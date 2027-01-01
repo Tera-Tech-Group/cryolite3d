@@ -3,7 +3,7 @@
 
 use super::*;
 
-/// `loft-shell-refused-0.74.0.sc`: 0.74.0 refused the 1 mm wall and saved the design so (`cryolite3d-cli run
+/// `loft-shell-refused-0.74.0.sc`: 0.74.0 refused the 1 mm wall and saved the design so (`solidcraft-cli run
 /// --save --allow-errors`), as the solid loft. It opens as saved; the shell now builds, which is said, and
 /// the hollow loft is shown, with 0.73.0's volume. Undo shows the solid loft as saved, kept beside the
 /// timeline.

@@ -108,7 +108,7 @@ mod tests {
         let ours = home.join(".var/app/studio.norite.cryolite3d/data/cryolite3d");
         let id = std::ffi::OsStr::new(APP_ID);
         assert!(PREVIOUS_APP_IDS.is_empty());
-        assert!(flatpak_twins(&ours, id, home).is_empty(), "no Cryolite3D or storyteller profile is adopted");
+        assert!(flatpak_twins(&ours, id, home).is_empty(), "no SolidCraft or storyteller profile is adopted");
         assert!(flatpak_twins(&home.join(".local/share/solidcraft"), id, home).is_empty());
         assert!(flatpak_twins(&home.join(".local/share/cryolite3d"), id, home).is_empty());
         assert!(flatpak_twins(&ours, std::ffi::OsStr::new("org.example.Other"), home).is_empty());
@@ -130,7 +130,7 @@ mod tests {
         let metainfo = std::fs::read_to_string(linux.join(format!("{APP_ID}.metainfo.xml.in"))).unwrap();
         assert!(metainfo.contains(&format!("<id>{APP_ID}</id>")));
         assert!(!metainfo.contains("ai.storyteller.solidcraft"), "does not replace or provide the upstream app id");
-        assert!(!metainfo.contains("studio.norite.cryolite3d"));
+        assert!(!metainfo.contains("io.tangencylabs.solidcraft"));
     }
 
     #[test]

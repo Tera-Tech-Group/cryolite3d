@@ -1,4 +1,4 @@
-//! What every CLI test starts from: the `cryolite3d-cli` command and the engine app's sessions.
+//! What every CLI test starts from: the `solidcraft-cli` command and the engine app's sessions.
 //!
 //! The binary and an in-process session keep what they import (and the binary the plugins it
 //! compiles) in the per-user folders, so a test that started either bare filled the real ones: the
@@ -34,11 +34,11 @@ fn kept_here() -> &'static Path {
     })
 }
 
-/// `cryolite3d-cli`, with its import cache and its per-user cache and data folders (where plugins
+/// `solidcraft-cli`, with its import cache and its per-user cache and data folders (where plugins
 /// are compiled) inside [`kept_here`].
 pub fn command() -> Command {
     let kept = kept_here();
-    let mut command = Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_solidcraft-cli"));
     command.env("CRYOLITE3D_IMPORT_CACHE_DIR", kept.join("imports"));
     // `recovery::cache_dir()` and `data_dir()` name these per system: `%LOCALAPPDATA%` on Windows,
     // `$HOME/Library` on macOS, `$XDG_CACHE_HOME` and `$XDG_DATA_HOME` elsewhere.

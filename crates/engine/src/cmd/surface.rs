@@ -14135,7 +14135,7 @@ mod tests {
         }
     }
 
-    /// A design saved by a Cryolite3D release (its `cryolite3d-cli run --save`; 0.62.0's first),
+    /// A design saved by a Cryolite3D release (its `solidcraft-cli run --save`; 0.62.0's first),
     /// opened in a window as the rebuild beside the window sees it.
     fn opened_0_62_0(name: &str) -> Session {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/tests/fixtures").join(name);
@@ -14174,7 +14174,7 @@ mod tests {
 
     /// `surface-offset-onto-each-other-0.69.0.sc` (#34218): a 100 x 60 x 20 block (Block) and a
     /// Surface Offset of its top and bottom by the parameter `d` (Offset, making Off), saved by
-    /// 0.69.0 with `d` changed from -9 mm to -10 mm (`cryolite3d-cli run --save --allow-errors`).
+    /// 0.69.0 with `d` changed from -9 mm to -10 mm (`solidcraft-cli run --save --allow-errors`).
     /// There the top (z = 20, normal +z) and the bottom (z = 0, normal -z) both land on z = 10
     /// with the same outline, and 0.69.0 refused the Offset ("SMLib stitch: SMLib failed (status
     /// 1001)"). This build puts faces whose sources share no edge side by side where their stitch
@@ -14207,7 +14207,7 @@ mod tests {
         is_built(&s);
     }
 
-    /// #34464's script saved by the 0.67.1 release CLI (`cryolite3d-cli run --save`): the issue's
+    /// #34464's script saved by the 0.67.1 release CLI (`solidcraft-cli run --save`): the issue's
     /// quarter cylinder r 10, 20 high, its edge at (0, 10) extended in Tangent mode. 0.67.1 built
     /// both with no warning, one face each, curled back round the axis. 15 mm on: area
     /// 614.15926518619 (5π · 20 + 15 · 20), its far edge at (−1.30, 1.60), inside the cylinder.
@@ -14226,7 +14226,7 @@ mod tests {
         }
     }
 
-    /// #35119's script saved by the 0.67.1 release CLI (`cryolite3d-cli run --save`): the sheet of
+    /// #35119's script saved by the 0.67.1 release CLI (`solidcraft-cli run --save`): the sheet of
     /// two faces of [`a_tangent_extension_of_the_issues_two_face_sheet_builds_flat_at_every_distance`]
     /// (5π · 20 + 10 · 20), its quarter cylinder's edge at (0, 10) extended in Tangent mode. 0.67.1
     /// built both with no warning, two faces each, the quarter cylinder curled back round the
@@ -14243,7 +14243,7 @@ mod tests {
         }
     }
 
-    /// #35119's hook saved by the 0.69.0 release CLI (`cryolite3d-cli run --save`), the sheet of
+    /// #35119's hook saved by the 0.69.0 release CLI (`solidcraft-cli run --save`), the sheet of
     /// the kernel's `a_hooked_face_of_a_two_face_sheet_run_back_through_itself_is_never_passed_in_silence`:
     /// a line (−10, 0) to (0, 0) and the cubic (0, 0) (15, 0) (4, 12) (4, 6) on XY, extruded as a
     /// sheet 20 (`Hook`, two faces), the hook's edge at (4, 6, 10) extended 10 mm in Tangent mode
@@ -14304,7 +14304,7 @@ mod tests {
     }
 
     /// #35351's script, the hook extended 10 mm in Tangent mode, saved by the 0.68.0 release CLI
-    /// (`cryolite3d-cli run --save`). 0.68.0 had no self-crossing check, and its Tangent was
+    /// (`solidcraft-cli run --save`). 0.68.0 had no self-crossing check, and its Tangent was
     /// still the mirrored run-off (the flat one, #31971, came after it): it built the extension
     /// curled back up the way the span came, over the hook's top (y = 7.68, at t = 0.8) and never
     /// below its start (y = 0), with no warning. The offset family's result version went up since
@@ -14799,7 +14799,7 @@ mod tests {
         }
     }
 
-    /// The issue's design (#41326) saved by the 0.73.0 release CLI (`cryolite3d-cli run --save`)
+    /// The issue's design (#41326) saved by the 0.73.0 release CLI (`solidcraft-cli run --save`)
     /// with its second face, twice 1e4 (π - acos 0.6). It opens as saved and says that it came out
     /// differently; Undo shows the one face.
     #[test]

@@ -251,7 +251,7 @@ fn an_edge_flange_is_as_long_as_the_edge_a_cut_across_a_bend_beside_it_left() {
 }
 
 /// `sheet-flange-edge-shortened-by-cut-0.70.0.sc` was saved by the released Cryolite3D 0.70.0
-/// (`cryolite3d-cli run --save`): an 80 x 50 base with a flange along y = 0, everything past x = 60
+/// (`solidcraft-cli run --save`): an 80 x 50 base with a flange along y = 0, everything past x = 60
 /// cut off with a box, and a flange on the edge at y = 50, which that release built 80 long on the
 /// 60 that are left. It opens as saved, the rebuild says the plate came out differently, and Undo
 /// shows the flange as long as its edge.
@@ -285,7 +285,7 @@ fn an_edge_flange_on_an_edge_a_flat_cut_across_a_bend_leaves_is_refused_where_it
 }
 
 /// `sheet-flange-cut-across-bend-near-end-0.67.1.sc` was saved by the released Cryolite3D 0.67.1
-/// (`cryolite3d-cli run`, headless) from [`cut_across_the_wall`] with a 15 high edge flange
+/// (`solidcraft-cli run`, headless) from [`cut_across_the_wall`] with a 15 high edge flange
 /// inside, `Lip`, picked at (199, 80): that release built it on the base's end at x = 200, 80
 /// long. Opened now, the design is shown as saved at first, the rebuild beside the window says the
 /// plate came out differently and keeps it as saved, and Undo shows the flange on the cut's edge
@@ -901,7 +901,7 @@ fn a_hole_after_two_boxes_saved_by_0_72_0_opens_as_saved() {
 }
 
 /// `sheet-small-slanted-hole-0.71.0.sc` was saved by the released Cryolite3D 0.71.0
-/// (`cryolite3d-cli run --save`): a hole 0.31 mm wide, half a degree off square, in the web of a
+/// (`solidcraft-cli run --save`): a hole 0.31 mm wide, half a degree off square, in the web of a
 /// flanged 1 mm sheet. That release took 3.2 % too little for it, 0.075091 mm³; its shadow is
 /// 0.077631 (#39198). It opens as saved, the rebuild says that the plate came out differently,
 /// and Undo shows the hole at its size.
@@ -3647,7 +3647,7 @@ fn a_slanted_blind_hole_leaves_a_bend_to_either_side_whole() {
 }
 
 /// `sheet-hole-along-slanted-rim-0.73.0.sc` was saved by the released Cryolite3D 0.73.0
-/// (`cryolite3d-cli run --save`): the 70 x 50 x 8 plate with the hole at 45°, 4 wide and 18 deep.
+/// (`solidcraft-cli run --save`): the 70 x 50 x 8 plate with the hole at 45°, 4 wide and 18 deep.
 /// That release left a wedge of 4.843 mm³ at the rim. It opens as saved, the rebuild says that the
 /// plate came out differently, and Undo shows the whole hole, π 4 · 18.
 #[test]
@@ -4355,7 +4355,7 @@ fn a_pocket_within_a_roll_laid_flat_is_refused() {
 }
 
 /// `sheet-cut-on-a-roll-laid-flat-0.69.0.sc` was saved by the released Cryolite3D 0.69.0
-/// (`cryolite3d-cli run`, headless) from [`rolled_end_laid_flat`] (its body `S`), a box cut 10
+/// (`solidcraft-cli run`, headless) from [`rolled_end_laid_flat`] (its body `S`), a box cut 10
 /// long and 20 wide at x = 50 on the roll, and a refold. That release refused the cut, so the
 /// sheet was saved whole. Opened now, it is shown as saved, then with the cut, 10 · 20 · 2 mm³, the
 /// note naming the step that builds now, and Undo shows it as saved.

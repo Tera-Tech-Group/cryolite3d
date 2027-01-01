@@ -377,7 +377,7 @@ fn script_path<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Err
     }
 }
 
-/// Write the design's history as a command script that rebuilds it (`cryolite3d-cli eval` and
+/// Write the design's history as a command script that rebuilds it (`solidcraft-cli eval` and
 /// `run` replay it): one step per setting and feature, and a list of what the script leaves out.
 /// Components, their placements and joints are exported. A design the script cannot rebuild is
 /// refused with a "not supported yet" error that names the case: nested components or a nested

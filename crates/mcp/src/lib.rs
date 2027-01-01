@@ -85,7 +85,7 @@ use std::path::PathBuf;
 
 use solidcraft_engine::io::vfs::{self, PathScope};
 
-/// The folders `cryolite3d-cli mcp` limits its agent to when it is started with `--allow-path`
+/// The folders `solidcraft-cli mcp` limits its agent to when it is started with `--allow-path`
 /// (without it there is no limit): the app's own recovery folder, this server's private scratch folder (screenshots), and each
 /// `allowed` folder (`--allow-path`). The open design's folder joins on every call when it is a
 /// safe one (`vfs::design_folder_refusal`; the server adds it), and stays for the rest of the run

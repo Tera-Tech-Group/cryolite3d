@@ -1,4 +1,4 @@
-//! Cases found by the robustness runs (`cryolite3d-cli fuzz`, docs/robustness.md), cut down to
+//! Cases found by the robustness runs (`solidcraft-cli fuzz`, docs/robustness.md), cut down to
 //! the steps that matter, and a fixed set of seeds that must keep running clean.
 
 use cad_geom::det::DetMath;
@@ -189,7 +189,7 @@ fn shell_thicker_than_half_a_step_keeps_the_step_solid() {
     assert!(v.ok() && matches!(v.smlib, Some(solidcraft_kernel::SmlibCheck::Valid)), "{v:?}");
 }
 
-/// `shell-in-line-slots-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `shell-in-line-slots-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save`): an 80 x 60 x 40 plate with two slots 10 wide (x 35..45) through it along y, at
 /// z 8..14 and 20..26, shelled open at x = 0. Its wall was changed from 2 mm to 3.5 mm, more
 /// than half the 6 mm bridge, which 0.69.0 refused: the saved plate is the slotted block,

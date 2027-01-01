@@ -771,7 +771,7 @@ fn thumbnail_refuses_arguments_it_does_not_take() {
     let before = std::fs::read(&design).unwrap();
     let path = design.to_str().unwrap();
     for (args, says) in [
-        (&[][..], "cryolite3d-cli thumbnail <design.sc> --out"),
+        (&[][..], "solidcraft-cli thumbnail <design.sc> --out"),
         (&[path][..], "thumbnail needs --out FILE.png"),
         (&[path, "--out", path][..], "--out must be a .png file"),
         (&[path, path, "--out", "picture.png"][..], "thumbnail takes one design"),

@@ -130,7 +130,7 @@ def path_cli(tmp_path: Path, version: str) -> None:
     bin_dir = tmp_path / "empty-bin"
     bin_dir.mkdir(exist_ok=True)
     p = bin_dir / "cryolite3d-cli"
-    p.write_text(f'#!{sys.executable}\nimport sys\nprint("cryolite3d-cli {version}" if sys.argv[1:] == ["--version"] else "path-cli")\n')
+    p.write_text(f'#!{sys.executable}\nimport sys\nprint("solidcraft-cli {version}" if sys.argv[1:] == ["--version"] else "path-cli")\n')
     p.chmod(0o755)
 
 
@@ -152,14 +152,14 @@ def test_an_older_path_cli_is_passed_over_for_the_download(tmp_path):
 
 
 def app_cli(tmp_path: Path, version: str) -> None:
-    """A stand-in for the installed app's ``cryolite3d-cli`` (on macOS, Linux and FreeBSD the
+    """A stand-in for the installed app's ``solidcraft-cli`` (on macOS, Linux and FreeBSD the
     launcher that runs ``Cryolite3D --cli``), in the per-user place ``installed_app_clis`` checks."""
     if sys.platform == "darwin":
         p = tmp_path / "home/Applications/Cryolite3D.app/Contents/MacOS/cryolite3d-cli"
     else:
         p = tmp_path / "app-bin/cryolite3d-cli"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(f'#!{sys.executable}\nimport sys\nprint("cryolite3d-cli {version}" if sys.argv[1:] == ["--version"] else "app-cli")\n')
+    p.write_text(f'#!{sys.executable}\nimport sys\nprint("solidcraft-cli {version}" if sys.argv[1:] == ["--version"] else "app-cli")\n')
     p.chmod(0o755)
 
 
@@ -283,10 +283,10 @@ def test_find_cli_returns_default_and_pinned_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(_mcp, "__file__", str(tmp_path / "_mcp.py"))
 
     # Default mode still picks the newer CLI on PATH.
-    assert sc.find_cli() == str(tmp_path / "empty-bin" / "cryolite3d-cli")
+    assert sc.find_cli() == str(tmp_path / "empty-bin" / "solidcraft-cli")
 
     # pinned=True ignores CRYOLITE3D_CLI, PATH, and installed apps, downloading the package version.
-    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/other/cryolite3d-cli")
+    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/other/solidcraft-cli")
     pinned_path = sc.find_cli(pinned=True)
     assert pinned_path == str(cache_file(tmp_path))
     assert Path(pinned_path).is_file()

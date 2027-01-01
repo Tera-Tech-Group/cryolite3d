@@ -33,7 +33,7 @@ body:
       label: Design or script that shows the problem
       description: |
         If the design can be public, drag a zipped `.sc` file here.
-        If it can't, run `cryolite3d-cli script design.sc --out repro.json` and attach `repro.json`. It holds the steps of the design's history, not the file itself, and `cryolite3d-cli eval repro.json` replays it. Trim it to the failing step if you can.
+        If it can't, run `solidcraft-cli script design.sc --out repro.json` and attach `repro.json`. It holds the steps of the design's history, not the file itself, and `solidcraft-cli eval repro.json` replays it. Trim it to the failing step if you can.
         Never attach a private design.
   - type: input
     id: version

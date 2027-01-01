@@ -247,7 +247,7 @@ pub(crate) const REFUSED_UNRUN: &str = "refused this call without running it";
 
 /// An in-process headless session (no window). Its pictures of the model (`ui.render`, which the
 /// `screenshot` tool uses) are drawn by the renderer the host installs ([`solidcraft_engine::capture`]):
-/// `cryolite3d-cli mcp` draws them on a GPU (a software GPU driver where there is no GPU), with the
+/// `solidcraft-cli mcp` draws them on a GPU (a software GPU driver where there is no GPU), with the
 /// CPU rasterizer as the last resort.
 pub struct Headless {
     pub session: Session,
@@ -450,7 +450,7 @@ impl Headless {
                     threads,
                 )
                 .map_err(|e| e.to_string())?;
-                // Drawn on the GPU by the renderer the host installed (`cryolite3d-cli mcp`).
+                // Drawn on the GPU by the renderer the host installed (`solidcraft-cli mcp`).
                 use solidcraft_engine::capture;
                 let transparent = p.get("transparent").and_then(Value::as_bool).unwrap_or(false);
                 if transparent && labels {

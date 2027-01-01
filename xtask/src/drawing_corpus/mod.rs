@@ -49,7 +49,7 @@ options:
   --jobs N                parallel worker processes (default: 1)
   --only NAME             filter manifest to case NAME (repeatable or comma-separated)
   --limit N               run at most N cases from the manifest
-  --cli PATH              path to an already-built cryolite3d-cli binary
+  --cli PATH              path to an already-built solidcraft-cli binary
   --sufficiency-cmd CMD   external drawing-sufficiency hook command (optional; pending #26143)
   --keep-exports          retain exported PDF/SVG files under <out>/exports/
   --no-fail               exit 0 even when checks, imports, timeouts, or crashes occur
@@ -506,7 +506,7 @@ pub fn sha256_file(path: &Path) -> Result<String, String> {
     Ok(format!("{:x}", hasher.finalize()))
 }
 
-/// Locate an already-built `cryolite3d-cli` binary without triggering a build.
+/// Locate an already-built `solidcraft-cli` binary without triggering a build.
 pub fn find_prebuilt_cli(root: &Path) -> Option<PathBuf> {
     if let Ok(env_path) = std::env::var("CRYOLITE3D_CLI") {
         let p = PathBuf::from(env_path);
@@ -515,7 +515,7 @@ pub fn find_prebuilt_cli(root: &Path) -> Option<PathBuf> {
         }
     }
     let target_dir = std::env::var("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(|_| root.join("target"));
-    let bin_name = format!("cryolite3d-cli{}", std::env::consts::EXE_SUFFIX);
+    let bin_name = format!("solidcraft-cli{}", std::env::consts::EXE_SUFFIX);
     for profile in ["ci", "release", "debug"] {
         let candidate = target_dir.join(profile).join(&bin_name);
         if candidate.is_file() {
@@ -533,17 +533,17 @@ fn resolve_or_build_cli(root: &Path, cli_arg: Option<&str>) -> Result<Vec<String
         return Ok(vec![bin.display().to_string()]);
     }
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-    println!("drawing-corpus: building cryolite3d-cli (--profile ci) once...");
+    println!("drawing-corpus: building solidcraft-cli (--profile ci) once...");
     let status = Command::new(&cargo)
         .current_dir(root)
         .args(["build", "--profile", "ci", "-p", "solidcraft-cli"])
         .status()
-        .map_err(|e| format!("failed to run cargo build cryolite3d-cli: {e}"))?;
+        .map_err(|e| format!("failed to run cargo build solidcraft-cli: {e}"))?;
     if !status.success() {
         return Err(format!("cargo build --profile ci -p solidcraft-cli failed with {status}"));
     }
     if let Some(bin) = find_prebuilt_cli(root) {
         return Ok(vec![bin.display().to_string()]);
     }
-    Ok(vec![cargo, "run".into(), "-q".into(), "--profile".into(), "ci".into(), "-p".into(), "cryolite3d-cli".into(), "--".into()])
+    Ok(vec![cargo, "run".into(), "-q".into(), "--profile".into(), "ci".into(), "-p".into(), "solidcraft-cli".into(), "--".into()])
 }

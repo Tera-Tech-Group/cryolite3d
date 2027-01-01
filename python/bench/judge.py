@@ -92,7 +92,7 @@ def judge_run(run: Path, prompt: str, model: str, cli: str, claude: str, rubric:
     facts = json.loads((run / "facts.json").read_text()) if (run / "facts.json").exists() else {}
     (jd / "facts.json").write_text(json.dumps({k: v for k, v in facts.items() if k != "names_sample"}, indent=1))
     (jd / "summary.md").write_text((run / "summary.md").read_text() if (run / "summary.md").exists() else "(no summary)")
-    env = {k: v for k, v in os.environ.items() if not k.startswith("CRYOLITE3D")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("SOLIDCRAFT")}
     cmd = [
         claude, "-p", (RUBRIC if rubric == "v1" else RUBRIC_V2).format(prompt=prompt), "--model", model, "--output-format", "json", "--setting-sources", "project",
         "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--disable-slash-commands", "--no-session-persistence",

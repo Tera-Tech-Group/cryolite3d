@@ -177,7 +177,7 @@ fn pick_exists(session: &Session, pick: &crate::Sel) -> bool {
     }
 }
 
-impl Cryolite3DHost {
+impl SolidCraftHost {
     pub(super) fn request_form(&mut self, entry: &str, params: &Value) -> craft_plugin::Result<()> {
         if !self.session.plugin_forms_interactive {
             let entry = self.form_source.as_ref().map(|(plugin, _)| format!("{plugin}.{entry}")).unwrap_or_else(|| entry.into());

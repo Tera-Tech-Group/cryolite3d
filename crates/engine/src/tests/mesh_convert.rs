@@ -1358,7 +1358,7 @@ fn reconstruct_reads_a_coarse_washer_as_round() {
     }
 }
 
-/// `reconstruct-nut-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`): the hexagon nut above converted
+/// `reconstruct-nut-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): the hexagon nut above converted
 /// with Reconstruct. 0.70.0 made it a washer, `π (10² - 4²) 8` = 2111.15 mm³ where the nut has 1676.34. Opened, it is
 /// shown as saved and said to come out differently; undo shows the rebuild, with its flats.
 #[test]
@@ -1377,7 +1377,7 @@ fn a_nut_0_70_0_converted_to_a_washer_says_so_when_opened() {
     assert!((got - 1676.34).abs() < 0.01, "rebuilt: {got}");
 }
 
-/// `reconstruct-two-balls-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`): the STL of balls of
+/// `reconstruct-two-balls-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): the STL of balls of
 /// radius 8 and 7 joined 8.5 apart along x, converted with Reconstruct. 0.70.0 kept the part the balls share, 421.95
 /// mm³ where the joined balls have 3159.47 (worked out above). Opened, it is shown as saved and said to come out
 /// differently; undo shows the rebuild, with both balls.
@@ -1397,7 +1397,7 @@ fn a_reconstruct_0_70_0_saved_as_the_small_part_says_so_when_opened() {
     assert!((got - 3159.47).abs() < 0.01, "rebuilt: {got}");
 }
 
-/// `reconstruct-ball-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`cryolite3d-cli run --save`): the STL of the shaft
+/// `reconstruct-ball-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the STL of the shaft
 /// with a ball's zone and a round that
 /// `the_edge_of_a_ball_and_a_round_is_on_the_right_one_of_their_two_circles` (mesh fit) describes, converted with
 /// Reconstruct at 0.05 mm. By hand it has 11032.89 mm³. 0.73.0 put the edge between ball and round on the smaller of the
@@ -3166,7 +3166,7 @@ fn a_stack_of_cones_0_70_0_converted_too_big_says_so_when_opened() {
     assert!((got - exact).abs() < 0.05, "after Undo: {got} against {exact}");
 }
 
-/// #38777: `reconstruct-shaft-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`cryolite3d-cli run --save`): the STL of
+/// #38777: `reconstruct-shaft-and-round-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the STL of
 /// the shaft of `reconstruct_reads_a_shaft_and_the_round_at_its_end_as_two_faces` with its round in two rows, converted
 /// with Reconstruct. 0.73.0 read the shaft and the first row as one ring, 20730.48 mm³ in 3 faces. The design is shown
 /// so, then the recheck says it came out differently, and Undo shows the shaft and its round, 20144.72 mm³ in 4 faces.
@@ -3568,7 +3568,7 @@ fn a_stack_of_cones_comes_back_as_its_cones_or_the_conversion_says_so() {
     }
 }
 
-/// `reconstruct-five-circles-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`cryolite3d-cli run --save`): the five circles
+/// `reconstruct-five-circles-0.73.0.sc`, saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`): the five circles
 /// above, upside down, converted with Reconstruct at 0.05 mm. 0.73.0 left one row as 44 facets: 174 faces. Opened, it is
 /// shown as saved and said to come out differently; undo shows the rebuild, the four cones and two flat ends, with the
 /// 7177.70 mm³ between the circles.

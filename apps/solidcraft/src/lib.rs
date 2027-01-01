@@ -539,11 +539,11 @@ impl eframe::App for App {
             ctx.request_repaint();
             if self.frames == 2 {
                 mark("start page up (first app frame presented)");
-                // A DMG install has no installer step: put cryolite3d-cli on PATH, quietly.
+                // A DMG install has no installer step: put solidcraft-cli on PATH, quietly.
                 // A system out of threads skips it: the next launch tries again (#26214).
                 #[cfg(target_os = "macos")]
                 if let Err(e) = solidcraft_ui_egui::worker::spawn("cli link", solidcraft_ui_egui::cli_link::install_on_launch) {
-                    log::warn!("cryolite3d-cli was not linked onto PATH: {e}");
+                    log::warn!("solidcraft-cli was not linked onto PATH: {e}");
                 }
                 // Automation runs (a control port was asked for) leave the user's AI apps alone.
                 if !self.take_focus_unwanted {
@@ -2010,7 +2010,7 @@ fn end_process() -> ! {
 /// ([`solidcraft_cli::register_kernel`], `docs/design/kernel-layer.md` §3).
 pub use solidcraft_cli::register_kernel;
 
-/// Runs the desktop app, or the CLI when started as `cryolite3d-cli` or with `--cli`: the whole
+/// Runs the desktop app, or the CLI when started as `solidcraft-cli` or with `--cli`: the whole
 /// `solidcraft` program. A binary that adds its own kernel ([`register_kernel`]) calls this after.
 pub fn run() -> eframe::Result {
     // The command families that live in crates of their own, before the first command lookup.
@@ -2028,7 +2028,7 @@ pub fn run() -> eframe::Result {
         let adapter = graphics().and_then(|v| v.get("adapter").and_then(serde_json::Value::as_str).map(str::to_string));
         gpu_probe::child(&rest, adapter.as_deref(), |backend| wgpu_options(startup::cpu_renderer_env(backend), backend));
     }
-    // One engine binary serves the window and the CLI: each package's `cryolite3d-cli` starts this
+    // One engine binary serves the window and the CLI: each package's `solidcraft-cli` starts this
     // program with `--cli` (packaging/*/package.*). The CLI never enters the watchdog: it has no
     // window to lose and no design to restore. On Windows it loads none of the window's libraries
     // (they are delay-loaded, build.rs), so it also runs on Server Core.
@@ -2165,7 +2165,7 @@ pub fn run() -> eframe::Result {
                         for r in solidcraft_engine::crash::list(&dir).iter().take(5) {
                             println!("  {}  {}  {}", r.id, r.kind, r.message);
                         }
-                        println!("more: cryolite3d-cli crashes");
+                        println!("more: solidcraft-cli crashes");
                     }
                     None => println!("no crash folder on this system"),
                 }

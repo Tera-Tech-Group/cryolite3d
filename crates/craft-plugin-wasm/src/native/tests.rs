@@ -3275,7 +3275,7 @@ fn compile_cached(bytes: &[u8], cache: &wasmtime::Cache) -> Result<(Engine, Comp
 /// #29796: compiled plugin code gives the system unwinder no tables (`.eh_frame`) outside Windows,
 /// so dropping it never removes them from libgcc's list. The background compile drops the
 /// baseline code it replaces; at process exit, while that list is being torn down, removing
-/// them aborted `cryolite3d-cli plugin test` after a passing report (3 runs in 10,000).
+/// them aborted `solidcraft-cli plugin test` after a passing report (3 runs in 10,000).
 #[test]
 fn compiled_plugin_code_registers_no_unwind_tables_outside_windows() {
     let bytes = importer_component();

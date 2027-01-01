@@ -1,9 +1,9 @@
-"""``solidcraft``: run the ``cryolite3d-cli`` this package finds, with every argument passed on.
+"""``solidcraft``: run the ``solidcraft-cli`` this package finds, with every argument passed on.
 
     uvx solidcraft mcp                       # the MCP server, over stdio
     uvx solidcraft --version
     uvx solidcraft run replay.json --in part.sc
-    uvx solidcraft install-cli [--from FILE] [--force]   # put cryolite3d-cli in a user bin folder
+    uvx solidcraft install-cli [--from FILE] [--force]   # put solidcraft-cli in a user bin folder
 
 The binary is the one the client uses (``locate_cli``): ``$CRYOLITE3D_CLI`` (set to ``package``
 or ``pinned`` to require this package's own version), the one downloaded for this version, a
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 from . import _download
-from ._mcp import Cryolite3DError, locate_cli
+from ._mcp import SolidCraftError, locate_cli
 
 
 def cannot_run(cli: str, source: str, e: OSError) -> str:
@@ -73,7 +73,7 @@ def install_cli(args: list[str]) -> int:
         else:
             cli = _download.cached(version) or (None if _download.disabled() else _download.download(version))
             if cli is None:
-                print(f"solidcraft: no cryolite3d-cli {version} downloaded yet and CRYOLITE3D_NO_DOWNLOAD is set; use --from FILE", file=sys.stderr)
+                print(f"solidcraft: no solidcraft-cli {version} downloaded yet and CRYOLITE3D_NO_DOWNLOAD is set; use --from FILE", file=sys.stderr)
                 return 1
     except (_download.DownloadError, OSError) as e:
         print(f"solidcraft: {e}", file=sys.stderr)
@@ -94,7 +94,7 @@ def install_cli(args: list[str]) -> int:
     except OSError as e:
         print(f"solidcraft: cannot install to {dest}: {e}", file=sys.stderr)
         return 1
-    print(f"installed cryolite3d-cli {version} as {dest}")
+    print(f"installed solidcraft-cli {version} as {dest}")
     on_path = any(Path(p).resolve() == folder.resolve() for p in os.environ.get("PATH", "").split(os.pathsep) if p)
     if not on_path:
         if os.name == "nt":
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         return install_cli(args[1:])
     try:
         cli, source = locate_cli()
-    except Cryolite3DError as e:
+    except SolidCraftError as e:
         print(f"solidcraft: {e}", file=sys.stderr)
         return 1
     try:

@@ -42,7 +42,7 @@ Where Cryolite3D can replace itself safely, the window also has **Update now**:
 |---|---|
 | AppImage | Downloads the new AppImage next to the old one, verifies it, renames it over the old file and offers **Restart now**; a file named like a release (`solidcraft-<version>-linux-<arch>.AppImage`) takes the new release's name, so tools such as Gearlever keep finding its update data, and any other name is kept |
 | Windows installer (`.msi`) | **Install (closes Cryolite3D)**: downloads and verifies the `.msi`, closes Cryolite3D (asking about unsaved designs first) and starts the installer |
-| Windows portable `.zip` or `.exe` | Downloads and verifies the package, swaps in the new `cryolite3d.exe` (and `cryolite3d-cli.exe`) and offers **Restart now**; the old file is removed at the next start |
+| Windows portable `.zip` or `.exe` | Downloads and verifies the package, swaps in the new `cryolite3d.exe` (and `solidcraft-cli.exe`) and offers **Restart now**; the old file is removed at the next start |
 | macOS | **Download and open**: downloads and verifies the `.dmg` and opens it; quit Cryolite3D, then drag the new Cryolite3D to Applications to replace the old copy (macOS won't replace an app that is running) |
 | Flatpak, Snap, `.deb`, `.rpm`, `.tar.gz` | Nothing: your package manager updates these (the window shows the command), or you unpack the new archive |
 
@@ -62,7 +62,7 @@ fails with a message, and **Download** is the way to update it.
 ### Programs that keep running after Cryolite3D closes
 
 Some Cryolite3D programs don't belong to the window: the MCP server an AI app keeps running
-(`cryolite3d-cli mcp`), a command-line run (`cryolite3d-cli run`, `exec`, ...) and, on macOS, the
+(`solidcraft-cli mcp`), a command-line run (`solidcraft-cli run`, `exec`, ...) and, on macOS, the
 Quick Look extensions Finder uses for design icons and previews. While one of them runs from the
 installation, an updater can't replace it: Cryolite3D's own, the ArtCraft Launcher, or a new app
 dragged from the disk image.
@@ -90,21 +90,21 @@ at work is listed in the Update window, and **Close them and update** ends it.
 
 Error 1603 is Windows Installer's general failure code, so it has several possible causes. One of
 them is an AI app that uses Cryolite3D over [MCP](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/mcp.md):
-it keeps `cryolite3d-cli.exe mcp` running, one for each open session. Windows Installer can't
+it keeps `solidcraft-cli.exe mcp` running, one for each open session. Windows Installer can't
 overwrite a program that is running, so the update fails and the old version stays installed
 ([#30745](https://github.com/Tera-Tech-Group/cryolite3d/issues/30745)).
 
 1. Save your designs, including any an AI app is working on without a Cryolite3D window: ask it
    to save them. A headless MCP session loses its design when its process ends.
 2. Quit every AI app that has Cryolite3D's MCP server open.
-3. Open Task Manager's **Details** tab and end any `cryolite3d-cli.exe` that is still there. To
+3. Open Task Manager's **Details** tab and end any `solidcraft-cli.exe` that is still there. To
    find the `cryolite3d.exe` processes it started, right-click a column heading, choose
    **Select columns**, turn on **Command line**, and end those whose command line has `--cli`.
 4. Install the update: run **Update now** again from Cryolite3D, or run the downloaded `.msi`.
 5. Open the AI app again.
 
 If it still fails, run the downloaded `.msi` from a terminal with a log, for example
-`msiexec /i cryolite3d-windows-x64.msi /l*v install.log`, and attach `install.log` to a bug
+`msiexec /i solidcraft-windows-x64.msi /l*v install.log`, and attach `install.log` to a bug
 report.
 
 ## Updating from 0.11 to 0.14
@@ -202,20 +202,20 @@ and Cryolite3D picks the one matching how it was installed:
 
 | Installed as | Detected by | Download | How to update |
 |---|---|---|---|
-| AppImage | `APPIMAGE` is set | `cryolite3d-linux-<arch>.AppImage` | Replace the old AppImage with the new one |
+| AppImage | `APPIMAGE` is set | `solidcraft-linux-<arch>.AppImage` | Replace the old AppImage with the new one |
 | Flatpak | `FLATPAK_ID` is set | doesn't check (see below) | `flatpak update studio.norite.cryolite3d` |
 | Snap from the Snap Store | `SNAP` is set | release page | `sudo snap refresh cryolite3d` (snapd also refreshes by itself) |
-| Snap from a downloaded file | `SNAP_REVISION` starts with `x` | `cryolite3d-linux-<arch>.snap` | `sudo snap install --dangerous ./cryolite3d-linux-<arch>.snap` |
+| Snap from a downloaded file | `SNAP_REVISION` starts with `x` | `solidcraft-linux-<arch>.snap` | `sudo snap install --dangerous ./solidcraft-linux-<arch>.snap` |
 | `.deb` from the [apt repository](getting-started.md#linux-apt-repository) | under `/usr`, dpkg knows `cryolite3d`, and `/etc/apt/sources.list.d/solidcraft.list` (or `solidcraft.sources`) exists | release page | `sudo apt update && sudo apt upgrade` |
 | `.deb` | under `/usr`, dpkg knows `cryolite3d` | `cryolite3d-linux-<arch>.deb` | `sudo apt install ./cryolite3d-linux-<arch>.deb` |
-| `.rpm` | under `/usr`, an rpm database exists | `cryolite3d-linux-<arch>.rpm` | `sudo dnf install ./cryolite3d-linux-<arch>.rpm` |
+| `.rpm` | under `/usr`, an rpm database exists | `solidcraft-linux-<arch>.rpm` | `sudo dnf install ./solidcraft-linux-<arch>.rpm` |
 | `.tar.gz` | anywhere else on Linux | `solidcraft-<version>-linux-<arch>.tar.gz` | Unpack over the old copy |
-| Windows installer | under Program Files, or in the folder the installer recorded (an install just for you is updated just for you, with no administrator) | `cryolite3d-windows-<arch>.msi` | Run the installer |
-| Windows portable | `cryolite3d-cli.exe` beside it | `cryolite3d-windows-<arch>-portable.zip` | Unzip over the old copy |
-| Windows `.exe` | anywhere else on Windows | `cryolite3d-windows-<arch>-portable.zip` (its `cryolite3d.exe`; `Cryolite3D-<version>-windows-x64.exe` for releases without the zip) | Replace the old `.exe` with the zip's `cryolite3d.exe` |
-| macOS | inside `Cryolite3D.app` | `cryolite3d-macos-<arch>.dmg` | Quit Cryolite3D, then drag the new app to Applications |
+| Windows installer | under Program Files, or in the folder the installer recorded (an install just for you is updated just for you, with no administrator) | `solidcraft-windows-<arch>.msi` | Run the installer |
+| Windows portable | `solidcraft-cli.exe` beside it | `solidcraft-windows-<arch>-portable.zip` | Unzip over the old copy |
+| Windows `.exe` | anywhere else on Windows | `solidcraft-windows-<arch>-portable.zip` (its `cryolite3d.exe`; `Cryolite3D-<version>-windows-x64.exe` for releases without the zip) | Replace the old `.exe` with the zip's `cryolite3d.exe` |
+| macOS | inside `Cryolite3D.app` | `solidcraft-macos-<arch>.dmg` | Quit Cryolite3D, then drag the new app to Applications |
 
-On macOS, Cryolite3D 0.56 and older update from `cryolite3d-macos-universal.dmg`, which runs on
+On macOS, Cryolite3D 0.56 and older update from `solidcraft-macos-universal.dmg`, which runs on
 both kinds of Mac. Releases still publish it beside the two new disk images for now, so those
 versions keep updating in one click.
 

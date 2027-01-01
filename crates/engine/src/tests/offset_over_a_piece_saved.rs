@@ -231,7 +231,7 @@ fn a_piece_grown_exactly_onto_another_skin_is_not_a_wrong_block() {
 }
 
 /// #39494: `combine-cut-shrunk-past-its-middle-0.71.0.sc`, saved by Cryolite3D 0.71.0
-/// (`cryolite3d-cli run --save`): a 60 x 50 x 30 `Block` cut by a 24 x 14 x 3 `Tool` (kept) shrunk
+/// (`solidcraft-cli run --save`): a 60 x 50 x 30 `Block` cut by a 24 x 14 x 3 `Tool` (kept) shrunk
 /// 1.8 with round edges, of which nothing is left; 0.71.0 cut a 20.4 x 10.4 x 0.6 pocket. Opened,
 /// the block is shown as saved, and the rebuild keeps it so and says it; Undo shows it whole, the
 /// step refused. Shrunk 0.5 instead, the step cuts the 23 x 13 x 2 that is left.

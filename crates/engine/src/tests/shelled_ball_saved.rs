@@ -1,5 +1,5 @@
 //! Shells of a block with a ball cut from it or joined to it, the ball's centre on the middle of
-//! the block's top front edge, saved by 0.70.0 and 0.71.0 (`cryolite3d-cli run --save`), which
+//! the block's top front edge, saved by 0.70.0 and 0.71.0 (`solidcraft-cli run --save`), which
 //! put some corners of the wall in different places or could not build it (#38780).
 //!
 //! The volumes are worked out by hand: the solid less its hollow. With `q(r, w)` the part of a

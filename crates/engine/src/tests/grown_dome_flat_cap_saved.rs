@@ -24,7 +24,7 @@ fn body(s: &mut Session, name: &str) -> (f64, u64) {
     all.iter().find(|(n, ..)| n == name).map(|(_, v, f)| (*v, *f)).unwrap_or_else(|| panic!("no {name} in {all:?}"))
 }
 
-/// `delete-face-dome-on-pin-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save
+/// `delete-face-dome-on-pin-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save
 /// --allow-errors`): twice, a 40 x 30 x 5 plate with a pin of radius 5 and 10 high on it and a
 /// dome on the pin (a ball of radius 5 at the pin's top), and a Delete Face on the dome.
 /// - `Grown` (`Delete`, grow on, the default): the dome alone did not heal in 0.69.0, so the pick

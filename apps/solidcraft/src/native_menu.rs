@@ -88,7 +88,7 @@ fn help_label<'a>(app: &'a SolveApp, item: &str) -> &'a str {
         "messages" => app.tr_label("Messages\u{2026}"),
         "report" => app.tr_label("Report an Issue\u{2026}"),
         "crashes" => app.tr_label("Crash Reports\u{2026}"),
-        _ => app.tr_label("Install cryolite3d-cli command"),
+        _ => app.tr_label("Install solidcraft-cli command"),
     }
 }
 

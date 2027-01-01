@@ -57,7 +57,7 @@ A body renamed since is found again by the feature that made it, and a face or a
 | `markup.reopen` | opens a closed one again, with an optional `reason` |
 | `markup.delete` | takes a markup away, and its pictures out of the design |
 
-A markup is named by its number or its guid (`markup`). `by` says who writes; without it, `agent`. Each has input and output schemas (`engine.describe`). They need no window and open no dialog, so they run the same from a script on the design (`cryolite3d-cli run review.json --in bracket.sc`), MCP and the control channel:
+A markup is named by its number or its guid (`markup`). `by` says who writes; without it, `agent`. Each has input and output schemas (`engine.describe`). They need no window and open no dialog, so they run the same from a script on the design (`solidcraft-cli run review.json --in bracket.sc`), MCP and the control channel:
 
 ```json
 {"commands": [

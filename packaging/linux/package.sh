@@ -93,7 +93,7 @@ strip_binaries() {
 strip_binaries "$STAGE/usr/bin/cryolite3d" "$STAGE/usr/bin/cryolite3d-cli"
 install -Dm644 "$WORK/index/Cryolite3D.sym.gz" "$STAGE/usr/lib/solidcraft/Cryolite3D.sym.gz"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-# cryolite3d:// links: a hidden entry of their own, so the visible one opens files as it always has.
+# solidcraft:// links: a hidden entry of their own, so the visible one opens files as it always has.
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.workshop-links.desktop" "$STAGE/usr/share/applications/$APP_ID.workshop-links.desktop"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"

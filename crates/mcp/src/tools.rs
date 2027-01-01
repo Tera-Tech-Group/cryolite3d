@@ -84,7 +84,7 @@ fn default_word(step_mode: bool) -> &'static str {
     if step_mode { "true: this server runs in step mode" } else { "false" }
 }
 
-/// The tools `cryolite3d-cli mcp` lists by default ([`Options::core_tools`]): the command search
+/// The tools `solidcraft-cli mcp` lists by default ([`Options::core_tools`]): the command search
 /// and call pair, which reach every command, and the session tools an agent uses on most calls,
 /// `screenshot` among them: an agent asked for a picture of the design must see this server's own
 /// tool, or it reaches for another server's. The others still answer when called by name, and `--all-tools` lists them.
@@ -102,7 +102,7 @@ pub const CORE_TOOLS: &[&str] = &[
     "skill_reference",
 ];
 
-/// The tools `cryolite3d-cli mcp --conjure` lists by default ([`Options::conjure`]): Cryolite3D's
+/// The tools `solidcraft-cli mcp --conjure` lists by default ([`Options::conjure`]): Cryolite3D's
 /// command search/execution and inspection core upgraded with Conjure's visual verification,
 /// milestone checkpointing, STEP opening, and round-trip STEP finalization tools.
 pub const CONJURE_TOOLS: &[&str] = &[
@@ -311,7 +311,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
                         "items": {"type": "object", "properties": {"command": {"type": "string"}, "params": {"type": "object"}}, "required": ["command"]},
                     },
                     "path": string("Instead of `commands`: a JSON file holding the steps, an array or {\"commands\": [...]} (as \
-                     `cryolite3d-cli run` takes and `cryolite3d-cli script` writes), read by this server within the folders the \
+                     `solidcraft-cli run` takes and `solidcraft-cli script` writes), read by this server within the folders the \
                      agent may use; the steps run as if they had been sent here"),
                     "rollback": {"type": "boolean", "description": "Undo completed steps when one fails (default true)"},
                     "dry_run": {"type": "boolean", "description": "Run all steps normally (including measure/inspect and `expect`), then unconditionally roll back all document, model and undo/redo history changes so the session is unchanged (`dry_run: true`, `rolled_back: true`), unless someone else changed the design meanwhile (`restore_error`). Refuses disk-writing/external steps such as save and export, layout steps and `rollback: false` before anything runs (default false)"},
@@ -497,7 +497,7 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
                     "axes": {"type": "boolean", "description": "false: leave the origin's three axes out of the render (see `grid`). Axes hidden with browser.visibility stay hidden"},
                     "threads": {"type": "boolean", "description": "Draw the marks of cosmetic threads. Model renders only: default false headless, true when connected (as the app draws them); with `threads` a connected screenshot is a model render, and source \"window\" is an error"},
                     "labels": {"type": "string", "enum": ["bodies"], "description": "Label visible bodies or placed parts. Implies source \"model\"; source \"window\" is an error"},
-                    "transparent": {"type": "boolean", "description": "true: no background, clear pixels around the model (as `cryolite3d-cli snapshot --transparent`). Implies source \"model\"; source \"window\" and `labels` are errors"},
+                    "transparent": {"type": "boolean", "description": "true: no background, clear pixels around the model (as `solidcraft-cli snapshot --transparent`). Implies source \"model\"; source \"window\" and `labels` are errors"},
                     "isolate": {"type": "array", "description": "This picture only: show just these, as browser.visibility with isolate: true: body names, or occurrence paths ([ids]), not both. Implies source \"model\"", "items": {}},
                     "hide": {"type": "array", "description": "This picture only: leave these out, as browser.visibility with visible: false: body (or other Browser item) names and occurrence paths ([ids]). Applied after `isolate`. Implies source \"model\"", "items": {}},
                     "opacity": {"type": "array", "description": "This picture only: draw these see-through, each entry as browser.opacity's parameters, e.g. [{percent: 25, bodies: [\"Shell\"]}] (paths: [[ids]] for placements; 0 leaves them out). Implies source \"model\"", "items": {"type": "object"}},
@@ -729,8 +729,8 @@ pub fn tool_definitions_with(opts: Options) -> Vec<Value> {
             "Cryolite3D's crash reports on this computer (the app's when connected to it). Without `id`: the list, newest \
              first (id, kind, time, message, command, count, version, path, replayable). With `id`: the whole report: \
              message, location, backtrace, app version and commit, system, the command that crashed and the recent ones, \
-             and design_path / replay_path when it can be replayed: `cryolite3d-cli crashes replay <id>`, or \
-             `cryolite3d-cli run <replay_path> --in <design_path>`. Reports never leave this computer.",
+             and design_path / replay_path when it can be replayed: `solidcraft-cli crashes replay <id>`, or \
+             `solidcraft-cli run <replay_path> --in <design_path>`. Reports never leave this computer.",
             object(
                 json!({
                     "id": string("A report id from the list"),
@@ -3573,7 +3573,7 @@ fn script_file(a: &Map<String, Value>) -> Result<Option<Vec<Value>>, String> {
 
 /// A script file's steps as the script runs them: a `timeline.add` step gets the design format the
 /// script's `about` names (`solidcraft_engine::script_step_params`, #34235), as it does when
-/// `cryolite3d-cli run` or `engine.script` replays the file. Every other step is left as written.
+/// `solidcraft-cli run` or `engine.script` replays the file. Every other step is left as written.
 fn as_the_script_runs(script: &Map<String, Value>, steps: Vec<Value>) -> Vec<Value> {
     let Some(about) = script.get("about") else { return steps };
     let script = json!({"about": about});

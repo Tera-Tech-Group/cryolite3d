@@ -16,7 +16,7 @@ code). Copy this folder into it first (an older commit has no `tools/bench/tess/
 
 1. `fetch.sh DEST`: the example designs and the 47 STEP files as kernel-case folders in `DEST/cases`.
 2. Bodies: `git apply tools/bench/tess/cli-dump.patch` on one commit (a local change to the CLI, never
-   committed), build `cryolite3d-cli`, then run it over `tests/kernel-cases/*/*/` and `DEST/cases/*/*/`
+   committed), build `solidcraft-cli`, then run it over `tests/kernel-cases/*/*/` and `DEST/cases/*/*/`
    with `MESHBAKE_DUMP=DUMPS`: every body each case ends with is written to `DUMPS/<area>__<case>__<n>.nb`.
    Every commit is fed the same `.nb` files. `mkprims` (in `src/bin`) writes the six primitives.
 3. `build.sh`: builds `meshbake` and `mkprims` in release against the tree it sits in.

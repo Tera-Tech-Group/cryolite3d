@@ -43,7 +43,7 @@ From the repository root:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 assets/render/selene/tools/build.py \
-  --cli /path/to/cryolite3d-cli \
+  --cli /path/to/solidcraft-cli \
   --work target/selene/rebuild \
   --output target/selene/SELENE-functional.solidcraft
 ```
@@ -56,7 +56,7 @@ Run independent acceptance on the saved derivative:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 assets/render/selene/tools/validate_native.py \
-  --cli /path/to/cryolite3d-cli \
+  --cli /path/to/solidcraft-cli \
   --model target/selene/SELENE-functional.solidcraft \
   --interference-pairs assets/render/selene/motion/interference-pairs.json \
   --out target/selene/acceptance
@@ -82,7 +82,7 @@ The Python checks validate prepared data and the source contract. They do not re
 
 ## Provenance and scope
 
-[SOURCE.md](SOURCE.md) and [source-lock.json](source-lock.json) pin the exact source bytes and author history. The original rover is credited to 0xlillith, the improved showcase assembly to SychPL, and the emblem to Cryolite3D contributors. Ubuntu Light lettering retains its [Ubuntu Font Licence notice](licenses/UFL.txt). The source branch has no separate file-specific license declaration for the showcase additions; that provenance distinction is preserved.
+[SOURCE.md](SOURCE.md) and [source-lock.json](source-lock.json) pin the exact source bytes and author history. The original rover is credited to 0xlillith, the improved showcase assembly to SychPL, and the emblem to SolidCraft contributors. Ubuntu Light lettering retains its [Ubuntu Font Licence notice](licenses/UFL.txt). The source branch has no separate file-specific license declaration for the showcase additions; that provenance distinction is preserved.
 
 New geometry, procedural scripts and documentation are original contributions under MIT OR Apache-2.0. Exact non-Markdown asset rows are in [ATTRIBUTION.md](../../../ATTRIBUTION.md). Manufacturer CAD, PCB artwork, logos and netlists are not embedded.
 

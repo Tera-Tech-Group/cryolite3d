@@ -40,7 +40,7 @@ full API, then measures both questions.
 
 | scx | This client |
 |---|---|
-| Speaks MCP to `cryolite3d-cli mcp` and parses JSON out of MCP text blocks | Speaks MCP to `cryolite3d-cli mcp --structured` and reads each reply as data from `structuredContent` |
+| Speaks MCP to `solidcraft-cli mcp` and parses JSON out of MCP text blocks | Speaks MCP to `solidcraft-cli mcp --structured` and reads each reply as data from `structuredContent` |
 | Runs the model's script with `exec` inside the MCP server, with restricted builtins (not a sandbox) | The agent runs Python in its own process, as it already runs any other code. Nothing ships a script runner, so there is no sandbox to get right |
 | Only `math` and `itertools` can be imported | Any library the agent's environment has |
 | ~25 hand-written words, `cmd()` for everything else | Generated, typed methods for every command and MCP tool; the vocabulary on top is the next step |
@@ -54,59 +54,59 @@ skill.
 ### Install
 
 ```sh
-pip install cryolite3d          # the client (pure Python, small)
-uvx cryolite3d mcp              # the MCP server over stdio, nothing installed first
+pip install solidcraft          # the client (pure Python, small)
+uvx solidcraft mcp              # the MCP server over stdio, nothing installed first
 ```
 
-The package's `cryolite3d` command is `cryolite3d-cli` with the same arguments, stdin, stdout and
-exit code (`uvx cryolite3d --version`, `uvx cryolite3d run replay.json --in part.sc`); with no
+The package's `solidcraft` command is `solidcraft-cli` with the same arguments, stdin, stdout and
+exit code (`uvx solidcraft --version`, `uvx solidcraft run replay.json --in part.sc`); with no
 arguments it prints the CLI's help. An MCP client takes it as command `uvx`, args
-`["cryolite3d", "mcp"]`.
+`["solidcraft", "mcp"]`.
 
-The package carries no binary. The client (the `cryolite3d` command and `sc.session()` alike) runs,
+The package carries no binary. The client (the `solidcraft` command and `sc.session()` alike) runs,
 in this order:
 
 1. `CRYOLITE3D_CLI`, when it is set. Setting `CRYOLITE3D_CLI=package` (or `CRYOLITE3D_CLI=pinned`)
    skips `PATH` and installed apps and uses only this package's own bundled, cached, or downloaded
-   `cryolite3d-cli` (pass a path with a separator such as `./package` to point to a file with that
+   `solidcraft-cli` (pass a path with a separator such as `./package` to point to a file with that
    name). When a `solidcraft-session serve` daemon is already running, `sc.session()` attaches to
    that daemon, so set `CRYOLITE3D_CLI=package` when starting the daemon or use
    `sc.headless(cli="pinned")`;
-2. the `cryolite3d-cli` it downloaded earlier for its own version;
-3. a `cryolite3d-cli` on `PATH` (an installed Cryolite3D), when it is the same minor version or newer;
-4. the installed app's `cryolite3d-cli`, the launcher that runs the app itself as the CLI
+2. the `solidcraft-cli` it downloaded earlier for its own version;
+3. a `solidcraft-cli` on `PATH` (an installed Cryolite3D), when it is the same minor version or newer;
+4. the installed app's `solidcraft-cli`, the launcher that runs the app itself as the CLI
    (`Cryolite3D --cli`), when it is the same minor version or newer: in `/Applications` or
-   `~/Applications` on macOS; `/usr/bin`, `/usr/local/bin`, `/snap/bin/solidcraft.cli`,
+   `~/Applications` on macOS; `/usr/bin`, `/usr/local/bin`, `/snap/bin/cryolite3d.cli`,
    `~/.local/bin` (the AppImage's wrapper) or `~/.nix-profile/bin` on Linux and FreeBSD;
    `Program Files\Cryolite3D` or `%LocalAppData%\Programs\Cryolite3D` on Windows. An installed app
    needs no second copy;
-5. otherwise it downloads its own version's `cryolite3d-cli` once: this platform's CLI archive from
+5. otherwise it downloads its own version's `solidcraft-cli` once: this platform's CLI archive from
    the GitHub release `v<version>` (about 100 MB), checked
    against that release's `SHA256SUMS.txt` before anything runs (a mismatch is refused and
    deleted). It prints one line to stderr while it does, and keeps the binary in the user cache:
    `~/.cache/solidcraft/cli/<version>/` (or `$XDG_CACHE_HOME`), `~/Library/Caches/solidcraft/cli/<version>/`
-   on macOS, `%LOCALAPPDATA%\cryolite3d\cli\<version>\` on Windows.
+   on macOS, `%LOCALAPPDATA%\solidcraft\cli\<version>\` on Windows.
 
 There are archives for Linux x86_64 and aarch64 (glibc), macOS Apple silicon and Intel
 (notarized as released), Windows x64, x86 and arm64, and FreeBSD x86_64. `CRYOLITE3D_NO_DOWNLOAD=1` turns the download off;
 with nothing else found, the command says what to do instead. `CRYOLITE3D_DOWNLOAD_URL` names
 another folder holding the release's files (a mirror, or `file://`).
 
-**Offline or behind a proxy:** set `CRYOLITE3D_CLI` to an installed `cryolite3d-cli`, or download the
+**Offline or behind a proxy:** set `CRYOLITE3D_CLI` to an installed `solidcraft-cli`, or download the
 archive (`solidcraft-cli-<version>-<platform>.tar.gz` or `.zip`, with `SHA256SUMS.txt` beside it to
-have it checked) and run `cryolite3d install-cli --from <file>`: it puts the CLI in the cache, so
+have it checked) and run `solidcraft install-cli --from <file>`: it puts the CLI in the cache, so
 later runs need no network.
 
-`cryolite3d install-cli [--from FILE] [--force]` also copies the CLI to a user bin folder
-(`~/.local/bin`, or `$XDG_BIN_HOME`; `%LOCALAPPDATA%\Programs\cryolite3d` on Windows) so shells and
-MCP clients find `cryolite3d-cli` by name. It never edits `PATH`; it prints how to add the folder
+`solidcraft install-cli [--from FILE] [--force]` also copies the CLI to a user bin folder
+(`~/.local/bin`, or `$XDG_BIN_HOME`; `%LOCALAPPDATA%\Programs\solidcraft` on Windows) so shells and
+MCP clients find `solidcraft-cli` by name. It never edits `PATH`; it prints how to add the folder
 when it is not on it, and it replaces a different file there only with `--force`.
 
 ### The API
 
 ```python
 import numpy as np
-import cryolite3d as sc
+import solidcraft as sc
 
 d = sc.session()       # the session daemon's design, else its own headless Cryolite3D
 d.cmd.solid.box(length=60, width=40, height=8, corner=[0, 0, 0], body_name="Plate")
@@ -129,9 +129,9 @@ d.call("myplugin.entry", width=3)                   # any command by its id
 - `d.changes()` and `d.mark()`: new, changed and removed bodies with volume, bounding box and faces (and the centre of mass when it moved).
 - `sc.headless(design=...)`, `sc.connect("127.0.0.1:PORT")` (the running app, so a person can
   watch), and `sc.session()`. Pass `cli="pinned"` (or `cli="package"`) to `sc.headless()` or
-  `sc.connect()` to always run this package's own `cryolite3d-cli` version, ignoring `PATH`,
+  `sc.connect()` to always run this package's own `solidcraft-cli` version, ignoring `PATH`,
   installed apps, and `CRYOLITE3D_CLI`.
-- `sc.find_cli(pinned=False)`: returns the `cryolite3d-cli` to run using the lookup order above
+- `sc.find_cli(pinned=False)`: returns the `solidcraft-cli` to run using the lookup order above
   (downloading it once if needed). A bare `CRYOLITE3D_CLI` command name is returned as set
   (resolve it with `shutil.which()` before opening or statting it). Pass `pinned=True` to always
   return the file path of this package's own version so external tools can run the same binary.
@@ -163,7 +163,7 @@ python/
   src/solidcraft/
     __init__.py      sc.session(), headless(), connect(), find(), find_cli(), Session, errors
     __main__.py      solidcraft-session serve | stop | status
-    _mcp.py          a minimal MCP client over stdio to `cryolite3d-cli mcp --structured`
+    _mcp.py          a minimal MCP client over stdio to `solidcraft-cli mcp --structured`
     _daemon.py       the session daemon: one MCP server shared by scripts over loopback, with a token
     _session.py      Session: tools, cmd, call(), changes(), mark(), the version warning
     _encode.py       array-likes to JSON; NaN and infinities refused
@@ -183,7 +183,7 @@ body names with the placed body names in your design.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import cryolite3d as sc
+import solidcraft as sc
 
 group = "outer"
 bodies = ["Air", "Magnet", "Steel"]
@@ -229,11 +229,11 @@ export. If STEP skips a mesh body, the example reports the body's name and disca
 
 ### Transport
 
-The client is an MCP client of `cryolite3d-cli mcp`, the same server agents use, over stdio. There
+The client is an MCP client of `solidcraft-cli mcp`, the same server agents use, over stdio. There
 is no second server to keep in step with MCP: every tool, current or added later, reaches Python the
 moment it reaches agents.
 
-`cryolite3d-cli mcp --structured` makes every tool result carry its reply as data, in MCP's
+`solidcraft-cli mcp --structured` makes every tool result carry its reply as data, in MCP's
 `structuredContent`: `{"result": the reply's JSON, "notes": [the notice and selection blocks]}`
 ([mcp.md](mcp.md#structured-results)). The server builds it in one place, from the text every tool
 already returns, so a new tool needs no change there. Chat clients leave it off, so what they show
@@ -247,11 +247,11 @@ and stops.
 ### Generating the bindings
 
 ```
-cryolite3d-cli commands --schemas  ┐
-cryolite3d-cli mcp (tools/list)    ┴─>  cargo xtask python  ->  python/src/solidcraft/_generated/
+solidcraft-cli commands --schemas  ┐
+solidcraft-cli mcp (tools/list)    ┴─>  cargo xtask python  ->  python/src/solidcraft/_generated/
 ```
 
-1. **Two listings, both from the build.** `cryolite3d-cli commands --schemas` prints every registry
+1. **Two listings, both from the build.** `solidcraft-cli commands --schemas` prints every registry
    entry with its input and output JSON Schemas; the same build always prints the same bytes.
    `tools/list` from a headless MCP server gives every tool with its input schema.
 2. **A Rust generator** in `xtask/src/python.rs` (like `xtask/src/features.rs`, which builds
@@ -289,15 +289,15 @@ At 0.51.0 this gives 898 commands and 27 tools.
 
 ### Packaging: one wheel and the CLI archives on every release
 
-The release workflow already builds `cryolite3d-cli` for every platform and signs it on macOS and
+The release workflow already builds `solidcraft-cli` for every platform and signs it on macOS and
 Windows. Its `python` job ([releasing.md](releasing.md#python-packages)) makes:
 
 - **One `py3-none-any` wheel**, with no binary: the package with its generated bindings, the
-  `.dist-info` with `METADATA`, `WHEEL`, `RECORD` (SHA-256 of each file) and the `cryolite3d` and
+  `.dist-info` with `METADATA`, `WHEEL`, `RECORD` (SHA-256 of each file) and the `solidcraft` and
   `solidcraft-session` entry points, and the licences, written by `cargo xtask python wheel`. The
   packaging scripts gain no Python dependency. There is no sdist, since building one would mean
   building the whole workspace.
-- **The CLI archives the client downloads**: each platform's released `cryolite3d-cli` alone, taken
+- **The CLI archives the client downloads**: each platform's released `solidcraft-cli` alone, taken
   from its package rather than rebuilt (the same, signed bytes), with the licence files:
   `solidcraft-cli-<version>-linux-<arch>.tar.gz`, `-freebsd-x86_64.tar.gz`,
   `-windows-<arch>.zip`. macOS has its notarized `solidcraft-cli-<version>-macos-<arch>.zip`
@@ -326,14 +326,14 @@ measured ship with the API. The bench's `scx_vocab.py` shows that it runs unchan
 
 ### conda and pixi
 
-A rattler-build recipe with two outputs: `cryolite3d-cli`, the binary for each platform, and
-`cryolite3d`, `noarch: python`. They would go on a project channel first, then to a conda-forge
-feedstock that builds from the source tag. `pixi add cryolite3d` would then work from either.
+A rattler-build recipe with two outputs: `solidcraft-cli`, the binary for each platform, and
+`solidcraft`, `noarch: python`. They would go on a project channel first, then to a conda-forge
+feedstock that builds from the source tag. `pixi add solidcraft` would then work from either.
 
 ### Recording, and the agent skill
 
 - `Session(record="part.json")` would write every command it sends as a command script that
-  `cryolite3d-cli run` replays with no Python, so a model's session becomes a regression test.
+  `solidcraft-cli run` replays with no Python, so a model's session becomes a regression test.
 - A bundled skill, `skills/solidcraft-python/SKILL.md`, would carry `prompts/e.md`'s text: how to
   attach to a session, find commands, read the change report and pick edges and faces. It would stay
   under 2,048 characters, the client limit scx v13 ran into.
@@ -567,7 +567,7 @@ On Sonnet 5.5 (3 runs per setup, $9.07 in all):
 - CI runs the Python tests on an approved pull request or a merge group whose diff touches
   `python/`, `xtask/src/python.rs`, `packaging/python/`, `crates/mcp/` or
   `crates/engine/src/schema/`, and on no other. `scripts/ci/python-client.sh` runs
-  `cargo xtask python` and `pytest` against the `ci`-profile `cryolite3d-cli` that Native Linux
+  `cargo xtask python` and `pytest` against the `ci`-profile `solidcraft-cli` that Native Linux
   tests already builds on its warm disk (about 15 seconds), or, for a change to `python/` alone,
   the one Reference tests builds. pytest is installed from `python/tests/requirements.txt` (exact
   versions, with hashes). The release's `python` job runs them again against the Linux x86_64 wheel.
@@ -587,7 +587,7 @@ whether the project hosts and publishes the client.
    every model), and the owner's review agrees. Port it into the package as `solidcraft.build`.
 3. **Distribution:** turn on `pypi.yml` by registering its trusted publishers on PyPI and TestPyPI
    and setting `PYTHON_PUBLISH` ([releasing.md](releasing.md#python-packages)), and later choose a
-   conda channel. `cryolite3d` and `cryolite3d-cli` were free on both PyPI and conda-forge on
+   conda channel. `solidcraft` and `solidcraft-cli` were free on both PyPI and conda-forge on
    2026-11-25.
 4. **CI:** a Python job, as above.
 

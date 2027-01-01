@@ -1,1 +1,1 @@
-| crates/look/icons/design/svg/model/wedge.svg | Cryolite3D contributors | original icon master (64 grid) | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/wedge.svg | SolidCraft contributors | original icon master (64 grid) | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |

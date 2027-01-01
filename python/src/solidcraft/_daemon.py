@@ -1,4 +1,4 @@
-"""The session daemon: one ``cryolite3d-cli mcp`` process that several scripts share, so a design
+"""The session daemon: one ``solidcraft-cli mcp`` process that several scripts share, so a design
 lives on between them (an agent runs each script as its own process).
 
 ``solidcraft-session serve`` starts it and writes ``{"port", "token", "pid"}`` to the session file
@@ -20,14 +20,14 @@ from contextlib import closing, contextmanager, suppress
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-from ._mcp import Client, ServerExited, Cryolite3DError
+from ._mcp import Client, ServerExited, SolidCraftError
 
 ENDED = "Cryolite3D has ended. Run 'solidcraft-session stop' and then 'solidcraft-session serve'."
 _ALREADY_RUNNING = "A Cryolite3D session is already running. Run 'solidcraft-session stop' first."
 _STOP_TIMEOUT = 15
 
 
-class _DaemonUnavailable(Cryolite3DError):
+class _DaemonUnavailable(SolidCraftError):
     """There is no usable session endpoint or no listener at that endpoint."""
 
 
@@ -46,18 +46,18 @@ def _claim(path: Path) -> Iterator[None]:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_TEMPORARY", 0), 0o600)
     except FileExistsError:
         if os.name == "nt":
-            raise Cryolite3DError(_ALREADY_RUNNING) from None
+            raise SolidCraftError(_ALREADY_RUNNING) from None
         # A killed daemon can leave a lock file, but never a held flock.
         created = False
         try:
             fd = os.open(lock, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
         except FileNotFoundError:
-            raise Cryolite3DError(_ALREADY_RUNNING) from None
+            raise SolidCraftError(_ALREADY_RUNNING) from None
         except OSError as exc:
-            raise Cryolite3DError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
+            raise SolidCraftError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
     except OSError as exc:
         # On Windows, an O_TEMPORARY lock still pending deletion can also deny this open.
-        raise Cryolite3DError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
+        raise SolidCraftError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
     try:
         if os.name != "nt":
             import fcntl
@@ -66,17 +66,17 @@ def _claim(path: Path) -> Iterator[None]:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 # A previous owner may have unlinked this inode between open and flock.
                 if not os.path.samefile(lock, fd):
-                    raise Cryolite3DError(_ALREADY_RUNNING)
+                    raise SolidCraftError(_ALREADY_RUNNING)
             except (BlockingIOError, FileNotFoundError):
-                raise Cryolite3DError(_ALREADY_RUNNING) from None
+                raise SolidCraftError(_ALREADY_RUNNING) from None
             except OSError as exc:
-                raise Cryolite3DError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
+                raise SolidCraftError(f"could not claim Cryolite3D session lock {lock}: {exc}") from exc
         try:
             # Also protect sessions started by clients predating the lock.
             existing = connect_daemon(path)
             if existing is not None:
                 existing.close()
-                raise Cryolite3DError(_ALREADY_RUNNING)
+                raise SolidCraftError(_ALREADY_RUNNING)
             yield
         finally:
             if created and os.name != "nt":
@@ -88,7 +88,7 @@ def _claim(path: Path) -> Iterator[None]:
 
 
 def serve(mcp_args: Sequence[str], path: Path | None = None, cli: str | None = None, ready: threading.Event | None = None) -> None:
-    """Serve until a ``stop`` request; ``mcp_args`` go to ``cryolite3d-cli mcp``."""
+    """Serve until a ``stop`` request; ``mcp_args`` go to ``solidcraft-cli mcp``."""
     path = path or session_file()
     token = secrets.token_hex(16)
     lock = threading.Lock()
@@ -130,14 +130,14 @@ def serve(mcp_args: Sequence[str], path: Path | None = None, cli: str | None = N
                 try:
                     with lock:
                         if has_ended():
-                            raise Cryolite3DError(ENDED)
+                            raise SolidCraftError(ENDED)
                         try:
                             result, notes, images = client.call_tool(str(req.get("tool")), req.get("args") or {})
                         except (OSError, ServerExited) as exc:
                             ended.set()
-                            raise Cryolite3DError(ENDED) from exc
+                            raise SolidCraftError(ENDED) from exc
                     self._reply({"result": result, "notes": notes, "images": images})
-                except Cryolite3DError as e:
+                except SolidCraftError as e:
                     self._reply({"error": str(e)})
 
         def _reply(self, msg: dict) -> None:
@@ -189,7 +189,7 @@ def _endpoint(path: Path | None) -> tuple[int, str]:
     except (FileNotFoundError, IsADirectoryError, ValueError, KeyError, TypeError) as exc:
         raise _DaemonUnavailable(f"cannot read Cryolite3D session file {path}") from exc
     except OSError as exc:
-        raise Cryolite3DError(f"cannot read Cryolite3D session file {path}: {exc}") from exc
+        raise SolidCraftError(f"cannot read Cryolite3D session file {path}: {exc}") from exc
     if type(port) is not int or not 1 <= port <= 65535:
         raise _DaemonUnavailable(f"invalid port in Cryolite3D session file {path}")
     if not isinstance(token, str) or not token or not token.isascii():
@@ -211,15 +211,15 @@ class Remote:
             self._file = self._sock.makefile("rwb")
             about = self._request({"op": "info"}).get("result")
             if not isinstance(about, dict):
-                raise Cryolite3DError("invalid Cryolite3D session information")
+                raise SolidCraftError("invalid Cryolite3D session information")
             if timeout is not None:
                 self._sock.settimeout(None)  # Tool calls can take much longer than the handshake.
             self.ended = about.get("ended", False)
             self.server_version: str = about.get("server_version", "")
             self.instructions: str = about.get("instructions", "")
-        except (OSError, ValueError, Cryolite3DError) as exc:
+        except (OSError, ValueError, SolidCraftError) as exc:
             self.close()
-            raise Cryolite3DError(
+            raise SolidCraftError(
                 f"could not get information from the Cryolite3D session daemon at {path}: {exc}. "
                 "End that session, or delete the session file if no Cryolite3D session is running."
             ) from exc
@@ -233,12 +233,12 @@ class Remote:
         self._file.flush()
         line = self._file.readline()
         if not line:
-            raise Cryolite3DError("the Cryolite3D session daemon closed the connection")
+            raise SolidCraftError("the Cryolite3D session daemon closed the connection")
         reply = json.loads(line)
         if not isinstance(reply, dict):
-            raise Cryolite3DError("invalid Cryolite3D session reply")
+            raise SolidCraftError("invalid Cryolite3D session reply")
         if "error" in reply:
-            raise Cryolite3DError(reply["error"])
+            raise SolidCraftError(reply["error"])
         return reply
 
     def call_tool(self, name: str, arguments: dict) -> tuple[Any, list[str], list[dict]]:
@@ -250,9 +250,9 @@ class Remote:
             self._sock.settimeout(_STOP_TIMEOUT)
             reply = self._request({"op": "stop"})
         except (OSError, ValueError) as exc:
-            raise Cryolite3DError("could not stop the Cryolite3D session daemon") from exc
+            raise SolidCraftError("could not stop the Cryolite3D session daemon") from exc
         if reply.get("result") != "stopping":
-            raise Cryolite3DError("the Cryolite3D session daemon did not confirm shutdown")
+            raise SolidCraftError("the Cryolite3D session daemon did not confirm shutdown")
 
     def close(self) -> None:
         if hasattr(self, "_file"):

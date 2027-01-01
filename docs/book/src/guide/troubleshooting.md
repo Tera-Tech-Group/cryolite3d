@@ -75,7 +75,7 @@ so the kept result is tested again.
   not in it. A save over an empty or cut-short `.sc` leaves a good `<file>.bak` as it is.
 - **Check the crash reports.** If Cryolite3D crashed while the design was open, the newest report
   in the `crashes` folder (see the table below) usually holds a `design.sc` with the
-  design as it was. `cryolite3d-cli crashes` lists the reports.
+  design as it was. `solidcraft-cli crashes` lists the reports.
 - **Unsaved designs** are in the `recovery` folder, not next to the file.
 - **Report it.** GitHub doesn't accept `.sc` (or `.solidcraft`) attachments, so zip the file
   (`design.sc.zip`) and attach it to an issue, with the crash report if there is one.
@@ -107,7 +107,7 @@ a design with hundreds of bodies.
   steps had worked on stays as it was saved.
   When it can't work from the saved model, it shows it view only until the rebuild is done.
   If there is no saved model it can read, you have to wait for the rebuild.
-- **`cryolite3d-cli` and scripts wait for the rebuild.** Save the design with the new version
+- **`solidcraft-cli` and scripts wait for the rebuild.** Save the design with the new version
   before you use it in a script.
 - **A signed design** doesn't open from a saved model: Cryolite3D rebuilds it from its history.
 

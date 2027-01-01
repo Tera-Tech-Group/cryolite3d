@@ -10,7 +10,7 @@ import sys
 from typing import Any, Collection, Sequence
 
 from ._encode import plain
-from ._mcp import Client, Cryolite3DError
+from ._mcp import Client, SolidCraftError
 from ._types import _UNSET
 
 try:
@@ -85,13 +85,13 @@ class Session(Tools):
     def _snapshot(self) -> dict[str, dict]:
         try:
             m = self.tool_call("measure", {}, {})
-        except Cryolite3DError:
+        except SolidCraftError:
             return {}
         parts: dict[str, str] = {}
         try:
             comps = self._command("component.list", {"compact": True, "bodies": True}, {}).get("components", [])
             parts = {b: c["name"] for c in comps if c.get("parent") is not None for b in c.get("bodies", [])}
-        except (Cryolite3DError, AttributeError):
+        except (SolidCraftError, AttributeError):
             pass
         out = {}
         for b in (m or {}).get("bodies", []):
@@ -208,7 +208,7 @@ def find(word: str = "", limit: int = 20, width: int = 300) -> str:
 
 def headless(design: str | None = None, allow_paths: Sequence[str] = (), report: bool = False, cli: str | None = None, extra_args: Sequence[str] = ()) -> Session:
     """A session on its own headless Cryolite3D (closed with the session).
-    Pass ``cli="pinned"`` (or ``cli="package"``) to run this package's own ``cryolite3d-cli`` version."""
+    Pass ``cli="pinned"`` (or ``cli="package"``) to run this package's own ``solidcraft-cli`` version."""
     args = ["--headless"]
     if design:
         args += ["--in", design]
@@ -227,7 +227,7 @@ def connect(
 ) -> Session:
     """A session on a running Cryolite3D window (its control channel at ``address``).
     ``allow_paths`` are folders the script may open designs from and save into.
-    Pass ``cli="pinned"`` (or ``cli="package"``) to run this package's own ``cryolite3d-cli`` version."""
+    Pass ``cli="pinned"`` (or ``cli="package"``) to run this package's own ``solidcraft-cli`` version."""
     args = ["--connect", address] + (["--token", token] if token else [])
     for p in allow_paths:
         args += ["--allow-path", p]
@@ -247,7 +247,7 @@ def session(report: bool | None = None) -> Session:
     if remote is not None:
         if remote.ended:
             remote.close()
-            raise Cryolite3DError(ENDED)
+            raise SolidCraftError(ENDED)
         s = Session(remote, report=True if report is None else report, owns=False)
     else:
         s = headless(report=bool(report))
@@ -255,4 +255,4 @@ def session(report: bool | None = None) -> Session:
     return s
 
 
-__all__ = ["Session", "Cryolite3DError", "headless", "connect", "session", "find"]
+__all__ = ["Session", "SolidCraftError", "headless", "connect", "session", "find"]

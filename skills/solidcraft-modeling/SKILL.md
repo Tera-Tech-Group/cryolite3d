@@ -25,13 +25,13 @@ with sc.session() as d:
     print(d.changes())  # + Plate: vol 18596.8142  bbox [0, 0, 0]..[60, 40, 8]  faces 12
 ```
 
-It runs Cryolite3D's CLI: an installed Cryolite3D app (`Cryolite3D --cli`) or `cryolite3d-cli` on `PATH`, the same minor version or newer; without one it downloads its own version's CLI once. `sc.find("fillet")` lists command ids with their parameters. More: [docs/python-api.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/python-api.md).
+It runs Cryolite3D's CLI: an installed Cryolite3D app (`Cryolite3D --cli`) or `solidcraft-cli` on `PATH`, the same minor version or newer; without one it downloads its own version's CLI once. `sc.find("fillet")` lists command ids with their parameters. More: [docs/python-api.md](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/python-api.md).
 
 ## Code mode: one script over MCP
 With only the MCP tools, a part with many steps, computed positions or loops goes in one `run_script` call, not a `batch` you write out by hand: a loop of 12 holes or 9 fins is three lines, each step is checked as it runs, and a wrong step stops the run before anything is built on it. It is a TypeScript program whose commands are functions (`solid.box({...})`), with an expectation on any step (`{expect: {bodies: 1, volume_mm3: ...}}`) and `check(ok, "what")` for your own numbers. The run stops at the first wrong step, names its line, and puts the design back. `dry_run: true` tries a change without keeping it. Guide and tested examples: `skill_reference {"skill":"solidcraft-modeling","file":"code-mode.md"}`.
 
 ## Before the first call
-1. In Cryolite3D's own chat or any MCP client, call `skill_reference {"skill":"solidcraft-modeling"}`. From a shell with no MCP session, run `cryolite3d-cli skill solidcraft-modeling reference.md` and read its "Command scripts" section. Elsewhere, read `reference.md`.
+1. In Cryolite3D's own chat or any MCP client, call `skill_reference {"skill":"solidcraft-modeling"}`. From a shell with no MCP session, run `solidcraft-cli skill solidcraft-modeling reference.md` and read its "Command scripts" section. Elsewhere, read `reference.md`.
 2. Run `inspect_design {"measure":false,"sketches":false}`, even when you think the session is empty.
    - The Cryolite3D server's instructions end with `Backend: connected to the Cryolite3D app` when it drives the user's open app, and with `Backend: headless` otherwise.
    - In the app, `file.new` and `doc.open` leave a design with unsaved changes open: the new one opens in a tab beside it, and your next calls go there. Headless there is one design, so both discard unsaved work: if it has timeline features, ask first or save it. You can also build into the open design.
@@ -89,7 +89,7 @@ With only the MCP tools, a part with many steps, computed positions or loops goe
 - **Final look:** one `screenshot {"source":"model","view":"iso","width":480,"height":320}`. Use `"view":"top"` for features inside walls, which the iso view hides. For parts inside others, `"hide": ["Housing"]` or `"opacity": [{"percent": 25, "bodies": ["Housing"]}]` changes that one picture only; never make a material see-through for it.
   - For a design with several bodies, add `"labels":"bodies"` to match their names to the picture. The reply also lists visible bodies without a callout and bodies the camera cannot see.
   - `width` and `height` apply only to model renders.
-  - Model renders and `cryolite3d-cli snapshot` leave out canvases and decals (the plain body shows), and the reply does not say so (#33846). `browser.find {"kinds": ["canvas"]}` lists the canvases in the design. To see them, take a window screenshot from a bridged server (`"source":"window"`).
+  - Model renders and `solidcraft-cli snapshot` leave out canvases and decals (the plain body shows), and the reply does not say so (#33846). `browser.find {"kinds": ["canvas"]}` lists the canvases in the design. To see them, take a window screenshot from a bridged server (`"source":"window"`).
   - When the server is bridged, `source` defaults to the whole app window and `view` also turns the user's camera, so pass `"source":"model"` and leave out `view` unless the user wants the camera moved.
 
 ## Finish

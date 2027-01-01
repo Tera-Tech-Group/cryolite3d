@@ -1,4 +1,4 @@
-//! `cryolite3d-cli check`: Check Drawing (`drawing.check`) on a design's drawings from a shell, as
+//! `solidcraft-cli check`: Check Drawing (`drawing.check`) on a design's drawings from a shell, as
 //! one JSON report, with exit code 1 when anything is found, so a script or a CI job can stop on it.
 
 use std::path::{Path, PathBuf};

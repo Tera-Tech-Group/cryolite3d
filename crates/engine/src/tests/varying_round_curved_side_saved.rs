@@ -1,7 +1,7 @@
 use super::*;
 use solidcraft_derive::json;
 
-/// Opens `fixture`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`), rebuilds it, then
+/// Opens `fixture`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`), rebuilds it, then
 /// edits its fillet's first radius to `edited` and back. Nothing is said about it, no feature
 /// fails, and it holds `volume`, as 0.70.0 made it, before and after.
 fn keeps_its_round(fixture: &str, volume: f64, edited: &str, first: &str) {

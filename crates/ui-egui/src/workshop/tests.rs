@@ -159,7 +159,7 @@ fn bad_links_are_refused() {
         "solidcraft://workshop/model/maker/gears\n",
         "solidcraft://workshop/model\\maker\\gears",
         "solidcraft://user@workshop/model/maker/gears",
-        "CRYOLITE3D://workshop/model/maker/gears",
+        "SOLIDCRAFT://workshop/model/maker/gears",
     ] {
         assert_eq!(link::parse(bad), None, "{bad:?}");
     }

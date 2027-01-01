@@ -11,8 +11,8 @@ writes nothing, and it sends nothing about the policy anywhere.
 
 ## Install
 
-The Windows installer (`cryolite3d-windows-x64.msi`, also arm64 and x86) installs for all users.
-`msiexec /i cryolite3d-windows-x64.msi /qn` installs it without questions, so a deployment tool
+The Windows installer (`solidcraft-windows-x64.msi`, also arm64 and x86) installs for all users.
+`msiexec /i solidcraft-windows-x64.msi /qn` installs it without questions, so a deployment tool
 can run it. People without administrator rights can install it just for themselves instead
 ([Getting started](getting-started.md#installing-on-windows)); policies under
 `HKLM\Software\Policies\Cryolite3D` apply to that copy too.
@@ -196,7 +196,7 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
   "draft": false,
   "assets": [
     { "name": "SHA256SUMS.txt", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/SHA256SUMS.txt" },
-    { "name": "cryolite3d-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/cryolite3d-linux-x86_64.AppImage", "size": 41234567 }
+    { "name": "solidcraft-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/solidcraft-linux-x86_64.AppImage", "size": 41234567 }
   ]
 }
 ```
@@ -204,8 +204,8 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
 - `tag_name` is a version, with or without the `v`. A release marked `prerelease` or `draft` is
   not offered. `name`, `body` (the release notes, Markdown) and `html_url` are used when
   present, and are optional.
-- Each asset has the file name Cryolite3D's releases use (`cryolite3d-windows-x64.msi`,
-  `cryolite3d-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
+- Each asset has the file name Cryolite3D's releases use (`solidcraft-windows-x64.msi`,
+  `solidcraft-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
   packages may be on any https server, the feed's or another. Assets that are not https are
   ignored.
 - The list must include `SHA256SUMS.txt`; a feed without it counts as failed. Builds that carry

@@ -860,8 +860,8 @@ pub const PROGRAM_32_BIT: bool = cfg!(all(target_os = "windows", target_arch = "
 /// program on a 64-bit system, to that system's processor. `None` on a 32-bit PC.
 pub fn needs_64_bit_message(error: &str, program_32_bit: bool, windows: Option<&str>) -> Option<String> {
     let installer = match windows.filter(|_| program_32_bit)?.trim().to_ascii_uppercase().as_str() {
-        "AMD64" => "cryolite3d-windows-x64.msi",
-        "ARM64" => "cryolite3d-windows-arm64.msi",
+        "AMD64" => "solidcraft-windows-x64.msi",
+        "ARM64" => "solidcraft-windows-arm64.msi",
         _ => return None,
     };
     Some(format!(
@@ -1819,8 +1819,8 @@ mod tests {
     #[test]
     fn only_the_32_bit_app_on_64_bit_windows_is_told_to_install_the_64_bit_one() {
         let x64 = needs_64_bit_message("why", true, Some("AMD64")).unwrap();
-        assert!(x64.contains("/cryolite3d-windows-x64.msi") && x64.contains("why"), "{x64}");
-        assert!(needs_64_bit_message("why", true, Some("ARM64")).unwrap().contains("/cryolite3d-windows-arm64.msi"));
+        assert!(x64.contains("/solidcraft-windows-x64.msi") && x64.contains("why"), "{x64}");
+        assert!(needs_64_bit_message("why", true, Some("ARM64")).unwrap().contains("/solidcraft-windows-arm64.msi"));
         assert_eq!(needs_64_bit_message("why", true, None), None, "a 32-bit PC can't run it");
         assert_eq!(needs_64_bit_message("why", false, Some("AMD64")), None, "already the 64-bit app");
     }

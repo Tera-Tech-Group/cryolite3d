@@ -1,4 +1,4 @@
-//! End-to-end tests for `cryolite3d-cli mcp --http` (local loopback MCP Streamable HTTP).
+//! End-to-end tests for `solidcraft-cli mcp --http` (local loopback MCP Streamable HTTP).
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpStream};
@@ -131,7 +131,7 @@ fn wait_for_info(info_path: &Path, child: &mut ChildGuard) -> (SocketAddr, Strin
             return (addr, token.to_string(), pid as u32);
         }
         if let Some(status) = child.try_wait().unwrap() {
-            panic!("cryolite3d-cli mcp --http exited early with {status}");
+            panic!("solidcraft-cli mcp --http exited early with {status}");
         }
         assert!(Instant::now() < deadline, "timed out waiting for {}", info_path.display());
         std::thread::sleep(Duration::from_millis(25));
@@ -150,7 +150,7 @@ fn wait_for_listening_addr(stderr_path: &Path, child: &mut ChildGuard) -> Socket
         }
         if let Some(status) = child.try_wait().unwrap() {
             let stderr = std::fs::read_to_string(stderr_path).unwrap_or_default();
-            panic!("cryolite3d-cli mcp --http exited early with {status}: {stderr}");
+            panic!("solidcraft-cli mcp --http exited early with {status}: {stderr}");
         }
         assert!(Instant::now() < deadline, "timed out waiting for listening URL in {}", stderr_path.display());
         std::thread::sleep(Duration::from_millis(25));

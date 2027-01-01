@@ -66,7 +66,7 @@ macro_rules! assistant_preferences {
             /// Add Cryolite3D's MCP server to the AI apps installed on this computer at start-up
             /// ([`crate::ai_connect`]); off takes the entries out again.
             connect_ai_apps: bool = true, PAGE_ASSISTANT;
-            /// Compact output for agents connected through the MCP server (`cryolite3d-cli mcp`, docs/mcp.md):
+            /// Compact output for agents connected through the MCP server (`solidcraft-cli mcp`, docs/mcp.md):
             /// `inspect_design` summarises sketches and tool JSON is not pretty-printed. Off: as always.
             /// The server asks once per agent session (`mcp.options`), so a change applies to the next one.
             mcp_compact: bool = false, PAGE_ASSISTANT;

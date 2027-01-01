@@ -891,7 +891,7 @@ impl HasDisplayHandle for ChildSurfaceTarget {
 
 /// Null-terminated UTF-16 class name for the borderless OpenGL child surface window.
 fn gl_surface_class() -> Vec<u16> {
-    "Cryolite3DGlSurface\0".encode_utf16().collect()
+    "SolidCraftGlSurface\0".encode_utf16().collect()
 }
 
 unsafe extern "system" fn gl_surface_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {

@@ -1414,13 +1414,13 @@ impl Server {
         self.inner = self.inner.with_notifier(emit);
         self
     }
-    /// Confine the files tool calls may reach to `scope` (`None`: anywhere). `cryolite3d-cli mcp`
+    /// Confine the files tool calls may reach to `scope` (`None`: anywhere). `solidcraft-cli mcp`
     /// sets one when started with `--allow-path` (docs/mcp.md).
     pub fn with_path_scope(mut self, scope: Option<PathScope>) -> Self {
         self.inner.tools().scope = scope;
         self
     }
-    /// Shape tool output with `options` (default: as always; `cryolite3d-cli mcp --compact` or
+    /// Shape tool output with `options` (default: as always; `solidcraft-cli mcp --compact` or
     /// `CRYOLITE3D_MCP_COMPACT=1` turn on compact output, docs/mcp.md). The app's Preferences can
     /// turn an option on too ([`Server::options`]).
     pub fn with_options(mut self, options: Options) -> Self {
@@ -1547,7 +1547,7 @@ impl Server {
         self.inner.tools().defer_remote_baseline = false;
         result
     }
-    /// Like [`Server::serve`] for owned stdio handles (`cryolite3d-cli mcp`): if the client closes
+    /// Like [`Server::serve`] for owned stdio handles (`solidcraft-cli mcp`): if the client closes
     /// stdout while leaving stdin open, this releases every control connection and returns at once
     /// instead of hanging forever in `stdin` (#32652).
     #[cfg(not(target_arch = "wasm32"))]

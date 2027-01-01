@@ -7,7 +7,7 @@
 //! model. Without `.git` (Docker, Nix or a source archive), the same inputs are hashed from disk;
 //! `"unknown"` only when part of that source cannot be read, which never trusts a cache.
 //!
-//! Stamped into each program crate (`cryolite3d-cli` and `solidcraft-web`, with the desktop app
+//! Stamped into each program crate (`solidcraft-cli` and `solidcraft-web`, with the desktop app
 //! taking the CLI's) and handed to `solidcraft_io::set_evaluation_source` at start-up, just as
 //! `build_stamp.rs` does for `CRYOLITE3D_COMMIT`. Keeping this out of `crates/io/build.rs` means
 //! an edit to a modelling crate or the root manifest rebuilds only the programs, not `io`,

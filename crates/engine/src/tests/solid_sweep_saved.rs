@@ -15,7 +15,7 @@ fn volume_of(s: &mut Session, name: &str) -> Option<f64> {
     bodies.iter().find(|b| b["name"] == name).map(|b| b["volume_mm3"].as_f64().unwrap())
 }
 
-/// #36423: `torus-swept-along-a-line-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run
+/// #36423: `torus-swept-along-a-line-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`), is a torus 3 / 1 (`Ring`) carried along a line of 9 in its own plane by Solid Sweep
 /// (`Swept`). 0.70.0 swept only a part of the tube and saved 115.7663 mm³ with no error.
 ///

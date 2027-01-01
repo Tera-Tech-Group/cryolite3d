@@ -40,7 +40,7 @@ The source lock preserves the earlier bounded public search as historical eviden
 
 ## Authorship and notices
 
-The [original rover attribution](https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/ATTRIBUTION.md) offers the original model under **MIT OR Apache-2.0** and credits the Cryolite3D emblem to Cryolite3D contributors. The original modeled lettering follows **Ubuntu Light** outlines by Canonical Ltd., under the **Ubuntu Font Licence 1.0**. Its exact notice is retained in [licenses/UFL.txt](licenses/UFL.txt). No font binary is added.
+The [original rover attribution](https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/ATTRIBUTION.md) offers the original model under **MIT OR Apache-2.0** and credits the Cryolite3D emblem to SolidCraft contributors. The original modeled lettering follows **Ubuntu Light** outlines by Canonical Ltd., under the **Ubuntu Font Licence 1.0**. Its exact notice is retained in [licenses/UFL.txt](licenses/UFL.txt). No font binary is added.
 
 SychPL is credited for the improved assembly, helper geometry and showcase study.
 On 2026-10-23T22:13:37Z, [SychPL explicitly licensed their additions](https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360)

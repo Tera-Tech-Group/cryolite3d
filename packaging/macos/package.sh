@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build and package Cryolite3D for macOS:
 #
-#   $DIST/solidcraft-<version>-macos-<arch>.dmg        Cryolite3D.app (with cryolite3d-cli and the
+#   $DIST/solidcraft-<version>-macos-<arch>.dmg        Cryolite3D.app (with solidcraft-cli and the
 #                                                      Quick Look extensions inside) on a
 #                                                      drag-to-Applications DMG with a drawn window
 #                                                      (assets/platforms/macos/dmg)

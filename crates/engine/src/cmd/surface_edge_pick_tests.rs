@@ -1092,7 +1092,7 @@ fn the_rebuild_gives_the_edge_its_name_and_a_changed_distance_keeps_it() {
     }
 }
 
-/// `extend-side-gone-0.77.0.sc`, saved by the 0.77.0 release CLI (`cryolite3d-cli run --save`): a sheet
+/// `extend-side-gone-0.77.0.sc`, saved by the 0.77.0 release CLI (`solidcraft-cli run --save`): a sheet
 /// of 100 x 60 with 10 mm added past its top edge, picked at (50, 60, 0), whose sketch then got a corner
 /// at (60, 90) in place of that edge. The edge's number was the bottom edge's from then on, so
 /// 0.77.0 extended that, and said nothing: 6000 + 1500 + 1000 = 8500. The design is shown so and stays so

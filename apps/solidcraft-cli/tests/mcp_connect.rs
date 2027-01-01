@@ -52,7 +52,7 @@ fn mcp_connect_serves_before_the_app_runs_and_reaches_it_once_it_does() {
     // A tool call says the app is not running and how to start it.
     let r = ask(3, "tools/call", measure.clone());
     assert_eq!(r["result"]["isError"], true, "{r}");
-    assert!(text(&r).contains("not running") && text(&r).contains(&format!("solidcraft --control {port}")), "{r}");
+    assert!(text(&r).contains("not running") && text(&r).contains(&format!("cryolite3d --control {port}")), "{r}");
 
     // The app starts: a token file for this launch, and its control port.
     let token = "0123456789abcdef".repeat(4);

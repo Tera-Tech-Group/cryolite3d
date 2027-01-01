@@ -16,7 +16,7 @@ Plugins should be able to add declarative panels, whole workspaces, and enough v
 
 1. The non-goal "CAM stays in-tree (#1153)" becomes "a full manufacturing workflow, CAM included, can ship as a plugin". Decided.
 2. Decision 2 relaxes to "WebAssembly first; Monty or Rhai may come later on the same command surface". Decided.
-3. The WIT package is `craft:plugin@0.1.0`, replacing `cryolite3d:plugin@1.0.0` from #15112. Decided.
+3. The WIT package is `craft:plugin@0.1.0`, replacing `solidcraft:plugin@1.0.0` from #15112. Decided.
 4. Network stays off. When it comes, it is a per-plugin permission the user grants, made by the host.
 5. Open question 2 of RFC 0002 (overlays and workspaces) gets the answer below.
 

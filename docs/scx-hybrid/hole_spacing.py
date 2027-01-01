@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
-"""Paired control for scx's body check. Run directly with cryolite3d-cli on PATH."""
+"""Paired control for scx's body check. Run directly with solidcraft-cli on PATH."""
 
 import json
 import math

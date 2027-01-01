@@ -68,19 +68,19 @@ fn lost_edge_space(english: &str, text: &str) -> bool {
 
 /// The registry flags. CI splits the check so the fast repository job never builds the app:
 /// that job passes `--no-registry` (catalog coverage only), and the job that already built
-/// `cryolite3d-cli` passes `--cli <binary>` (everything, command labels included). With neither
+/// `solidcraft-cli` passes `--cli <binary>` (everything, command labels included). With neither
 /// the registry is read through `cargo run`, as before. A registry that cannot be read still
 /// fails the check; only an explicit `--no-registry` skips it.
 pub fn run(root: &Path, args: &[&str]) -> Result<(), String> {
     let cli = match args.iter().position(|a| *a == "--cli") {
-        Some(i) => Some(args.get(i + 1).ok_or("--cli needs the path of a built cryolite3d-cli")?.to_string()),
+        Some(i) => Some(args.get(i + 1).ok_or("--cli needs the path of a built solidcraft-cli")?.to_string()),
         None => None,
     };
     if args.contains(&"--no-registry") {
         if cli.is_some() || args.contains(&"--add-missing") {
             return Err("--no-registry cannot be combined with --cli or --add-missing".into());
         }
-        println!("i18n: catalog coverage only; command labels are checked where cryolite3d-cli is built (--cli)");
+        println!("i18n: catalog coverage only; command labels are checked where solidcraft-cli is built (--cli)");
         return run_with_registry(root, args, || Ok(Vec::new()));
     }
     run_with_registry(root, args, || crate::features::registry(cli.as_deref()))
@@ -217,7 +217,7 @@ fn read(root: &Path, locale: &str) -> Result<Map<String, Value>, String> {
 
 /// Command labels the English catalog cannot translate, mapped to the commands that use them.
 ///
-/// The registry is read through `cryolite3d-cli commands` so the report comes from the real
+/// The registry is read through `solidcraft-cli commands` so the report comes from the real
 /// command table, never from a copy of it.
 fn labels_needing_translation(known: &[&str], commands: Vec<Value>) -> BTreeMap<String, Vec<String>> {
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -314,8 +314,8 @@ mod tests {
         let english = root.join(DIR).join("en.json");
         let before = std::fs::read(&english).unwrap();
         let errors = [
-            format!("cryolite3d-cli: {}", std::io::Error::from(std::io::ErrorKind::NotFound)),
-            "cryolite3d-cli commands failed:\ncompiler failed".to_owned(),
+            format!("solidcraft-cli: {}", std::io::Error::from(std::io::ErrorKind::NotFound)),
+            "solidcraft-cli commands failed:\ncompiler failed".to_owned(),
             format!("commands JSON: {}", serde_json::from_slice::<Vec<Value>>(b"not JSON").unwrap_err()),
         ];
         for mode in [None, Some("--check"), Some("--add-missing")] {
@@ -414,7 +414,7 @@ mod tests {
     #[test]
     fn an_unreadable_cli_fails_the_check() {
         let root = catalog_root();
-        let error = run(&root, &["--check", "--cli", "/nonexistent/cryolite3d-cli"]).unwrap_err();
-        assert!(error.starts_with("cryolite3d-cli:"), "{error}");
+        let error = run(&root, &["--check", "--cli", "/nonexistent/solidcraft-cli"]).unwrap_err();
+        assert!(error.starts_with("solidcraft-cli:"), "{error}");
     }
 }

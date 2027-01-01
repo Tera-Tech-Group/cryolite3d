@@ -178,7 +178,7 @@ class EarlyTests(unittest.TestCase):
             0, ["paths early /t/solidcraft-cli::integration-1 /t/solidcraft-doc-2", self.EARLY, "built"], self.LATE, sorted(ALL)))
 
     def test_a_library_and_a_program_of_one_name_are_told_apart(self):
-        # One package with both, as cryolite3d-cli could have; each is built to a new path.
+        # One package with both, as solidcraft-cli could have; each is built to a new path.
         def data(*paths):
             whole = listing(*ALL, "both", "both::bin/both")
             for name, kind, path in zip(("both", "both::bin/both"), ("lib", "bin"), paths):

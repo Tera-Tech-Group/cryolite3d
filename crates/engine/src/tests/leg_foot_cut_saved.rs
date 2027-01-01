@@ -7,7 +7,7 @@ fn part(s: &mut Session) -> f64 {
     m["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// `leg-foot-cut-removes-nothing-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save`):
+/// `leg-foot-cut-removes-nothing-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`):
 /// the part of #37496, a block with a leg on it that twists by 5° over 30 mm, and a cut
 /// (`Trim cut`) whose front line lies 5e-7 mm inside the block's back edge. The cut takes the wedge
 /// of the leg behind that line, 67.584604 mm³ (the integral over the leg's sections,

@@ -3566,7 +3566,7 @@ fn an_edited_join_touching_along_an_edge_says_why_two_bodies_remain() {
 
 /// #34911: two parallel cylinders overlapping by one tolerance (0.00001 mm) or tangent over a
 /// shorter span meet along a line, not at a point; both the join result and `document.inspect`
-/// (which `cryolite3d-cli eval` reports) carry the line-contact notice, while a true point contact
+/// (which `solidcraft-cli eval` reports) carry the line-contact notice, while a true point contact
 /// between two spheres still says `at_point`.
 #[test]
 fn join_touching_along_a_line_reports_along_line_and_inspect_shows_notice() {

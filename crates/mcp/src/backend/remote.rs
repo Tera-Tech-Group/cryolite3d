@@ -51,7 +51,7 @@ fn revisions(reply: &Value, resent: bool) -> Revisions {
 }
 
 /// A running Cryolite3D app reached through its loopback control port
-/// (`solidcraft --control PORT`): the shared control client ([`Connection`]), with the agent's
+/// (`cryolite3d --control PORT`): the shared control client ([`Connection`]), with the agent's
 /// folders on every request and the calls checked against their commands' contracts.
 pub struct Remote {
     conn: Connection,
@@ -536,7 +536,7 @@ impl Backend for Remote {
             // Still "connected to the Cryolite3D app": the skills tell bridged from headless by it.
             format!(
                 "connected to the Cryolite3D app at {} once it runs (the user watches the viewport). It was not running \
-                 when this server started; until it is (`solidcraft --control {}`), tool calls say so",
+                 when this server started; until it is (`cryolite3d --control {}`), tool calls say so",
                 self.conn.addr(),
                 self.conn.port()
             )
@@ -697,7 +697,7 @@ fn subscribe_control_stream(conn: &Connection, mut on_event: Box<dyn FnMut(Chang
     SubscribeOutcome::Subscribed { initial: Some(initial), guard: Box::new(SubscriptionGuard { stop, socket: stream, thread: Some(thread) }) }
 }
 
-/// `cryolite3d-cli mcp` with no `--connect`: a headless session while no app runs, which gives
+/// `solidcraft-cli mcp` with no `--connect`: a headless session while no app runs, which gives
 /// way to the app the moment one is found, as long as the session has no work of its own yet.
 /// Once it has, it stays headless (the work is not carried over) and every tool result says so.
 pub struct Auto {

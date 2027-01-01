@@ -42,7 +42,7 @@ CRYOLITE3D_GPU=software cargo run -p solidcraft-gpu --example penumbra_fdm_coupo
 python3 tools/penumbra/checks/check_fdm_native.py ./fdm-radeon ./fdm-software --reject-controls
 ```
 
-The CAD preparation command uses an existing `cryolite3d-cli` that supports embedded surfaces; use `--solidcraft-cli PATH` to choose it. The renderer command invokes the experimental native example, not the installed app’s default render engine. Output directories must be new.
+The CAD preparation command uses an existing `solidcraft-cli` that supports embedded surfaces; use `--solidcraft-cli PATH` to choose it. The renderer command invokes the experimental native example, not the installed app’s default render engine. Output directories must be new.
 
 
 ## Reproduce the polymer finish calibration

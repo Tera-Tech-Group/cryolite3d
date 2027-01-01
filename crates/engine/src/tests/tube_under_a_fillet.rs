@@ -98,7 +98,7 @@ fn a_chamfer_over_a_hole_that_nicks_the_wall_is_built() {
     assert!((added - expected).abs() < 1e-4, "{added} against {expected}");
 }
 
-/// `chamfer-filled-tube-bore-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`):
+/// `chamfer-filled-tube-bore-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
 /// the block under a wall that leans over its floor, with a tube of radius 0.5 standing 0.2 above
 /// the floor, a bore of radius 0.25 from 5 below the floor up through the wall, and a chamfer of
 /// 3, which filled the bore under the floor with no error. Opened, it is shown as saved. The
@@ -582,7 +582,7 @@ fn a_round_that_just_passes_the_tread_s_flat_part_builds_over_a_hole() {
     assert!((got - 6_696.550).abs() < 5e-3, "{got}");
 }
 
-/// [`low_step_with_a_blind_hole`] and its fillet, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`)
+/// [`low_step_with_a_blind_hole`] and its fillet, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`)
 /// with the hole closed. Opened, it is shown as saved, and the rebuild says it came out differently
 /// and keeps the saved one. Undo shows the rebuild: the fillet refused, and the part before it.
 #[test]
@@ -891,7 +891,7 @@ fn a_later_feature_keeps_its_face_as_a_low_step_s_fillet_grows() {
     }
 }
 
-/// `fillet-low-step-bore-filled-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `fillet-low-step-bore-filled-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save`): the part of the test above, whose fillet filled the hole from the floor's height up,
 /// so that only its 10 below the floor are open. Opened, it is shown as saved. The rebuild says it
 /// came out differently and keeps the saved one. Undo shows the rebuild: the fillet refused, and
@@ -959,7 +959,7 @@ fn a_leaning_wall_s_foot_is_rounded_over_a_bore_through_the_wall() {
     }
 }
 
-/// `fillet-leaning-wall-bore-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`cryolite3d-cli run --save`): the
+/// `fillet-leaning-wall-bore-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`solidcraft-cli run --save`): the
 /// part of the test above with a round of 6 over a bore of radius 0.5, 2 up the wall. Opened, it is
 /// shown as saved, and the rebuild makes the same part, where the fillet could not be rebuilt.
 #[test]
@@ -1210,7 +1210,7 @@ fn a_hole_in_the_floor_under_a_low_wall_s_round_is_open_to_its_mouth() {
     }
 }
 
-/// [`LOW_WALL`] saved by Cryolite3D 0.71.0 (`cryolite3d-cli run --save`), its round with the ledge.
+/// [`LOW_WALL`] saved by Cryolite3D 0.71.0 (`solidcraft-cli run --save`), its round with the ledge.
 /// Opened, it is shown as saved, and the rebuild says it came out differently and keeps the saved
 /// one. Undo shows the rebuild: the round over the wall's top edge.
 #[test]
@@ -1405,7 +1405,7 @@ fn a_round_just_too_large_for_a_leaning_wall_ends_on_its_top_edge() {
     }
 }
 
-/// [`leaning_low_wall`] with a round of 5.98 saved by Cryolite3D 0.73.0 (`cryolite3d-cli run --save`), its
+/// [`leaning_low_wall`] with a round of 5.98 saved by Cryolite3D 0.73.0 (`solidcraft-cli run --save`), its
 /// ledge beside the wall's top edge. Opened, it is shown as saved, and the rebuild says it came out differently and
 /// keeps the saved one. Undo shows the rebuild.
 #[test]
@@ -1464,7 +1464,7 @@ fn a_foot_round_beside_a_slot_ends_on_the_slots_near_edge() {
 }
 
 /// [`rib_beside_a_slot`], the slot 1 above the rib, with a round of 3.6 saved by Cryolite3D 0.76.0
-/// (`cryolite3d-cli run --save`), 1.291 mm³ too large. Opened, it is shown as saved, and the rebuild says it came
+/// (`solidcraft-cli run --save`), 1.291 mm³ too large. Opened, it is shown as saved, and the rebuild says it came
 /// out differently and keeps the saved one. Undo shows the rebuild.
 #[test]
 fn a_foot_round_0_76_0_built_over_a_slot_says_so_when_opened() {

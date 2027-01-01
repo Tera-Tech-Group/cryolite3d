@@ -9,7 +9,7 @@ Read [Writing a plugin](../../docs/book/src/dev/plugins.md) for Rust instruction
 [Plugins](../../docs/plugins.md) for packaging and importers, and
 [the runtime reference](../../docs/plugin-runtime.md) for approval, permissions and limits.
 Use [WIT](../../crates/craft-plugin/wit/plugin.wit) and generated command schemas
-from `cryolite3d-cli commands` or `engine.describe`.
+from `solidcraft-cli commands` or `engine.describe`.
 Keep plugin algorithms and packages outside this repository. More: `reference/`.
 
 ## Language quickstarts
@@ -48,8 +48,8 @@ Return matching declarations from `ui-provider-v2.describe`; its `enabled` field
 
 ## Check, test and package
 
-Run `cryolite3d-cli plugin check <package>` before execution. Put synthetic JSON cases in
-the package's tests folder, then run `cryolite3d-cli plugin test <package> --json --require-cases`.
+Run `solidcraft-cli plugin check <package>` before execution. Put synthetic JSON cases in
+the package's tests folder, then run `solidcraft-cli plugin test <package> --json --require-cases`.
 Assert model measurements and failures, including default-ceiling refusal and approved
 raised ceilings. An `over_ceiling` names host policy; `exhausted` names
 the manifest budget. Follow each error's named limit instead of raising unrelated budgets.

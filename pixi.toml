@@ -87,7 +87,7 @@ description = "Debug build of the desktop app (profile dev: opt-level 1, line ta
 cmd = "cargo build -p solidcraft"
 
 [tasks.build-cli]
-description = "Debug build of cryolite3d-cli"
+description = "Debug build of solidcraft-cli"
 cmd = "cargo build -p solidcraft-cli"
 
 [tasks.build-ci]
@@ -95,7 +95,7 @@ description = "Build the desktop app with the ci profile, as cargo xtask ci and 
 cmd = "cargo build --profile ci -p solidcraft"
 
 [tasks.build-ci-cli]
-description = "Build cryolite3d-cli with the ci profile (the TypeScript check's input)"
+description = "Build solidcraft-cli with the ci profile (the TypeScript check's input)"
 cmd = "cargo build --profile ci -p solidcraft-cli"
 
 [tasks.build-release]
@@ -103,7 +103,7 @@ description = "Production build of the desktop app (profile release: opt-level 3
 cmd = "cargo build --release -p solidcraft"
 
 [tasks.build-release-cli]
-description = "Production build of cryolite3d-cli"
+description = "Production build of solidcraft-cli"
 cmd = "cargo build --release -p solidcraft-cli"
 
 # --- Run --------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ description = "Run the production build with the sample part"
 cmd = "cargo run --release -p solidcraft -- --sample"
 
 [tasks.run-cli]
-description = "Run cryolite3d-cli in debug; e.g. pixi run run-cli commands, or run-cli mcp"
+description = "Run solidcraft-cli in debug; e.g. pixi run run-cli commands, or run-cli mcp"
 cmd = "cargo run -p solidcraft-cli --"
 
 # --- Test -------------------------------------------------------------------------------

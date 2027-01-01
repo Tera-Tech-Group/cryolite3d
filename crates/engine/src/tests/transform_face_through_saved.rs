@@ -1,7 +1,7 @@
 use super::*;
 use solidcraft_derive::json;
 
-/// `transform-face-floor-past-underside-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli
+/// `transform-face-floor-past-underside-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run --save`): a 60 x 50 x 20 block, a 14 x 10 pocket in it with its floor at z 5, and a
 /// Transform Face that moves the floor 5.5 down, through the underside. 0.69.0 left the pocket
 /// hanging below the block and saved that with no error: 60000 - 14 x 10 x 20.5 = 57130 (#36367).
@@ -368,7 +368,7 @@ fn a_round_top_moved_past_its_seam_does_not_lose_a_corner() {
     }
 }
 
-/// `transform-face-round-top-bulb-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`cryolite3d-cli run
+/// `transform-face-round-top-bulb-0.71.0.sc`, saved by Cryolite3D 0.71.0 (`solidcraft-cli run
 /// --save`): that wall with its top moved up 5, which 0.71.0 made 111.232 mm³ too large, the two
 /// parts of the cylinder outside the walls (#39008). It opens as saved, the rebuild says the wall
 /// came out differently, and Undo shows the right one.
@@ -414,7 +414,7 @@ fn a_fillet_0_70_0_left_behind_a_moved_top_follows_it_after_undo() {
     assert!(s.model.results.iter().all(|r| r.error.is_none()), "{:?}", s.model.results);
 }
 
-/// `transform-face-in-leaves-fillet-0.74.0.sc`, saved by Cryolite3D 0.74.0 (`cryolite3d-cli run
+/// `transform-face-in-leaves-fillet-0.74.0.sc`, saved by Cryolite3D 0.74.0 (`solidcraft-cli run
 /// --save`): an 80 x 20 x 24 block with a rib 6 wide, 8 out and 10 high on its side, a fillet of 2
 /// at one foot of the rib, and a Transform Face that moves that wall of the rib 1 in. 0.74.0 left
 /// the fillet where it was, with a step 1 wide, 2 high and 10 long between it and the wall
@@ -574,7 +574,7 @@ fn a_freeform_top_flat_within_the_tolerance_is_offset_like_a_plane() {
     assert!((got - 2000.0005).abs() < 1e-5, "{got}");
 }
 
-/// `offset-face-flat-freeform-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `offset-face-flat-freeform-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`): the box above with its corner 1e-7 up, and the Offset Face "Taller" by 2,
 /// which 0.69.0 refused. It opens as saved, the box still 8 tall: 1600, and 1e-7 / 4 * 200 = 5e-6 under
 /// the raised corner. The rebuild makes it 10 tall, the 2000 mm³ box, and shows it, the note naming the

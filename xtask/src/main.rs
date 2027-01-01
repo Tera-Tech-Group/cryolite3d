@@ -93,14 +93,14 @@ commands:
   plugin-examples [--run]
                   check that the plugin guide's examples (docs/book/plugin-examples) match the guide
                   and build them for wasm32-unknown-unknown; --run also wraps each as a component
-                  and runs cryolite3d-cli plugin test --require-cases on its package
+                  and runs solidcraft-cli plugin test --require-cases on its package
   plugin-ui       write crates/ui-kit/plugin-ui/ (the plugin UI schema and control list) from the
                   UI kit's #[plugin] functions
   viewport-controls  audit viewport cases against registered commands and list coverage gaps
   features        list Cryolite3D's commands by area in docs/features.md (from the registry)
   python          the Python client's generated bindings in python/src/solidcraft/_generated/ [--cli PATH] [--out DIR]
   typescript      the TypeScript client's generated bindings in typescript/src/generated/ [--cli PATH] [--out DIR]
-  i18n [--check | --add-missing] [--no-registry | --cli <cryolite3d-cli>]
+  i18n [--check | --add-missing] [--no-registry | --cli <solidcraft-cli>]
                   report how complete the message catalogs in assets/locales are:
                   which messages a locale has not translated and which command labels the English
                   catalog cannot translate (so they stay English everywhere). --check fails when
@@ -108,19 +108,19 @@ commands:
                   en.json under cmd.<command id> so only the translations are left to do
   oracle [--cli BIN]
                   replay the reference tests (tests/oracle/*/recipe.json), compare with each
-                  case's expected.json and write docs/oracle.md (--cli: a cryolite3d-cli
+                  case's expected.json and write docs/oracle.md (--cli: a solidcraft-cli
                   already built, instead of cargo run --release)
   kernel-cases [--area AREA] [--cli BIN] [--timeout S] [--jobs N] [--out DIR] [--known-failing FILE] [--validation MODE] [--coverage] [--export DIR] [--base-cli BIN [--accepted-base FILE]] [--base-results FILE [--versions-only]] [--kernel NAME [--strict]]
                   the kernel regression rig: run every case in tests/kernel-cases/<area>/<id>/ on
                   solidcore (one process each, killed after --timeout, default 180 s), grade it against
                   the case's own answer and write docs/kernel-cases.md; DIR (default
                   target/kernel-cases) gets results.json and dumps/<area>-<case>/, the inputs of
-                  each failing kernel call (--cli: a cryolite3d-cli already built);
+                  each failing kernel call (--cli: a solidcraft-cli already built);
                   --known-failing FILE: a regression gate instead of the report: fails on a case
                   that fails and FILE does not list, and on a listed case that passes
                   (tests/kernel-cases/<area>/KNOWN_FAILING, CI's Kernel rig workflow)
                   --validation MODE: when the kernel's full check runs on the cases' features:
-                  each_step, each_feature (the default) or off (cryolite3d-cli kernel-cases
+                  each_step, each_feature (the default) or off (solidcraft-cli kernel-cases
                   --validation=MODE); with --ladder too
                   --ladder [--record REASON | --gate]: the complexity ladder instead
                   (tests/kernel-cases/ladder/ladder.json, tiers in order), graded and compared
@@ -220,7 +220,7 @@ commands:
                   that exist, that the router table lists exactly the skills there are, and that
                   AGENTS.md and new skills stay short
   kernel-stub     the acceptance test of docs/design/kernel-layer.md §3: lists every edge from the
-                  app's composition roots (solidcraft, cryolite3d-cli) into solidcore's side (a
+                  app's composition roots (solidcraft, solidcraft-cli) into solidcore's side (a
                   solidcore crate but cad-values and, until its schema moves, solidcore-record;
                   solidcore's adapter crates), each with its chain; with none left, cargo check of
                   the roots' `--no-default-features --features kernel-stub` build; and the same
@@ -510,7 +510,7 @@ fn cmd_action_matrix(bless: bool, results: Option<&str>, from: Option<&str>) -> 
         "--profile",
         "ci",
         "-p",
-        "cryolite3d-cli",
+        "solidcraft-cli",
         "--test",
         "action_matrix",
         "action_matrix_all",
@@ -739,7 +739,7 @@ fn cmd_oracle(cli: Option<&str>) -> Result<(), String> {
     for c in &cases {
         cmd.arg(c.strip_prefix(root()).unwrap_or(c));
     }
-    let out = cmd.output().map_err(|e| format!("cryolite3d-cli: {e}"))?;
+    let out = cmd.output().map_err(|e| format!("solidcraft-cli: {e}"))?;
     let results: serde_json::Value =
         serde_json::from_slice(&out.stdout).map_err(|e| format!("oracle JSON: {e}\n{}", String::from_utf8_lossy(&out.stderr)))?;
     let list = results.as_array().cloned().unwrap_or_default();

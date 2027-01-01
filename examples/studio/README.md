@@ -93,8 +93,8 @@ opposite edges, one connected triangle shell and positive signed volume.
 Example replay (outputs belong outside the repository):
 
 ```text
-cryolite3d-cli run examples/studio/coffee-exploded.json --save coffee.sc
-cryolite3d-cli eval coffee.sc --json-out coffee-measurements.json
+solidcraft-cli run examples/studio/coffee-exploded.json --save coffee.sc
+solidcraft-cli eval coffee.sc --json-out coffee-measurements.json
 ```
 
 Use the evidence runner with the paired render-request JSON to capture runtime

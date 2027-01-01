@@ -43,7 +43,7 @@ fn a_pocket_near_a_spline_corner_refused_by_0_69_0_builds_when_its_design_is_ope
     assert!((rebuilt - cut).abs() < 1e-8, "rebuilt: {rebuilt} against {cut}");
 }
 
-/// `patterned-holes-lug-notch-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save`):
+/// `patterned-holes-lug-notch-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`):
 /// a 60 x 60 x 5 plate (`Base`), a hole of radius 2 through it at (10, 10) (`Hole`) patterned 3 x 3
 /// at 20 (`Holes`), a 20 x 30 x 10 lug joined at x 50 to 70, y 15 to 45 (`Lug`, half over the
 /// plate, refilling half of the hole at (50, 30)), and a 30 x 10 x 3 notch cut from z 3 across the

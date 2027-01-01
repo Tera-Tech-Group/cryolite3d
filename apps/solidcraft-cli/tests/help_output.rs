@@ -65,9 +65,9 @@ const LISTED: &[&str] = &[
     "icon",
 ];
 
-/// The command names a text mentions after `cryolite3d-cli `, each one only once.
+/// The command names a text mentions after `solidcraft-cli `, each one only once.
 fn mentioned(text: &str) -> Vec<&str> {
-    let mut names: Vec<&str> = text.split("cryolite3d-cli ").skip(1).filter_map(|rest| rest.split_whitespace().next()).collect();
+    let mut names: Vec<&str> = text.split("solidcraft-cli ").skip(1).filter_map(|rest| rest.split_whitespace().next()).collect();
     names.sort_unstable();
     names.dedup();
     names
@@ -106,7 +106,7 @@ fn help_prints_usage_and_succeeds() {
         assert!(output.status.success(), "{arg}: {}", String::from_utf8_lossy(&output.stderr));
         let stdout = String::from_utf8_lossy(&output.stdout);
         assert!(stdout.starts_with("usage:"), "{arg}: {stdout}");
-        assert!(stdout.contains("cryolite3d-cli run"), "{arg}: {stdout}");
+        assert!(stdout.contains("solidcraft-cli run"), "{arg}: {stdout}");
         assert!(output.stderr.is_empty(), "{arg}: {}", String::from_utf8_lossy(&output.stderr));
     }
 }
@@ -138,7 +138,7 @@ fn the_top_level_usage_still_lists_every_command() {
     let output = crate::cli_support::command().arg("--help").output().unwrap();
     let stdout = String::from_utf8_lossy(&output.stdout);
     for cmd in LISTED {
-        assert!(stdout.contains(&format!("cryolite3d-cli {cmd}")), "{cmd}: {stdout}");
+        assert!(stdout.contains(&format!("solidcraft-cli {cmd}")), "{cmd}: {stdout}");
     }
 }
 
@@ -152,7 +152,7 @@ fn skill_prints_the_built_in_guides_and_the_usage_names_it_first() {
     };
     let (ok, usage, _) = run(&["--help"]);
     assert!(ok);
-    assert!(usage.starts_with("usage:\n  cryolite3d-cli skill "), "{usage}");
+    assert!(usage.starts_with("usage:\n  solidcraft-cli skill "), "{usage}");
 
     let (ok, list, stderr) = run(&["skill"]);
     assert!(ok, "{stderr}");

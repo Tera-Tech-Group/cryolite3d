@@ -20,7 +20,7 @@ Cryolite3D supports three ways to work with AI agents and models. Pick the one t
 |---|---|---|---|
 | **In-app Assistant + coding agent (ACP)** | Interactive modelling inside Cryolite3D with Claude Code, Codex, OpenCode, Mistral Vibe, XAI Grok, Google Antigravity, etc. | Install the agent's ACP adapter; Cryolite3D detects it automatically (see [Agents](#agents)). | Uses Cryolite3D's built-in `solidcraft-app` MCP server, **Attach selection** / **Pick context** pills, **Attach view**, one undo step per message, and per-agent **Ask / Edits / All** approvals. Agent shell/file tools stay off where supported. |
 | **In-app Assistant + API / local model** | Running a local model (Ollama, LM Studio) or calling an OpenAI- or Anthropic-compatible API directly without installing a coding agent CLI. | **Preferences → Assistant → Add agent…**; API keys are stored in your system keychain. | Same panel, selection pills, undo grouping, and approval policy as ACP agents. Requires a model with native tool calling. |
-| **External MCP client (bridged or headless)** | Driving Cryolite3D from a coding agent in your terminal or IDE alongside your own repo/shell tools, or running repeatable headless scripts and CI pipelines. | `uvx cryolite3d mcp` or `cryolite3d-cli mcp setup` (see [Driving Cryolite3D with an AI agent (MCP)](mcp.md)). | Bridged mode connects to the open desktop app (live viewport, selection, desktop management tools); `--headless` runs with no window for scripted batch jobs. |
+| **External MCP client (bridged or headless)** | Driving Cryolite3D from a coding agent in your terminal or IDE alongside your own repo/shell tools, or running repeatable headless scripts and CI pipelines. | `uvx solidcraft mcp` or `solidcraft-cli mcp setup` (see [Driving Cryolite3D with an AI agent (MCP)](mcp.md)). | Bridged mode connects to the open desktop app (live viewport, selection, desktop management tools); `--headless` runs with no window for scripted batch jobs. |
 
 ## Turning it on and off
 
@@ -543,7 +543,7 @@ The agent reaches the open design only through Cryolite3D's own tools (the
 [MCP server](mcp.md)), which Cryolite3D hands it when the chat starts. Cryolite3D starts that
 server from its own program: the app is also the command-line tool (`cryolite3d --cli mcp
 --connect …`, bridged to the open window), so the chat needs no other file. `CRYOLITE3D_CLI`, when
-it names a `cryolite3d-cli`, is started instead. That server is named
+it names a `solidcraft-cli`, is started instead. That server is named
 `solidcraft-app`, so an MCP server you set up yourself under the name `cryolite3d` (as in
 [client configuration](mcp.md#client-configuration)) doesn't take its place. Claude Code gets no
 other MCP server in the chat: not the connectors of your claude.ai account (Google Drive and
@@ -776,12 +776,12 @@ through the agent.
 - **The agent reports it is not signed in.** A cached login file can expire. Click **Test** in **Preferences → Assistant → Agents** or follow the **Sign in to the agent** card in the panel (run the shown CLI command in a terminal or complete browser sign-in), then press **I've signed in: connect again**.
 - **Saving, exporting, or opening a linked design is refused.** With **Ask first**, and for a model used through an API with **Make edits** too, file actions wait for your **Allow** in the panel. A model used through an API also stays in its folders after approval. Add extra directories under **Preferences → Assistant → Allowed folders**; they count from the next request on. An agent installed on your computer has no such limit.
 - **The chat says Cryolite3D could not find its own program to start as the agent's tools.**
-  Releases before the chat started the app itself looked for a `cryolite3d-cli` file beside the
-  app and said "cryolite3d-cli was not found next to the app" without one. Every package of 0.58.3
+  Releases before the chat started the app itself looked for a `solidcraft-cli` file beside the
+  app and said "solidcraft-cli was not found next to the app" without one. Every package of 0.58.3
   ships that file (see [the CLI in each package](mcp.md#the-cli-in-each-package)), so the message
-  meant a build from source (`cargo run -p solidcraft` builds no `cryolite3d-cli`) or an app copied
-  out of its folder without it. Update Cryolite3D, keep `cryolite3d-cli` beside the app, or set
-  `CRYOLITE3D_CLI` to the path of a `cryolite3d-cli`, then connect again.
+  meant a build from source (`cargo run -p solidcraft` builds no `solidcraft-cli`) or an app copied
+  out of its folder without it. Update Cryolite3D, keep `solidcraft-cli` beside the app, or set
+  `CRYOLITE3D_CLI` to the path of a `solidcraft-cli`, then connect again.
 - **A turn looks stalled.** Check the panel for a pending **Allow / Deny** approval card (unanswered approvals time out after four minutes). Press **Stop** (or **Esc** in the input) to cancel; an ACP agent that does not finish cancelling within five seconds is disconnected in the background while keeping completed changes undoable.
 - **You also need the agent's shell, git, or workspace file tools.** The in-app Assistant intentionally withholds file-system and terminal capabilities and isolates Claude Code to `solidcraft-app`. To let a coding agent combine CAD edits with repository files or scripts, connect it externally through the [MCP server](mcp.md).
 
@@ -800,15 +800,15 @@ or "ask" to see the agent ask its own permission.
 
 ## Benchmarking the Assistant
 
-`cryolite3d-cli bench-assistant` runs the eleven tasks of the
+`solidcraft-cli bench-assistant` runs the eleven tasks of the
 [standard model test (v1, #4851)](https://github.com/Tera-Tech-Group/cryolite3d/issues/4851) against a
 desktop app that is already running with a control port, and checks each result on the design
 itself. Use it to see how well a local model drives Cryolite3D before you post its results.
 
 ```sh
-cryolite3d --control 9271
+solidcraft --control 9271
 # In another terminal:
-cryolite3d-cli bench-assistant --connect 127.0.0.1:9271 \
+solidcraft-cli bench-assistant --connect 127.0.0.1:9271 \
   --base-url http://localhost:11434/v1 --model qwen2.5:7b \
   --json results.json --markdown results.md
 ```

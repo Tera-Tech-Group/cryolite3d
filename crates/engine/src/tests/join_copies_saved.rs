@@ -162,7 +162,7 @@ fn an_edit_of_the_sleeve_saved_in_the_pins_body_stays() {
     }
 }
 
-/// #37901: `patterned-combine-skip-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli
+/// #37901: `patterned-combine-skip-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli
 /// run --save --allow-errors`): a 40 x 50 x 3 plate (6000 mm³), a 30 x 2 x 12 wall (720 mm³) joined
 /// to it by a Combine that does not keep its tools, and both patterned four times with the second
 /// copy skipped. 0.69.0 refused the pattern, as the Combine had taken the wall it looked for, so

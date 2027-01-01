@@ -337,7 +337,7 @@ fn a_countersink_off_the_sheets_edge_that_is_not_kept_is_said() {
 }
 
 /// `sheet-recognize-countersink-0.70.0.sc` was saved by the released Cryolite3D 0.70.0
-/// (`cryolite3d-cli run --save`): the plate of #38751 recognized from its upper face, its hole a
+/// (`solidcraft-cli run --save`): the plate of #38751 recognized from its upper face, its hole a
 /// straight one of radius 3 (4800 - π 3² · 2). It opens as saved, says that it came out
 /// differently, and Undo shows it with its countersink.
 #[test]

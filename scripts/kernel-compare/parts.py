@@ -4,7 +4,7 @@
 Usage: parts.py OUT [--per-family N]
 
 Writes OUT/<family>/<number>/{recipe,expected}.json, the format of tests/kernel-cases, so
-`cryolite3d-cli kernel-cases` runs and grades them on any build. The parts are the same in every run:
+`solidcraft-cli kernel-cases` runs and grades them on any build. The parts are the same in every run:
 each draws its sizes from its own name. No number comes from a kernel: each family's `method` says
 how its volume is worked out. No count of faces or edges is asked for, since a right shape may be cut
 into other faces. The volume may be off by a thousandth of what the part's own feature (a round, a

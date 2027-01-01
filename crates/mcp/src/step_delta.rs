@@ -4,7 +4,7 @@
 //! N+1's "before", so a step costs one read of the design, not two. A server in step mode
 //! (`Options::step_mode`) adds it unless a call says `delta: false`.
 //!
-//! In-process (`cryolite3d-cli mcp --headless`) the session works the design out itself
+//! In-process (`solidcraft-cli mcp --headless`) the session works the design out itself
 //! (`solidcraft_engine::step_delta`): a body whose geometry is the very same as at the step before
 //! keeps its figures, so a step measures only what it made or changed, and the failing features
 //! come from the evaluation's own per-feature results. Bridged to the app, the design is read

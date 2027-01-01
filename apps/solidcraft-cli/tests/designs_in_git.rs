@@ -1,4 +1,4 @@
-//! Designs kept in Git (#626). `cryolite3d-cli textconv` prints a design file as text for
+//! Designs kept in Git (#626). `solidcraft-cli textconv` prints a design file as text for
 //! `git diff`, and it never stops the diff for a file it can read.
 
 use std::path::{Path, PathBuf};

@@ -82,7 +82,7 @@ The attached `.sc` holds the design's whole history, so a failure replays on the
 
 ```sh
 echo '{"commands":[{"command":"solid.fillet","params":{...}}]}' > replay.json
-cryolite3d-cli run replay.json --in design.sc
+solidcraft-cli run replay.json --in design.sc
 ```
 
 ## Network use

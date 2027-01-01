@@ -134,15 +134,6 @@ jobs:
         run: scripts/ci/build-jobs.sh
       - uses: dtolnay/rust-toolchain@1.100.1
         if: steps.base.outputs.run == 'true'
-      # The rig's target/, read-only: only main's rig pushes write it.
-      - name: Mount the build directory
-        if: steps.base.outputs.run == 'true'
-        uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        continue-on-error: true
-        with:
-          key: ${{ github.repository }}-${{ env.WARM_TARGET }}-kernel-rig
-          path: ${{ github.workspace }}/target
-          commit: "false"
       - name: Mark what changed since the build directory's tree
         if: steps.base.outputs.run == 'true'
         run: python3 -I scripts/ci/warm_target.py prepare --target target

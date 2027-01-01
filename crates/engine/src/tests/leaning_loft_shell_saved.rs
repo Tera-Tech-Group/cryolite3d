@@ -31,7 +31,7 @@ fn a_leaning_loft_s_shell_saved_by_0_69_0_rebuilds() {
 }
 
 /// The same loft in `leaning-loft-shell-refused-0.70.0.sc`: 0.70.0 hollowed it 3 mm thick,
-/// refused 4 mm, and saved it so (`cryolite3d-cli run --save --allow-errors`), as the solid loft
+/// refused 4 mm, and saved it so (`solidcraft-cli run --save --allow-errors`), as the solid loft
 /// of `16 pi / 3 (20^2 + 20 * 16 + 16^2)` mm³. It opens as saved; the shell now builds, which is
 /// said, and the hollow loft is shown. Undo shows the solid loft as saved, kept beside the timeline.
 #[test]

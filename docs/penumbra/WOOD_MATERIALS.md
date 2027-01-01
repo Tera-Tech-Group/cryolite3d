@@ -15,7 +15,7 @@ The original source maps and authored CAD are not bundled. The gallery includes 
 
 Create two opaque CAD coupons and assign each an opaque PBR base with metallic 0 and a non-index-matched dielectric IOR before running the native renderer. Capture current body IDs with:
 
-    cryolite3d-cli exec --in coupons.sc render.scene '{}' > inventory.json
+    solidcraft-cli exec --in coupons.sc render.scene '{}' > inventory.json
 
 Build a JSON manifest with version 1, setup name, a three-vector fiber_axis, and both keys side and end under cuts. Each cut requires:
 
@@ -29,9 +29,9 @@ Build a JSON manifest with version 1, setup name, a three-vector fiber_axis, and
 Run:
 
     python3 tools/penumbra/wood_materials.py ASSET_DIR wood-plan.json inventory.json PREPARED
-    cryolite3d-cli exec --in coupons.sc --save side.sc render.surface.import "$(cat PREPARED/side-import.json)"
-    cryolite3d-cli exec --in side.sc --save wood.sc render.surface.import "$(cat PREPARED/end-import.json)"
-    cryolite3d-cli exec --in wood.sc render.settings.get '{"name":"Wood Cut Study"}'
+    solidcraft-cli exec --in coupons.sc --save side.sc render.surface.import "$(cat PREPARED/side-import.json)"
+    solidcraft-cli exec --in side.sc --save wood.sc render.surface.import "$(cat PREPARED/end-import.json)"
+    solidcraft-cli exec --in wood.sc render.settings.get '{"name":"Wood Cut Study"}'
     python3 tools/penumbra/checks/check_wood_materials.py -v
 
 Use new paths and the actual setup name when following these commands. The tool does not launch a renderer, fetch external files, or change the default. It records both source and prepared SHA-256 values, bounds resources, and rejects swapped roles, stale or ambiguous targets, mismatched sizes, same source maps reused for side and end, and a crop with partial alpha.

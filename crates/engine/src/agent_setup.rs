@@ -1,5 +1,5 @@
-//! `cryolite3d-cli mcp setup` and Help > Connect AI assistants: add a `solidcraft` MCP server entry
-//! to the AI clients installed on this machine, using the `cryolite3d-cli` path given.
+//! `solidcraft-cli mcp setup` and Help > Connect AI assistants: add a `solidcraft` MCP server entry
+//! to the AI clients installed on this machine, using the `solidcraft-cli` path given.
 //!
 //! Only the `solidcraft` entries change; every other byte (other servers, other settings, comments,
 //! key order) stays as it was. Updates replace the file atomically, keeping the previous version
@@ -112,7 +112,7 @@ pub const CLIENTS: &[&str] =
 const FLATPAK: &str = "flatpak";
 
 /// What [`FLATPAK`] needs before the CLI's own arguments.
-const FLATPAK_RUN: [&str; 3] = ["run", "--command=cryolite3d-cli", solidcraft_io::APP_ID];
+const FLATPAK_RUN: [&str; 3] = ["run", "--command=solidcraft-cli", solidcraft_io::APP_ID];
 
 /// What the command `exe` needs before the CLI's own arguments.
 fn lead(exe: &str) -> &'static [&'static str] {
@@ -141,7 +141,7 @@ pub fn current_exe() -> Result<String, String> {
     Ok(plain_path(&exe.canonicalize().unwrap_or(exe)))
 }
 
-/// The first line AppRun puts under `#!/bin/sh` in the `cryolite3d-cli` wrapper it writes
+/// The first line AppRun puts under `#!/bin/sh` in the `solidcraft-cli` wrapper it writes
 /// (packaging/linux/AppRun).
 const APPIMAGE_WRAPPER_MARKER: &str = "# cryolite3d-cli wrapper written by the Cryolite3D AppImage";
 
@@ -325,7 +325,7 @@ enum Verdict {
 fn is_solidcraft_cli(command: &str) -> bool {
     let name = command.rsplit(['/', '\\']).next().unwrap_or(command).to_ascii_lowercase();
     let stem = name.strip_suffix(".exe").unwrap_or(&name);
-    stem == "cryolite3d-cli" || stem == "cryolite3d-cli" || stem == "cryolite3d" || stem == "solidcraft"
+    stem == "cryolite3d-cli" || stem == "solidcraft-cli" || stem == "cryolite3d" || stem == "solidcraft"
 }
 
 /// The command and arguments of an entry, whether it spells them as `command` + `args` or as
@@ -766,7 +766,7 @@ fn write_config(path: &Path, expected: Option<&str>, text: &str) -> std::io::Res
 }
 
 /// Set up every detected client (or `--client NAME`; flags `--dry-run`, `--live`) for the
-/// `cryolite3d-cli` at `exe`. Returns the result lines, one per client file, and whether every
+/// `solidcraft-cli` at `exe`. Returns the result lines, one per client file, and whether every
 /// client succeeded.
 pub fn setup(args: &[String], env: &Env, exe: &str) -> Result<(Vec<String>, bool), String> {
     let dry_run = args.iter().any(|a| a == "--dry-run");
@@ -879,7 +879,7 @@ pub struct Quiet {
     pub removed: Vec<&'static str>,
 }
 
-/// Make `cryolite3d-cli` at `exe` available to every installed client (`Mode::Add`), or take
+/// Make `solidcraft-cli` at `exe` available to every installed client (`Mode::Add`), or take
 /// the entries setup wrote out of them again (`remove`). Quiet and best effort, for the app: a
 /// client that fails is skipped. The rules for the user's own entries are the same as `setup`'s.
 pub fn quiet(env: &Env, exe: &str, remove: bool) -> Quiet {
@@ -903,7 +903,7 @@ pub fn quiet(env: &Env, exe: &str, remove: bool) -> Quiet {
 mod tests {
     use super::*;
 
-    const EXE: &str = "/opt/solidcraft/cryolite3d-cli";
+    const EXE: &str = "/opt/solidcraft/solidcraft-cli";
 
     fn edit(text: &str, shape: Shape) -> (String, Vec<(&'static str, Change)>) {
         let mut t = text.to_owned();
@@ -939,7 +939,7 @@ mod tests {
 
     #[test]
     fn stale_path_is_updated_and_custom_entries_are_not() {
-        let old = r#"{"mcpServers": {"solidcraft": {"command": "C:\\Old\\cryolite3d-cli.exe", "args": ["mcp"], "env": {"A": "1"}}}}"#;
+        let old = r#"{"mcpServers": {"solidcraft": {"command": "C:\\Old\\solidcraft-cli.exe", "args": ["mcp"], "env": {"A": "1"}}}}"#;
         let (t, c) = edit(old, Shape::McpServers);
         assert_eq!(c, [("solidcraft", Change::Updated)]);
         let v: Value = serde_json::from_str(&t).unwrap();
@@ -947,7 +947,7 @@ mod tests {
         assert_eq!(v["mcpServers"]["solidcraft"]["env"], json!({"A": "1"}), "other fields stay");
 
         // The user added an argument: theirs.
-        let custom = r#"{"mcpServers": {"solidcraft": {"command": "/x/cryolite3d-cli", "args": ["mcp", "--allow-any-path"]}}}"#;
+        let custom = r#"{"mcpServers": {"solidcraft": {"command": "/x/solidcraft-cli", "args": ["mcp", "--allow-any-path"]}}}"#;
         let (t, c) = edit(custom, Shape::McpServers);
         assert_eq!(c, [("solidcraft", Change::Custom)]);
         assert_eq!(t.trim_end(), custom);
@@ -974,7 +974,7 @@ mod tests {
         let (t, _) = edit("{\"mcp\": {}}", Shape::OpenCode);
         let v: Value = serde_json::from_str(&t).unwrap();
         assert_eq!(v["mcp"]["solidcraft"], json!({"type": "local", "command": [EXE, "mcp"], "enabled": true}));
-        let stale = r#"{"mcp": {"solidcraft": {"type": "local", "command": ["/old/cryolite3d-cli", "mcp"], "enabled": false}}}"#;
+        let stale = r#"{"mcp": {"solidcraft": {"type": "local", "command": ["/old/solidcraft-cli", "mcp"], "enabled": false}}}"#;
         let (t, c) = edit(stale, Shape::OpenCode);
         assert_eq!(c, [("solidcraft", Change::Updated)]);
         let v: Value = serde_json::from_str(&t).unwrap();
@@ -1004,14 +1004,14 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// #6953: `/app/bin/cryolite3d-cli` exists only inside the Flatpak's sandbox, so an assistant on
+    /// #6953: `/app/bin/solidcraft-cli` exists only inside the Flatpak's sandbox, so an assistant on
     /// the computer could not start it. Every file form gets the command docs/mcp.md gives, an
     /// entry with the sandbox's path is corrected, and turning it off takes the entry out.
     #[test]
     fn a_flatpak_is_registered_with_the_command_that_starts_it_from_outside() {
-        const INSIDE: &str = "/app/bin/cryolite3d-cli";
+        const INSIDE: &str = "/app/bin/solidcraft-cli";
         assert!(in_flatpak(INSIDE, true));
-        assert!(!in_flatpak(INSIDE, false) && !in_flatpak(EXE, true) && !in_flatpak("/apple/cryolite3d-cli", true));
+        assert!(!in_flatpak(INSIDE, false) && !in_flatpak(EXE, true) && !in_flatpak("/apple/solidcraft-cli", true));
         let run = ["run", "--command=cryolite3d-cli", "studio.norite.cryolite3d", "mcp"];
 
         let mut t = format!(r#"{{"mcpServers": {{"solidcraft": {{"command": "{INSIDE}", "args": ["mcp"], "env": {{"A": "1"}}}}}}}}"#);
@@ -1080,10 +1080,10 @@ mod tests {
         assert!(t.starts_with(src), "{t}");
         assert!(t.contains("[mcp_servers.solidcraft]") && t.contains(&format!("command = \"{EXE}\"")), "{t}");
         // Stale path, then a user-changed entry.
-        let mut stale = "[mcp_servers.solidcraft]\ncommand = \"/old/cryolite3d-cli\"\nargs = [\"mcp\"]\nstartup_timeout_sec = 30\n".to_owned();
+        let mut stale = "[mcp_servers.solidcraft]\ncommand = \"/old/solidcraft-cli\"\nargs = [\"mcp\"]\nstartup_timeout_sec = 30\n".to_owned();
         assert_eq!(edit_toml(&mut stale, EXE, false, Mode::Add).unwrap(), [("solidcraft", Change::Updated)]);
         assert!(stale.contains("startup_timeout_sec = 30") && stale.contains(EXE), "{stale}");
-        let mut custom = "[mcp_servers.solidcraft]\ncommand = \"/x/cryolite3d-cli\"\nargs = [\"mcp\", \"--headless\"]\n".to_owned();
+        let mut custom = "[mcp_servers.solidcraft]\ncommand = \"/x/solidcraft-cli\"\nargs = [\"mcp\", \"--headless\"]\n".to_owned();
         let before = custom.clone();
         assert_eq!(edit_toml(&mut custom, EXE, false, Mode::Add).unwrap(), [("solidcraft", Change::Custom)]);
         assert_eq!(custom, before);
@@ -1095,7 +1095,7 @@ mod tests {
 
     #[test]
     fn removing_takes_out_only_our_entries_and_keeps_the_rest() {
-        let src = "{\n  \"mcpServers\": {\n    \"a\": {\"command\": \"x\"},\n    \"solidcraft\": {\"command\": \"/old/cryolite3d-cli\", \"args\": [\"mcp\"]},\n    \"solidcraft-live\": {\"command\": \"/old/cryolite3d-cli\", \"args\": [\"mcp\", \"--connect\", \"127.0.0.1:7878\"]}\n  },\n  \"k\": 1\n}\n";
+        let src = "{\n  \"mcpServers\": {\n    \"a\": {\"command\": \"x\"},\n    \"solidcraft\": {\"command\": \"/old/solidcraft-cli\", \"args\": [\"mcp\"]},\n    \"solidcraft-live\": {\"command\": \"/old/solidcraft-cli\", \"args\": [\"mcp\", \"--connect\", \"127.0.0.1:7878\"]}\n  },\n  \"k\": 1\n}\n";
         let mut t = src.to_owned();
         let c = edit_json(&mut t, Shape::McpServers, EXE, true, Mode::Remove).unwrap();
         assert_eq!(c, [("solidcraft", Change::Removed), ("solidcraft-live", Change::Removed)]);
@@ -1112,7 +1112,7 @@ mod tests {
         assert_eq!(none.trim_end(), "{\"k\": 1}");
         // TOML.
         let mut toml =
-            "[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.solidcraft]\ncommand = \"/old/cryolite3d-cli\"\nargs = [\"mcp\"]\n".to_owned();
+            "[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.solidcraft]\ncommand = \"/old/solidcraft-cli\"\nargs = [\"mcp\"]\n".to_owned();
         assert_eq!(edit_toml(&mut toml, EXE, false, Mode::Remove).unwrap(), [("solidcraft", Change::Removed)]);
         assert!(toml.contains("[mcp_servers.other]") && !toml.contains("solidcraft"), "{toml}");
     }
@@ -1135,16 +1135,16 @@ mod tests {
         assert_eq!(std::fs::read_to_string(&backup).unwrap(), original);
         let changed_by_client = std::fs::read_to_string(&target.file).unwrap().replace("true", "false");
         std::fs::write(&target.file, &changed_by_client).unwrap();
-        configure_file(&target, "/new/cryolite3d-cli", false, false, Mode::Add).unwrap();
+        configure_file(&target, "/new/solidcraft-cli", false, false, Mode::Add).unwrap();
         assert_eq!(std::fs::read_to_string(&backup).unwrap(), changed_by_client);
         let current = std::fs::read_to_string(&target.file).unwrap();
-        assert!(current.contains("false") && current.contains("/new/cryolite3d-cli"));
+        assert!(current.contains("false") && current.contains("/new/solidcraft-cli"));
         // A no-op or dry run must leave both the file and its backup alone.
-        configure_file(&target, "/new/cryolite3d-cli", false, false, Mode::Add).unwrap();
-        configure_file(&target, "/future/cryolite3d-cli", false, true, Mode::Add).unwrap();
+        configure_file(&target, "/new/solidcraft-cli", false, false, Mode::Add).unwrap();
+        configure_file(&target, "/future/solidcraft-cli", false, true, Mode::Add).unwrap();
         assert_eq!(std::fs::read_to_string(&target.file).unwrap(), current);
         assert_eq!(std::fs::read_to_string(&backup).unwrap(), changed_by_client);
-        configure_file(&target, "/new/cryolite3d-cli", false, false, Mode::Remove).unwrap();
+        configure_file(&target, "/new/solidcraft-cli", false, false, Mode::Remove).unwrap();
         assert_eq!(std::fs::read_to_string(&backup).unwrap(), current);
         assert!(!std::fs::read_to_string(&target.file).unwrap().contains("solidcraft"));
         std::fs::remove_dir_all(dir).unwrap();
@@ -1222,7 +1222,7 @@ mod tests {
         // A second run changes nothing and names nobody.
         assert_eq!(quiet(&env, EXE, false), Quiet::default());
         // An old path is refreshed without being called new.
-        std::fs::write(h.join(".cursor/mcp.json"), t.replace(EXE, "/gone/cryolite3d-cli")).unwrap();
+        std::fs::write(h.join(".cursor/mcp.json"), t.replace(EXE, "/gone/solidcraft-cli")).unwrap();
         assert_eq!(quiet(&env, EXE, false), Quiet::default());
         assert!(std::fs::read_to_string(h.join(".cursor/mcp.json")).unwrap().contains(EXE));
         // Turning it off takes the entries out again.
@@ -1255,7 +1255,7 @@ mod tests {
         assert_eq!(assistants(&env, EXE)[1].state, State::Connected);
         // An old path shows as outdated, and connecting refreshes it.
         let cursor = h.join(".cursor/mcp.json");
-        std::fs::write(&cursor, std::fs::read_to_string(&cursor).unwrap().replace(EXE, "/gone/cryolite3d-cli")).unwrap();
+        std::fs::write(&cursor, std::fs::read_to_string(&cursor).unwrap().replace(EXE, "/gone/solidcraft-cli")).unwrap();
         assert_eq!(assistants(&env, EXE)[0].state, State::Outdated);
         connect(&env, EXE, "cursor", &cursor).unwrap();
         assert_eq!(assistants(&env, EXE)[0].state, State::Connected);

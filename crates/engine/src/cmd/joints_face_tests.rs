@@ -956,7 +956,7 @@ fn a_joint_saved_by_0_30_1_under_a_countersink_stays_there_in_a_thicker_plate() 
     seats(&mut s, 25.43);
 }
 
-/// `joint-half-disc-centre-0.69.0.sc`, saved by the 0.69.0 release (`cryolite3d-cli run --save`): a
+/// `joint-half-disc-centre-0.69.0.sc`, saved by the 0.69.0 release (`solidcraft-cli run --save`): a
 /// half disc of radius 500, `H` = 5 mm thick, and a pin (its bottom's middle at (1501, 1501, 20) of its
 /// component) joined by `Mount` to the centre of the disc's flat top. 0.69.0 took that centre from the
 /// mesh and measured the pin at (0.034279667, 211.771690495); the exact centre is 4 r / (3 pi) =
@@ -1002,7 +1002,7 @@ fn a_part_at_a_curved_faces_centre_stays_where_0_69_0_saved_it_until_picked_agai
     }
 }
 
-/// The same file as `cryolite3d-cli run --in` opens it ([`Session::opened_container_at`]): this shows
+/// The same file as `solidcraft-cli run --in` opens it ([`Session::opened_container_at`]): this shows
 /// every part at its saved place and solves the joints at the first change after that. There 0.72.0
 /// moved the pin to the exact centre, (0, 212.206591); at 4 mm thick 0.69.0 has it where it was, at
 /// (0.034280, 211.771690) (#39653). (The plate's cut is 6 mm deep: a thicker one is a full disc on top.)

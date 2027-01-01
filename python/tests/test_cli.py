@@ -1,4 +1,4 @@
-"""The ``solidcraft`` command: it runs the found cryolite3d-cli with every argument and its exit code."""
+"""The ``solidcraft`` command: it runs the found solidcraft-cli with every argument and its exit code."""
 
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ SRC = str(Path(solidcraft.__file__).resolve().parents[1])
 
 
 def fake_cli(tmp_path: Path) -> Path:
-    """A stand-in cryolite3d-cli: prints its arguments and a stdin line, exits with $FAKE_EXIT."""
-    p = tmp_path / "cryolite3d-cli"
+    """A stand-in solidcraft-cli: prints its arguments and a stdin line, exits with $FAKE_EXIT."""
+    p = tmp_path / "solidcraft-cli"
     p.write_text(textwrap.dedent(f"""\
         #!{sys.executable}
         import json, os, sys
@@ -73,7 +73,7 @@ def test_no_binary_is_a_clear_error_not_a_traceback(tmp_path):
 
 
 def test_a_path_cli_that_cannot_start_names_the_file(tmp_path):
-    # A cryolite3d-cli on PATH whose interpreter is gone (as a script left behind by a removed install).
+    # A solidcraft-cli on PATH whose interpreter is gone (as a script left behind by a removed install).
     cli = tmp_path / "cryolite3d-cli"
     cli.write_text("#!/nonexistent/interpreter\n")
     cli.chmod(0o755)

@@ -1,6 +1,6 @@
 """The experiment of docs/python-api.md: the same tasks, model and checker on five setups.
 
-    A  plain Cryolite3D MCP (`cryolite3d-cli mcp --headless`)
+    A  plain Cryolite3D MCP (`solidcraft-cli mcp --headless`)
     B  scx v15.1 as shipped (math and itertools only)
     C  scx v15.1 with imports opened (numpy, scipy, pandas)
     D  the generated full API through the agent's own Python (Bash), with the change report

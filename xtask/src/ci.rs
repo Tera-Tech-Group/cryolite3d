@@ -27,7 +27,7 @@ pub struct Gate {
 
 /// Path-selected checks. This mirrors CI's path filters: keep it in step with them.
 /// - `i18n --check`: ci.yml's `repo-checks` job runs the catalog check, and its `tests` job the
-///   command-label check when cryolite3d-cli, solidcraft-ui-egui or xtask changes.
+///   command-label check when solidcraft-cli, solidcraft-ui-egui or xtask changes.
 /// - `kernel-cases --coverage`: kernel-rig.yml's build job, when `COVERAGE` in
 ///   scripts/ci/kernel_rig_plan.py matches (the command registry or the cases).
 /// - `plugin-examples`: ci.yml's `wasm` job, for the plugin guide and its examples.
@@ -142,10 +142,10 @@ fn plan(paths: Option<&[String]>, all: bool) -> Vec<(&'static Gate, bool, String
         .collect()
 }
 
-/// A built cryolite3d-cli in the target directory: `profile`'s, when there is one.
+/// A built solidcraft-cli in the target directory: `profile`'s, when there is one.
 fn built_cli(profile: &str) -> Option<PathBuf> {
     let target = std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(|| crate::root().join("target"));
-    let p = target.join(profile).join(format!("cryolite3d-cli{}", std::env::consts::EXE_SUFFIX));
+    let p = target.join(profile).join(format!("solidcraft-cli{}", std::env::consts::EXE_SUFFIX));
     p.is_file().then_some(p)
 }
 

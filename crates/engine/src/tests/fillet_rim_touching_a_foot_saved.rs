@@ -22,7 +22,7 @@ fn measured(s: &mut Session) -> (f64, f64) {
 }
 
 /// `fillet-rim-touching-a-foot-0.70.0.sc` was saved by the Cryolite3D 0.70.0 release CLI
-/// (`cryolite3d-cli run --save`) from the design above. 0.70.0 joined the four rounds where a rim
+/// (`solidcraft-cli run --save`) from the design above. 0.70.0 joined the four rounds where a rim
 /// touches the foot by one patch that stood out 0.125 past the bar's side: 14238.5047 mm³. The
 /// ball rolling on the bar with its rims rounded gives 14245.4400 (`solidcore-ops`'
 /// `rim_touching_a_foot` integrates it), and the post's top rim takes off the ring of the

@@ -1,6 +1,6 @@
 //! Isolated per-file runner for `cargo xtask drawing-corpus`.
 //!
-//! Spawns one fresh `cryolite3d-cli mcp --headless --structured --allow-any-path` subprocess per
+//! Spawns one fresh `solidcraft-cli mcp --headless --structured --allow-any-path` subprocess per
 //! STEP file under a strict wall-clock budget, imports the part, generates ASME B 3rd-angle and
 //! ISO A3 1st-angle drawings with standard views + auto-dimensions, exports PDF/SVG, and runs
 //! `drawing-standards`, `drawing-remeasure`, and the `drawing-sufficiency` hook.
@@ -190,7 +190,7 @@ pub struct FileRunSpec<'a> {
 }
 
 /// Execute the full import -> drawing -> export -> checks pipeline on one STEP file inside an
-/// isolated `cryolite3d-cli` subprocess with a hard per-file wall-clock timeout.
+/// isolated `solidcraft-cli` subprocess with a hard per-file wall-clock timeout.
 pub fn run_file_with_budget(spec: &FileRunSpec<'_>) -> FileResult {
     let started = Instant::now();
     let Some((prog, args)) = spec.cli.split_first() else {
@@ -211,7 +211,7 @@ pub fn run_file_with_budget(spec: &FileRunSpec<'_>) -> FileResult {
                 spec,
                 FileOutcome::Crash,
                 Some("spawn"),
-                format!("failed to spawn cryolite3d-cli ({prog}): {e}"),
+                format!("failed to spawn solidcraft-cli ({prog}): {e}"),
                 started.elapsed().as_millis() as u64,
             );
         }
@@ -1258,7 +1258,7 @@ impl McpPipe {
             line.clear();
             let n = self.stdout.read_line(&mut line).map_err(|e| RpcErr::transport(format!("mcp read {method}: {e}")))?;
             if n == 0 {
-                return Err(RpcErr::transport(format!("cryolite3d-cli exited before replying to {method}")));
+                return Err(RpcErr::transport(format!("solidcraft-cli exited before replying to {method}")));
             }
             let msg: Value = serde_json::from_str(&line).map_err(|e| RpcErr::transport(format!("mcp json {method}: {e}")))?;
             if msg.get("id").and_then(Value::as_u64) == Some(id) {

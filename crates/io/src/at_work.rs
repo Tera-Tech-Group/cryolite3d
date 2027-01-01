@@ -2,13 +2,13 @@
 //! updates, end the MCP servers that only wait for their next call, and ask before it stops one
 //! that is answering a call.
 //!
-//! A server (`cryolite3d-cli mcp`) keeps a report, `<pid>.json` in the per-user folder [`dir`]:
+//! A server (`solidcraft-cli mcp`) keeps a report, `<pid>.json` in the per-user folder [`dir`]:
 //! its process id, when it started, how many calls it is answering, and whether it holds work
 //! that ending it would lose (a design not saved, a render running). A thread rewrites it when
 //! that changes, so the calls themselves never wait for the disk; it is gone when the server
 //! ends, and when it can't be brought up to date (a full disk), so it never says idle while the
 //! server is not. A program with no report is taken to be at work: a command-line run
-//! (`cryolite3d-cli run`, `exec`, ...) is at work until it ends, and so is a server from a
+//! (`solidcraft-cli run`, `exec`, ...) is at work until it ends, and so is a server from a
 //! version that did not report.
 //!
 //! A report is a reading, and a call may start just after it. So the app never ends a server

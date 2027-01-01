@@ -1025,7 +1025,7 @@ pub struct AgentChat {
     /// with a shared conversation informs the agent on its next turn (#16282).
     seen_design: Option<Box<(u64, String, Option<String>)>>,
     tools_available: Option<bool>,
-    /// The agent was started with Cryolite3D's tools (cryolite3d-cli and the control port were
+    /// The agent was started with Cryolite3D's tools (solidcraft-cli and the control port were
     /// both there): if they are still unavailable, they failed to start, not to be found.
     tools_bridged: bool,
     /// The latest completed turn's notice; older notices remain in the transcript.
@@ -1405,13 +1405,13 @@ impl AgentChat {
     pub fn state(&self) -> State {
         self.state.unwrap_or(State::Off)
     }
-    /// The agent is ready but was started without Cryolite3D's tools (no `cryolite3d-cli` was
+    /// The agent is ready but was started without Cryolite3D's tools (no `solidcraft-cli` was
     /// found, or no control port), so no reply can read or change the design (#12283).
     pub(crate) fn without_design(&self) -> bool {
         self.state() == State::Ready && self.tools_available == Some(false)
     }
     /// Why [`Self::without_design`], and what to do about it: the chat's endpoint did not start,
-    /// `cryolite3d-cli` was not found (as the notice `connect` posts says), or it was found but
+    /// `solidcraft-cli` was not found (as the notice `connect` posts says), or it was found but
     /// its tools did not start (an endpoint agent whose MCP start failed; the error is in the chat).
     pub(crate) fn no_design_hint(&self) -> &'static str {
         if self.tools_port.is_none() {
@@ -2028,7 +2028,7 @@ pub(crate) fn assistant_tip(app: &SolveApp, mark: AssistantMark) -> String {
 static RUNS_CLI: std::sync::OnceLock<()> = std::sync::OnceLock::new();
 
 /// This program runs the CLI when started with `--cli`, so the agent chat starts it, not a
-/// `cryolite3d-cli` file, as the agent's MCP server. Call before the window opens.
+/// `solidcraft-cli` file, as the agent's MCP server. Call before the window opens.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn set_runs_cli() {
     let _ = RUNS_CLI.set(());
@@ -2036,7 +2036,7 @@ pub fn set_runs_cli() {
 
 /// The program and its leading arguments that run the CLI for the agent chat's MCP bridge:
 /// `CRYOLITE3D_CLI` when set, else this app's own executable with `--cli` (it is the CLI; no file
-/// beside it to find or lose), else a `cryolite3d-cli` found by [`find_cli`] (a host that is not
+/// beside it to find or lose), else a `solidcraft-cli` found by [`find_cli`] (a host that is not
 /// the app, such as tests).
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn bridge_cli() -> Option<(std::path::PathBuf, Vec<String>)> {
@@ -2057,7 +2057,7 @@ fn cli_override() -> Option<std::path::PathBuf> {
     solidcraft_engine::geom::env::var("CLI").map(std::path::PathBuf::from).filter(|p| p.is_file())
 }
 
-/// `cryolite3d-cli` next to this program, else on the search path: the command an assistant
+/// `solidcraft-cli` next to this program, else on the search path: the command an assistant
 /// outside Cryolite3D is given (Help > Connect, the AI connect switch), which must outlive this
 /// window.
 #[cfg(not(target_arch = "wasm32"))]

@@ -1470,7 +1470,7 @@ fn a_box_end_past_its_full_round_reduces_to_the_full_round() {
     assert!((got - want).abs() < 1e-6 * want, "{got} vs {want}");
 }
 
-/// `ski-holder-slot-rounds-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run
+/// `ski-holder-slot-rounds-refused-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run
 /// --save --allow-errors`): the slotted plate of tangency-labs/solidcore#3750 as a STEP import
 /// from the same release, with a fillet of 0.1 mm along every edge of the top face. The release
 /// refused it where a convex and a concave round meet as their common face narrows to zero width.
@@ -1505,7 +1505,7 @@ fn slot_mouth_rounds_0_69_0_refused_build_when_opened() {
     assert!(rel(volume(&mut s), saved) < 1e-9, "the plate before the rounds is as saved: {}", volume(&mut s));
 }
 
-/// `slot-mouth-rounds-reduced-0.77.0.sc`, saved by Cryolite3D 0.77.0 (`cryolite3d-cli run --save`): a
+/// `slot-mouth-rounds-reduced-0.77.0.sc`, saved by Cryolite3D 0.77.0 (`solidcraft-cli run --save`): a
 /// plate 20 x 40 x 10 and a wall 20 x 20 x 10 on its back half, both cut off by the plane x = 0,
 /// the side of a slot. The wall's upright edge there is rounded 2. Then the plate's edge at the slot
 /// and the foot of the wall are rounded 3, set to reduce to fit. 0.77.0 could not end the plate's
@@ -1565,7 +1565,7 @@ fn a_chord_round_goes_round_the_foot_of_a_square_boss() {
     }
 }
 
-/// `chord-round-hexagon-boss-0.69.0.sc` was saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save
+/// `chord-round-hexagon-boss-0.69.0.sc` was saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save
 /// --allow-errors`): a hexagonal boss, 10 on a side and 10 high, on a 60 x 60 x 10 plate, with a
 /// chord round ("Base round") round its foot whose width is a parameter. At 2 sqrt 2 the release
 /// builds it; at 0.5 sqrt 2, as saved, it refused the corners and kept the body without the round.
@@ -1820,7 +1820,7 @@ fn a_reduced_foot_round_saved_by_0_69_0_keeps_its_size_though_a_new_one_is_reduc
     stays_as_saved_until_its_size_changes("boss-foot-round-reduce-0.69.0.sc", "Foot round", 0.999, saved, now);
 }
 
-/// `narrow-strip-round-reduce-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`): a
+/// `narrow-strip-round-reduce-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): a
 /// strip 32 x 7 x 5, a long top edge asked for 40 with fit reduce (#38866). 0.70.0 took the largest
 /// radius that builds, 20.36, which cuts across the strip and leaves 0.0002 mm³ of it. A new one is
 /// reduced to 4.99, the largest that stays on both faces beside the edge, and takes its section
@@ -3052,7 +3052,7 @@ fn a_round_refused_past_a_dipping_wall_saved_by_0_69_0_now_builds() {
     assert!((volume - saved - fill).abs() < 20.0 * 14.0 * 1e-5, "{volume} vs {}", saved + fill);
 }
 
-/// Two blocks 10 wide and 10 high, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save
+/// Two blocks 10 wide and 10 high, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save
 /// --allow-errors`), their upright edge at the origin and top edge along x = 0 chamfered 0.8 and
 /// then the long top edge along y = 0 by the parameter `bevel`, raised from 0.3 to 2, which the
 /// release refused as too large for the faces beside it, keeping the block without it:
@@ -3892,7 +3892,7 @@ fn sloped_block_with_two_rounds() -> f64 {
 }
 
 /// #35675: `rounds-beside-a-short-arc-on-a-sloped-wall-0.69.0.sc`, saved by Cryolite3D 0.69.0
-/// (`cryolite3d-cli run --save`), is the block of [`sloped_block_with_two_rounds`]. The rounds
+/// (`solidcraft-cli run --save`), is the block of [`sloped_block_with_two_rounds`]. The rounds
 /// reach `4 (1 - cos 60) = 2` from the walls, and the arc runs `4 cos 30 = 3.46` from them. 0.69.0
 /// compared that with the radius, 4, and rounded the arc too: one face more and 2.17 mm³ less.
 ///
@@ -3976,7 +3976,7 @@ fn a_sheet_round_cutting_into_a_hole_keeps_the_faces() {
     assert!(rel(total, 2448.0 + 55.42 * PI) < 1e-6, "{total}");
 }
 
-/// `sheet-round-into-a-hole-0.70.0.sc` was saved by Cryolite3D 0.70.0 (`cryolite3d-cli run
+/// `sheet-round-into-a-hole-0.70.0.sc` was saved by Cryolite3D 0.70.0 (`solidcraft-cli run
 /// --save`) from the sheet and the round above, `A` the sheet and `Body1` the face taken off it:
 /// the release built the round and kept nothing of the sheet but its two faces. Opened now (the
 /// blend family's pending result version), it is shown as saved, the rebuild says the sheet came
@@ -4521,7 +4521,7 @@ fn a_sheet_round_that_uses_up_a_narrow_face_builds() {
     assert!(rel(total, 502.0 + 34.5 * PI) < 1e-6, "{total}");
 }
 
-/// `open-block-round-by-hole-0.71.0.sc` was saved by Cryolite3D 0.71.0 (`cryolite3d-cli run
+/// `open-block-round-by-hole-0.71.0.sc` was saved by Cryolite3D 0.71.0 (`solidcraft-cli run
 /// --save`) from the cube and the round of #38009 above: the release built the round and kept
 /// three faces, 416.335 mm². Opened now, it is shown as saved, the rebuild says the sheet came out
 /// differently and keeps it, and Undo shows the round failed and the sheet's four faces, together
@@ -4777,7 +4777,7 @@ fn a_chamfer_on_a_sewn_sheet_whose_open_end_runs_onto_the_floor_keeps_the_faces(
 }
 
 /// `trough-sheet-chamfer-past-its-open-end-0.73.0.sc` was saved by Cryolite3D 0.73.0
-/// (`cryolite3d-cli run --save`) from the sewn sheet and the chamfer of 1.4 above: the release
+/// (`solidcraft-cli run --save`) from the sewn sheet and the chamfer of 1.4 above: the release
 /// built the chamfer and kept two faces, the sheet less the chamfer's strip, L (√24 + 10.8)/2 −
 /// 1.4 L, and the chamfer, 1.4√2 wide along the seam's length L = √40. Opened now, it is shown as
 /// saved, the rebuild says the sheet came out differently and keeps it, and Undo shows the chamfer
@@ -5216,7 +5216,7 @@ fn a_round_over_a_floor_with_a_blind_boss_hole_keeps_both_outer_rims() {
     }
 }
 
-/// `round-past-both-rims-ledge-0.75.0.sc` was saved by Cryolite3D 0.75.0 (`cryolite3d-cli run --save`)
+/// `round-past-both-rims-ledge-0.75.0.sc` was saved by Cryolite3D 0.75.0 (`solidcraft-cli run --save`)
 /// from the part above with the radius-8 round. The release kept the round on the floor's plane and cut
 /// it off at the floor's edge: its centre is (3.6, 8) in x,z, tangent to z = 0 and through (-1.2, 1.6),
 /// so it stands 8 - sqrt(64 - 1.6²) = 0.1616 above the edge. That section's fill,

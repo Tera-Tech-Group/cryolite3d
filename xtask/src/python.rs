@@ -4,7 +4,7 @@
 //! version: a nightly's CLI says `0.53.0`, but its files are `0.53.0-nightly.<date>.<run>.<attempt>`.
 //!
 //! `cargo xtask python wheel --platform TAG --version VERSION [--cli PATH] [--out DIR]`: a wheel of
-//! the package as it stands (generate the bindings first), with `cryolite3d-cli` from `--cli` under
+//! the package as it stands (generate the bindings first), with `solidcraft-cli` from `--cli` under
 //! `solidcraft/bin/` for a platform wheel, or none for `--platform any`. The release workflow runs
 //! it on each platform's own released binary (`packaging/python/wheels.sh`), so a wheel carries
 //! the bytes `SHA256SUMS.txt` lists, signed where the release is.
@@ -12,9 +12,9 @@
 //! Two listings, both from the build, are the only input, so the bindings cannot drift from what
 //! the program does:
 //!
-//! - `cryolite3d-cli commands --schemas`: every engine command becomes a method under
+//! - `solidcraft-cli commands --schemas`: every engine command becomes a method under
 //!   `Session.cmd` (`d.cmd.solid.box(...)`), which sends MCP's `execute`;
-//! - `tools/list` from `cryolite3d-cli mcp --headless`: every MCP tool becomes a method of the
+//! - `tools/list` from `solidcraft-cli mcp --headless`: every MCP tool becomes a method of the
 //!   session (`d.measure(...)`), so a tool added to the server appears with the next build.
 //!
 //! Names: ids split on `.`; a segment or parameter that is a Python keyword gets a trailing `_`
@@ -84,7 +84,7 @@ pub fn run(root: &Path, args: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
-/// Builds `cryolite3d-cli` with the `ci` profile, as the fast gate does, and returns its path.
+/// Builds `solidcraft-cli` with the `ci` profile, as the fast gate does, and returns its path.
 pub(crate) fn build_cli(root: &Path) -> Result<PathBuf, String> {
     let mut build = crate::cargo();
     build.args(["build", "-q", "--profile", "ci", "-p", "solidcraft-cli"]);
@@ -96,9 +96,9 @@ pub(crate) fn build_cli(root: &Path) -> Result<PathBuf, String> {
 pub(crate) fn cli_json(cli: &Path, args: &[&str]) -> Result<Value, String> {
     let out = Command::new(cli).args(args).output().map_err(|e| format!("python: {}: {e}", cli.display()))?;
     if !out.status.success() {
-        return Err(format!("python: cryolite3d-cli {} failed:\n{}", args.join(" "), String::from_utf8_lossy(&out.stderr)));
+        return Err(format!("python: solidcraft-cli {} failed:\n{}", args.join(" "), String::from_utf8_lossy(&out.stderr)));
     }
-    serde_json::from_slice(&out.stdout).map_err(|e| format!("python: cryolite3d-cli {}: {e}", args.join(" ")))
+    serde_json::from_slice(&out.stdout).map_err(|e| format!("python: solidcraft-cli {}: {e}", args.join(" ")))
 }
 
 /// The server's version and its `tools/list`, from a headless MCP server.
@@ -638,7 +638,7 @@ fn wheel(root: &Path, args: &[&str]) -> Result<(), String> {
     }
     let binary = match (&cli, platform.as_str()) {
         (Some(_), "any") => return Err("python wheel: a wheel for any platform carries no binary; leave out --cli".into()),
-        (None, p) if p != "any" => return Err(format!("python wheel: a {p} wheel needs --cli, the release's cryolite3d-cli for it")),
+        (None, p) if p != "any" => return Err(format!("python wheel: a {p} wheel needs --cli, the release's solidcraft-cli for it")),
         (Some(path), _) => {
             let name = if platform.starts_with("win") { "cryolite3d-cli.exe" } else { "cryolite3d-cli" };
             Some((name, std::fs::read(path).map_err(|e| format!("python wheel: {}: {e}", path.display()))?))
