@@ -18,7 +18,7 @@ Report what you observed, never a guessed cause: "the fillet fails with `…`", 
 ## 2. Reproduce in a fresh design
 Start from nothing, so the report does not depend on the user's file.
 - **Headless:** write the steps as a command script `{"commands":[...]}` and run `solidcraft-cli run repro.json`. A failing feature fails the run and names the feature. This never touches the design open in the app.
-- **Over MCP:** `call_command file.new`, then the steps in one `batch {"commands":[...],"rollback":false}`. With `rollback: false` the steps before the failure stay, so you can inspect the state it failed in. When the server is bridged to the app and the open design is `dirty`, ask before `file.new`.
+- **Over MCP:** `call_command file.new`, then the steps in one `batch {"commands":[...],"rollback":false}`. With `rollback: false` the steps before the failure stay, so you can inspect the state it failed in. In the app a `dirty` design stays open and the new one opens beside it. Headless `file.new` discards it, so save it or ask first.
 - Find commands and parameters with `find_commands {"query":"fillet"}` and `find_commands {"query":"solid.fillet","detail":true}`, not the unfiltered catalog.
 - **Only in the user's design:** `solidcraft-cli script design.sc --out repro.json` writes its history as a command script. `solidcraft-cli eval repro.json` replays it and prints the measurements and the timeline (exit status 1 when a feature fails; `--allow-errors` exits 0); `solidcraft-cli run repro.json` stops at the first failing feature. If the script rebuilds without the problem, say so in the report: it then depends on something the history does not hold (an import, a file the design links to).
 - **Interactive only** (a dialog, a pick, a drag, the viewport): write the clicks as numbered app steps. A script cannot show those.
@@ -46,12 +46,12 @@ Shrink while the same failure, with the same message, still happens. Re-run afte
 - Check screenshots for other windows, file names and anything personal.
 
 ## 6. Search, then write
-- Search before writing: `gh issue list -R tangency-labs/solidcraft --state all --search "fillet radius"` with two or three words from the error and the command. If one matches, add the minimal script and your version to it as a comment, instead of filing a new one.
+- Search before writing: `gh issue list -R Tera-Tech-Group/cryolite3d --state all --search "fillet radius"` with two or three words from the error and the command. If one matches, add the minimal script and your version to it as a comment, instead of filing a new one.
 - Write the report with `reference/report-template.md`. Title `<Area>: <what fails>`, such as `Fillet: a radius above half the edge's face fails with "…"`.
 - Show the user the finished report. File it only after they approve, in one of these ways:
   - **From the app**, when you drive it (the control channel, or MCP through `solidcraft-cli mcp --connect`): `diagnostics.report_issue`, below.
   - **By the user**, with **Report a bug** in the app's title bar: a form for a ticket on tickets.solidcraft.io, where they paste your report and choose the attachments. If they turned on **Report a bug opens a public GitHub draft instead** in Preferences, it opens a public GitHub issue draft, not the form.
-  - **As a GitHub issue**, headless or when the user prefers it: `gh issue create -R tangency-labs/solidcraft --label bug --title "…" --body-file report.md`.
+  - **As a GitHub issue**, headless or when the user prefers it: `gh issue create -R Tera-Tech-Group/cryolite3d --label bug --title "…" --body-file report.md`.
 
 ## 7. Filing from the app
 `call_command {"id":"diagnostics.report_issue","params":{"title":"…","description":"…","design":false}}`

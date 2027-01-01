@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#2453",
-  "tangency-labs/solidcraft#2183"
+  "Tera-Tech-Group/cryolite3d#2453",
+  "Tera-Tech-Group/cryolite3d#2183"
  ],
  "what": "a rectangle that straddles the revolve axis (x from -5 to 15 about the sketch y axis)",
  "source": "invariants",

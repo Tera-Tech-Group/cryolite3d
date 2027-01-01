@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/cove-round-past-strip-0.69.0.sc` | Cryolite3D | made for the test, not from anyone's model: a block with a leaning front, a narrow cove, a round on its side edge and a hole, saved with Cryolite3D 0.69.0 | MIT OR Apache-2.0 |

@@ -4,9 +4,9 @@
 //! appears in the application bar beside Report a bug; it opens a small window with the version,
 //! the release notes and Download, Skip this version and Remind me later.
 //!
-//! A launcher (ArtCraft Launcher) can manage this copy: `CRYOLITE3D_MANAGED_BY=<its name>`, or its
-//! `installed.json` records this installation. The checks run as before, but the window only says
-//! to update Cryolite3D in that launcher: no Update now, no AppImage replacement, no Download.
+//! A launcher can manage this copy when `CRYOLITE3D_MANAGED_BY=<its name>` is set. The checks run
+//! as before, but the window only says to update Cryolite3D in that launcher: no Update now, no
+//! AppImage replacement, no Download. Cryolite3D does not read ArtCraft Launcher install records.
 //!
 //! The request is the only thing sent: no identifiers, no usage data. A short timeout keeps it
 //! from hanging, a failed check (offline, rate limited) stays silent and is retried later, and
@@ -334,7 +334,6 @@ const MAX_RECORD_FILE: u64 = 1 << 20;
 
 /// `a` is `b` or inside it. Slashes, a trailing separator and Windows' `\\?\` prefix don't count;
 /// case counts only where the file system ignores it.
-#[allow(dead_code)]
 fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
     let norm = |p: &Path| {
         let mut t = p.to_string_lossy().replace('\\', "/");
@@ -377,8 +376,8 @@ fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Optio
     Some(base.join(dir).join("installed.json"))
 }
 
-/// What manages this copy, if anything: the variable's value, else "ArtCraft Launcher" when its
-/// install record names this installation. Read-only: nothing is written or created.
+/// What manages this copy, if anything: the `CRYOLITE3D_MANAGED_BY` value. Cryolite3D does not
+/// read launcher install records. `read` is unused.
 /// `read` returns a file's bytes.
 pub fn managed_by(
     os: &str,
@@ -822,6 +821,8 @@ pub struct Updater {
     closing: Option<Receiver<Vec<others::Other>>>,
     /// Still running after closing: the update waits for them, and the Update window says so.
     pub blocked: Vec<others::Other>,
+    /// What quitting does about the other programs from this installation (at_quit.rs).
+    pub at_quit: at_quit::AtQuit,
 }
 
 impl Updater {
@@ -855,22 +856,29 @@ pub fn available(app: &mut SolveApp) -> bool {
         && (app.updater.feed.is_some() || (app.services.http_get.is_some() && app.updater.kind().checks()))
 }
 
-/// Per frame: the first frame of each launch starts an automatic check, the open app checks
-/// again once a day (an hour after a failure), and a finished check is collected.
-pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
-    if STORE_BUILD {
-        return;
-    }
-    poll_install(app);
-    poll_closing(app);
-    if app.updater.closing.is_some() {
-        ctx.request_repaint_after(std::time::Duration::from_millis(100));
-    }
-    // Quitting to restart or install was cancelled (a "save changes?" answered Cancel).
+/// Quitting to restart or install was cancelled (a "save changes?" answered Cancel): the next quit
+/// starts nothing. A store build restarts for a graphics setting too, though it installs nothing.
+fn forget_cancelled_restart(app: &mut SolveApp) {
     if app.updater.launch.is_some() && app.docs.quitting.is_none() && !app.quit_requested {
         app.updater.launch = None;
         app.updater.graphics_restart = false;
     }
+}
+
+/// Per frame: the first frame of each launch starts an automatic check, the open app checks
+/// again once a day (an hour after a failure), and a finished check is collected.
+pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
+    if STORE_BUILD {
+        forget_cancelled_restart(app);
+        return;
+    }
+    poll_install(app);
+    poll_closing(app);
+    at_quit::tick(app, ctx);
+    if app.updater.closing.is_some() {
+        ctx.request_repaint_after(std::time::Duration::from_millis(100));
+    }
+    forget_cancelled_restart(app);
     if !app.updater.started {
         app.updater.started = true;
         #[cfg(not(target_arch = "wasm32"))]
@@ -1127,7 +1135,7 @@ pub fn start_install(app: &mut SolveApp, ctx: &egui::Context) {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let ctx = ctx.clone();
-        let staging = std::env::temp_dir().join("solidcraft-update");
+        let staging = install::staging_dir();
         let net = install::Net { get, download, feed, feed_url, cap };
         let spawned = std::thread::Builder::new().name("update-install".into()).spawn(move || {
             let result = install::run(&release, &kind, &method, std::env::consts::ARCH, &net, &staging, &progress);
@@ -1170,7 +1178,7 @@ fn poll_install(app: &mut SolveApp) {
             // Windows the installer is followed by the new version (see install::relaunch_after).
             let launch = match std::env::current_exe() {
                 #[cfg(windows)]
-                Ok(exe) => install::relaunch_after(program, args, &exe, &install::install_result_file(&exe)),
+                Ok(exe) => install::relaunch_after(program, args, &exe, &install::install_result_file(&exe), std::process::id()),
                 _ => (program.clone(), args.clone()),
             };
             hand_off(app, launch);
@@ -1209,7 +1217,8 @@ fn hand_off(app: &mut SolveApp, launch: (PathBuf, Vec<String>)) {
     close_others(app, false);
 }
 
-/// Close the other programs (the windows too when `windows`), then go on with the hand-off.
+/// Close the other programs (the programs at work and the windows too when `windows`), then go on
+/// with the hand-off.
 fn close_others(app: &mut SolveApp, windows: bool) {
     if app.updater.closing.is_some() || app.updater.pending.is_none() {
         return;
@@ -1224,7 +1233,8 @@ fn close_others(app: &mut SolveApp, windows: bool) {
     };
     let (tx, rx) = std::sync::mpsc::channel();
     let spawned = std::thread::Builder::new().name("update-close-others".into()).spawn(move || {
-        let found = others::find(&solidcraft_engine::io::processes::list(), std::process::id(), &root);
+        let reports = solidcraft_engine::io::at_work::read();
+        let found = others::find(&solidcraft_engine::io::processes::list(), std::process::id(), &root, &reports);
         let still = if found.is_empty() { found } else { others::close(&found, windows, &others::system()) };
         let _ = tx.send(still);
     });
@@ -1264,7 +1274,8 @@ fn finish_hand_off(app: &mut SolveApp) {
     }
 }
 
-/// Close them and update: ask the other Cryolite3D windows to close too, then go on.
+/// Close them and update: end the programs at work and ask the other Cryolite3D windows to close
+/// too, then go on.
 pub fn close_others_and_update(app: &mut SolveApp) {
     close_others(app, true);
 }
@@ -1291,6 +1302,17 @@ pub fn restart_graphics(app: &mut SolveApp) {
 /// Whether the pending launch applies graphics settings, consumed by the native host.
 pub fn take_graphics_restart(app: &mut SolveApp) -> bool {
     std::mem::take(&mut app.updater.graphics_restart) && app.updater.launch.is_some()
+}
+
+/// For the Windows host, as Cryolite3D closes and its window still shows: the command that runs the
+/// downloaded installer, if that is what comes next. Windows opens the installer's permission
+/// prompt behind other windows unless it is started by the program in front. The command waits for
+/// this process to end ([`install::relaunch_after`]). Every other start is left to [`take_launch`].
+pub fn take_installer(app: &mut SolveApp) -> Option<(PathBuf, Vec<String>)> {
+    if app.updater.graphics_restart || !matches!(app.updater.installed, Some(Ok(install::Outcome::Installer(..)))) {
+        return None;
+    }
+    app.updater.launch.take()
 }
 
 /// For the host, as Cryolite3D exits: the program to start (the new version, an installer).
@@ -1324,9 +1346,9 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
     if !app.updater.open {
         return;
     }
-    // Two app instances may share a staging directory. A different instance's
-    // cleanup can remove our verified DMG; offer a fresh download instead of
-    // promising a Quit and update action that cannot open anything (#18844).
+    // The verified DMG can be gone: another instance's update clears downloads
+    // older than a day, and the user can empty the cache. Then offer a fresh download
+    // instead of promising a Quit and update action that cannot open anything (#18844).
     if matches!(&app.updater.installed, Some(Ok(install::Outcome::DmgReady(path))) if !path.is_file()) {
         app.updater.installed = None;
     }
@@ -1459,6 +1481,9 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                 let said =
                     if user_closes { tr!("update.others_running_close_yourself", what = what) } else { tr!("update.others_running", what = what) };
                 ui_kit::text(ui, &said, ui_kit::Text::Report("others_running", true));
+                if app.updater.blocked.iter().any(|o| o.busy) {
+                    ui_kit::text(ui, tr!("update.others_at_work"), ui_kit::Text::Note("others_at_work"));
+                }
             }
             // With a one-click install the footer's main action installs; the download stays one click away.
             if state == State::Offer && one_click {
@@ -1941,6 +1966,7 @@ fn show_markdown_blocks(ui: &mut egui::Ui, blocks: &[Block], t: &Tokens, inline_
     }
 }
 
+pub mod at_quit;
 pub mod install;
 pub mod others;
 

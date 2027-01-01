@@ -131,7 +131,7 @@ def facts(design: str, task: str = "quadruped") -> dict:
             out["size_mm"] = [round(hi[i] - lo[i], 1) for i in range(3)]
         try:
             comps = d.cmd.component.list(compact=True, bodies=True).get("components", [])
-        except sc.SolidCraftError:
+        except sc.Cryolite3DError:
             comps = []
         parts = [c for c in comps if c.get("parent") is not None]
         out["parts"] = len(parts)
@@ -139,7 +139,7 @@ def facts(design: str, task: str = "quadruped") -> dict:
         try:
             bom = d.call("assembly.bom")
             items = bom.get("items") or bom.get("rows") or bom.get("parts") or []
-        except (sc.SolidCraftError, AttributeError):
+        except (sc.Cryolite3DError, AttributeError):
             items = []
         out["bom_items"] = len(items)
         bom_text = " ".join(_strings(items)).lower()
@@ -169,7 +169,7 @@ def facts(design: str, task: str = "quadruped") -> dict:
                     c = f.get("cylinder")
                     if c:
                         holes.append({"body": b["name"], "origin": c["origin"], "axis": _unit(c["axis"]), "d": 2 * c["radius"]})
-            except sc.SolidCraftError:
+            except sc.Cryolite3DError:
                 pass
         out["cylindrical_faces"] = len(holes)
         m25 = [h for h in holes if 2.0 <= h["d"] <= 3.4]
@@ -186,7 +186,7 @@ def facts(design: str, task: str = "quadruped") -> dict:
             out["interferences"] = len(ints)
             out["interference_mm3"] = round(sum(i["volume_mm3"] for i in ints), 1)
             out["interference_unchecked"] = len(r.get("unchecked", []))
-        except sc.SolidCraftError as e:
+        except sc.Cryolite3DError as e:
             out["interferences"] = None
             out["interference_error"] = str(e)[:200]
     k = out["kinds"]

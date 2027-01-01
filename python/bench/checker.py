@@ -177,7 +177,7 @@ def run_checks(d: sc.Session, checks: list) -> list[dict]:
         except Unverified as e:
             out.append({"check": json.dumps(c, default=str)[:160], "ok": False, "unverified": True, "detail": str(e)})
             continue
-        except sc.SolidCraftError as e:
+        except sc.Cryolite3DError as e:
             ok, det = False, f"check failed to run: {str(e)[:200]}"
         out.append({"check": json.dumps(c, default=str)[:160], "ok": ok, "detail": det})
     return out
@@ -188,7 +188,7 @@ def check_step(task: str, step: str, allow: list[str] | None = None) -> dict:
     with sc.headless(allow_paths=[str(Path(step).parent), *(allow or [])]) as d:
         try:
             d.cmd.file.insert_step(path=step)
-        except sc.SolidCraftError as e:
+        except sc.Cryolite3DError as e:
             return {"pass": False, "score": 0.0, "results": [], "error": str(e)[:300]}
         results = run_checks(d, t["checks"]())
     passed = sum(r["ok"] for r in results)

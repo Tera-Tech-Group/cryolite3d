@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/sheet-unfold-held-lip-0.75.0.sc` | Cryolite3D | made for the test, not from anyone's model: a C-shaped sheet with two lips in one plane, unfolded with the narrower one fixed, saved with Cryolite3D 0.75.0 | MIT OR Apache-2.0 |
