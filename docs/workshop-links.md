@@ -1,11 +1,11 @@
-# Workshop links (`solidcraft://`)
+# Workshop links (`cryolite3d://`)
 
 Every item page on the Workshop (<https://norite.studio>) has an **Open in Cryolite3D**
 button. It is a plain link the browser hands to the desktop app:
 
 ```
-solidcraft://workshop/<kind>/<owner>/<name>[@<major.minor.patch>]
-solidcraft://workshop/<kind>/<id>[@<major.minor.patch>]      (the first format, still read)
+cryolite3d://workshop/<kind>/<owner>/<name>[@<major.minor.patch>]
+cryolite3d://workshop/<kind>/<id>[@<major.minor.patch>]      (the first format, still read)
 ```
 
 `kind` is `model`, `plugin` or `part` (`library` also means a parts library). The full format is
@@ -44,7 +44,7 @@ If Cryolite3D is already running, a link opened from the browser goes to that wi
 
 | Platform | Where |
 |---|---|
-| Windows (MSI) | `HKLM\Software\Classes\solidcraft` (an install for all users) or `HKCU\Software\Classes\solidcraft` (just for me), command `"cryolite3d.exe" --open-url "%1"` (`assets/platforms/windows/cryolite3d.wxs`) |
+| Windows (MSI) | `HKLM\Software\Classes\cryolite3d` (an install for all users) or `HKCU\Software\Classes\cryolite3d` (just for me), command `"cryolite3d.exe" --open-url "%1"` (`assets/platforms/windows/cryolite3d.wxs`) |
 | macOS | `CFBundleURLTypes` in `assets/platforms/macos/Info.plist.in`; AppKit hands the link to `application:openURLs:` |
 | Linux (deb, rpm, Flatpak, Snap, Nix, FreeBSD) | `x-scheme-handler/solidcraft` in a hidden entry of its own, `studio.norite.cryolite3d.workshop-links.desktop` (`NoDisplay=true`, `Exec=cryolite3d --open-url %u`); the visible `studio.norite.cryolite3d.desktop` opens files as before (`%f`) |
 | AppImage | the two entries AppRun installs into `~/.local/share/applications` (`Exec="<AppImage>" %F`, and `Exec="<AppImage>" --open-url %u` for links) |
@@ -60,5 +60,5 @@ checked (same size, time and inode). A `block` revocation matches the version as
 (`v1.2.0` and `1.2.0+build` are `1.2.0`).
 
 The portable Windows zip and the plain `.exe` register nothing; links need the MSI. From a
-terminal, `solidcraft --open-url 'solidcraft://workshop/plugin/maker/gears'` does the same as
+terminal, `cryolite3d --open-url 'cryolite3d://workshop/plugin/maker/gears'` does the same as
 clicking the button.

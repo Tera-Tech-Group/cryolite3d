@@ -1,4 +1,4 @@
-"""A minimal MCP client over stdio to ``solidcraft-cli mcp --structured``.
+"""A minimal MCP client over stdio to ``cryolite3d-cli mcp --structured``.
 
 One JSON-RPC message per line. ``--structured`` makes every tool result carry its reply as data
 (``structuredContent: {"result", "notes"?}``), so nothing here parses text."""
@@ -21,8 +21,12 @@ PROTOCOL = "2025-06-18"
 _PINNED_CLI_VALUES = frozenset({"pinned", "package"})
 
 
-class SolidCraftError(RuntimeError):
+class Cryolite3DError(RuntimeError):
     """A tool or command that Cryolite3D refused or that failed; the message is Cryolite3D's."""
+
+
+class ServerExited(Cryolite3DError):
+    """The MCP server closed its output before replying."""
 
 
 def _version_tuple(text: str) -> tuple[int, int] | None:
@@ -31,7 +35,7 @@ def _version_tuple(text: str) -> tuple[int, int] | None:
 
 
 def path_cli_ok(path: str, version: str, where: str = "found on PATH") -> tuple[bool, str]:
-    """Whether a ``solidcraft-cli`` found on PATH (or ``where``) may stand in for this package's own
+    """Whether a ``cryolite3d-cli`` found on PATH (or ``where``) may stand in for this package's own
     version: it must start and be the same minor version or newer. Returns (usable, why not)."""
     try:
         r = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=30, check=False)
@@ -47,7 +51,7 @@ def path_cli_ok(path: str, version: str, where: str = "found on PATH") -> tuple[
 
 
 def installed_app_clis() -> list[str]:
-    """Where an installed Cryolite3D app keeps its ``solidcraft-cli``, best first. That file is a
+    """Where an installed Cryolite3D app keeps its ``cryolite3d-cli``, best first. That file is a
     small launcher beside the app that runs the app itself as the CLI (``Cryolite3D --cli``), so an
     installed app needs no second copy.
     Places a package puts on ``PATH`` anyway (``/usr/bin``) are listed too, for a ``PATH`` that
@@ -63,14 +67,14 @@ def installed_app_clis() -> list[str]:
     return [
         "/usr/bin/cryolite3d-cli",
         "/usr/local/bin/cryolite3d-cli",
-        "/snap/bin/cryolite3d.cli",
+        "/snap/bin/solidcraft.cli",
         os.path.join(os.environ.get("XDG_BIN_HOME") or os.path.join(home, ".local", "bin"), "cryolite3d-cli"),
         os.path.join(home, ".nix-profile", "bin", "cryolite3d-cli"),
     ]
 
 
 def locate_cli(pinned: bool = False) -> tuple[str, str]:
-    """``(path, where it came from)`` of the ``solidcraft-cli`` to run.
+    """``(path, where it came from)`` of the ``cryolite3d-cli`` to run.
 
     By default (``pinned=False``), this checks ``$CRYOLITE3D_CLI``, one bundled in the package,
     the one downloaded earlier for this version, one on ``PATH`` of the same minor version or
@@ -95,7 +99,7 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
         return cached, "downloaded for this version"
     skipped = ""
     if not pinned:
-        found = shutil.which("solidcraft-cli")
+        found = shutil.which("cryolite3d-cli")
         if found:
             ok, skipped = path_cli_ok(found, version)
             if ok:
@@ -108,26 +112,26 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
                 skipped = f"{skipped}; {why}" if skipped else why
     if not version:
         if pinned:
-            raise SolidCraftError(
-                f"cannot locate this package's solidcraft-cli: this checkout has no generated bindings; {_download.HINT}"
+            raise Cryolite3DError(
+                f"cannot locate this package's cryolite3d-cli: this checkout has no generated bindings; {_download.HINT}"
             )
-        raise SolidCraftError(f"solidcraft-cli not found; {skipped + '; ' if skipped else ''}{_download.HINT}")
+        raise Cryolite3DError(f"cryolite3d-cli not found; {skipped + '; ' if skipped else ''}{_download.HINT}")
     if _download.disabled():
         if pinned:
-            raise SolidCraftError(
-                f"solidcraft-cli {version} is not cached and CRYOLITE3D_NO_DOWNLOAD is set; {_download.HINT}"
+            raise Cryolite3DError(
+                f"cryolite3d-cli {version} is not cached and CRYOLITE3D_NO_DOWNLOAD is set; {_download.HINT}"
             )
-        raise SolidCraftError(
-            f"solidcraft-cli not found and CRYOLITE3D_NO_DOWNLOAD is set; {skipped + '; ' if skipped else ''}{_download.HINT}"
+        raise Cryolite3DError(
+            f"cryolite3d-cli not found and CRYOLITE3D_NO_DOWNLOAD is set; {skipped + '; ' if skipped else ''}{_download.HINT}"
         )
     try:
         return _download.download(version), "downloaded for this version"
     except _download.DownloadError as e:
-        raise SolidCraftError(f"{e}; {skipped + '; ' if skipped else ''}{_download.HINT}") from e
+        raise Cryolite3DError(f"{e}; {skipped + '; ' if skipped else ''}{_download.HINT}") from e
 
 
 def find_cli(pinned: bool = False) -> str:
-    """The ``solidcraft-cli`` to run (``locate_cli``'s order); may download it the first time.
+    """The ``cryolite3d-cli`` to run (``locate_cli``'s order); may download it the first time.
     A bare ``CRYOLITE3D_CLI`` command name is returned as set (resolve it with ``shutil.which``
     before opening or statting it). Pass ``pinned=True`` to always return the file path of this
     package's own version."""
@@ -143,7 +147,7 @@ def _resolve_cli(cli: str | None) -> str:
 
 
 class Client:
-    """One ``solidcraft-cli mcp`` process and its MCP session."""
+    """One ``cryolite3d-cli mcp`` process and its MCP session."""
 
     def __init__(self, args: Sequence[str], cli: str | None = None) -> None:
         argv = [_resolve_cli(cli), "mcp", "--structured", *args]
@@ -169,9 +173,12 @@ class Client:
                 self.close()
             raise
 
+    def is_running(self) -> bool:
+        return self._p.poll() is None
+
     def _send(self, msg: dict) -> None:
         if self._p.stdin is None:
-            raise SolidCraftError("the Cryolite3D MCP server has no input")
+            raise Cryolite3DError("the Cryolite3D MCP server has no input")
         self._p.stdin.write(json.dumps(msg) + "\n")
         self._p.stdin.flush()
 
@@ -183,22 +190,22 @@ class Client:
             while True:
                 line = self._p.stdout.readline() if self._p.stdout else ""
                 if not line:
-                    raise SolidCraftError("the Cryolite3D MCP server exited")
+                    raise ServerExited("the Cryolite3D MCP server exited")
                 msg = json.loads(line)
                 if msg.get("id") != n:
                     continue
                 if "error" in msg:
                     err = msg["error"]
-                    raise SolidCraftError(err.get("message", str(err)) if isinstance(err, dict) else str(err))
+                    raise Cryolite3DError(err.get("message", str(err)) if isinstance(err, dict) else str(err))
                 return msg.get("result", {})
 
     def call_tool(self, name: str, arguments: dict) -> tuple[Any, list[str], list[dict]]:
-        """``(result, notes, images)`` of a tool; raises :class:`SolidCraftError` on an error result."""
+        """``(result, notes, images)`` of a tool; raises :class:`Cryolite3DError` on an error result."""
         r = self._rpc("tools/call", {"name": name, "arguments": arguments})
         if "structuredContent" not in r and not r.get("isError"):
-            raise SolidCraftError(
-                f"solidcraft-cli {self.server_version} sends no structured results (`mcp --structured` needs a newer Cryolite3D); "
-                "set CRYOLITE3D_CLI to a newer solidcraft-cli"
+            raise Cryolite3DError(
+                f"cryolite3d-cli {self.server_version} sends no structured results (`mcp --structured` needs a newer Cryolite3D); "
+                "set CRYOLITE3D_CLI to a newer cryolite3d-cli"
             )
         data = r.get("structuredContent") or {}
         result = data.get("result")
@@ -206,7 +213,7 @@ class Client:
         images = [c for c in r.get("content", []) if c.get("type") == "image"]
         if r.get("isError"):
             msg = result if isinstance(result, str) else json.dumps(result)
-            raise SolidCraftError(f"{name}: {msg}")
+            raise Cryolite3DError(f"{name}: {msg}")
         return result, notes, images
 
     def list_tools(self) -> list[dict]:

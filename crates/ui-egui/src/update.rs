@@ -35,14 +35,15 @@ use solidcraft_theme::Tokens;
 pub const STORE_BUILD: bool = cfg!(feature = "mas");
 
 /// The repository releases come from.
-pub const REPO: &str = "Tera-Tech-Group/cryolite3d";
+pub const REPO: &str = "tangency-labs/solidcraft";
 /// The one request an update check makes.
-pub const LATEST_API: &str = "https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest";
+pub const LATEST_API: &str = "https://api.github.com/repos/tangency-labs/solidcraft/releases/latest";
 /// Where Download goes when no package fits this installation.
-pub const RELEASES_PAGE: &str = "https://norite.studio/cryolite3d";
-/// Release pages and assets must be on this repository. Cryolite3D's GitHub releases are not
-/// Cryolite3D packages and are refused.
-const RELEASE_PREFIXES: [&str; 1] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
+pub const RELEASES_PAGE: &str = "https://github.com/Tera-Tech-Group/cryolite3d/releases/latest";
+/// Release pages and assets must be on GitHub, under this repository. The repository moved to the
+/// `tangency-labs` organisation, so releases may still name either owner (older releases and the
+/// links GitHub redirects keep the old one).
+const RELEASE_PREFIXES: [&str; 2] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/", "https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
 
 /// A release page or asset URL: github.com, one of the two owners, exactly `solidcraft`, then
 /// `/releases/` (the trailing slash rules out look-alike names such as `solidcraft-evil`).
@@ -242,7 +243,8 @@ pub fn detect(p: &Probe) -> InstallKind {
             if installed || under("ProgramFiles") || under("ProgramW6432") || under("ProgramFiles(x86)") {
                 return InstallKind::WindowsMsi;
             }
-            if exe.parent().is_some_and(|d| (p.exists)(&d.join("cryolite3d-cli.exe"))) {
+            // The CLI may still be under the name an update moved it to, when it could not be put back.
+            if exe.parent().is_some_and(|d| ["cryolite3d-cli.exe", "cryolite3d-cli.exe.old"].iter().any(|cli| (p.exists)(&d.join(cli)))) {
                 return InstallKind::WindowsPortable;
             }
             InstallKind::WindowsExe
@@ -297,7 +299,7 @@ pub fn this_install() -> InstallKind {
     }
 }
 
-/// The folder the Windows installer recorded (cryolite3d.wxs writes it for upgrades), if any:
+/// The folder the Windows installer recorded (solidcraft.wxs writes it for upgrades), if any:
 /// under HKLM for an all-users install (`machine`), under HKCU for a "just for me" one.
 #[cfg(windows)]
 fn msi_install_dir(machine: bool) -> Option<PathBuf> {
@@ -317,9 +319,7 @@ fn msi_install_dir(_machine: bool) -> Option<PathBuf> {
 /// ("ArtCraft Launcher"). The window then points to it instead of replacing files itself.
 pub const MANAGED_ENV: &str = "CRYOLITE3D_MANAGED_BY";
 
-/// Kept so the old ArtCraft record format stays readable in tests and review. Cryolite3D does not
-/// consult it: [`managed_by`] ignores launcher files.
-#[allow(dead_code)]
+/// The ArtCraft Launcher's name, shown when its install record (not the variable) says it manages this copy.
 const LAUNCHER_NAME: &str = "ArtCraft Launcher";
 
 /// The key the launcher files Cryolite3D under in its `installed.json`.
@@ -334,7 +334,6 @@ const MAX_RECORD_FILE: u64 = 1 << 20;
 
 /// `a` is `b` or inside it. Slashes, a trailing separator and Windows' `\\?\` prefix don't count;
 /// case counts only where the file system ignores it.
-#[allow(dead_code)]
 fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
     let norm = |p: &Path| {
         let mut t = p.to_string_lossy().replace('\\', "/");
@@ -351,7 +350,6 @@ fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
 /// Whether the launcher's `installed.json` (`bytes`) records this installation: its `solidcraft`
 /// entry's `path` (the exe, the AppImage, the `.app`, or the folder of an unpacked tarball) is one
 /// of `places` or contains one.
-#[allow(dead_code)]
 pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bool {
     let Ok(json) = serde_json::from_slice::<Value>(bytes) else { return false };
     let Some(path) = json.get("apps").and_then(|a| a.get(LAUNCHER_APP_ID)).and_then(|r| r.get("path")).and_then(Value::as_str) else {
@@ -366,7 +364,6 @@ pub fn record_matches(bytes: &[u8], places: &[PathBuf], ignore_case: bool) -> bo
 
 /// Where the launcher keeps `installed.json` for this user, as the launcher itself works it out
 /// (`<local data>/artcraft-launcher`, or `ArtCraft Launcher` on Windows and macOS).
-#[allow(dead_code)]
 fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let var = |k: &str| env(k).filter(|v| !v.trim().is_empty()).map(PathBuf::from);
     let (base, dir) = match os {
@@ -393,10 +390,16 @@ pub fn managed_by(
             return Some(name.trim().to_string());
         }
     }
-    // Cryolite3D is not managed by ArtCraft Launcher and does not read its installed.json,
-    // or any Cryolite3D install record. `read` is unused on purpose.
-    let _ = (os, exe, kind, read);
-    None
+    let mut places: Vec<PathBuf> = exe.map(Path::to_path_buf).into_iter().collect();
+    if let InstallKind::AppImage(p) | InstallKind::MacApp(p) = kind {
+        places.push(p.clone());
+    }
+    // The launcher runs an unpacked tarball with its own HOME, so the usual place is out of reach:
+    // `<launcher data>/apps/solidcraft/…` has the record two levels up.
+    let beside_apps = exe.into_iter().flat_map(Path::ancestors).find(|a| a.file_name().is_some_and(|n| n == "apps")).and_then(Path::parent);
+    let records = beside_apps.map(|d| d.join("installed.json")).into_iter().chain(launcher_record_path(os, env));
+    let ignore_case = matches!(os, "windows" | "macos");
+    records.filter_map(|path| read(&path)).any(|bytes| record_matches(&bytes, &places, ignore_case)).then(|| LAUNCHER_NAME.to_string())
 }
 
 /// This machine's manager, looked up once.
@@ -456,18 +459,18 @@ impl InstallKind {
             InstallKind::Flatpak(id) => Some(format!("flatpak update {id}")),
             InstallKind::Snap { store: true } => Some("sudo snap refresh solidcraft".into()),
             InstallKind::Snap { store: false } => {
-                Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("solidcraft-linux-x86_64.snap")))
+                Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.snap")))
             }
             InstallKind::Deb { repo: true } => Some("sudo apt update && sudo apt upgrade".into()),
-            InstallKind::Deb { repo: false } => Some(format!("sudo apt install ./{}", asset.unwrap_or("solidcraft-linux-x86_64.deb"))),
-            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("solidcraft-linux-x86_64.rpm"))),
+            InstallKind::Deb { repo: false } => Some(format!("sudo apt install ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.deb"))),
+            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("cryolite3d-linux-x86_64.rpm"))),
             _ => None,
         }
     }
 }
 
 /// The release asset that installs or replaces this installation, by its fixed name
-/// (docs/releasing.md: `solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …), or
+/// (docs/releasing.md: `cryolite3d-windows-x64.msi`, `cryolite3d-linux-x86_64.AppImage`, …), or
 /// the versioned name for the packages without one. `arch` is `std::env::consts::ARCH`.
 pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<String> {
     let unix = match arch {
@@ -482,19 +485,19 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
     };
     let version = version.trim_start_matches('v');
     Some(match kind {
-        InstallKind::AppImage(_) => format!("solidcraft-linux-{}.AppImage", unix?),
-        InstallKind::Flatpak(_) => format!("solidcraft-linux-{}.flatpak", unix?),
-        InstallKind::Snap { .. } => format!("solidcraft-linux-{}.snap", unix?),
-        InstallKind::Deb { .. } => format!("solidcraft-linux-{}.deb", unix?),
-        InstallKind::Rpm => format!("solidcraft-linux-{}.rpm", unix?),
+        InstallKind::AppImage(_) => format!("cryolite3d-linux-{}.AppImage", unix?),
+        InstallKind::Flatpak(_) => format!("cryolite3d-linux-{}.flatpak", unix?),
+        InstallKind::Snap { .. } => format!("cryolite3d-linux-{}.snap", unix?),
+        InstallKind::Deb { .. } => format!("cryolite3d-linux-{}.deb", unix?),
+        InstallKind::Rpm => format!("cryolite3d-linux-{}.rpm", unix?),
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
-        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
-        InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
+        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("cryolite3d-windows-{}.msi", windows?),
+        InstallKind::WindowsPortable => format!("cryolite3d-windows-{}-portable.zip", windows?),
         // The lone .exe updates from the portable zip: the same cryolite3d.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
-        InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),
-        InstallKind::MacApp(_) => format!("solidcraft-macos-{}.dmg", unix?),
+        InstallKind::WindowsExe => format!("cryolite3d-windows-{}-portable.zip", windows?),
+        InstallKind::MacApp(_) => format!("cryolite3d-macos-{}.dmg", unix?),
         InstallKind::Dev | InstallKind::Web | InstallKind::Other => return None,
     })
 }
@@ -809,9 +812,9 @@ pub struct Updater {
     /// A release given by `CRYOLITE3D_UPDATE_FEED` (a file), for tests and screenshots.
     feed: Option<PathBuf>,
     /// The one-click update in progress (`install`).
-    job: Option<(Receiver<Result<install::Outcome, String>>, Arc<install::Progress>)>,
+    job: Option<(Receiver<Result<install::Outcome, install::Stopped>>, Arc<install::Progress>)>,
     /// The last one-click update's result.
-    pub installed: Option<Result<install::Outcome, String>>,
+    pub installed: Option<Result<install::Outcome, install::Stopped>>,
     /// A program for the host to start as Cryolite3D exits (restart, installer).
     launch: Option<(PathBuf, Vec<String>)>,
     /// The host should drop process-local graphics fallback overrides for this restart.
@@ -822,6 +825,8 @@ pub struct Updater {
     closing: Option<Receiver<Vec<others::Other>>>,
     /// Still running after closing: the update waits for them, and the Update window says so.
     pub blocked: Vec<others::Other>,
+    /// What quitting does about the other programs from this installation (at_quit.rs).
+    pub at_quit: at_quit::AtQuit,
 }
 
 impl Updater {
@@ -855,22 +860,29 @@ pub fn available(app: &mut SolveApp) -> bool {
         && (app.updater.feed.is_some() || (app.services.http_get.is_some() && app.updater.kind().checks()))
 }
 
-/// Per frame: the first frame of each launch starts an automatic check, the open app checks
-/// again once a day (an hour after a failure), and a finished check is collected.
-pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
-    if STORE_BUILD {
-        return;
-    }
-    poll_install(app);
-    poll_closing(app);
-    if app.updater.closing.is_some() {
-        ctx.request_repaint_after(std::time::Duration::from_millis(100));
-    }
-    // Quitting to restart or install was cancelled (a "save changes?" answered Cancel).
+/// Quitting to restart or install was cancelled (a "save changes?" answered Cancel): the next quit
+/// starts nothing. A store build restarts for a graphics setting too, though it installs nothing.
+fn forget_cancelled_restart(app: &mut SolveApp) {
     if app.updater.launch.is_some() && app.docs.quitting.is_none() && !app.quit_requested {
         app.updater.launch = None;
         app.updater.graphics_restart = false;
     }
+}
+
+/// Per frame: the first frame of each launch starts an automatic check, the open app checks
+/// again once a day (an hour after a failure), and a finished check is collected.
+pub fn tick(app: &mut SolveApp, ctx: &egui::Context) {
+    if STORE_BUILD {
+        forget_cancelled_restart(app);
+        return;
+    }
+    poll_install(app);
+    poll_closing(app);
+    at_quit::tick(app, ctx);
+    if app.updater.closing.is_some() {
+        ctx.request_repaint_after(std::time::Duration::from_millis(100));
+    }
+    forget_cancelled_restart(app);
     if !app.updater.started {
         app.updater.started = true;
         #[cfg(not(target_arch = "wasm32"))]
@@ -976,7 +988,7 @@ fn fetch_approved(feed: Option<&Path>, http: Option<&HttpGet>, url: Option<&str>
         && url.is_none()
         && let (Some(get), Some(cap)) = (http, cap)
     {
-        let tag_url = format!("https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/tags/v{cap}");
+        let tag_url = format!("https://api.github.com/repos/tangency-labs/solidcraft/releases/tags/v{cap}");
         match get(&tag_url).and_then(|body| Release::parse(&body)) {
             Ok(release) if approved(&release, Some(cap)) => return Ok(release),
             Err(e @ FetchError::RateLimited { .. }) => return Err(e),
@@ -1127,7 +1139,7 @@ pub fn start_install(app: &mut SolveApp, ctx: &egui::Context) {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let ctx = ctx.clone();
-        let staging = std::env::temp_dir().join("solidcraft-update");
+        let staging = install::staging_dir();
         let net = install::Net { get, download, feed, feed_url, cap };
         let spawned = std::thread::Builder::new().name("update-install".into()).spawn(move || {
             let result = install::run(&release, &kind, &method, std::env::consts::ARCH, &net, &staging, &progress);
@@ -1136,7 +1148,7 @@ pub fn start_install(app: &mut SolveApp, ctx: &egui::Context) {
         });
         if let Err(e) = spawned {
             app.updater.job = None;
-            app.updater.installed = Some(Err(e.to_string()));
+            app.updater.installed = Some(Err(e.to_string().into()));
         }
     }
     #[cfg(target_arch = "wasm32")]
@@ -1159,8 +1171,8 @@ fn poll_install(app: &mut SolveApp) {
     };
     app.updater.job = None;
     // Cancel already cleared the job in the UI; ignore a late "cancelled" result so Offer returns
-    // without an error banner (#8908).
-    if matches!(&result, Err(e) if e == "cancelled" || e.contains("cancelled")) {
+    // without an error banner (#8908). One that names files left behind is always shown.
+    if matches!(&result, Err(e) if e.left.is_empty() && e.contains("cancelled")) {
         app.updater.installed = None;
         return;
     }
@@ -1170,7 +1182,7 @@ fn poll_install(app: &mut SolveApp) {
             // Windows the installer is followed by the new version (see install::relaunch_after).
             let launch = match std::env::current_exe() {
                 #[cfg(windows)]
-                Ok(exe) => install::relaunch_after(program, args, &exe, &install::install_result_file(&exe)),
+                Ok(exe) => install::relaunch_after(program, args, &exe, &install::install_result_file(&exe), std::process::id()),
                 _ => (program.clone(), args.clone()),
             };
             hand_off(app, launch);
@@ -1209,7 +1221,8 @@ fn hand_off(app: &mut SolveApp, launch: (PathBuf, Vec<String>)) {
     close_others(app, false);
 }
 
-/// Close the other programs (the windows too when `windows`), then go on with the hand-off.
+/// Close the other programs (the programs at work and the windows too when `windows`), then go on
+/// with the hand-off.
 fn close_others(app: &mut SolveApp, windows: bool) {
     if app.updater.closing.is_some() || app.updater.pending.is_none() {
         return;
@@ -1224,7 +1237,8 @@ fn close_others(app: &mut SolveApp, windows: bool) {
     };
     let (tx, rx) = std::sync::mpsc::channel();
     let spawned = std::thread::Builder::new().name("update-close-others".into()).spawn(move || {
-        let found = others::find(&solidcraft_engine::io::processes::list(), std::process::id(), &root);
+        let reports = solidcraft_engine::io::at_work::read();
+        let found = others::find(&solidcraft_engine::io::processes::list(), std::process::id(), &root, &reports);
         let still = if found.is_empty() { found } else { others::close(&found, windows, &others::system()) };
         let _ = tx.send(still);
     });
@@ -1264,7 +1278,8 @@ fn finish_hand_off(app: &mut SolveApp) {
     }
 }
 
-/// Close them and update: ask the other Cryolite3D windows to close too, then go on.
+/// Close them and update: end the programs at work and ask the other Cryolite3D windows to close
+/// too, then go on.
 pub fn close_others_and_update(app: &mut SolveApp) {
     close_others(app, true);
 }
@@ -1291,6 +1306,17 @@ pub fn restart_graphics(app: &mut SolveApp) {
 /// Whether the pending launch applies graphics settings, consumed by the native host.
 pub fn take_graphics_restart(app: &mut SolveApp) -> bool {
     std::mem::take(&mut app.updater.graphics_restart) && app.updater.launch.is_some()
+}
+
+/// For the Windows host, as Cryolite3D closes and its window still shows: the command that runs the
+/// downloaded installer, if that is what comes next. Windows opens the installer's permission
+/// prompt behind other windows unless it is started by the program in front. The command waits for
+/// this process to end ([`install::relaunch_after`]). Every other start is left to [`take_launch`].
+pub fn take_installer(app: &mut SolveApp) -> Option<(PathBuf, Vec<String>)> {
+    if app.updater.graphics_restart || !matches!(app.updater.installed, Some(Ok(install::Outcome::Installer(..)))) {
+        return None;
+    }
+    app.updater.launch.take()
 }
 
 /// For the host, as Cryolite3D exits: the program to start (the new version, an installer).
@@ -1324,9 +1350,9 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
     if !app.updater.open {
         return;
     }
-    // Two app instances may share a staging directory. A different instance's
-    // cleanup can remove our verified DMG; offer a fresh download instead of
-    // promising a Quit and update action that cannot open anything (#18844).
+    // The verified DMG can be gone: another instance's update clears downloads
+    // older than a day, and the user can empty the cache. Then offer a fresh download
+    // instead of promising a Quit and update action that cannot open anything (#18844).
     if matches!(&app.updater.installed, Some(Ok(install::Outcome::DmgReady(path))) if !path.is_file()) {
         app.updater.installed = None;
     }
@@ -1449,7 +1475,12 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                     }
                 }
                 (_, Some(Err(e)), _) => {
-                    ui_kit::text(ui, &tr!("update.install_failed", error = e), ui_kit::Text::Report("failed", true));
+                    let said = if e.left.is_empty() {
+                        tr!("update.install_failed", error = &e.why)
+                    } else {
+                        tr!("update.install_failed_left", error = &e.why, files = &e.left.join(", "))
+                    };
+                    ui_kit::text(ui, &said, ui_kit::Text::Report("failed", true));
                 }
                 _ => {}
             }
@@ -1459,6 +1490,9 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                 let said =
                     if user_closes { tr!("update.others_running_close_yourself", what = what) } else { tr!("update.others_running", what = what) };
                 ui_kit::text(ui, &said, ui_kit::Text::Report("others_running", true));
+                if app.updater.blocked.iter().any(|o| o.busy) {
+                    ui_kit::text(ui, tr!("update.others_at_work"), ui_kit::Text::Note("others_at_work"));
+                }
             }
             // With a one-click install the footer's main action installs; the download stays one click away.
             if state == State::Offer && one_click {
@@ -1941,6 +1975,7 @@ fn show_markdown_blocks(ui: &mut egui::Ui, blocks: &[Block], t: &Tokens, inline_
     }
 }
 
+pub mod at_quit;
 pub mod install;
 pub mod others;
 

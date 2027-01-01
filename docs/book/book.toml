@@ -1,7 +1,7 @@
 [book]
 title = "Cryolite3D"
 description = "An open-source parametric 3D CAD application in pure Rust: user guide and developer guide."
-authors = ["SolidCraft contributors"]
+authors = ["Cryolite3D contributors"]
 language = "en"
 src = "src"
 

@@ -30,14 +30,14 @@ From there, [A tour of the window](ui-tour.md) shows what's where, and
 
 ### Installing on Windows
 
-The installer (`solidcraft-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who Cryolite3D
+The installer (`cryolite3d-windows-x64.msi`, also for ARM64 and 32-bit PCs) asks who Cryolite3D
 is for:
 
 - **Install for all users (needs admin)**, the default: into `C:\Program Files\Norite\Cryolite3D`, with
-  the Start menu entry, `.sc` files and `solidcraft://` links set up for everyone on the computer.
+  the Start menu entry, `.sc` files and `cryolite3d://` links set up for everyone on the computer.
   Windows asks for an administrator's permission.
 - **Install just for me**: into `%LocalAppData%\Programs\Norite\Cryolite3D`, with the Start menu entry,
-  `.sc` files, `solidcraft://` links and `solidcraft-cli` on the PATH set up for your account
+  `.sc` files, `cryolite3d://` links and `cryolite3d-cli` on the PATH set up for your account
   only. No administrator is needed.
 
 Silent installs, updates and having both kinds on one computer are covered in the
@@ -73,7 +73,7 @@ sudo apt install -y curl gpg
 curl -fsSL https://apt.solidcraft.io/solidcraft.gpg | sudo gpg --dearmor --yes -o /usr/share/keyrings/solidcraft.gpg
 echo "deb [signed-by=/usr/share/keyrings/solidcraft.gpg] https://apt.solidcraft.io stable main" | sudo tee /etc/apt/sources.list.d/solidcraft.list
 sudo apt update
-sudo apt install solidcraft
+sudo apt install cryolite3d
 ```
 
 ### Linux Flatpak
@@ -84,28 +84,28 @@ to the same user installation:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists solidcraft https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
-flatpak install --user solidcraft studio.norite.cryolite3d
+flatpak remote-add --user --if-not-exists cryolite3d https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
+flatpak install --user cryolite3d studio.norite.cryolite3d
 flatpak run studio.norite.cryolite3d
 ```
 
 ### Linux Snap
 
 On Ubuntu and other distributions with snapd, download the latest release's
-[Snap package for x86-64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-x86_64.snap)
-or [Snap package for ARM64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/solidcraft-linux-aarch64.snap).
+[Snap package for x86-64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/cryolite3d-linux-x86_64.snap)
+or [Snap package for ARM64](https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/cryolite3d-linux-aarch64.snap).
 Open a terminal in the download folder and install the package for your computer.
 
 For x86-64:
 
 ```sh
-sudo snap install --dangerous ./solidcraft-linux-x86_64.snap
+sudo snap install --dangerous ./cryolite3d-linux-x86_64.snap
 ```
 
 For ARM64:
 
 ```sh
-sudo snap install --dangerous ./solidcraft-linux-aarch64.snap
+sudo snap install --dangerous ./cryolite3d-linux-aarch64.snap
 ```
 
 Snap installs don't update automatically; the [installing reference](install-reference.md#linux-snap)
@@ -115,15 +115,15 @@ has the details.
 
 To build Cryolite3D from source, install
 [rustup](https://rustup.rs/), which installs the Rust version the repository pins
-(`rust-toolchain.toml`, 1.99.1) the first time you run `cargo` in it:
+(`rust-toolchain.toml`, 1.100.1) the first time you run `cargo` in it:
 
 ```sh
-git clone https://github.com/Tera-Tech-Group/cryolite3d && cd solidcraft
+git clone https://github.com/Tera-Tech-Group/cryolite3d && cd cryolite3d
 cargo run --release -p solidcraft -- --sample   # opens with a sample part
 ```
 
-`solidcraft part.step` opens a STEP, IGES, 3MF, STL or OBJ file as a new design, and
-`solidcraft design.sc` opens a saved design. Windows builds cross-compile from Linux with
+`cryolite3d part.step` opens a STEP, IGES, 3MF, STL or OBJ file as a new design, and
+`cryolite3d design.sc` opens a saved design. Windows builds cross-compile from Linux with
 `cargo xwin build --release --target x86_64-pc-windows-msvc -p solidcraft`.
 
 ## Web
@@ -143,7 +143,7 @@ browser quirks are in the [installing and hosting reference](install-reference.m
 
 ## CLI
 
-`solidcraft-cli` runs the same commands without a window:
+`cryolite3d-cli` runs the same commands without a window:
 
 ```sh
 cargo run --release -p solidcraft-cli -- commands                       # every command, as JSON
@@ -166,7 +166,7 @@ A script is a list of commands:
 ]}
 ```
 
-![The bracket example, rendered by solidcraft-cli snapshot](../generated/bracket.png)
+![The bracket example, rendered by cryolite3d-cli snapshot](../generated/bracket.png)
 
 Units are millimetres and degrees unless an expression says otherwise (`"1 in"`, `"30 deg"`),
 and Z is up.

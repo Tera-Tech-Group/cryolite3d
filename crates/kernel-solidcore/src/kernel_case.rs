@@ -1,7 +1,7 @@
 //! A failed operation's kernel case ([`solidcraft_kernel_api::KernelCase`]): the operation run
 //! again with SMLib's operations traced ([`crate::smlib_trace`]), and the failing call with the
 //! calls that made its operands written as one entry of solidcore's kernel rig (its corpus
-//! README's format, as `solidcraft-cli kernel-cases --export` writes it, the operand records in a
+//! README's format, as `cryolite3d-cli kernel-cases --export` writes it, the operand records in a
 //! gzip beside it). It replays on the kernel alone (`KERNEL_CASES_ENTRY`) and is checked against
 //! the failing call's stable code.
 //!

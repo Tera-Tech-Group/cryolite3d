@@ -13,7 +13,7 @@ shrinks: `cargo xtask lists` fails on a case it does not list, and on a listed c
 
 ```sh
 cargo xtask kernel-cases                                    # every case
-cargo xtask kernel-cases --cli target/release/solidcraft-cli --out /tmp/run   # with a CLI already built
+cargo xtask kernel-cases --cli target/release/cryolite3d-cli --out /tmp/run   # with a CLI already built
 cargo run -p solidcraft-cli -- kernel-cases tests/kernel-cases/booleans/<id>   # one case
 ```
 
@@ -64,12 +64,12 @@ covers a command with no source at all is `cov-<short-name>`.
 
 Each case has:
 
-- `recipe.json`: an engine command script (`{"commands": [...]}`, as `solidcraft-cli run`
+- `recipe.json`: an engine command script (`{"commands": [...]}`, as `cryolite3d-cli run`
   takes) or an oracle recipe (`tests/oracle/*/recipe.json`). `$CASE` in a string is the case
   directory, for an input file such as `$CASE/input.step` (written by hand from the STEP or IGES
   specification, never a user's file), and `$OUT` a scratch directory outside the repository for
   files the case writes (an export).
-- `expected.json`: the right answer, graded by `solidcraft-cli kernel-cases`.
+- `expected.json`: the right answer, graded by `cryolite3d-cli kernel-cases`.
 
 A script may start with `"base": "<case directory>"` (relative to its own directory): that case's
 commands, and its own base's, run first. The ladder's cases build on each other this way.
@@ -133,7 +133,7 @@ Every area is a regression suite: each case is one small case of one issue, with
 answer. `.github/workflows/kernel-rig.yml` runs them, and the ladder, on pull requests (not
 drafts; once approved for CI) and merge groups: CI (`ci.yml`) calls it, and the required `ci`
 check fails when it does. A plan job (`scripts/ci/kernel_rig_plan.py`) picks the areas from the
-changed files, one job builds `solidcraft-cli` (the profiling profile: release without LTO) and the rig's runner, and a matrix of
+changed files, one job builds `cryolite3d-cli` (the profiling profile: release without LTO) and the rig's runner, and a matrix of
 shards runs them in parallel: the ladder in one, the selected areas in up to three (each runs its
 areas one after another, every one even after a failure); the rig's summary job
 (`Kernel rig / kernel-rig`) passes when every selected shard does (and when none was selected).
@@ -141,7 +141,7 @@ Pushes to main and develop, the release gate (`release-gate.yml`) and a run by h
 area. Each area runs:
 
 ```sh
-cargo xtask kernel-cases --area <area> --cli target/release/solidcraft-cli \
+cargo xtask kernel-cases --area <area> --cli target/release/cryolite3d-cli \
   --known-failing tests/kernel-cases/<area>/KNOWN_FAILING
 ```
 
@@ -163,7 +163,7 @@ request, so the list only shrinks and never goes stale:
 - a regression: fix it in the same pull request.
 
 To check a list locally before pushing: `cargo xtask kernel-cases --area <area> --cli
-target/release/solidcraft-cli --known-failing tests/kernel-cases/<area>/KNOWN_FAILING`.
+target/release/cryolite3d-cli --known-failing tests/kernel-cases/<area>/KNOWN_FAILING`.
 
 ### Which areas a pull request runs
 
@@ -190,8 +190,8 @@ joins: new kernel cases go to solidcore's corpus.
 
 ### Every command has a case
 
-`cargo xtask kernel-cases --coverage --cli target/release/solidcraft-cli` (run in the gate's
-build job) lists every registry command (`solidcraft-cli commands`, planned ones aside) that no
+`cargo xtask kernel-cases --coverage --cli target/release/cryolite3d-cli` (run in the gate's
+build job) lists every registry command (`cryolite3d-cli commands`, planned ones aside) that no
 `recipe.json` here runs, and fails unless `EXEMPT` lists it: one line a command, `<id>  <why it
 has no case>`, each section sorted. Lines before `[to cover]` have no geometry to grade (the
 view, rendering, appearance, files, component and parameter bookkeeping, ...). Lines after it
@@ -328,9 +328,9 @@ running part grows one tier at a time through `base`), so the last case carries 
   `method` gives the derivation).
 
 ```sh
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli --gate
-cargo xtask kernel-cases --ladder --cli target/release/solidcraft-cli --record "why"
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli --gate
+cargo xtask kernel-cases --ladder --cli target/release/cryolite3d-cli --record "why"
 ```
 
 The ladder needs no known-failing list: the golden is the reference. Its shard in the kernel rig

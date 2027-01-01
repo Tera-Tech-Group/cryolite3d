@@ -10,29 +10,29 @@ floor in `Cargo.toml`.
 Run the current app without installing it:
 
 ```sh
-nix run github:bherbruck/solidcraft#solidcraft -- --sample
+nix run github:bherbruck/solidcraft#cryolite3d -- --sample
 ```
 
-Inside a checkout, `nix run .` and `nix run .#solidcraft` launch the desktop app.
-`nix run .#cli -- --version` launches the CLI. The legacy `.#solidcraft` app name
+Inside a checkout, `nix run .` and `nix run .#cryolite3d` launch the desktop app.
+`nix run .#cli -- --version` launches the CLI. The legacy `.#cryolite3d` app name
 also works. These commands use the flake's exact wrapped binary, rather than an
 older executable already on your shell's `PATH`.
 
 Build without installing:
 
 ```sh
-nix build github:bherbruck/solidcraft#solidcraft
+nix build github:bherbruck/solidcraft#cryolite3d
 ./result/bin/solidcraft --version
 ./result/bin/solidcraft --sample
 ```
 
-The result contains `solidcraft`, `solidcraft-cli` and the deprecated old-name CLI alias
+The result contains `cryolite3d`, `cryolite3d-cli` and the deprecated old-name CLI alias
 (see [compatibility.md](compatibility.md)). **Building does not install a desktop-menu entry.** For a user
 profile installation, run:
 
 ```sh
-nix profile install github:bherbruck/solidcraft#solidcraft
-solidcraft --sample
+nix profile install github:bherbruck/solidcraft#cryolite3d
+cryolite3d --sample
 ```
 
 On Linux, this installs the Cryolite3D desktop entry, MIME definition and generated icon
@@ -47,10 +47,10 @@ back in. The desktop/application ID is unchanged (see
 Check which executable a plain terminal command would run:
 
 ```sh
-type -a solidcraft
-readlink -f "$(command -v solidcraft)"
-solidcraft --version
-nix run github:bherbruck/solidcraft#solidcraft -- --version
+type -a cryolite3d
+readlink -f "$(command -v cryolite3d)"
+cryolite3d --version
+nix run github:bherbruck/solidcraft#cryolite3d -- --version
 ```
 
 An unrelated old executable on `PATH` is not updated by `nix build`.
@@ -118,4 +118,4 @@ The environment overrides the preference: `CRYOLITE3D_WAYLAND=1` (always native 
 `nix develop` supplies runtime libraries and uses the Rust/C toolchain already on
 your `PATH`. `nix develop .#rust` supplies the pinned toolchain, C linker and
 `target/nix` build directory. Both retain the GUI and CLI's existing Cargo package
-names (`solidcraft`, `solidcraft-cli`).
+names (`cryolite3d`, `cryolite3d-cli`).

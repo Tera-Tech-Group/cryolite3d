@@ -117,6 +117,7 @@ impl Protocol for Cryolite3D {
             "plugin_tools": true,
             "screenshot_labels": ["bodies"],
             "screenshot_shown": solidcraft_engine::view::PICTURE_SHOWN_KEYS,
+            "screenshot_threads": true,
             "screenshot_transparent": true,
             "joint_drive": true,
             "joint_pose": true,
@@ -184,7 +185,7 @@ pub fn start(listen_on: auth::Listen, ctx: egui::Context, wake: Wake) -> Result<
     if matches!(listen_on, auth::Listen::Default) {
         solidcraft_engine::note!("Cryolite3D: control channel on the default port 127.0.0.1:{port} (Preferences > Assistant turns it off)");
     }
-    // The discovery file: where `solidcraft-cli mcp` finds this app with no arguments.
+    // The discovery file: where `cryolite3d-cli mcp` finds this app with no arguments.
     match APP.write_current_port(port) {
         Ok(_) => {
             if let Ok(mut p) = APP_PORT.lock() {
@@ -365,6 +366,7 @@ mod tests {
         assert_eq!((&r["ok"], &r["result"]["param_check"]), (&json!(true), &json!(["off", "warn", "strict"])), "{r}");
         assert_eq!(r["result"]["screenshot_labels"], json!(["bodies"]), "{r}");
         assert_eq!(r["result"]["screenshot_shown"], json!(["isolate", "hide", "opacity"]), "{r}");
+        assert_eq!(r["result"]["screenshot_threads"], true, "{r}");
         assert_eq!(r["result"]["screenshot_transparent"], true, "{r}");
         // The Assistant bridge's methods (#23624) are advertised, so a client need not probe them.
         assert_eq!(r["result"]["assistant_bridge"], true, "{r}");

@@ -70,15 +70,15 @@ jobs:
           grep -q 'RemoveFile Id="RemoveStartMenuShortcutCad".*Name="Cryolite3D CAD.lnk"' assets/platforms/windows/cryolite3d.wxs
           desktop-file-validate assets/platforms/linux/studio.norite.cryolite3d.desktop
           desktop-file-validate assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop
-          # Double-clicking a file runs the visible entry as it always has; solidcraft:// links have the hidden entry of their own.
+          # Double-clicking a file runs the visible entry as it always has; cryolite3d:// links have the hidden entry of their own.
           grep -qx 'Exec=cryolite3d %f' assets/platforms/linux/studio.norite.cryolite3d.desktop
-          ! grep -q 'x-scheme-handler' assets/platforms/linux/studio.norite.cryolite3d.desktop || { echo '::error file=assets/platforms/linux/studio.norite.cryolite3d.desktop::solidcraft:// links belong to the hidden workshop-links entry, not the visible one'; exit 1; }
+          ! grep -q 'x-scheme-handler' assets/platforms/linux/studio.norite.cryolite3d.desktop || { echo '::error file=assets/platforms/linux/studio.norite.cryolite3d.desktop::cryolite3d:// links belong to the hidden workshop-links entry, not the visible one'; exit 1; }
           grep -qx 'Exec=cryolite3d --open-url %u' assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop
           grep -qx 'NoDisplay=true' assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop
           # The window's X11 class is its app id; the old ids stay only as the rename shims.
           grep -qx 'StartupWMClass=studio.norite.cryolite3d' assets/platforms/linux/studio.norite.cryolite3d.desktop
           grep -q '<id>studio.norite.cryolite3d</id>' assets/platforms/linux/studio.norite.cryolite3d.metainfo.xml.in
-          grep -qx 'X-Flatpak-RenamedFrom=io.tangencylabs.solidcraft.desktop;ai.storyteller.solidcraft.desktop;' assets/platforms/linux/studio.norite.cryolite3d.desktop
+          grep -qx 'X-Flatpak-RenamedFrom=studio.norite.cryolite3d.desktop;ai.storyteller.solidcraft.desktop;' assets/platforms/linux/studio.norite.cryolite3d.desktop
           grep -qF -e '--end-of-life-rebase=' packaging/flatpak-site.sh
           sed -e 's/@VERSION@/0.0.0/' -e 's/@DATE@/2026-01-01/' assets/platforms/linux/studio.norite.cryolite3d.metainfo.xml.in >"$RUNNER_TEMP/studio.norite.cryolite3d.metainfo.xml"
           appstreamcli validate --no-net --explain "$RUNNER_TEMP/studio.norite.cryolite3d.metainfo.xml"

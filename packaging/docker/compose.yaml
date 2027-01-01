@@ -7,9 +7,9 @@
 #
 # CRYOLITE3D_PORT picks the host port (default 8080). Saving designs needs HTTPS or localhost:
 # on a server, put a TLS reverse proxy (Caddy, Traefik, nginx) in front of it.
-name: solidcraft
+name: cryolite3d
 services:
-  solidcraft:
+  cryolite3d:
     image: ghcr.io/tangency-labs/solidcraft-web:latest
     build:
       context: ../..

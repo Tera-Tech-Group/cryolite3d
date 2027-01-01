@@ -10,13 +10,13 @@
       "id": "ORIGINAL-2026-10-CATALOG",
       "name": "Original Cryolite3D catalog contribution",
       "license": "MIT OR Apache-2.0",
-      "author": "SolidCraft contributors",
+      "author": "Cryolite3D contributors",
       "authorship": "Original AI-assisted specification and developer tooling prepared for the repository owner.",
       "external_assets_bundled": false,
       "commercial_product_extraction": false,
       "gpl_implementation_reference": false,
       "sources": [
-        "SRC-SOLIDCRAFT-BASE",
+        "SRC-CRYOLITE3D-BASE",
         "SRC-SETTINGS",
         "SRC-SELENE-V7",
         "SRC-SELENE-ATTRIBUTION",
@@ -35,7 +35,7 @@
   ],
   "sources": [
     {
-      "id": "SRC-SOLIDCRAFT-BASE",
+      "id": "SRC-CRYOLITE3D-BASE",
       "name": "Cryolite3D personal integration base",
       "url": "https://github.com/0xlillith/solidcraft/tree/93a2922c5ee272fb605703ae84c05825b4a74607",
       "use": "Own-project rules and documented architecture.",

@@ -3,7 +3,7 @@
 //!
 //! Pages runs it on the release build it publishes (dist/web), right after building it, so a wasm
 //! that grows shows up on the push to main that grew it. It measures every `*_bg.wasm` under the
-//! site: the app (`solidcraft-web-<hash>_bg.wasm`, which also runs the Forms compute worker),
+//! site: the app (`cryolite3d-web-<hash>_bg.wasm`, which also runs the Forms compute worker),
 //! named without its content hash. For each it prints the raw size, the gzip size (what a browser
 //! downloads) and the code section, and, when the wasm still has a name section, the code each
 //! crate adds.
@@ -159,7 +159,7 @@ fn find_wasm(site: &Path) -> Result<Vec<(String, PathBuf)>, String> {
     Ok(out)
 }
 
-/// `solidcraft-web-8939e1fc068a0728` -> `solidcraft-web`; a name without a hex hash stays as it is.
+/// `cryolite3d-web-8939e1fc068a0728` -> `solidcraft-web`; a name without a hex hash stays as it is.
 fn wasm_name(stem: &str) -> &str {
     match stem.rsplit_once('-') {
         Some((base, hash)) if hash.len() >= 8 && hash.bytes().all(|b| b.is_ascii_hexdigit()) => base,
@@ -463,7 +463,7 @@ mod tests {
 
     #[test]
     fn names_drop_the_content_hash_only() {
-        assert_eq!(wasm_name("solidcraft-web-8939e1fc068a0728"), "solidcraft-web");
+        assert_eq!(wasm_name("cryolite3d-web-8939e1fc068a0728"), "solidcraft-web");
         assert_eq!(wasm_name("solidcraft-web"), "solidcraft-web");
         assert_eq!(crate_of("_ZN9solidcore3ops6fillet17h0123E"), "solidcore");
         assert_eq!(crate_of("&mut dyn egui::Widget"), "egui");

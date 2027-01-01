@@ -27,7 +27,7 @@ the black-box suites would miss once the kernel is swapped.
 cargo install cargo-mutants --locked
 CARGO_TARGET_DIR=$PWD/target cargo mutants --in-place \
   -f crates/kernel-solidcore/src/measure.rs \
-  --test-package solidcraft-cli --test-package solidcraft-engine \
+  --test-package cryolite3d-cli --test-package solidcraft-engine \
   --baseline skip --timeout 900 --build-timeout 900
 ```
 

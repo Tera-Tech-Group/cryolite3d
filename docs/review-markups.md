@@ -42,6 +42,8 @@ Which face a point lies on is decided with exact geometry, the B-rep's own faces
 
 A body renamed since is found again by the feature that made it, and a face or an edge by its name among that feature's bodies, or where it was marked once its body is joined into another. A body another feature made, given a deleted body's name, does not take over its markups.
 
+[Kept measurements](kept-measurements.md) find their faces, edges and bodies with the same code.
+
 ## Commands
 
 | Command | Does |
@@ -55,7 +57,7 @@ A body renamed since is found again by the feature that made it, and a face or a
 | `markup.reopen` | opens a closed one again, with an optional `reason` |
 | `markup.delete` | takes a markup away, and its pictures out of the design |
 
-A markup is named by its number or its guid (`markup`). `by` says who writes; without it, `agent`. Each has input and output schemas (`engine.describe`). They need no window and open no dialog, so they run the same from a script on the design (`solidcraft-cli run review.json --in bracket.sc`), MCP and the control channel:
+A markup is named by its number or its guid (`markup`). `by` says who writes; without it, `agent`. Each has input and output schemas (`engine.describe`). They need no window and open no dialog, so they run the same from a script on the design (`cryolite3d-cli run review.json --in bracket.sc`), MCP and the control channel:
 
 ```json
 {"commands": [

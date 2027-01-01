@@ -48,7 +48,7 @@
     "notices": [
       {
         "scope": "Original rover geometry and Cryolite3D emblem",
-        "author": "0xlillith and SolidCraft contributors",
+        "author": "0xlillith and Cryolite3D contributors",
         "license": "MIT OR Apache-2.0",
         "source": "https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/ATTRIBUTION.md"
       },

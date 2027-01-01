@@ -16,7 +16,7 @@
   The MSI and the portable zip hold one engine: their cryolite3d-cli.exe is a small launcher that
   starts `cryolite3d.exe --cli` (apps/solidcraft-cli/src/bundle_stub.rs), as on macOS and Linux.
   cryolite3d.exe delay-loads opengl32.dll, so that also runs on Server Core, which has none.
-  The icon comes from $env:CRYOLITE3D_ICONS (cryolite3d.ico, made by `solidcraft-cli icon`), or
+  The icon comes from $env:CRYOLITE3D_ICONS (cryolite3d.ico, made by `cryolite3d-cli icon`), or
   is drawn by the CLI just built when this machine can run it.
 
   Signing happens outside this script (packaging/windows/sign.ps1, from the release workflow),
@@ -81,7 +81,7 @@ if (-not $SkipBuild -and $Phase -ne 'package') {
   # proc-macros are unaffected.
   $flagVar = 'CARGO_TARGET_' + ($Target.ToUpper() -replace '-', '_') + '_RUSTFLAGS'
   [Environment]::SetEnvironmentVariable($flagVar, '-C target-feature=+crt-static')
-  # One invocation for the app, the real CLI and its launcher (solidcraft-cli-bundle). Cargo unifies
+  # One invocation for the app, the real CLI and its launcher (cryolite3d-cli-bundle). Cargo unifies
   # features per invocation, so the app's eframe turns on wgpu's GL backend in the CLI too; both
   # delay-load opengl32.dll (their build.rs), which the import check below holds them to. Building
   # the CLI in a second invocation without the app compiled most of the workspace again: 20 of the
@@ -258,14 +258,14 @@ $CanRun = switch ($HostArch) {
   'arm64' { $true }
   'x64' { $Arch -ne 'arm64' }
   'x86' { $Arch -eq 'x86' }
-  default { throw "cannot tell this machine's architecture ('$HostArch'), so cannot decide whether to run solidcraft-cli --version" }
+  default { throw "cannot tell this machine's architecture ('$HostArch'), so cannot decide whether to run cryolite3d-cli --version" }
 }
 
 if ($CanRun) {
   # The launcher (it starts cryolite3d.exe --cli) and the real CLI.
-  Invoke-Native 'solidcraft-cli --version' { & (Join-Path $Stage 'cryolite3d-cli.exe') --version }
-  Invoke-Native 'solidcraft-cli --version (the real CLI)' { & (Join-Path $Stage 'cryolite3d-cli-full.exe') --version }
+  Invoke-Native 'cryolite3d-cli --version' { & (Join-Path $Stage 'cryolite3d-cli.exe') --version }
+  Invoke-Native 'cryolite3d-cli --version (the real CLI)' { & (Join-Path $Stage 'cryolite3d-cli-full.exe') --version }
 } else {
-  Write-Output "skipping solidcraft-cli --version: an $Arch build doesn't run on this $HostArch machine"
+  Write-Output "skipping cryolite3d-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
 Get-Item $Outputs | Format-Table Name, Length

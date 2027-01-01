@@ -27,14 +27,14 @@ usage: cargo xtask drawing-standards (--scene FILE | --design FILE | --step FILE
 
 inputs (choose one):
   --scene FILE          check a saved drawing.scene JSON (or enriched bundle) offline
-  --design FILE         open a .sc design headlessly via solidcraft-cli and check its drawing
+  --design FILE         open a .sc design headlessly via cryolite3d-cli and check its drawing
   --step FILE           insert a .step file headlessly, create standard views, and check the sheet
 
 options:
   --standard NAME       asme (default), asme_inch, or iso
   --drawing ID_OR_NAME  saved drawing to open when a design contains several drawings
   --sheet NAME          sheet id or name to inspect in live mode (default: Sheet 1)
-  --cli PATH            path to an already-built solidcraft-cli binary
+  --cli PATH            path to an already-built cryolite3d-cli binary
   --pdf FILE            also validate an exported PDF file
   --svg FILE            also validate an exported SVG file
   --dxf FILE            also validate an exported DXF file
@@ -205,7 +205,7 @@ fn resolve_cli(cli_arg: Option<&str>) -> Vec<String> {
         Some(p) => vec![p.to_string()],
         None => {
             let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-            vec![cargo, "run".into(), "-q".into(), "--profile".into(), "ci".into(), "-p".into(), "solidcraft-cli".into(), "--".into()]
+            vec![cargo, "run".into(), "-q".into(), "--profile".into(), "ci".into(), "-p".into(), "cryolite3d-cli".into(), "--".into()]
         }
     }
 }
@@ -268,7 +268,7 @@ struct LiveGathered {
     dxf: Option<PathBuf>,
 }
 
-/// Drive `solidcraft-cli mcp --headless` to inspect a drawing sheet (creating one if needed for a
+/// Drive `cryolite3d-cli mcp --headless` to inspect a drawing sheet (creating one if needed for a
 /// STEP or part-only design) and optionally export PDF/SVG/DXF.
 fn gather_live(
     cli: &[String],
@@ -432,7 +432,7 @@ fn extract_dimension_kind(dim_val: &Value) -> Option<String> {
     kind.as_object()?.keys().next().cloned()
 }
 
-/// Minimal newline-delimited JSON-RPC client for `solidcraft-cli mcp --headless --structured`.
+/// Minimal newline-delimited JSON-RPC client for `cryolite3d-cli mcp --headless --structured`.
 struct McpSession {
     child: Child,
     stdin: ChildStdin,
@@ -452,7 +452,7 @@ impl McpSession {
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
-            .map_err(|e| format!("failed to spawn solidcraft-cli ({prog}): {e}"))?;
+            .map_err(|e| format!("failed to spawn cryolite3d-cli ({prog}): {e}"))?;
         let stdin = child.stdin.take().ok_or("failed to open child stdin")?;
         let stdout = BufReader::new(child.stdout.take().ok_or("failed to open child stdout")?);
         let mut s = Self { child, stdin, stdout, next_id: 1 };
@@ -482,7 +482,7 @@ impl McpSession {
             line.clear();
             let n = self.stdout.read_line(&mut line).map_err(|e| format!("mcp read {method}: {e}"))?;
             if n == 0 {
-                return Err(format!("solidcraft-cli mcp exited before replying to {method}"));
+                return Err(format!("cryolite3d-cli mcp exited before replying to {method}"));
             }
             let msg: Value = serde_json::from_str(&line).map_err(|e| format!("mcp json {method}: {e}"))?;
             if msg.get("id").and_then(Value::as_u64) == Some(id) {

@@ -36,6 +36,6 @@ def prepare(cli,out):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("new_output",type=Path)
-    cli.add_argument("--solidcraft-cli",default="solidcraft-cli")
+    cli.add_argument("--solidcraft-cli",default="cryolite3d-cli")
     a=cli.parse_args()
     prepare(a.solidcraft_cli,a.new_output.resolve())

@@ -1,0 +1,1 @@
+| crates/engine/src/tests/fixtures/coaxial-rims-blend-refused-0.69.0.sc | Cryolite3D contributors | Original synthetic pair of cylinders with a blend surface, made for issue #38505 and saved by the Cryolite3D 0.69.0 release CLI; no user part, no third-party geometry; saved-design test fixture | MIT OR Apache-2.0 |

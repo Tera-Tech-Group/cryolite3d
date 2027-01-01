@@ -18,7 +18,7 @@ class AppRunCli(unittest.TestCase):
         (self.appdir / "usr/bin").mkdir(parents=True)
         (self.appdir / "usr/share/applications").mkdir(parents=True)
         shutil.copy(ROOT / "packaging/linux/AppRun", self.appdir / "AppRun")
-        (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text("[Desktop Entry]\nExec=solidcraft\n")
+        (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text("[Desktop Entry]\nExec=cryolite3d\n")
         for name in ("cryolite3d", "cryolite3d-cli"):
             p = self.appdir / "usr/bin" / name
             p.write_text(f"#!/bin/sh\necho {name} \"$@\"\n")
@@ -102,7 +102,7 @@ class AppRunCli(unittest.TestCase):
         src.mkdir(parents=True)
         (src / "studio.norite.cryolite3d.png").write_bytes(b"\x89PNG\r\n\x1a\n")
         (self.appdir / "usr/share/applications/studio.norite.cryolite3d.desktop").write_text(
-            "[Desktop Entry]\nExec=solidcraft\nIcon=studio.norite.cryolite3d\n"
+            "[Desktop Entry]\nExec=cryolite3d\nIcon=studio.norite.cryolite3d\n"
         )
         self.run_apprun()
         desk = (self.home / ".local/share/applications/studio.norite.cryolite3d.desktop").read_text()
@@ -119,7 +119,7 @@ class AppRunCli(unittest.TestCase):
 
     def test_workshop_links_get_a_hidden_entry_of_their_own(self):
         # The shipped entries: the visible one opens files as it always has (%f, no scheme), and
-        # solidcraft:// links have a hidden entry that passes the link after --open-url.
+        # cryolite3d:// links have a hidden entry that passes the link after --open-url.
         linux = ROOT / "assets/platforms/linux"
         shipped = (linux / "studio.norite.cryolite3d.desktop").read_text()
         handler = (linux / "studio.norite.cryolite3d.workshop-links.desktop").read_text()

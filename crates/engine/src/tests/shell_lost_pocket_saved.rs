@@ -6,7 +6,7 @@ fn volume(s: &mut Session) -> f64 {
     run(s, "inspect.measure", json!({}))["bodies"][0]["volume_mm3"].as_f64().unwrap()
 }
 
-/// `shell-lost-pocket-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`solidcraft-cli run --save`): the
+/// `shell-lost-pocket-0.69.0.sc`, saved by Cryolite3D 0.69.0 (`cryolite3d-cli run --save`): the
 /// part of #37129, a 24 x 16 x 14 block with two slots that meet, shelled by 1.9 with the top
 /// open. 0.69.0 left the hollow under the slots (20.2 * 12.2 * 4.2 = 1035.048) solid: 4202.476
 /// where 3167.428 is left by hand. Opened, it is shown as saved and said to come out

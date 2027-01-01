@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# The Python wheel of the `solidcraft` client (python/, docs/python-api.md) and the CLI archives it
+# The Python wheel of the `cryolite3d` client (python/, docs/python-api.md) and the CLI archives it
 # downloads (python/src/solidcraft/_download.py). Every desktop package carries the launcher as
-# solidcraft-cli, so the package jobs write the real CLI alone and this script copies those archives.
+# cryolite3d-cli, so the package jobs write the real CLI alone and this script copies those archives.
 #
 #   VERSION=<version> packaging/python/wheels.sh [ARTIFACTS] [OUT]
 #
@@ -41,7 +41,7 @@ for pkg in linux-x86_64 linux-aarch64 freebsd-x86_64; do
   [ -f "$archive" ] || { echo "wheels.sh: missing $archive" >&2; exit 1; }
   mkdir -p "$WORK/pkg-$pkg"
   tar -xzf "$archive" -C "$WORK/pkg-$pkg"
-  cli="$(find_one "$WORK/pkg-$pkg" solidcraft-cli)"
+  cli="$(find_one "$WORK/pkg-$pkg" cryolite3d-cli)"
   chmod +x "$cli"
   if [ "$pkg" = linux-x86_64 ]; then
     # A nightly's CLI says 0.53.0; --release keeps the package downloading this release's files.

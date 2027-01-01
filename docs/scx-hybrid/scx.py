@@ -3,7 +3,7 @@
 
 The model writes a short Python script using Cryolite3D's own vocabulary (box, cylinder, sketch,
 extrude, hole, fillet, part...). Each call runs immediately in Cryolite3D through the official
-`solidcraft-cli mcp` bridge. Every `run` ends with a compact numeric summary of what changed, so the
+`cryolite3d-cli mcp` bridge. Every `run` ends with a compact numeric summary of what changed, so the
 check is automatic, and can add a small picture.
 
 Prototype for benchmarking only: the script runs with a restricted set of builtins in this process
@@ -11,15 +11,15 @@ Prototype for benchmarking only: the script runs with a restricted set of builti
 with models and prompts you trust. A real integration would use a sandboxed interpreter.
 
 usage:
-  python scx.py [--port 7879] [--look-default]        connect to a running Cryolite3D (solidcraft --control 7879)
-  python scx.py --headless [--in FILE] [--text-only]  start its own headless Cryolite3D through solidcraft-cli
+  python scx.py [--port 7879] [--look-default]        connect to a running Cryolite3D (cryolite3d --control 7879)
+  python scx.py --headless [--in FILE] [--text-only]  start its own headless Cryolite3D through cryolite3d-cli
     --text-only   for clients that cannot show images: no pictures, no `look` tool
-  SCX_CLI=path/to/solidcraft-cli   if solidcraft-cli is not on PATH
+  SCX_CLI=path/to/cryolite3d-cli   if cryolite3d-cli is not on PATH
 """
 import ast, json, math, subprocess, sys, traceback
 
 import os
-CLI = os.environ.get("SCX_CLI") or "solidcraft-cli"
+CLI = os.environ.get("SCX_CLI") or "cryolite3d-cli"
 PORT = 7879
 HEADLESS = "--headless" in sys.argv
 START_FILE = next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--in" and i + 1 < len(sys.argv)), None)

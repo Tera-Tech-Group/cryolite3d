@@ -1,4 +1,4 @@
-//! The speed and quality gate (#26304): the rig's cases run on two builds of `solidcraft-cli`,
+//! The speed and quality gate (#26304): the rig's cases run on two builds of `cryolite3d-cli`,
 //! this change's and its base's (`main`), and the change fails on a case it made **dramatically**
 //! slower or worse. Without it, a change that made an operation 10 times slower merged green
 //! whenever its answer stayed right (#25995, one of 15 reported in one month).
@@ -1123,7 +1123,7 @@ fn fresh_exe(release: &Path) -> String {
 /// (`CARGO_TARGET_DIR`, a Cargo config) is followed and an old binary in `target/profiling` is never
 /// compared instead; [`fresh_exe`] then picks the build itself over a link a process holds.
 fn build(dir: &Path, target: Option<&Path>) -> Result<String, String> {
-    println!("perf: building solidcraft-cli (profiling: release without LTO) in {}", dir.display());
+    println!("perf: building cryolite3d-cli (profiling: release without LTO) in {}", dir.display());
     let mut c = crate::cargo();
     c.current_dir(dir).args(["build", "--profile", "profiling", "--locked", "-p", "solidcraft-cli", "--message-format=json-render-diagnostics"]);
     if let Some(t) = target {
@@ -1132,15 +1132,15 @@ fn build(dir: &Path, target: Option<&Path>) -> Result<String, String> {
     // Cargo's messages are read from stdout; its progress and errors still show on stderr.
     let out = c.stderr(std::process::Stdio::inherit()).output().map_err(|e| format!("cargo: {e}"))?;
     if !out.status.success() {
-        return Err(format!("perf: building solidcraft-cli in {} failed ({})", dir.display(), out.status));
+        return Err(format!("perf: building cryolite3d-cli in {} failed ({})", dir.display(), out.status));
     }
     let exe = built_exe(&String::from_utf8_lossy(&out.stdout))
-        .ok_or_else(|| format!("perf: cargo built solidcraft-cli in {} but named no executable", dir.display()))?;
+        .ok_or_else(|| format!("perf: cargo built cryolite3d-cli in {} but named no executable", dir.display()))?;
     let release = Path::new(&exe).parent().ok_or_else(|| format!("perf: {exe} has no folder"))?;
     Ok(fresh_exe(release))
 }
 
-/// The `solidcraft-cli` executable a build made, from Cargo's JSON messages (`compiler-artifact`).
+/// The `cryolite3d-cli` executable a build made, from Cargo's JSON messages (`compiler-artifact`).
 fn built_exe(messages: &str) -> Option<String> {
     messages
         .lines()
@@ -1292,7 +1292,7 @@ mod tests {
         compare("a/x", pr, base, &runs(pr), &runs(base))
     }
 
-    /// A stand-in for `solidcraft-cli kernel-cases --json`: prints one result whose time is the
+    /// A stand-in for `cryolite3d-cli kernel-cases --json`: prints one result whose time is the
     /// next number of `times` (the last one repeats) and whose other fields are `rest` (a JSON
     /// object), counting its runs in a file beside it.
     #[cfg(unix)]

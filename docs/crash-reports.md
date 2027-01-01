@@ -10,7 +10,8 @@ To send a report:
 
 1. Review the title, report text and screenshot in Cryolite3D, then click **Open GitHub issue form**
    (**Open GitHub** in narrow windows). Cryolite3D copies the report text to your clipboard and opens
-   GitHub. Short reports are also filled in through the URL; paste longer reports into the GitHub draft.
+   GitHub. Short reports are also filled in through the URL. For a longer report the GitHub draft holds
+   your own answers and a note; select all of its text and paste the full report over it.
 2. Attach the screenshot if you want to share it: use **Copy screenshot** and paste it into
    GitHub, or use **Save screenshot…** and upload the PNG. Screenshots are not attached automatically.
 3. Click **Submit new issue** on GitHub to publish the report. Opening the draft alone does not send it.
@@ -77,8 +78,8 @@ An organization can turn crash reports off with the `AllowCrashReports` policy
 ([managed deployment](book/src/guide/managed-deployment.md)): Cryolite3D then writes none, and
 reports written before stay in the folder until deleted.
 
-`CRYOLITE3D_CRASH_DIR` overrides the folder. `solidcraft --crash-log` and
-`solidcraft-cli crashes dir` print it.
+`CRYOLITE3D_CRASH_DIR` overrides the folder. `cryolite3d --crash-log` and
+`cryolite3d-cli crashes dir` print it.
 
 ## For agents
 
@@ -88,12 +89,12 @@ All of these read the same folder:
 |---|---|---|---|
 | Engine command (MCP `execute`, control channel, scripts) | `diagnostics.crash_reports {limit?}` | `diagnostics.crash_report {id}` | `diagnostics.crash_reports.clear {id?}` |
 | MCP tool | `crash_reports {limit?}` | `crash_reports {id}` | — |
-| CLI | `solidcraft-cli crashes [list [--json]]` | `solidcraft-cli crashes show <id>` | `solidcraft-cli crashes clear [<id>]` |
+| CLI | `cryolite3d-cli crashes [list [--json]]` | `cryolite3d-cli crashes show <id>` | `cryolite3d-cli crashes clear [<id>]` |
 | Control channel (UI) | `ui.help {"item": "crashes"}` opens the window | | |
 
-**Reproduce:** `solidcraft-cli crashes replay <id>` opens the report's design, runs its
+**Reproduce:** `cryolite3d-cli crashes replay <id>` opens the report's design, runs its
 commands, and reports whether the same internal error happens again (same place and message).
-Without the CLI, run `solidcraft-cli run <report>/replay.json --in <report>/design.sc`.
+Without the CLI, run `cryolite3d-cli run <report>/replay.json --in <report>/design.sc`.
 A fixed crash turns into a regression test with the same two files.
 
 **Check that reporting works:** with `CRYOLITE3D_CRASH_TEST=1` set for the app, the command

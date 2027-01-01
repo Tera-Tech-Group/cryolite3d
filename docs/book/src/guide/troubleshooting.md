@@ -17,11 +17,12 @@ the next normal start offers what it kept.
 - Windows: run `cryolite3d.exe --safe-mode` from a terminal in the install folder, or add
   ` --safe-mode` to the end of a shortcut's *Target*.
 - macOS: `open -a Cryolite3D --args --safe-mode`
-- Linux: `solidcraft --safe-mode` (Flatpak: `flatpak run studio.norite.cryolite3d --safe-mode`)
+- Linux: `cryolite3d --safe-mode` (Flatpak: `flatpak run studio.norite.cryolite3d --safe-mode`)
 
 Setting `CRYOLITE3D_SAFE_MODE=1` does the same. From 0.10.2, if two launches in a row stop
-before the window opens, the next one starts in safe mode by itself. `CRYOLITE3D_RENDERER=cpu`
-uses only the software renderer and keeps your settings.
+before the window opens, the next one starts in safe mode by itself. A launch that is still
+loading when you start Cryolite3D again is not counted, unless it has been loading for more than
+30 seconds. `CRYOLITE3D_RENDERER=cpu` uses only the software renderer and keeps your settings.
 
 ## Safe graphics mode
 
@@ -71,10 +72,10 @@ so the kept result is tested again.
 - **Open the previous save.** Every save keeps the version it replaced next to it as
   `<file>.bak` (see [Files](files.md)). Copy it to a new name ending in `.sc`, for
   example `bracket-previous.sc`, and open that. Work saved after the previous save is
-  not in it.
+  not in it. A save over an empty or cut-short `.sc` leaves a good `<file>.bak` as it is.
 - **Check the crash reports.** If Cryolite3D crashed while the design was open, the newest report
   in the `crashes` folder (see the table below) usually holds a `design.sc` with the
-  design as it was. `solidcraft-cli crashes` lists the reports.
+  design as it was. `cryolite3d-cli crashes` lists the reports.
 - **Unsaved designs** are in the `recovery` folder, not next to the file.
 - **Report it.** GitHub doesn't accept `.sc` (or `.solidcraft`) attachments, so zip the file
   (`design.sc.zip`) and attach it to an issue, with the crash report if there is one.
@@ -92,15 +93,21 @@ a design with hundreds of bodies.
 - **From 0.61.0, the app usually lets you work while it rebuilds.** It opens the model the
   other version saved and rebuilds it in the background once the app is idle. If a body comes
   out differently, Cryolite3D keeps the saved one and tells you; Undo shows the rebuilt one.
+  If a feature failed when the design was saved and every feature works now, Cryolite3D shows
+  the bodies that lacked it as rebuilt and tells you; Undo shows them as they were saved.
   A body you changed before the rebuild ended isn't kept: you see your edit, and Cryolite3D
   says so. To see it as it was saved, open the file again before you save over it. Later edits
   of earlier features don't change a kept body, and Cryolite3D says so. To see them, click
   **Use Rebuilt Body** in the message,
   or right-click the feature named after the body (**Body1 Saved Model**) in the History.
   If it can't keep a body's saved shape, it shows that body as rebuilt and warns you.
+  A body of a linked component is shown as rebuilt, so it still follows its file. If it shows a
+  step that failed when the design was saved and works now, such as a Combine, the other bodies
+  that step changes or uses up are shown as rebuilt too, and Cryolite3D says so. One that later
+  steps had worked on stays as it was saved.
   When it can't work from the saved model, it shows it view only until the rebuild is done.
   If there is no saved model it can read, you have to wait for the rebuild.
-- **`solidcraft-cli` and scripts wait for the rebuild.** Save the design with the new version
+- **`cryolite3d-cli` and scripts wait for the rebuild.** Save the design with the new version
   before you use it in a script.
 - **A signed design** doesn't open from a saved model: Cryolite3D rebuilds it from its history.
 
@@ -154,7 +161,7 @@ Things to try:
 
 - Install the graphics driver from the GPU maker (Intel, AMD, NVIDIA) rather than Windows Update.
 - In a virtual machine, turn on 3D acceleration. Over Remote Desktop, try it on the machine itself.
-- Run `solidcraft --crash-log` to list recent crash reports, and attach the newest one to an
+- Run `cryolite3d --crash-log` to list recent crash reports, and attach the newest one to an
   issue.
 - On an Intel Mac, "Parent device is lost" at start can come from the Metal compiler failing on
   wgpu's indirect-call validation shader (reported with Intel Iris graphics on macOS 12, and Intel
@@ -205,7 +212,7 @@ Versions without that setting (0.21.0 and earlier) take `CRYOLITE3D_WAYLAND=1` i
 environment:
 
 ```
-CRYOLITE3D_WAYLAND=1 solidcraft
+CRYOLITE3D_WAYLAND=1 cryolite3d
 ```
 
 On native Wayland, dropping files onto the window doesn't work; use File > Open or pass the file

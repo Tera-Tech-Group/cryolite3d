@@ -1,0 +1,1 @@
+| crates/engine/src/tests/fixtures/tower-on-two-rounds-0.70.0.sc | Cryolite3D contributors | a slab with two rounds and a tower split off it, saved by the Cryolite3D 0.70.0 release; no user part, no third-party geometry; saved-design test fixture | MIT OR Apache-2.0 |

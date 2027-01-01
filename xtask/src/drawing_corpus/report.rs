@@ -19,7 +19,7 @@ pub enum FileOutcome {
     RecipeFail,
     /// Exceeded the per-file wall-clock budget and the child process was killed.
     Timeout,
-    /// The `solidcraft-cli` child process crashed or terminated unexpectedly.
+    /// The `cryolite3d-cli` child process crashed or terminated unexpectedly.
     Crash,
 }
 

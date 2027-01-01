@@ -49,38 +49,38 @@ fn probe(os: &str, release: bool, env: &[(&str, &str)], exe: &str, files: &[&str
 fn install_kinds_are_told_apart() {
     let home = "/home/me/Apps/solidcraft";
     assert_eq!(probe("linux", false, &[("APPIMAGE", "/x.AppImage")], home, &[]), InstallKind::Dev, "dev builds never check");
-    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/cryolite3d", &[]), InstallKind::Flatpak(APP_ID.into()));
+    assert_eq!(probe("linux", true, &[("FLATPAK_ID", APP_ID)], "/app/bin/solidcraft", &[]), InstallKind::Flatpak(APP_ID.into()));
     let snap = |rev: &str| {
         probe(
             "linux",
             true,
             &[("SNAP", "/snap/solidcraft/12"), ("SNAP_NAME", "solidcraft"), ("SNAP_REVISION", rev)],
-            "/snap/solidcraft/12/usr/bin/cryolite3d",
+            "/snap/solidcraft/12/usr/bin/solidcraft",
             &[],
         )
     };
     assert_eq!(snap("12"), InstallKind::Snap { store: true });
     assert_eq!(snap("x3"), InstallKind::Snap { store: false }, "installed from a file with --dangerous");
     assert_eq!(
-        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/cryolite3d", &[]),
+        probe("linux", true, &[("APPIMAGE", "/home/me/Cryolite3D.AppImage")], "/tmp/.mount_SolidXYZ/usr/bin/solidcraft", &[]),
         InstallKind::AppImage("/home/me/Cryolite3D.AppImage".into())
     );
     // An empty variable doesn't count.
-    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/cryolite3d", &[]), InstallKind::LinuxTarball);
+    assert_eq!(probe("linux", true, &[("APPIMAGE", "")], "/opt/sc/bin/solidcraft", &[]), InstallKind::LinuxTarball);
     assert_eq!(
-        probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
+        probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", "/var/lib/rpm"]),
         InstallKind::Deb { repo: false }
     );
     // The apt repository's source, in either format: apt updates it.
     for source in ["/etc/apt/sources.list.d/solidcraft.list", "/etc/apt/sources.list.d/solidcraft.sources"] {
         assert_eq!(
-            probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/dpkg/info/solidcraft.list", source]),
+            probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/dpkg/info/solidcraft.list", source]),
             InstallKind::Deb { repo: true }
         );
     }
-    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/var/lib/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
-    assert_eq!(probe("linux", true, &[], "/usr/bin/cryolite3d", &[]), InstallKind::Other);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/var/lib/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &["/usr/lib/sysimage/rpm"]), InstallKind::Rpm);
+    assert_eq!(probe("linux", true, &[], "/usr/bin/solidcraft", &[]), InstallKind::Other);
     assert_eq!(probe("linux", true, &[], home, &[]), InstallKind::LinuxTarball);
 
     let pf = [("ProgramFiles", "C:\\Program Files"), ("ProgramFiles(x86)", "C:\\Program Files (x86)")];
@@ -97,14 +97,65 @@ fn install_kinds_are_told_apart() {
     assert_eq!(probe("windows", true, &pf, "C:\\Users\\me\\Downloads\\Cryolite3D-0.10.0-windows-x64.exe", &[]), InstallKind::WindowsExe);
 
     assert_eq!(
-        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]),
+        probe("macos", true, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]),
         InstallKind::MacApp("/Applications/Cryolite3D.app".into())
     );
-    assert_eq!(probe("macos", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
-    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D", &[]), InstallKind::Dev);
-    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/cryolite3d", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
+    assert_eq!(probe("macos", false, &[], "/Applications/Cryolite3D.app/Contents/MacOS/solidcraft", &[]), InstallKind::Dev);
+    assert_eq!(probe("freebsd", true, &[], "/usr/local/bin/solidcraft", &[]), InstallKind::Other);
     assert!(!InstallKind::Dev.checks() && !InstallKind::Web.checks() && InstallKind::Snap { store: true }.checks());
     assert!(!InstallKind::Flatpak(APP_ID.into()).checks(), "the Flatpak has no network permission; Flatpak updates it");
+}
+
+/// A portable copy whose CLI is still under the name an update moved it to gets the portable
+/// package again, which brings the CLI back.
+#[test]
+fn a_portable_copy_whose_cli_was_moved_aside_is_still_portable() {
+    let get = |k: &str| (k == "ProgramFiles").then(|| "C:\\Program Files".to_string());
+    let kind = |beside: &str| {
+        let exists = |p: &Path| p == Path::new("/portable").join(beside);
+        let exe = Some(PathBuf::from("/portable/cryolite3d.exe"));
+        detect(&Probe { os: "windows", release_build: true, env: &get, exe, exists: &exists, msi_dir: None, msi_user_dir: None })
+    };
+    assert_eq!(kind("cryolite3d-cli.exe.old"), InstallKind::WindowsPortable);
+    assert_eq!(kind("cryolite3d.exe.old"), InstallKind::WindowsExe, "a single program keeps its own old copy there");
+}
+
+/// "Nothing was changed" is said only when it is so; else the message names what is left.
+#[test]
+fn a_failed_update_names_the_files_it_could_not_put_back() {
+    let mut h = windows_update_offer("- Faster rebuilds.\n");
+    h.app.updater.open = true;
+    let mut said = |left: &[&str]| {
+        let left = left.iter().map(|f| f.to_string()).collect();
+        h.app.updater.installed = Some(Err(install::Stopped { why: "disk full".into(), left }));
+        h.frames(3);
+        let texts = h.shapes.iter().filter_map(|shape| match &shape.shape {
+            egui::Shape::Text(text) => Some(text.galley.job.text.clone()),
+            _ => None,
+        });
+        texts.collect::<Vec<_>>().join("\n")
+    };
+    let whole = said(&[]);
+    assert!(whole.contains("disk full") && whole.contains("Nothing was changed"), "{whole}");
+    let part = said(&["cryolite3d-cli.exe.old → cryolite3d-cli.exe"]);
+    assert!(part.contains("disk full") && part.contains("cryolite3d-cli.exe.old → cryolite3d-cli.exe"), "{part}");
+    assert!(!part.contains("Nothing was changed"), "{part}");
+}
+
+/// A folder's name may hold the word: a cancelled update says nothing, one that left files says which.
+#[test]
+fn an_update_that_left_files_is_no_cancelled_one() {
+    let mut h = windows_update_offer("- Faster rebuilds.\n");
+    let mut kept = |why: &str, left: &[&str]| {
+        let (tx, rx) = std::sync::mpsc::channel();
+        h.app.updater.job = Some((rx, Arc::new(install::Progress::default())));
+        tx.send(Err(install::Stopped { why: why.into(), left: left.iter().map(|f| f.to_string()).collect() })).unwrap();
+        h.frames(2);
+        h.app.updater.installed.take().is_some()
+    };
+    assert!(!kept("cancelled", &[]));
+    assert!(kept("putting the new C:\\cancelled\\cryolite3d-cli.exe in place: in use", &["cryolite3d-cli.exe.old → cryolite3d-cli.exe"]));
 }
 
 #[test]
@@ -143,7 +194,7 @@ fn an_msi_install_outside_program_files_is_recognised() {
     };
     // The installer records [INSTALLFOLDER], which ends in a backslash; Windows paths ignore case.
     assert_eq!(kind(Some(r"D:\Program Files\Cryolite3D\")), InstallKind::WindowsMsi);
-    assert_eq!(kind(Some(r"d:\program files\cryolite3d")), InstallKind::WindowsMsi);
+    assert_eq!(kind(Some(r"d:\program files\solidcraft")), InstallKind::WindowsMsi);
     // No installer copy here: the portable zip, as before.
     assert_eq!(kind(None), InstallKind::WindowsPortable);
     assert_eq!(kind(Some("")), InstallKind::WindowsPortable);
@@ -173,7 +224,7 @@ fn per_user_msi_install_is_told_apart() {
             msi_user_dir: user.map(PathBuf::from),
         })
     };
-    let here = r"c:\users\a b\appdata\local\programs\cryolite3d\";
+    let here = r"c:\users\a b\appdata\local\programs\solidcraft\";
     assert_eq!(kind(None, Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(r"C:\Program Files\Cryolite3D\"), Some(here)), InstallKind::WindowsMsiPerUser, "an all-users install elsewhere");
     assert_eq!(kind(Some(here), Some(here)), InstallKind::WindowsMsi);
@@ -181,7 +232,7 @@ fn per_user_msi_install_is_told_apart() {
     assert_eq!(kind(Some(r"C:\Users\a b\AppData\Local\Programs\"), Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(here), Some(r"C:\Users\a b\AppData\Local\Programs")), InstallKind::WindowsMsi);
     assert_eq!(kind(None, None), InstallKind::WindowsPortable);
-    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("solidcraft-windows-x64.msi"));
+    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("cryolite3d-windows-x64.msi"));
 }
 
 /// The assets of v0.10.0, as published.
@@ -193,22 +244,22 @@ fn release() -> Release {
         "solidcraft-0.10.0-linux-x86_64.tar.gz",
         "solidcraft-0.10.0-linux-aarch64.tar.gz",
         "Cryolite3D-0.10.0-windows-x64.exe",
-        "solidcraft-linux-aarch64.AppImage",
-        "solidcraft-linux-aarch64.deb",
-        "solidcraft-linux-x86_64.AppImage",
-        "solidcraft-linux-x86_64.deb",
-        "solidcraft-linux-x86_64.flatpak",
-        "solidcraft-linux-x86_64.rpm",
-        "solidcraft-linux-x86_64.snap",
-        "solidcraft-macos-aarch64.dmg",
-        "solidcraft-macos-universal.dmg",
-        "solidcraft-macos-x86_64.dmg",
-        "solidcraft-windows-arm64-portable.zip",
-        "solidcraft-windows-arm64.msi",
-        "solidcraft-windows-x64-portable.zip",
-        "solidcraft-windows-x64.msi",
-        "solidcraft-windows-x86-portable.zip",
-        "solidcraft-windows-x86.msi",
+        "cryolite3d-linux-aarch64.AppImage",
+        "cryolite3d-linux-aarch64.deb",
+        "cryolite3d-linux-x86_64.AppImage",
+        "cryolite3d-linux-x86_64.deb",
+        "cryolite3d-linux-x86_64.flatpak",
+        "cryolite3d-linux-x86_64.rpm",
+        "cryolite3d-linux-x86_64.snap",
+        "cryolite3d-macos-aarch64.dmg",
+        "cryolite3d-macos-universal.dmg",
+        "cryolite3d-macos-x86_64.dmg",
+        "cryolite3d-windows-arm64-portable.zip",
+        "cryolite3d-windows-arm64.msi",
+        "cryolite3d-windows-x64-portable.zip",
+        "cryolite3d-windows-x64.msi",
+        "cryolite3d-windows-x86-portable.zip",
+        "cryolite3d-windows-x86.msi",
     ];
     let assets: Vec<Value> = names
         .iter()
@@ -235,46 +286,46 @@ fn a_lone_exe_falls_back_to_the_raw_exe_when_a_release_has_no_portable_zip() {
 fn each_installation_gets_its_own_file() {
     let r = release();
     let name = |k: InstallKind, arch: &str| r.asset_for(&k, arch).map(|a| a.name.clone());
-    assert_eq!(name(InstallKind::AppImage("/a".into()), "x86_64").as_deref(), Some("solidcraft-linux-x86_64.AppImage"));
-    assert_eq!(name(InstallKind::AppImage("/a".into()), "aarch64").as_deref(), Some("solidcraft-linux-aarch64.AppImage"));
-    assert_eq!(name(InstallKind::Deb { repo: false }, "x86_64").as_deref(), Some("solidcraft-linux-x86_64.deb"));
-    assert_eq!(name(InstallKind::Rpm, "x86_64").as_deref(), Some("solidcraft-linux-x86_64.rpm"));
+    assert_eq!(name(InstallKind::AppImage("/a".into()), "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.AppImage"));
+    assert_eq!(name(InstallKind::AppImage("/a".into()), "aarch64").as_deref(), Some("cryolite3d-linux-aarch64.AppImage"));
+    assert_eq!(name(InstallKind::Deb { repo: false }, "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.deb"));
+    assert_eq!(name(InstallKind::Rpm, "x86_64").as_deref(), Some("cryolite3d-linux-x86_64.rpm"));
     assert_eq!(name(InstallKind::LinuxTarball, "aarch64").as_deref(), Some("solidcraft-0.10.0-linux-aarch64.tar.gz"));
-    assert_eq!(name(InstallKind::WindowsMsi, "x86_64").as_deref(), Some("solidcraft-windows-x64.msi"));
-    assert_eq!(name(InstallKind::WindowsMsi, "aarch64").as_deref(), Some("solidcraft-windows-arm64.msi"));
-    assert_eq!(name(InstallKind::WindowsMsi, "x86").as_deref(), Some("solidcraft-windows-x86.msi"));
-    assert_eq!(name(InstallKind::WindowsPortable, "x86_64").as_deref(), Some("solidcraft-windows-x64-portable.zip"));
+    assert_eq!(name(InstallKind::WindowsMsi, "x86_64").as_deref(), Some("cryolite3d-windows-x64.msi"));
+    assert_eq!(name(InstallKind::WindowsMsi, "aarch64").as_deref(), Some("cryolite3d-windows-arm64.msi"));
+    assert_eq!(name(InstallKind::WindowsMsi, "x86").as_deref(), Some("cryolite3d-windows-x86.msi"));
+    assert_eq!(name(InstallKind::WindowsPortable, "x86_64").as_deref(), Some("cryolite3d-windows-x64-portable.zip"));
     // The lone .exe updates from the portable zip (the same app, compressed).
-    assert_eq!(name(InstallKind::WindowsExe, "x86_64").as_deref(), Some("solidcraft-windows-x64-portable.zip"));
-    assert_eq!(name(InstallKind::WindowsExe, "aarch64").as_deref(), Some("solidcraft-windows-arm64-portable.zip"));
-    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("solidcraft-macos-aarch64.dmg"));
-    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("solidcraft-macos-x86_64.dmg"));
+    assert_eq!(name(InstallKind::WindowsExe, "x86_64").as_deref(), Some("cryolite3d-windows-x64-portable.zip"));
+    assert_eq!(name(InstallKind::WindowsExe, "aarch64").as_deref(), Some("cryolite3d-windows-arm64-portable.zip"));
+    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("cryolite3d-macos-aarch64.dmg"));
+    assert_eq!(name(InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("cryolite3d-macos-x86_64.dmg"));
     assert_eq!(name(InstallKind::Other, "x86_64"), None);
     assert_eq!(name(InstallKind::Deb { repo: false }, "riscv64"), None);
     // Download: the file, or the page when there is none or a package manager updates it.
     assert_eq!(
         r.download_url(&InstallKind::WindowsMsi, "x86_64"),
-        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/solidcraft-windows-x64.msi"
+        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/cryolite3d-windows-x64.msi"
     );
     assert_eq!(r.download_url(&InstallKind::Other, "x86_64"), "https://github.com/Tera-Tech-Group/cryolite3d/releases/tag/v0.10.0");
     assert_eq!(r.download_url(&InstallKind::Flatpak(APP_ID.into()), "x86_64"), r.page);
     assert_eq!(r.download_url(&InstallKind::Snap { store: true }, "x86_64"), r.page);
     assert_eq!(
         r.download_url(&InstallKind::Snap { store: false }, "x86_64"),
-        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/solidcraft-linux-x86_64.snap"
+        "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v0.10.0/cryolite3d-linux-x86_64.snap"
     );
     assert_eq!(
-        InstallKind::Snap { store: false }.update_command(Some("solidcraft-linux-x86_64.snap")).as_deref(),
-        Some("sudo snap install --dangerous ./solidcraft-linux-x86_64.snap")
+        InstallKind::Snap { store: false }.update_command(Some("cryolite3d-linux-x86_64.snap")).as_deref(),
+        Some("sudo snap install --dangerous ./cryolite3d-linux-x86_64.snap")
     );
     assert_eq!(InstallKind::Flatpak(APP_ID.into()).update_command(None).as_deref(), Some("flatpak update studio.norite.cryolite3d"));
     assert_eq!(
-        InstallKind::Deb { repo: false }.update_command(Some("solidcraft-linux-x86_64.deb")).as_deref(),
-        Some("sudo apt install ./solidcraft-linux-x86_64.deb")
+        InstallKind::Deb { repo: false }.update_command(Some("cryolite3d-linux-x86_64.deb")).as_deref(),
+        Some("sudo apt install ./cryolite3d-linux-x86_64.deb")
     );
     // From the apt repository: apt updates it, and Download opens the release page.
     let repo = InstallKind::Deb { repo: true };
-    assert_eq!(repo.update_command(Some("solidcraft-linux-x86_64.deb")).as_deref(), Some("sudo apt update && sudo apt upgrade"));
+    assert_eq!(repo.update_command(Some("cryolite3d-linux-x86_64.deb")).as_deref(), Some("sudo apt update && sudo apt upgrade"));
     assert_eq!(r.download_url(&repo, "x86_64"), r.page);
     assert_eq!(InstallKind::WindowsMsi.update_command(None), None);
 }
@@ -291,8 +342,8 @@ fn release_answers_are_checked() {
     // Links elsewhere are dropped: the page falls back to the releases page, foreign assets go.
     let r = Release::parse(
         json!({"tag_name": "v1.0.0", "html_url": "https://evil.example/x", "assets": [
-            {"name": "solidcraft-windows-x64.msi", "browser_download_url": "https://evil.example/a.msi"},
-            {"name": "solidcraft-windows-x86.msi", "browser_download_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v1.0.0/solidcraft-windows-x86.msi"},
+            {"name": "cryolite3d-windows-x64.msi", "browser_download_url": "https://evil.example/a.msi"},
+            {"name": "cryolite3d-windows-x86.msi", "browser_download_url": "https://github.com/Tera-Tech-Group/cryolite3d/releases/download/v1.0.0/cryolite3d-windows-x86.msi"},
         ]})
         .to_string()
         .as_bytes(),
@@ -389,7 +440,6 @@ fn the_policy_interval_reaches_the_scheduler_in_the_app() {
     let dir = scratch();
     let (feed, _version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     h.app.policy = crate::policy::Policy::from_json(r#"{"UpdateCheckInterval": 6}"#);
     h.app.updater.feed = Some(feed);
     let now = unix_now();
@@ -468,7 +518,6 @@ fn a_new_launch_checks_even_when_the_last_check_was_today() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     // Yesterday's version was started and checked this morning: no check due until tomorrow.
     let now = unix_now();
     h.app.preferences.update.last_check = now - 3600.0;
@@ -493,7 +542,6 @@ fn the_window_never_locks_its_context_inside_its_own_lock_while_a_check_runs() {
     let (feed, version) = next_release_feed(&dir.0);
     let (release, nested) = egui::Context::record_nested_locks(|| {
         let mut h = crate::scenario::Harness::new();
-        h.app.preferences.check_updates = true;
         h.app.updater.feed = Some(feed);
         h.frame();
         wait_for_check(&mut h);
@@ -764,7 +812,7 @@ fn the_updater_lets_the_window_rest() {
         for (state, open, installed, status) in [
             ("offered", false, None, Status::Idle),
             ("offer", true, None, Status::Idle),
-            ("failed", true, Some(Err("offline".to_string())), Status::Idle),
+            ("failed", true, Some(Err("offline".into())), Status::Idle),
             ("restart", true, Some(Ok(restart)), Status::Idle),
             ("installer", true, Some(Ok(installer)), Status::Idle),
             ("disk image", true, Some(Ok(install::Outcome::DmgReady(dmg.clone()))), Status::Idle),
@@ -822,7 +870,6 @@ fn the_title_bar_offers_the_new_version_and_opens_the_update_window() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     let report = crate::scenario::rect_of("titlebar:report").unwrap();
     assert!(crate::scenario::rect_of("titlebar:update").is_none(), "nothing offered before a check");
     h.app.updater.feed = Some(feed);
@@ -970,7 +1017,6 @@ fn the_pill_shortens_in_a_narrow_title_bar() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1012,7 +1058,6 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -1049,19 +1094,19 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
 #[test]
 fn the_memo_survives_with_the_preferences() {
     let mut p = crate::prefs::Prefs::default();
-    assert!(!p.check_updates, "startup update checks are off until the person turns them on");
+    assert!(p.check_updates);
     p.update.skipped = "0.10.0".into();
     p.update.remind_after = 5.0;
     let back: crate::prefs::Prefs = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
     assert_eq!(back, p);
     // Older preferences without these fields load with the defaults.
     let old: crate::prefs::Prefs = serde_json::from_str(r#"{"theme":"light"}"#).unwrap();
-    assert!(!old.check_updates && old.update == Memo::default());
+    assert!(old.check_updates && old.update == Memo::default());
 }
 
 #[test]
 fn release_notes_read_as_markdown() {
-    let md = "## What's new\n\n**Why 0.10:** a minor\nbump.\n\n- **Surface tools.** Revolve and `solidcraft-cli mcp`\n  continued ([#925](https://x/925)).\n  - nested\n* Fix by @a in https://github.com/Tera-Tech-Group/cryolite3d/pull/1064\n\nSee https://example.com/x.";
+    let md = "## What's new\n\n**Why 0.10:** a minor\nbump.\n\n- **Surface tools.** Revolve and `cryolite3d-cli mcp`\n  continued ([#925](https://x/925)).\n  - nested\n* Fix by @a in https://github.com/Tera-Tech-Group/cryolite3d/pull/1064\n\nSee https://example.com/x.";
     let b = parse_markdown(md);
     assert_eq!(b.first(), Some(&Block::Heading(vec![Span::Text("What's new".into())])));
     assert_eq!(b.get(1), Some(&Block::Paragraph(vec![Span::Strong("Why 0.10:".into()), Span::Text(" a minor bump.".into())])));
@@ -1072,7 +1117,7 @@ fn release_notes_read_as_markdown() {
             vec![
                 Span::Strong("Surface tools.".into()),
                 Span::Text(" Revolve and ".into()),
-                Span::Code("solidcraft-cli mcp".into()),
+                Span::Code("cryolite3d-cli mcp".into()),
                 Span::Text(" continued (".into()),
                 Span::Link { text: "#925".into(), url: Some("https://x/925".into()) },
                 Span::Text(").".into()),
@@ -1150,10 +1195,7 @@ fn release_note_links_keep_their_web_targets() {
     let spans = inline("[guide](https://norite.studio/docs/cryolite3d/guide) and [file](file:///etc/passwd) and [rel](../x)");
     let links: Vec<(String, Option<String>)> =
         spans.into_iter().filter_map(|s| if let Span::Link { text, url } = s { Some((text, url)) } else { None }).collect();
-    assert_eq!(
-        links,
-        vec![("guide".into(), Some("https://norite.studio/docs/cryolite3d/guide".into())), ("file".into(), None), ("rel".into(), None)]
-    );
+    assert_eq!(links, vec![("guide".into(), Some("https://norite.studio/docs/cryolite3d/guide".into())), ("file".into(), None), ("rel".into(), None)]);
 }
 
 #[test]
@@ -1162,24 +1204,25 @@ fn releases_under_either_owner_are_accepted() {
         let base = format!("https://github.com/{owner}/releases");
         Release::parse(
             json!({"tag_name": "v1.0.0", "html_url": format!("{base}/tag/v1.0.0"), "assets": [
-                {"name": "solidcraft-windows-x64.msi", "browser_download_url": format!("{base}/download/v1.0.0/solidcraft-windows-x64.msi")},
+                {"name": "cryolite3d-windows-x64.msi", "browser_download_url": format!("{base}/download/v1.0.0/cryolite3d-windows-x64.msi")},
             ]})
             .to_string()
             .as_bytes(),
         )
         .unwrap()
     };
-    let owner = "Tera-Tech-Group/cryolite3d";
-    let r = parse(owner);
-    assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
-    assert_eq!(r.assets.len(), 1, "{owner}");
+    for owner in ["bherbruck/solidcraft", "tangency-labs/solidcraft"] {
+        let r = parse(owner);
+        assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
+        assert_eq!(r.assets.len(), 1, "{owner}");
+    }
     // Any other owner, repository, host or scheme is dropped.
-    for owner in ["tangency-labs/solidcraft", "bherbruck/solidcraft", "evil/solidcraft", "Tera-Tech-Group/cryolite3d-evil", "bherbruck/other"] {
+    for owner in ["evil/solidcraft", "tangency-labs/solidcraft-evil", "tangency-labs.evil/solidcraft", "bherbruck/other"] {
         let r = parse(owner);
         assert_eq!(r.page, RELEASES_PAGE, "{owner}");
         assert!(r.assets.is_empty(), "{owner}");
     }
-    assert!(!is_release_url("http://github.com/Tera-Tech-Group/cryolite3d/releases/x"));
+    assert!(!is_release_url("http://github.com/tangency-labs/solidcraft/releases/x"));
     assert!(!is_release_url("https://github.com.evil.example/tangency-labs/solidcraft/releases/x"));
     assert!(!is_release_url("https://github.com/Tera-Tech-Group/cryolite3d/issues/1"));
 }
@@ -1331,9 +1374,9 @@ fn the_launchers_record_marks_the_install_it_made() {
         }
     };
     // The AppImage the launcher recorded; the running executable is inside its mount.
-    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/cryolite3d")), &appimage, &read(record(path)));
-    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage"), None, "ArtCraft Launcher records are not read");
-    assert!(seen.borrow().is_empty(), "no launcher record file is opened");
+    let run = |path: &str| managed_by("linux", &env, Some(Path::new("/tmp/.mount_SolidXYZ/usr/bin/solidcraft")), &appimage, &read(record(path)));
+    assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage").as_deref(), Some("ArtCraft Launcher"));
+    assert_eq!(seen.borrow().as_slice(), [PathBuf::from("/home/me/.local/share/artcraft-launcher/installed.json")]);
     // Another copy, a prefix that is not a folder of ours, the root and a relative path are not ours.
     assert_eq!(run("/home/me/Apps/Other.AppImage"), None);
     assert_eq!(run("/home/me/Apps/Cryolite3D.AppImage.old"), None);
@@ -1353,7 +1396,7 @@ fn the_launchers_record_marks_the_install_it_made() {
         paths.borrow_mut().push(p.to_path_buf());
         None
     });
-    assert!(paths.into_inner().is_empty(), "XDG data is not scanned for an ArtCraft Launcher record");
+    assert_eq!(paths.into_inner(), [PathBuf::from("/data/artcraft-launcher/installed.json")]);
 }
 
 #[test]
@@ -1367,19 +1410,22 @@ fn the_record_matches_folders_bundles_and_windows_paths() {
             .then(|| record("/home/me/.local/share/artcraft-launcher/apps/solidcraft"))
     };
     let home = |k: &str| (k == "HOME").then(|| "/home/me/.local/share/artcraft-launcher/apps/solidcraft/home".to_string());
-    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read), None);
+    assert_eq!(managed_by("linux", &home, Some(exe), &InstallKind::LinuxTarball, &read).as_deref(), Some("ArtCraft Launcher"));
     // macOS: the bundle.
     let bundle = PathBuf::from("/Applications/Cryolite3D.app");
     let mac = InstallKind::MacApp(bundle.clone());
-    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D");
+    let exe = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/solidcraft");
     let home = |k: &str| (k == "HOME").then(|| "/Users/me".to_string());
-    let read = |_: &Path| -> Option<Vec<u8>> { panic!("macOS must not open ArtCraft Launcher's installed.json") };
-    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read), None);
+    let read = |p: &Path| {
+        assert_eq!(p, Path::new("/Users/me/Library/Application Support/ArtCraft Launcher/installed.json"));
+        Some(record("/Applications/Cryolite3D.app"))
+    };
+    assert_eq!(managed_by("macos", &home, Some(exe), &mac, &read).as_deref(), Some("ArtCraft Launcher"));
     // Windows: case and the verbatim prefix don't matter, and the record is under LOCALAPPDATA.
     let local = |k: &str| (k == "LOCALAPPDATA").then(|| r"C:\Users\me\AppData\Local".to_string());
     let exe = Path::new(r"C:\Users\me\AppData\Local\Programs\Cryolite3D\cryolite3d.exe");
-    let read = nothing_else(record(r"\\?\c:\users\me\appdata\local\programs\solidcraft\SOLIDCRAFT.EXE"));
-    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None);
+    let read = nothing_else(record(r"\\?\c:\users\me\appdata\local\programs\solidcraft\CRYOLITE3D.EXE"));
+    assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read).as_deref(), Some("ArtCraft Launcher"));
     let read = nothing_else(record(r"C:\Users\me\AppData\Local\Programs\Cryolite3D2"));
     assert_eq!(managed_by("windows", &local, Some(exe), &InstallKind::WindowsExe, &read), None, "a folder whose name only starts the same");
     // Linux paths are case-sensitive.
@@ -1393,7 +1439,6 @@ fn open_update_window(managed: Option<&str>) -> (crate::scenario::Harness, Scrat
     let dir = scratch();
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     let get: HttpGet = Arc::new(|_| Err(FetchError::Failed("offline".into())));
     let download: install::HttpDownload = Arc::new(|_, _, _| Err(FetchError::Failed("offline".into())));
     h.app.services.http_get = Some(get);
@@ -1439,7 +1484,6 @@ fn periodic_checks_refresh_the_offered_label() {
     let dir = scratch();
     let (feed, first) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed.clone());
     h.frame();
     wait_for_check(&mut h);
@@ -1703,11 +1747,35 @@ fn an_installer_completing_during_graphics_restart_owns_the_pending_launch() {
     poll_install(&mut h.app);
     assert!(!take_graphics_restart(&mut h.app), "the installer must not receive graphics restart options or design paths");
     #[cfg(windows)]
-    let expected = install::relaunch_after(&installer, &arguments, &program, &install::install_result_file(&program));
+    let expected = install::relaunch_after(&installer, &arguments, &program, &install::install_result_file(&program), std::process::id());
     #[cfg(not(windows))]
     let expected = (installer, arguments);
     assert_eq!(take_launch(&mut h.app), Some(expected));
     assert!(h.app.docs.quitting.is_some() && !h.app.quit_requested, "the unsaved-design question still applies");
+}
+
+/// Only the installer's command starts while the window still shows, once. A restart, a disk image
+/// and a graphics restart wait until Cryolite3D has gone.
+#[test]
+fn only_the_installer_starts_before_the_window_is_gone() {
+    let mut h = crate::scenario::Harness::new();
+    let launch = (PathBuf::from("next"), vec!["argument".to_string()]);
+    let installer = || install::Outcome::Installer("msiexec".into(), Vec::new());
+    for (installed, graphics_restart, early) in [
+        (installer(), false, true),
+        (installer(), true, false),
+        (install::Outcome::Restart("solidcraft".into()), false, false),
+        (install::Outcome::DmgReady("solidcraft.dmg".into()), false, false),
+    ] {
+        h.app.updater.launch = Some(launch.clone());
+        h.app.updater.graphics_restart = graphics_restart;
+        h.app.updater.installed = Some(Ok(installed.clone()));
+        assert_eq!(take_installer(&mut h.app), early.then(|| launch.clone()), "{installed:?}, graphics restart {graphics_restart}");
+        assert_eq!(take_launch(&mut h.app), (!early).then(|| launch.clone()), "{installed:?}, graphics restart {graphics_restart}");
+    }
+    h.app.updater.launch = Some(launch);
+    h.app.updater.installed = None;
+    assert_eq!(take_installer(&mut h.app), None, "nothing was installed");
 }
 
 #[test]
@@ -1724,7 +1792,7 @@ const FEED: &str = "https://updates.example.org/solidcraft/latest.json";
 /// The least a feed has to say: a tag, the checksum list and one package, on the organization's server.
 fn feed_json(with_sums: bool) -> Vec<u8> {
     let mut assets = vec![
-        json!({"name": "solidcraft-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/solidcraft-linux-x86_64.AppImage", "size": 3}),
+        json!({"name": "cryolite3d-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/cryolite3d-linux-x86_64.AppImage", "size": 3}),
     ];
     if with_sums {
         assets.push(json!({"name": "SHA256SUMS.txt", "browser_download_url": "https://updates.example.org/solidcraft/1.2.3/SHA256SUMS.txt"}));
@@ -1844,7 +1912,6 @@ fn every_other_build_keeps_the_updater() {
     let dir = scratch();
     let (feed, version) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
-    h.app.preferences.check_updates = true;
     h.app.updater.feed = Some(feed);
     assert!(available(&mut h.app));
     assert!(crate::help::available(&h.app, "updates"));
@@ -2118,7 +2185,24 @@ fn process(pid: u32, parent: Option<u32>, exe: &str, args: &[&str], name: &str) 
         exe: Some(PathBuf::from(exe)),
         args: args.iter().map(std::ffi::OsString::from).collect(),
         name: name.into(),
+        started: started(pid),
     }
+}
+
+/// When the fake process `pid` started.
+fn started(pid: u32) -> u64 {
+    1_700_000_000 + u64::from(pid)
+}
+
+/// The reports of servers `pids` waiting for their next call (solidcraft_io::at_work).
+fn idle(pids: &[u32]) -> Vec<solidcraft_io::at_work::Report> {
+    pids.iter().map(|&pid| solidcraft_io::at_work::Report { pid, started: started(pid), calls: 0, holds_work: false }).collect()
+}
+
+/// The MCP servers of [`windows_machine`] all waiting for a call: the apps the launchers started
+/// report it.
+fn windows_idle() -> Vec<solidcraft_io::at_work::Report> {
+    idle(&[22, 24, 32])
 }
 
 /// What a Windows machine with the reports' setup lists: this window (watched by its crash
@@ -2156,7 +2240,7 @@ fn windows_machine() -> Vec<solidcraft_io::processes::Process> {
 fn the_update_finds_the_mcp_servers_ai_apps_left_running_and_other_windows_but_not_itself() {
     crate::i18n::install();
     use others::Role::*;
-    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"));
+    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"), &windows_idle());
     let mut summary: Vec<_> = found.iter().map(|o| (o.pid, o.role, o.counted, o.launcher, o.started_by.as_deref())).collect();
     summary.sort_by_key(|s| s.0);
     assert_eq!(
@@ -2189,12 +2273,12 @@ fn a_macos_bundle_counts_the_cli_the_app_runs_as_an_mcp_server() {
         process(8, Some(7), app, &["/usr/local/bin/cryolite3d-cli", "--cli", "mcp"], "Cryolite3D"),
         process(9, Some(1), "/Applications/Cryolite3D Old.app/Contents/MacOS/Cryolite3D", &["x", "--cli", "mcp"], "Cryolite3D"),
     ];
-    let found = others::find(&list, 5, Path::new("/Applications/Cryolite3D.app"));
+    let found = others::find(&list, 5, Path::new("/Applications/Cryolite3D.app"), &idle(&[8]));
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!((found[0].pid, found[0].role, found[0].counted), (8, others::Role::Background, true));
     assert_eq!(others::describe(&found), "1 MCP server (started by claude)");
     assert_eq!(others::installation(&install::Method::Dmg, Path::new(app)), Some(PathBuf::from("/Applications/Cryolite3D.app")));
-    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/cryolite3d")), None);
+    assert_eq!(others::installation(&install::Method::AppImage("/x.AppImage".into()), Path::new("/tmp/.mount_x/usr/bin/solidcraft")), None);
 }
 
 /// A fake system for [`others::close`]: who was asked, who was ended, who still runs.
@@ -2205,14 +2289,17 @@ struct FakeSystem {
     answers: Vec<u32>,
     /// Programs that can't be asked at all.
     unaskable: Vec<u32>,
+    /// Idle servers that stop when asked to (the others have started a call or hold work since);
+    /// a launcher stops with the app it started.
+    stops: Vec<u32>,
 }
 
 impl FakeSystem {
-    fn close(&self, others: &[others::Other], windows: bool) -> Vec<u32> {
+    fn close(&self, others: &[others::Other], windows: bool) -> Vec<others::Other> {
         self.close_asking(others, windows, true)
     }
 
-    fn close_asking(&self, others: &[others::Other], windows: bool, ask_windows: bool) -> Vec<u32> {
+    fn close_asking(&self, others: &[others::Other], windows: bool, ask_windows: bool) -> Vec<others::Other> {
         let ask = |pid: u32| {
             self.log.borrow_mut().push(format!("ask {pid}"));
             if self.unaskable.contains(&pid) {
@@ -2228,40 +2315,50 @@ impl FakeSystem {
             self.running.borrow_mut().retain(|p| *p != pid);
             true
         };
+        let stop = |pid: u32| {
+            self.log.borrow_mut().push(format!("stop {pid}"));
+            if self.stops.contains(&pid) {
+                self.running.borrow_mut().retain(|p| *p != pid);
+            }
+            true
+        };
         let running = |pid: u32| self.running.borrow().contains(&pid);
         // Waiting takes no time: the fake clock jumps past every grace period.
         let sleep = |_: std::time::Duration| {};
-        let how = others::Ending { ask: &ask, end: &end, running: &running, sleep: &sleep };
-        let left = others::close_asking(others, windows, ask_windows, &how);
-        left.iter().map(|o| o.pid).collect()
+        let how = others::Ending { stop: &stop, ask: &ask, end: &end, running: &running, sleep: &sleep };
+        others::close_asking(others, windows, ask_windows, &how)
     }
 }
 
 #[test]
-fn mcp_servers_are_asked_to_close_then_ended_but_a_window_is_never_ended() {
-    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"));
+fn idle_mcp_servers_are_asked_to_stop_and_a_window_is_never_ended() {
+    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"), &windows_idle());
     let all: Vec<u32> = found.iter().map(|o| o.pid).collect();
-    // Claude's servers answer the request; Codex's (an older CLI) can't be asked. The other
-    // window keeps a save prompt open.
-    let fake = FakeSystem { running: std::cell::RefCell::new(all.clone()), log: Default::default(), answers: vec![22, 24], unaskable: vec![32] };
-    // The launchers end with their apps; here they don't, so they are ended after the grace.
+    // Claude's servers (and their launchers) stop when asked; Codex's has started a call since
+    // its report, so it refuses. The other window keeps a save prompt open.
+    let fake = FakeSystem {
+        running: std::cell::RefCell::new(all.clone()),
+        log: Default::default(),
+        answers: vec![22, 24, 31, 32],
+        unaskable: vec![],
+        stops: vec![21, 22, 23, 24],
+    };
     let left = fake.close(&found, false);
-    assert_eq!(left, vec![40, 41], "only the window stays: the user decides about it");
+    assert_eq!(left.iter().map(|o| o.pid).collect::<Vec<_>>(), vec![31, 32, 40, 41], "the server that refused, and the window");
     let log = fake.log.borrow().clone();
-    assert!(log.contains(&"ask 22".into()) && log.contains(&"ask 24".into()) && log.contains(&"ask 32".into()));
-    assert!(log.contains(&"end 32".into()), "a server that can't be asked is ended: {log:?}");
-    if cfg!(windows) {
-        assert!(!log.iter().any(|l| l == "ask 21" || l == "ask 23" || l == "ask 31"), "launchers have nothing to ask: {log:?}");
-    }
+    assert!(["stop 22", "stop 24", "stop 32"].iter().all(|l| log.contains(&l.to_string())), "{log:?}");
+    assert!(!log.iter().any(|l| l.starts_with("ask 3") || l.starts_with("end 3")), "a server that refused is never signalled: {log:?}");
+    assert!(left.iter().filter(|o| o.role == others::Role::Background).all(|o| o.busy), "it is at work now: {left:?}");
     assert!(!log.iter().any(|l| l.ends_with(" 40") || l.ends_with(" 41")), "windows are not touched before the user says so: {log:?}");
 
     // Close them and update, where windows are asked (Windows: the close button's request): the
-    // window is asked, never ended; it keeps its prompt open.
+    // server at work is asked and then ended; the window is asked, never ended, and keeps its
+    // prompt open.
     fake.log.borrow_mut().clear();
-    let left = fake.close(&found, true);
-    assert_eq!(left, vec![40, 41]);
+    let left = fake.close(&left, true);
+    assert_eq!(left.iter().map(|o| o.pid).collect::<Vec<_>>(), vec![40, 41]);
     let log = fake.log.borrow().clone();
-    assert!(log.contains(&"ask 41".into()), "{log:?}");
+    assert!(log.contains(&"ask 32".into()) && log.contains(&"ask 41".into()), "{log:?}");
     assert!(!log.contains(&"ask 40".into()), "the window is asked, not the copy that watches it: {log:?}");
     assert!(!log.iter().any(|l| l.starts_with("end 4")), "a window is never ended: {log:?}");
 }
@@ -2273,10 +2370,16 @@ fn mcp_servers_are_asked_to_close_then_ended_but_a_window_is_never_ended() {
 #[test]
 fn on_unix_a_window_is_never_signalled_and_the_update_waits_for_the_user_to_close_it() {
     assert_eq!(others::ASKS_WINDOWS, !cfg!(unix));
-    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"));
+    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"), &windows_idle());
     let all: Vec<u32> = found.iter().map(|o| o.pid).collect();
-    let fake = FakeSystem { running: std::cell::RefCell::new(all.clone()), log: Default::default(), answers: vec![22, 24], unaskable: vec![32] };
-    let left = fake.close_asking(&found, true, false);
+    let fake = FakeSystem {
+        running: std::cell::RefCell::new(all.clone()),
+        log: Default::default(),
+        answers: vec![22, 24],
+        unaskable: vec![32],
+        stops: Vec::new(),
+    };
+    let left: Vec<u32> = fake.close_asking(&found, true, false).iter().map(|o| o.pid).collect();
     assert_eq!(left, vec![40, 41], "the window stays until the user closes it");
     let log = fake.log.borrow().clone();
     assert!(!log.iter().any(|l| l.ends_with(" 40") || l.ends_with(" 41")), "a window is never signalled: {log:?}");
@@ -2284,7 +2387,8 @@ fn on_unix_a_window_is_never_signalled_and_the_update_waits_for_the_user_to_clos
 
     // The user closes the window while the update waits: nothing is left, and still nothing was
     // sent to it.
-    let user = FakeSystem { running: std::cell::RefCell::new(all), log: Default::default(), answers: vec![22, 24], unaskable: vec![32] };
+    let user =
+        FakeSystem { running: std::cell::RefCell::new(all), log: Default::default(), answers: vec![22, 24], unaskable: vec![32], stops: Vec::new() };
     let waited = std::cell::Cell::new(0u32);
     let ask = |pid: u32| {
         user.log.borrow_mut().push(format!("ask {pid}"));
@@ -2306,18 +2410,20 @@ fn on_unix_a_window_is_never_signalled_and_the_update_waits_for_the_user_to_clos
             user.running.borrow_mut().retain(|p| *p != 40 && *p != 41);
         }
     };
-    let how = others::Ending { ask: &ask, end: &end, running: &running, sleep: &sleep };
+    let stop = |_: u32| true;
+    let how = others::Ending { stop: &stop, ask: &ask, end: &end, running: &running, sleep: &sleep };
     assert!(others::close_asking(&found, true, false, &how).is_empty());
     let log = user.log.borrow().clone();
     assert!(!log.iter().any(|l| l.ends_with(" 40") || l.ends_with(" 41")), "{log:?}");
 }
 
 /// Real programs that look like Cryolite3D's: copies of a sleeper named `cryolite3d-cli` (a CLI,
-/// as an MCP client starts it) and `cryolite3d` (a window), in a folder that stands for the
-/// installation. The update finds both, closes the CLI and leaves the window running.
+/// as an MCP client starts it) and `solidcraft` (a window), in a folder that stands for the
+/// installation. The update finds both; the CLI, which says nothing of its work, is at work: left
+/// alone unasked, and asked to end with SIGTERM once the user says so. The window is left running.
 #[cfg(unix)]
 #[test]
-fn a_running_mcp_server_holding_the_installation_is_closed_and_a_window_is_left_alone() {
+fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_so() {
     let install = scratch();
     let build = scratch();
     // A program of our own that only sleeps, built here (whoever runs this has rustc). A copy of the
@@ -2328,7 +2434,7 @@ fn a_running_mcp_server_holding_the_installation_is_closed_and_a_window_is_left_
     let sleep = build.0.join("sleeper");
     let out = std::process::Command::new("rustc").arg("-o").arg(&sleep).arg(&source).output().unwrap();
     assert!(out.status.success(), "rustc: {}", String::from_utf8_lossy(&out.stderr));
-    for name in ["cryolite3d-cli", "cryolite3d"] {
+    for name in ["cryolite3d-cli", "solidcraft"] {
         std::fs::copy(&sleep, install.0.join(name)).unwrap();
     }
     struct Kill(std::process::Child);
@@ -2339,10 +2445,11 @@ fn a_running_mcp_server_holding_the_installation_is_closed_and_a_window_is_left_
         }
     }
     let mut server = Kill(std::process::Command::new(install.0.join("cryolite3d-cli")).arg("600").spawn().unwrap());
-    let window = Kill(std::process::Command::new(install.0.join("cryolite3d")).arg("601").spawn().unwrap());
+    let window = Kill(std::process::Command::new(install.0.join("solidcraft")).arg("601").spawn().unwrap());
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
     let found = loop {
-        let found = others::find(&solidcraft_io::processes::list(), std::process::id(), &install.0);
+        // The server says nothing (no report): it is at work.
+        let found = others::find(&solidcraft_io::processes::list(), std::process::id(), &install.0, &[]);
         if found.len() >= 2 || std::time::Instant::now() > deadline {
             break found;
         }
@@ -2351,8 +2458,13 @@ fn a_running_mcp_server_holding_the_installation_is_closed_and_a_window_is_left_
     let role = |pid: u32| found.iter().find(|o| o.pid == pid).map(|o| o.role);
     assert_eq!(role(server.0.id()), Some(others::Role::Background), "{found:?}");
     assert_eq!(role(window.0.id()), Some(others::Role::Window), "{found:?}");
+    assert!(found.iter().any(|o| o.pid == server.0.id() && o.busy));
+    // Unasked, a program at work is left alone.
     let left = others::close(&found, false, &others::system());
-    assert_eq!(left.iter().map(|o| o.pid).collect::<Vec<_>>(), vec![window.0.id()]);
+    assert!(left.iter().any(|o| o.pid == server.0.id()) && left.iter().any(|o| o.pid == window.0.id()), "{left:?}");
+    // The user said to end it (the window aside, which the user closes on Unix).
+    let servers: Vec<_> = found.iter().filter(|o| o.role == others::Role::Background).cloned().collect();
+    assert!(others::close(&servers, true, &others::system()).is_empty());
     let status = server.0.wait().unwrap();
     use std::os::unix::process::ExitStatusExt as _;
     assert_eq!(status.signal(), Some(15), "asked with SIGTERM, not killed: {status:?}");
@@ -2370,7 +2482,7 @@ fn a_blocked_update_names_what_runs_and_close_them_and_update_goes_on() {
     let installer = (PathBuf::from("msiexec"), vec!["/i".to_string()]);
     h.app.updater.installed = Some(Ok(install::Outcome::Installer(installer.0.clone(), installer.1.clone())));
     h.app.updater.pending = Some(installer.clone());
-    h.app.updater.blocked = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"))
+    h.app.updater.blocked = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"), &windows_idle())
         .into_iter()
         .filter(|o| o.role == others::Role::Window)
         .collect();
@@ -2404,4 +2516,409 @@ fn a_blocked_update_names_what_runs_and_close_them_and_update_goes_on() {
     assert!(h.app.updater.blocked.is_empty());
     assert_eq!(take_launch(&mut h.app), Some(installer));
     assert!(h.app.quit_requested);
+}
+
+// ---- programs at work, and quitting the last window -------------------------------------------
+
+/// A Mac where Claude's server answers a call, Cursor's waits for one, a command-line run (which
+/// reports nothing) renders, and Finder keeps both Quick Look extensions.
+fn mac_machine() -> Vec<solidcraft_io::processes::Process> {
+    let app = "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D";
+    let plugins = "/Applications/Cryolite3D.app/Contents/PlugIns";
+    vec![
+        process(5, Some(1), app, &[app], "Cryolite3D"),
+        process(7, Some(1), "/Applications/Claude.app/Contents/MacOS/Claude", &["Claude"], "Claude"),
+        process(8, Some(7), app, &[app, "--cli", "mcp"], "Cryolite3D"),
+        process(9, Some(1), "/Applications/Cursor.app/Contents/MacOS/Cursor", &["Cursor"], "Cursor"),
+        process(10, Some(9), app, &[app, "--cli", "mcp"], "Cryolite3D"),
+        process(11, Some(1), "/bin/zsh", &["zsh"], "zsh"),
+        process(12, Some(11), app, &[app, "--cli", "run", "part.json", "--out", "part.step"], "Cryolite3D"),
+        process(
+            13,
+            Some(1),
+            &format!("{plugins}/Cryolite3DThumbnail.appex/Contents/MacOS/solidcraft-thumbnail-extension"),
+            &["solidcraft-thumbnail-extension"],
+            "solidcraft-thumbnail-extension",
+        ),
+        process(
+            14,
+            Some(1),
+            &format!("{plugins}/Cryolite3DPreview.appex/Contents/MacOS/solidcraft-preview-extension"),
+            &["solidcraft-preview-extension"],
+            "solidcraft-preview-extension",
+        ),
+    ]
+}
+
+/// Claude's server is answering a call; Cursor's waits.
+fn mac_reports() -> Vec<solidcraft_io::at_work::Report> {
+    vec![
+        solidcraft_io::at_work::Report { pid: 8, started: started(8), calls: 1, holds_work: false },
+        solidcraft_io::at_work::Report { pid: 10, started: started(10), calls: 0, holds_work: false },
+    ]
+}
+
+#[test]
+fn servers_answering_calls_and_command_line_runs_are_at_work_and_quick_look_is_found() {
+    crate::i18n::install();
+    use others::Role::*;
+    let found = others::find(&mac_machine(), 5, Path::new("/Applications/Cryolite3D.app"), &mac_reports());
+    let summary: Vec<_> = found.iter().map(|o| (o.pid, o.role, o.busy, o.started_by.as_deref())).collect();
+    assert_eq!(
+        summary,
+        vec![
+            (8, Background, true, Some("Claude")),
+            (10, Background, false, Some("Cursor")),
+            (12, Background, true, Some("zsh")),
+            (13, QuickLook, false, None),
+            (14, QuickLook, false, None),
+        ],
+        "a run reports nothing, so it is at work"
+    );
+    assert_eq!(
+        others::describe(&found),
+        "1 MCP server (started by Cursor), 2 Cryolite3D programs at work (started by Claude, zsh), 2 Quick Look extensions"
+    );
+    // A run whose terminal closed belongs to the system now, which started nothing.
+    let app = "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D";
+    let orphan = vec![
+        process(5, Some(1), app, &[app], "Cryolite3D"),
+        process(1, None, "/sbin/launchd", &["launchd"], "launchd"),
+        process(30, Some(1), app, &[app, "--cli", "run", "part.json"], "Cryolite3D"),
+    ];
+    let found = others::find(&orphan, 5, Path::new("/Applications/Cryolite3D.app"), &[]);
+    assert_eq!(others::describe(&found), "1 Cryolite3D program at work");
+    // A report left by an earlier program with the same id says nothing about this one.
+    let reused = vec![solidcraft_io::at_work::Report { pid: 10, started: started(10) - 60, calls: 0, holds_work: false }];
+    let found = others::find(&mac_machine(), 5, Path::new("/Applications/Cryolite3D.app"), &reused);
+    assert!(found.iter().find(|o| o.pid == 10).is_some_and(|o| o.busy));
+    // On Windows the launcher is at work when the app it started is.
+    let reports = vec![solidcraft_io::at_work::Report { pid: 22, started: started(22), calls: 2, holds_work: false }];
+    let found = others::find(&windows_machine(), 11, Path::new(r"C:\Program Files\Cryolite3D"), &reports);
+    let busy = |pid: u32| found.iter().find(|o| o.pid == pid).map(|o| o.busy);
+    assert_eq!((busy(21), busy(22)), (Some(true), Some(true)));
+}
+
+#[test]
+fn programs_at_work_are_ended_only_when_the_user_says_so() {
+    let found = others::find(&mac_machine(), 5, Path::new("/Applications/Cryolite3D.app"), &mac_reports());
+    let all: Vec<u32> = found.iter().map(|o| o.pid).collect();
+    let fake = FakeSystem {
+        running: std::cell::RefCell::new(all.clone()),
+        log: Default::default(),
+        answers: all.clone(),
+        unaskable: vec![],
+        stops: vec![10],
+    };
+    let left: Vec<u32> = fake.close(&found, false).iter().map(|o| o.pid).collect();
+    assert_eq!(left, vec![8, 12], "the server answering a call and the run go on");
+    let log = fake.log.borrow().clone();
+    assert!(!log.iter().any(|l| l.ends_with(" 8") || l.ends_with(" 12")), "nothing was sent to them: {log:?}");
+    assert!(["stop 10", "ask 13", "ask 14"].iter().all(|a| log.contains(&a.to_string())), "{log:?}");
+    // Close them and update.
+    assert!(fake.close(&found, true).is_empty());
+    let log = fake.log.borrow().clone();
+    assert!(log.contains(&"ask 8".into()) && log.contains(&"ask 12".into()), "{log:?}");
+}
+
+#[test]
+fn quitting_the_last_window_frees_the_installation_only_for_an_update() {
+    let found = others::find(&mac_machine(), 5, Path::new("/Applications/Cryolite3D.app"), &mac_reports());
+    let pids = |list: &[others::Other]| list.iter().map(|o| o.pid).collect::<Vec<_>>();
+    // No update known: only the Quick Look extensions, which hold nothing; the AI apps keep
+    // their servers.
+    let plan = others::at_quit(&found, false).unwrap();
+    assert_eq!((pids(&plan.end), pids(&plan.ask)), (vec![13, 14], vec![]));
+    // An update waits: the waiting server goes too, and the user is asked about the two at work.
+    let plan = others::at_quit(&found, true).unwrap();
+    assert_eq!((pids(&plan.end), pids(&plan.ask)), (vec![10, 13, 14], vec![8, 12]));
+    // Another Cryolite3D window still uses the installation: nothing is done.
+    let mut with_window = mac_machine();
+    let app = "/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D";
+    with_window.push(process(20, Some(1), app, &[app], "Cryolite3D"));
+    let found = others::find(&with_window, 5, Path::new("/Applications/Cryolite3D.app"), &mac_reports());
+    assert_eq!(others::at_quit(&found, true), None);
+}
+
+#[test]
+fn the_installation_quitting_frees_is_one_an_updater_replaces_in_place() {
+    let mac = Path::new("/Applications/Cryolite3D.app/Contents/MacOS/Cryolite3D");
+    assert_eq!(
+        at_quit::root(&InstallKind::MacApp(PathBuf::from("/Applications/Cryolite3D.app")), mac),
+        Some(PathBuf::from("/Applications/Cryolite3D.app"))
+    );
+    let win = Path::new(r"C:\Users\u\AppData\Local\ArtCraft Launcher\apps\solidcraft\cryolite3d.exe");
+    assert_eq!(at_quit::root(&InstallKind::WindowsExe, win), win.parent().map(Path::to_path_buf));
+    assert_eq!(at_quit::root(&InstallKind::LinuxTarball, Path::new("/opt/solidcraft/solidcraft")), Some(PathBuf::from("/opt/solidcraft")));
+    for kind in [InstallKind::Dev, InstallKind::Web, InstallKind::AppImage("/x.AppImage".into()), InstallKind::Deb { repo: true }, InstallKind::Rpm] {
+        assert_eq!(at_quit::root(&kind, Path::new("/usr/bin/solidcraft")), None, "{kind:?}");
+    }
+}
+
+/// A program at work that no system runs: ending it does nothing.
+fn nobody(pid: u32) -> others::Other {
+    others::Other { pid, role: others::Role::Background, counted: true, launcher: false, started_by: Some("Claude".into()), busy: true }
+}
+
+/// A quit with an update waiting finds a program at work: the window stays until the user
+/// answers, Leave them running quits, and so does End them and quit.
+#[test]
+fn quitting_asks_about_programs_at_work_and_either_answer_quits() {
+    for (button, ends) in [("Leave them running", false), ("End them and quit", true)] {
+        let mut h = crate::scenario::Harness::new();
+        at_quit::set_root(&mut h.app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+        // An update waits: a release newer than this build.
+        h.app.updater.release = Some(Release { tag: "v999.0.0".into(), ..release() });
+        h.app.docs.quit_chosen = true;
+        h.app.quit_requested = true;
+        assert!(!h.app.ready_to_quit(), "the window waits for the look");
+        // What the look found (an id no system gives, so nothing real is signalled).
+        let pid = u32::MAX - 7;
+        at_quit::decide(&mut h.app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(pid)] }));
+        h.frames(3);
+        assert!(at_quit::asking(&h.app) && !h.app.ready_to_quit());
+        let text = "Still at work from this installation: 1 Cryolite3D program at work (started by Claude). An update for Cryolite3D is waiting, and it can't replace Cryolite3D while they run. Ending them stops what they are doing; AI apps start their MCP servers again when they next need them.";
+        assert!(h.widget(text).is_some(), "the question names what is at work");
+        let at = h.widget(button).unwrap();
+        h.call("ui.click", json!({"x": at[0], "y": at[1]}));
+        h.frames(2);
+        assert!(!at_quit::asking(&h.app) && h.app.ready_to_quit(), "{button} quits");
+        assert_eq!(at_quit::take_ending(&mut h.app).map(|e| e.join().is_ok()), ends.then_some(true), "{button}");
+    }
+}
+
+/// Nothing at work, or a quit without prompts: nothing is asked, and the window closes.
+#[test]
+fn a_quit_with_nothing_at_work_or_without_prompts_asks_nothing() {
+    let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+    at_quit::set_root(&mut app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    app.docs.quit_chosen = true;
+    app.quit_requested = true;
+    at_quit::decide(&mut app, Some(others::AtQuit::default()));
+    assert!(!at_quit::asking(&app) && at_quit::settled(&app));
+    let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+    at_quit::set_root(&mut app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    app.docs.quit_chosen = true;
+    app.quit_requested = true;
+    app.updater.at_quit.unattended = true;
+    at_quit::decide(&mut app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 8)] }));
+    assert!(!at_quit::asking(&app) && at_quit::settled(&app), "the program at work is left running");
+    assert!(at_quit::take_ending(&mut app).is_none());
+    // The system quitting while the question waits: nobody answers, so the window closes.
+    let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+    at_quit::set_root(&mut app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    app.docs.quit_chosen = true;
+    app.quit_requested = true;
+    at_quit::decide(&mut app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 9)] }));
+    assert!(at_quit::asking(&app));
+    at_quit::system_quit(&mut app);
+    assert!(at_quit::settled(&app) && at_quit::take_ending(&mut app).is_none());
+    // The system's own quit (shutdown) doesn't look at all.
+    let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+    at_quit::set_root(&mut app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    app.quit_requested = true;
+    assert!(at_quit::settled(&app));
+}
+
+/// A lost graphics device or a system stop closes the app while the question waits, or while the
+/// look for it still runs: nobody can answer, and the programs at work are left running.
+#[test]
+fn a_forced_close_ends_a_quit_that_waits_for_an_answer() {
+    for asked in [true, false] {
+        let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+        at_quit::set_root(&mut app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+        app.updater.release = Some(Release { tag: "v999.0.0".into(), ..release() });
+        app.docs.quit_chosen = true;
+        app.quit_requested = true;
+        if asked {
+            at_quit::decide(&mut app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 12)] }));
+        }
+        assert_eq!(at_quit::asking(&app), asked);
+        assert!(!at_quit::settled(&app), "the chosen quit waits");
+        app.force_close();
+        assert!(!at_quit::asking(&app) && at_quit::settled(&app), "the forced close does not");
+        assert!(at_quit::take_ending(&mut app).is_none(), "nothing is ended");
+    }
+}
+
+/// The question shows in a clean view too: the quit waits for its answer.
+#[test]
+fn the_quit_question_shows_in_a_clean_view() {
+    let mut h = crate::scenario::Harness::new();
+    h.app.home.open = false;
+    h.app.run("tab.window.clean", json!({"on": true})).unwrap();
+    assert!(crate::view_windows::is_clean(&h.app));
+    at_quit::set_root(&mut h.app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    h.app.docs.quit_chosen = true;
+    h.app.quit_requested = true;
+    at_quit::decide(&mut h.app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 10)] }));
+    h.frames(3);
+    let at = h.widget("Leave them running").expect("the question is shown in the clean view");
+    h.call("ui.click", json!({"x": at[0], "y": at[1]}));
+    h.frames(2);
+    assert!(h.app.ready_to_quit());
+}
+
+/// `app.quit {ask: false}`: refused for an unsaved design, it leaves the next quit's question as
+/// it was; accepted while the question is open, it answers Leave them running.
+#[test]
+fn a_quit_without_prompts_leaves_programs_at_work_only_when_it_goes_ahead() {
+    let mut h = crate::scenario::Harness::new();
+    h.app.run("parameters.add", json!({"name": "width", "expression": "12 mm"})).unwrap();
+    let refused = h.call("app.quit", json!({"ask": false}));
+    assert_eq!(refused["ok"], false, "{refused}");
+    assert!(!h.app.updater.at_quit.unattended, "a refused quit changes nothing");
+
+    let mut h = crate::scenario::Harness::new();
+    at_quit::set_root(&mut h.app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    h.app.docs.quit_chosen = true;
+    h.app.quit_requested = true;
+    at_quit::decide(&mut h.app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 11)] }));
+    h.frames(2);
+    assert!(at_quit::asking(&h.app));
+    assert_eq!(h.call("app.quit", json!({"ask": false, "force": true}))["result"]["quitting"], true);
+    h.frames(2);
+    assert!(!at_quit::asking(&h.app) && h.app.ready_to_quit(), "nobody answers: the programs are left running");
+    assert!(at_quit::take_ending(&mut h.app).is_none());
+}
+
+/// End them and quit ends what the question named, and nothing else with consent: a server
+/// that read as idle is only asked to stop, and one that has started a call since (while the
+/// question was open, or whose report could not be brought up to date) refuses and is never
+/// signalled.
+#[test]
+fn end_them_and_quit_signals_only_what_the_question_named() {
+    let found = others::find(&mac_machine(), 5, Path::new("/Applications/Cryolite3D.app"), &mac_reports());
+    let plan = others::at_quit(&found, true).unwrap();
+    let pids = |list: &[others::Other]| list.iter().map(|o| o.pid).collect::<Vec<_>>();
+    let ending = at_quit::ending(plan.clone(), at_quit::Answer::End);
+    assert_eq!((pids(&ending.guarded), pids(&ending.consented)), (vec![10, 13, 14], vec![8, 12]));
+    let leaving = at_quit::ending(plan, at_quit::Answer::Leave);
+    assert_eq!((pids(&leaving.guarded), pids(&leaving.consented)), (vec![10, 13, 14], vec![]));
+    // Server 10 read as idle but is answering a call now: it refuses to stop.
+    let all: Vec<u32> = found.iter().map(|o| o.pid).collect();
+    let fake = FakeSystem { running: std::cell::RefCell::new(all.clone()), log: Default::default(), answers: all, unaskable: vec![], stops: vec![] };
+    let left = fake.close(&ending.guarded, false);
+    assert_eq!(pids(&left), vec![10], "{left:?}");
+    assert!(left[0].busy, "it is at work now");
+    let consented = fake.close(&ending.consented, true);
+    assert!(consented.is_empty());
+    let log = fake.log.borrow().clone();
+    assert!(log.contains(&"stop 10".into()), "{log:?}");
+    assert!(!log.iter().any(|l| l == "ask 10" || l == "end 10"), "never signalled: {log:?}");
+    assert!(log.contains(&"ask 8".into()) && log.contains(&"ask 12".into()), "the named ones are ended: {log:?}");
+}
+
+/// After a chosen quit the app closes without asking about unsaved changes again. So it takes no
+/// edit while it looks for the programs at work, nor while it asks about them: it would be lost.
+#[test]
+fn a_window_looking_for_programs_at_work_takes_no_edit() {
+    let mut h = crate::scenario::Harness::new();
+    h.app.preferences.file_operations_wait = false;
+    h.app.run("solid.box", json!({"length": 2, "width": 3, "height": 4})).unwrap();
+    h.app.run("file.save_as", json!({"path": h.dir.join("part.sc").to_string_lossy()})).unwrap();
+    crate::view_memory::wait_for_pending().unwrap();
+    at_quit::set_root(&mut h.app, Some(PathBuf::from("/Applications/Cryolite3D.app")));
+    h.app.updater.release = Some(Release { tag: "v999.0.0".into(), ..release() });
+    crate::documents::request_quit(&mut h.app);
+    assert!(h.app.quit_requested, "a saved design has nothing to ask about");
+    let edits = |app: &mut crate::SolveApp| {
+        for (id, params) in [("solid.box", json!({"length": 1, "width": 1, "height": 1})), ("edit.undo", json!({}))] {
+            assert!(app.run(id, params).is_err(), "{id} would be lost");
+        }
+        assert!(!app.session.is_dirty(), "nothing changed");
+    };
+    assert!(!at_quit::settled(&h.app) && !at_quit::asking(&h.app), "the look is still to come");
+    edits(&mut h.app);
+    at_quit::decide(&mut h.app, Some(others::AtQuit { end: Vec::new(), ask: vec![nobody(u32::MAX - 13)] }));
+    assert!(at_quit::asking(&h.app));
+    edits(&mut h.app);
+    // An agent's edit is refused, and one that was waiting for its turn never runs.
+    let a_box =
+        || crate::control::ControlRequest::new("engine.execute", json!({"command": "solid.box", "params": {"length": 1, "width": 1, "height": 1}}));
+    let (tx, rx) = std::sync::mpsc::channel();
+    h.app.control_rx = Some(rx);
+    let ((sent, refused), (waiting, unanswered)) = (a_box(), a_box());
+    tx.send(sent).unwrap();
+    h.app.control_held.push_back(waiting);
+    // The answer still counts, and the window closes.
+    h.frames(2);
+    assert_eq!(refused.try_recv().unwrap()["ok"], false);
+    let at = h.widget("Leave them running").unwrap();
+    h.call("ui.click", json!({"x": at[0], "y": at[1]}));
+    h.frames(2);
+    crate::view_memory::wait_for_pending().unwrap();
+    assert!(h.app.ready_to_quit());
+    // Nor does either run in the frames until the host has closed the window.
+    h.frames(3);
+    assert!(unanswered.try_recv().is_err() && !h.app.session.is_dirty());
+    assert!(h.app.run("solid.box", json!({"length": 1, "width": 1, "height": 1})).is_err());
+}
+
+/// Nor does a design in another tab change after a chosen quit: not by a change that was being
+/// computed for it, nor by one waiting in its own queue, where its assistant puts them.
+#[test]
+fn a_quit_takes_no_change_for_a_design_in_another_tab() {
+    let mut h = crate::scenario::Harness::new();
+    h.app.home.open = false;
+    h.app.preferences.file_operations_wait = false;
+    h.app.preferences.agent_off_thread = true;
+    crate::documents::open_tab(&mut h.app, solidcraft_engine::Session::default()).unwrap();
+    h.app.run("solid.box", json!({"length": 2, "width": 3, "height": 4})).unwrap();
+    h.app.run("file.save_as", json!({"path": h.dir.join("behind.sc").to_string_lossy()})).unwrap();
+    crate::view_memory::wait_for_pending().unwrap();
+    h.app.session.settle_feature_checks(true);
+    let (tab, document) = (h.app.docs.current_tab(), h.app.session.document_id.clone());
+    crate::documents::switch(&mut h.app, 0);
+    h.frames(2);
+    h.app.apply_off_thread = Some(std::time::Duration::ZERO);
+    let request = |command: &str, params: serde_json::Value| {
+        crate::control::ControlRequest::new("engine.execute", json!({"command": command, "params": params, "document": document}))
+    };
+    let a_box = || request("solid.box", json!({"corner": [20, 0, 0], "length": 5, "width": 5, "height": 5, "operation": "new_body"}));
+    let (tx, rx) = std::sync::mpsc::channel();
+    h.app.control_rx = Some(rx);
+    let (computed, computed_reply) = a_box();
+    tx.send(computed).unwrap();
+    let ctx = h.ctx.clone();
+    h.app.drain_control(&ctx);
+    let (queued, queued_reply) = a_box();
+    let (restore, restore_reply) = request("edit.restore_checkpoint", json!({"name": "before"}));
+    let (read, read_reply) = request("inspect.measure", json!({}));
+    let jobs = &mut h.app.docs.slot_for_tab_mut(tab).unwrap().jobs.chat_jobs;
+    assert!(jobs.job.is_some(), "the change is computed beside the window");
+    jobs.held.extend([queued, restore, read]);
+    crate::documents::request_quit(&mut h.app);
+    assert!(h.app.quit_under_way(), "both designs are saved: there is nothing to ask");
+    let mut answer = |reply: &std::sync::mpsc::Receiver<serde_json::Value>| {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        loop {
+            h.frames(1);
+            if let Ok(got) = reply.try_recv() {
+                break got;
+            }
+            assert!(std::time::Instant::now() < deadline, "answered");
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    };
+    for reply in [&computed_reply, &queued_reply, &restore_reply] {
+        let got = answer(reply);
+        assert!(got["ok"] == false && got["error"].as_str().unwrap().contains("is closing"), "{got}");
+    }
+    assert_eq!(answer(&read_reply)["ok"], true, "a question about the design is still answered");
+    let behind = &h.app.docs.slot_for_tab_mut(tab).unwrap().session;
+    assert!(behind.doc.features.len() == 1 && !behind.is_dirty(), "the design behind is as it was saved");
+}
+
+/// With no update waiting, a quit looks for nothing except where there are Quick Look
+/// extensions to end (macOS): elsewhere the window closes at once.
+#[test]
+fn a_quit_with_no_update_waiting_looks_only_on_macos() {
+    let mut app = crate::SolveApp::new(solidcraft_engine::Session::default(), crate::Services::default());
+    at_quit::set_root(&mut app, Some(PathBuf::from("/opt/solidcraft")));
+    app.docs.quit_chosen = true;
+    app.quit_requested = true;
+    assert_eq!(at_quit::settled(&app), !cfg!(target_os = "macos"));
+    app.updater.release = Some(Release { tag: "v999.0.0".into(), ..release() });
+    assert!(!at_quit::settled(&app), "an update waits: it looks");
 }

@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/mirror-after-one-body-moved-0.71.0.sc` | Cryolite3D | made for the test, not from anyone's model: a plate with a hole and a second body, the plate moved and the hole mirrored, saved with Cryolite3D 0.71.0 | MIT OR Apache-2.0 |

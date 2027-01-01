@@ -1,4 +1,4 @@
-"""The client against a real headless Cryolite3D (`CRYOLITE3D_CLI`, or `solidcraft-cli` on PATH)."""
+"""The client against a real headless Cryolite3D (`CRYOLITE3D_CLI`, or `cryolite3d-cli` on PATH)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import time
+from functools import partial
 from io import StringIO
 from pathlib import Path
 from unittest.mock import Mock
@@ -33,8 +34,8 @@ def client_process(monkeypatch, response):
 
 def test_client_releases_the_process_when_initialization_fails(monkeypatch):
     process = client_process(monkeypatch, '{"id":1,"error":{"message":"initialization refused"}}')
-    with pytest.raises(sc.SolidCraftError, match="initialization refused"):
-        Client([], cli="solidcraft-cli")
+    with pytest.raises(sc.Cryolite3DError, match="initialization refused"):
+        Client([], cli="cryolite3d-cli")
     assert process.stdin.closed and process.stdout.closed
     process.wait.assert_called_once()
 
@@ -42,7 +43,7 @@ def test_client_releases_the_process_when_initialization_fails(monkeypatch):
 @pytest.mark.parametrize("exit_code", [None, 0])
 def test_client_closes_both_pipes_even_if_the_server_already_exited(monkeypatch, exit_code):
     process = client_process(monkeypatch, '{"id":1,"result":{}}')
-    client = Client([], cli="solidcraft-cli")
+    client = Client([], cli="cryolite3d-cli")
     process.poll.return_value = exit_code
     client.close()
     assert process.stdin.closed and process.stdout.closed
@@ -51,8 +52,8 @@ def test_client_closes_both_pipes_even_if_the_server_already_exited(monkeypatch,
 
 def test_client_waits_for_a_server_it_had_to_kill(monkeypatch):
     process = client_process(monkeypatch, '{"id":1,"result":{}}')
-    process.wait.side_effect = [subprocess.TimeoutExpired("solidcraft-cli", 10), -1]
-    Client([], cli="solidcraft-cli").close()
+    process.wait.side_effect = [subprocess.TimeoutExpired("cryolite3d-cli", 10), -1]
+    Client([], cli="cryolite3d-cli").close()
     process.kill.assert_called_once()
     assert process.wait.call_count == 2
     assert process.stdin.closed and process.stdout.closed
@@ -87,12 +88,47 @@ def test_numpy_values_are_sent_as_numbers(d):
     assert bb == {"min": [0.0, 0.0, 0.0], "max": [10.0, 20.0, 30.0]}
 
 
+@pytest.mark.parametrize("typed", [False, True], ids=["call", "cmd"])
+def test_omitted_sheet_settings_are_kept_and_none_clears_them(d, typed):
+    d.call("solid.box", length=60, width=40, height=8)
+    d.call("drawing.create")
+    set_sheet = d.cmd.drawing.sheet.set if typed else partial(d.call, "drawing.sheet.set")
+    set_sheet(sheet="Sheet 1", scale="1:2", title_block="built-in")
+    set_sheet(sheet="Sheet 1", dpi=600)
+    sheet = d.call("drawing.inspect")["sheets"][0]
+    assert sheet["scale"] == "1:2" and sheet["title_block"] is not None
+
+    set_sheet(sheet="Sheet 1", scale=None, title_block=None, dpi=None)
+    sheet = d.call("drawing.inspect")["sheets"][0]
+    assert sheet["scale"] is None and sheet["title_block"] is None
+    assert sheet["dpi"] == 600  # dpi does not accept null, so None still omits it.
+
+
+@pytest.mark.parametrize("typed", [False, True], ids=["call", "cmd"])
+def test_required_group_can_be_cleared_with_none(d, typed):
+    d.call("parameters.add", name="len", expression="60 mm")
+    group = d.call("parameters.group.create", name="Mount")["group"]["id"]
+    assign = d.cmd.parameters.group.assign if typed else partial(d.call, "parameters.group.assign")
+    assert assign(name="len", group=group)["group"] == group
+    assert assign(name="len", group=None)["group"] is None
+
+
+@pytest.mark.parametrize("typed", [False, True], ids=["call", "cmd"])
+def test_nullable_field_in_an_alternative_is_sent_as_null(typed):
+    transport = Mock(server_version="")
+    transport.call_tool.return_value = ({}, [], [])
+    session = sc.Session(transport)
+    select = session.cmd.view.render_select if typed else partial(session.call, "view.render_select")
+    select(kind="nothing", id=None)
+    transport.call_tool.assert_called_once_with("execute", {"command": "view.render_select", "params": {"kind": "nothing", "id": None}})
+
+
 def test_mistakes_fail_where_they_were_written(d):
     with pytest.raises(TypeError, match="bogus"):
         d.cmd.solid.box(length=1, width=1, height=1, bogus=3)
     with pytest.raises(sc.EncodeError, match="length is nan"):
         d.cmd.solid.box(length=float("nan"), width=1, height=1)
-    with pytest.raises(sc.SolidCraftError, match="no_such"):
+    with pytest.raises(sc.Cryolite3DError, match="no_such"):
         d.call("solid.no_such_command")
 
 
@@ -115,21 +151,21 @@ def test_client_headless_and_connect_resolve_pinned_cli(monkeypatch, mode):
         return process
 
     monkeypatch.setattr(subprocess, "Popen", fake_popen)
-    monkeypatch.setattr(sc._mcp, "find_cli", lambda pinned=False: "/pinned/solidcraft-cli" if pinned else "/default/solidcraft-cli")
+    monkeypatch.setattr(sc._mcp, "find_cli", lambda pinned=False: "/pinned/cryolite3d-cli" if pinned else "/default/cryolite3d-cli")
     monkeypatch.setattr(sc._session, "Session", lambda client, report=False: client)
 
     sc.headless(cli=mode).close()
     sc.connect("127.0.0.1:1", cli=mode).close()
     Client([], cli="./package").close()
 
-    assert launched[0][0] == "/pinned/solidcraft-cli"
-    assert launched[1][0] == "/pinned/solidcraft-cli"
+    assert launched[0][0] == "/pinned/cryolite3d-cli"
+    assert launched[1][0] == "/pinned/cryolite3d-cli"
     assert launched[2][0] == "./package"
 
 
 def test_find_cli_pinned_honors_bundled_binary_and_reports_missing_version(tmp_path, monkeypatch):
     monkeypatch.setattr(sc._mcp, "__file__", str(tmp_path / "_mcp.py"))
-    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/override/solidcraft-cli")
+    monkeypatch.setenv("CRYOLITE3D_CLI", "/some/override/cryolite3d-cli")
 
     bundled = tmp_path / "bin" / sc._download.EXE
     bundled.parent.mkdir()
@@ -138,16 +174,16 @@ def test_find_cli_pinned_honors_bundled_binary_and_reports_missing_version(tmp_p
 
     bundled.unlink()
     monkeypatch.setattr(sc._download, "package_version", lambda: "")
-    with pytest.raises(sc.SolidCraftError, match="no generated bindings"):
+    with pytest.raises(sc.Cryolite3DError, match="no generated bindings"):
         sc.find_cli(pinned=True)
     monkeypatch.setenv("CRYOLITE3D_CLI", "package")
-    with pytest.raises(sc.SolidCraftError, match="no generated bindings"):
+    with pytest.raises(sc.Cryolite3DError, match="no generated bindings"):
         sc.find_cli()
 
     monkeypatch.setattr(sc._download, "package_version", lambda: "99.99.99")
     monkeypatch.setattr(sc._download, "cached", lambda version: None)
     monkeypatch.setenv("CRYOLITE3D_NO_DOWNLOAD", "1")
-    with pytest.raises(sc.SolidCraftError, match="99.99.99.*CRYOLITE3D_NO_DOWNLOAD"):
+    with pytest.raises(sc.Cryolite3DError, match="99.99.99.*CRYOLITE3D_NO_DOWNLOAD"):
         sc.find_cli(pinned=True)
 
 
@@ -161,6 +197,23 @@ def test_changes_are_relative_to_the_mark(d):
     d.mark()
     d.cmd.solid.box(length=10, width=10, height=5, corner=[0, 0, 10], operation="join")
     assert d.changes().startswith("~ A: vol 1000 -> 1500"), d.changes()
+
+
+def test_changes_reports_a_hole_moved_inside_a_body(d):
+    d.cmd.solid.box(length=40, width=30, height=10, corner=[0, 0, 0], body_name="Plate")
+    d.cmd.solid.hole(position=[10, 10, 10], diameter=5, depth=10, name="H")
+    d.mark()
+    d.cmd.timeline.edit(feature="H", set={"position": [30, 10, 10]})
+    assert "~ Plate" in d.changes() and "centre of mass" in d.changes(), d.changes()
+
+
+def test_changes_compares_centres_of_mass_before_rounding_them():
+    def body(x):
+        return {"P": {"volume": 1, "bbox": [[0, 0, 0], [1, 1, 1]], "faces": 7, "part": None, "com": [x, 0.0, 0.0]}}
+
+    # The same to four decimals, yet moved; and apart by no more than a rebuild's noise.
+    assert "centre of mass" in sc._session._summary(body(500.000384845), body(500.000376991))
+    assert sc._session._summary(body(500.0), body(500.0 + 1e-10)).startswith("no geometry changed")
 
 
 def test_find_lists_ids_with_their_parameters():

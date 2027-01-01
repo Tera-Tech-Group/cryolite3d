@@ -8,7 +8,7 @@ upgrade notes for each system, the web app's builds and links, self-hosting and 
 An update keeps the choice: the installer, and Cryolite3D's own **Install** button, update an
 install for all users for all users and an install just for you just for you. Both can be on one
 computer; each is updated and uninstalled on its own, and while both are there your own
-`.sc` files and `solidcraft://` links open the copy installed just for you.
+`.sc` files and `cryolite3d://` links open the copy installed just for you.
 
 Silent installs, for scripts and deployment tools:
 
@@ -37,7 +37,7 @@ xattr -dr com.apple.quarantine /Applications/Cryolite3D.app
 ```
 
 When updating from a build released under the previous product name, follow the
-[macOS upgrade notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#macos) so you replace it rather than install a second copy.
+[macOS upgrade notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md#package-ids) for in-place replacement and permission prompts.
 
 Tip: For command line convenience, symlink the executable to your `usr/local/bin`, or other location in your `PATH`.
 
@@ -62,6 +62,9 @@ or directory`, AppImageLauncher 2.x is intercepting it: it can't start AppImages
 static runtime, as Cryolite3D's is. Update AppImageLauncher to 3.0 (so far only published as
 betas; 3.0.0-beta-3 or newer works), or remove it.
 
+If Open, Import and Save As show no file window and the status line says that none can open, install
+`zenity`, or `xdg-desktop-portal` with the part for your desktop (such as `xdg-desktop-portal-gtk`).
+
 ## Linux apt repository
 
 A `.deb` you installed by hand is the same package: after these steps apt updates it.
@@ -69,7 +72,7 @@ A `.deb` you installed by hand is the same package: after these steps apt update
 `stable` carries the releases. For the pre-releases as well, before they become a release, use
 `beta` in place of `stable` in `/etc/apt/sources.list.d/solidcraft.list`; `beta` also gets every
 release, so it never falls behind. Earlier versions stay in the repository:
-`apt list -a solidcraft` lists them and `sudo apt install solidcraft=<version>` installs one.
+`apt list -a cryolite3d` lists them and `sudo apt install cryolite3d=<version>` installs one.
 
 The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 FCB8 C01A`
 (`gpg --show-keys /usr/share/keyrings/solidcraft.gpg` shows it). To remove the repository:
@@ -79,7 +82,7 @@ The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 F
 
 A Cryolite3D remote added before the project moved to `norite.studio/docs/cryolite3d` (from
 `bherbruck.github.io`) no longer finds updates. Point it at the new address, then update:
-`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft` and
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ cryolite3d` and
 `flatpak update --user`.
 
 Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the Cryolite3D remote,
@@ -106,7 +109,7 @@ After installation:
 
 ```sh
 cryolite3d                # or open Cryolite3D from the app menu
-cryolite3d.cli --version  # the CLI, for scripts and `cryolite3d.cli mcp`
+solidcraft.cli --version  # the CLI, for scripts and `solidcraft.cli mcp`
 ```
 
 The snap can open designs in your home folder (not hidden folders) and, through the file
@@ -161,7 +164,7 @@ For self-hosting, `?open=/dutchman/jobs/abc/part.sc` resolves against the
 page's origin, using its scheme and port, including plain HTTP on a LAN. A full URL
 on that same origin is also accepted; other absolute URLs still require HTTPS.
 For example, expose a reverse-proxy service in Compose, routing `/` to
-`solidcraft:8080` and `/dutchman/` to a converter service. The converter can link to
+`cryolite3d:8080` and `/dutchman/` to a converter service. The converter can link to
 `/?open=/dutchman/jobs/abc/part.sc` without a separate origin or CORS setup.
 Paths must start with one `/`; protocol-relative paths (`//`), backslashes, control
 characters, and decoded `..` segments are refused. Redirects must end at HTTPS or
@@ -174,6 +177,10 @@ the ribbon, file menus, or start page:
 <iframe src="https://norite.studio/docs/cryolite3d/app/?embed&open=https://example.org/arm.sc"
         width="960" height="540" title="Arm design"></iframe>
 ```
+
+Click into the frame and the viewing shortcuts work as in the full app: V shows or hides
+what is selected, and the view, zoom, fit, selection, and Measure keys and Esc do their usual
+job. Keys that change the design, open or save files, or open Preferences do nothing.
 
 Embedded designs do not save designs, preferences, or recovery copies to browser
 storage and do not ask before unloading. **Open in Cryolite3D** opens the same link
@@ -195,13 +202,13 @@ storage: the page moves the design in and out with the `document.export` and
 
 ### Self-hosting with Docker
 
-The web app can also run from a container image built from this repository, for Linux on x86_64
-and ARM64. It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
-visitor's browser. This repository does not publish that image to a public registry.
+The web app is also a container image, `ghcr.io/tangency-labs/solidcraft-web`, for Linux on x86_64
+and ARM64: `latest` is the latest release, `0.14.0` or `0.14` a release, `edge` the newest `main`.
+It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
+visitor's browser.
 
 ```sh
-docker build -f packaging/docker/Dockerfile -t cryolite3d-web .
-docker run -d --name cryolite3d -p 8080:8080 --restart unless-stopped cryolite3d-web
+docker run -d --name cryolite3d -p 8080:8080 --restart unless-stopped ghcr.io/tangency-labs/solidcraft-web:latest
 ```
 
 Or with Docker Compose, using
@@ -209,14 +216,15 @@ Or with Docker Compose, using
 (`CRYOLITE3D_PORT` picks another port):
 
 ```sh
-docker compose -f packaging/docker/compose.yaml up -d --build   # start from this checkout
-docker compose -f packaging/docker/compose.yaml up -d --build   # rebuild after a change
+docker compose -f packaging/docker/compose.yaml up -d      # start
+docker compose -f packaging/docker/compose.yaml pull && docker compose -f packaging/docker/compose.yaml up -d   # update
+docker compose -f packaging/docker/compose.yaml up -d --build   # build the image from your checkout instead
 ```
 
 Then open `http://localhost:8080/`. On another machine the browser only saves designs over HTTPS,
 so put a reverse proxy with a certificate in front (Caddy, Traefik, nginx); the app works under
 any URL path, such as `https://example.com/cad/`. To build the image without Compose, from the
-repository root: `docker build -f packaging/docker/Dockerfile -t cryolite3d-web .`
+repository root: `docker build -f packaging/docker/Dockerfile -t solidcraft-web .`
 
 ### 3D mouse in the browser
 
@@ -297,8 +305,8 @@ The desktop executable is `cryolite3d`, the CLI is `cryolite3d-cli`, and designs
 working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
 Cryolite3D was renamed from an earlier working name, and that name is gone: the `cryolite3d`
-and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables and settings
-folders use the current name. The MCP server is still named `solidcraft`. Designs saved by earlier
+and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
+folders and the `cryolite3d` MCP server all use the current name. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
 [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
 

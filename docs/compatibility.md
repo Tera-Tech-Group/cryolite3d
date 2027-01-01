@@ -19,7 +19,7 @@ add or remove a shim, update this file in the same PR.
 
 New designs are saved as `.sc`. Files saved before that as `.solidcraft` still open everywhere.
 One constant names the extension new designs get, `DESIGN_EXT` (`sc`), and one list names every
-extension a design may have, `DESIGN_EXTS` (`sc`, then `LEGACY_DESIGN_EXTS`: `solidcraft`); code
+extension a design may have, `DESIGN_EXTS` (`sc`, then `LEGACY_DESIGN_EXTS`: `cryolite3d`); code
 uses those, never its own string.
 
 | Path in | Where |
@@ -29,7 +29,7 @@ uses those, never its own string.
 | Drag-drop, recent files, `doc.open`, MCP `open`, CLI `eval`/`run`, Insert/Link/Relink design | go through the same format detection in `solidcraft_io` (`is_design_container_path` for links) |
 | Browser file picker | `apps/solidcraft-web/src/disk.rs` (`open_options`, `opens_design`) |
 | Windows | `assets/platforms/windows/solidcraft.wxs`: `.sc` is the design ProgId's extension; `.solidcraft` points at the same ProgId and is in `SupportedTypes` |
-| macOS | `assets/platforms/macos/Info.plist.in`: `sc` and `solidcraft` in the design document type and its `studio.norite.cryolite3d.design` UTI |
+| macOS | `assets/platforms/macos/Info.plist.in`: `sc` and `cryolite3d` in the design document type and its `studio.norite.cryolite3d.design` UTI |
 | Linux / FreeBSD / Flatpak / Snap | `assets/platforms/linux/studio.norite.cryolite3d.mime.xml`: `*.sc` and `*.solidcraft` globs under `application/x-solidcraft`; the `.desktop` file names that type |
 
 Opening a `.solidcraft` file and pressing **Save** writes that same file: nothing is renamed behind
@@ -52,7 +52,7 @@ groups), `saving_an_opened_legacy_design_keeps_its_name` (engine),
 A design saved under the name SolveCraft, with the `.solvecraft` extension, is not associated
 with the app any more, but it opens like any other design: the loader looks at the file's
 contents (the ZIP signature of a container, else JSON), not at its extension, so opening it by
-path, dragging it in, or `doc.open` / MCP `open` / `solidcraft-cli eval` all work. The container
+path, dragging it in, or `doc.open` / MCP `open` / `cryolite3d-cli eval` all work. The container
 format is the same as `.sc`. Tests: `legacy_extension_and_format_tag_still_open` (CLI,
 `run_results.rs`, a JSON and a container under `.solvecraft`) and
 `legacy_design_files_open_by_contents` (MCP `open`).
@@ -88,28 +88,28 @@ those (`adopt_legacy_settings`, `solidcraft_engine::recovery::default_dir`). Tes
 
 ## 4. CLI and MCP
 
-The CLI is `solidcraft-cli`; there is no forwarding binary under the old name. MCP
-`serverInfo.name` is `solidcraft`, and clients set up with:
+The CLI is `cryolite3d-cli`; there is no forwarding binary under the old name. MCP
+`serverInfo.name` is `cryolite3d`, and clients set up with:
 
 ```sh
-claude mcp add solidcraft -- solidcraft-cli mcp
+claude mcp add cryolite3d -- cryolite3d-cli mcp
 ```
 
-Resources are listed as `solidcraft://design` and `solidcraft://commands`.
+Resources are listed as `cryolite3d://design` and `cryolite3d://commands`.
 
 ## Package IDs
 
 | Package | Decision | Why |
 |---|---|---|
 | Flatpak app ID / Linux desktop ID | changed in 0.42 from `ai.storyteller.solidcraft` to `studio.norite.cryolite3d` | The project's own reverse-DNS domain. The `.desktop`, metainfo and MIME file names, the icon name, and the Wayland `app_id` / X11 class follow it. Existing installs are moved over; see [Linux app ID](#linux-app-id). |
-| macOS bundle ID | changed to `ai.storyteller.solidcraft`, then to `studio.norite.cryolite3d`; the CLI's signing identifier is `studio.norite.cryolite3d.cli` (was `ai.storyteller.solidcraft-cli`) | No updater depends on it; the app is drag-installed and replaces the old `Cryolite3D.app`. Settings live in folders named after the product, not the bundle ID, so they stay. macOS ties privacy permissions (such as access to Documents or Downloads) to the bundle ID, so it asks for them once more after the update. |
+| macOS bundle ID | changed to `ai.storyteller.solidcraft`, then to `studio.norite.cryolite3d`; the CLI's signing identifier is `studio.norite.cryolite3d.cli` (was `ai.storyteller.cryolite3d-cli`) | No updater depends on it; the app is drag-installed and replaces the old `Cryolite3D.app`. Settings live in folders named after the product, not the bundle ID, so they stay. macOS ties privacy permissions (such as access to Documents or Downloads) to the bundle ID, so it asks for them once more after the update. |
 | MSI `UpgradeCode` | **kept** (also through the `io.tangencylabs` move; the Windows build sets no AppUserModelID and its ProgIDs `Solidcraft.Design` / `Solidcraft.Model` don't carry the app ID, so nothing there changes) | So the new MSI upgrades the old install in place. Product name is Cryolite3D; the default folder becomes `Program Files\Cryolite3D` (the major upgrade removes the old folder). A custom install folder isn't remembered across this one upgrade. |
 
 ## Linux app ID
 
 Releases before the move to Tangency Labs used `ai.storyteller.solidcraft`; releases since use `studio.norite.cryolite3d` everywhere (Flatpak,
 deb, rpm, AppImage, Snap, FreeBSD, Nix, and the macOS bundle). The settings and autosave folders
-(`solidcraft` / `Cryolite3D`) are named after the product, not the app ID, so outside the Flatpak
+(`cryolite3d` / `Cryolite3D`) are named after the product, not the app ID, so outside the Flatpak
 sandbox they don't move. The shims cover the earlier ID:
 
 | Shim | Where | What it does |
@@ -120,7 +120,7 @@ sandbox they don't move. The shims cover the earlier ID:
 | Read-only access to the old Flatpak data folders | `--filesystem=~/.var/app/ai.storyteller.solidcraft:ro` in `packaging/linux/flatpak/studio.norite.cryolite3d.bundle.yml`; `solidcraft_io::legacy_flatpak_paths` (`PREVIOUS_APP_IDS`, newest first), used by `adopt_legacy_settings` and `recovery::default_dir` | When the new app was installed next to an old one (for example from a `.flatpak` bundle, which has no update feed) instead of through the rebase, its first launch copies settings and autosaves from the newest old app's folder that exists, as in section 3. The old folders are not changed. |
 | Old AppImage menu entries | `packaging/linux/AppRun` | An AppImage's first run removes the `ai.storyteller.solidcraft.desktop` entry and icons that an earlier AppImage installed in `~/.local/share` (only entries it wrote itself), so the menu doesn't show the app twice. Test: `packaging/tests/apprun_test.py`. |
 
-deb and rpm need no shim: the package (`solidcraft`) is unchanged, and an upgrade removes the old
+deb and rpm need no shim: the package (`cryolite3d`) is unchanged, and an upgrade removes the old
 `/usr/share/applications/ai.storyteller.*.desktop`, metainfo, MIME and icon files
 because the new version doesn't ship them; the post-install script refreshes the desktop, MIME
 and icon caches, so no stale menu entry is left. The Snap name is `cryolite3d`, so snapd's
@@ -140,9 +140,9 @@ Tests: `flatpak_twins_map_our_sandbox_data_to_the_old_app_ids`,
 ## Flatpak remotes added from the former website address
 
 The feed has moved twice: from the old address, then from `bherbruck.github.io/solidcraft`
-when the project moved to `docs.solidcraft.io` (#1920). A remote added from either address no
+when the project moved to `norite.studio/docs/cryolite3d` (#1920). A remote added from either address no
 longer finds updates. Point it at the current one:
-`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft`
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ cryolite3d`
 (use your remote's name), then `flatpak update --user`.
 
 ## Split pieces in designs saved before format 14
@@ -240,6 +240,16 @@ a face or edge (a sketch on a cap, a projection, a later feature on the round's 
 the number. Test:
 `a_round_saved_on_a_start_offset_caps_edge_stays_on_the_edge_it_was_picked_on` and
 `a_round_saved_with_the_other_caps_number_finds_its_edge_at_its_pick`
+(`crates/engine/tests/unit/naming_history_tests.rs`).
+
+Which way tie numbers count (#38805): builds up to 0.75 chose the axis at every rebuild, the one the
+faces spread furthest along, so a changed dimension could swap `#2` and `#3`. The feature that
+numbered the faces now keeps the direction (`piece_axes` in the file) for each such name in a
+feature's picked faces and edges, planes, construction references, sketch links and Align frames. A
+design saved before has none: it is read from the numbers the faces have as the design opens, so
+nothing moves then, and later changes keep the numbers. A design an earlier build had already
+swapped opens as it was saved. Test:
+`numbered_pieces_keep_their_numbers_when_a_dimension_changes`
 (`crates/engine/tests/unit/naming_history_tests.rs`).
 
 Round edge numbers (#14479): where a fillet or chamfer rounded one of several edges between the

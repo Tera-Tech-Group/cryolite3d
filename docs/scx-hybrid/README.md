@@ -21,6 +21,11 @@ The check compares every expected body's volume and bounding box with a referenc
 it](#how-we-tuned-it), point 2); it does not check where each feature sits, so a hole of the right size in
 the wrong place would still pass.
 
+Run `python docs/scx-hybrid/hole_spacing.py` from the repository root with the same CLI as scx to
+check this limitation separately. Both plates pass the body check. Each hole centre is within
+0.05 mm of its target, but the second plate's 40.08 mm spacing exceeds the 40.00 ± 0.05 mm limit.
+This headless control measures the two openings on the CAD body and leaves the 23 task scores intact.
+
 Same model, same tasks, same checker; only the MCP server changed. Edits to an existing design gained the
 most: 12.6 calls and 74 cents per task on the plain MCP, 23 cents on v13.
 
@@ -100,23 +105,23 @@ already expects, one observed failure at a time:
 
 ## Setup
 
-You need Python 3.10+ and Cryolite3D 0.40 (built and tested on 0.40.0-rc). `solidcraft-cli` must be on PATH,
+You need Python 3.10+ and Cryolite3D 0.40 (built and tested on 0.40.0-rc). `cryolite3d-cli` must be on PATH,
 or set `SCX_CLI` to its path.
 
 Against a running Cryolite3D window (you watch the model work):
 
 ```bash
-solidcraft --control 7879
+cryolite3d --control 7879
 ```
 
 ```json
-{ "mcpServers": { "solidcraft": { "command": "python", "args": ["-I", "/path/to/scx.py", "--port", "7879"] } } }
+{ "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--port", "7879"] } } }
 ```
 
-Headless, for scripts and benchmarks (scx starts its own Cryolite3D through `solidcraft-cli`):
+Headless, for scripts and benchmarks (scx starts its own Cryolite3D through `cryolite3d-cli`):
 
 ```json
-{ "mcpServers": { "solidcraft": { "command": "python", "args": ["-I", "/path/to/scx.py", "--headless"] } } }
+{ "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--headless"] } } }
 ```
 
 Add `--text-only` for clients that cannot show images. Some clients turn image blocks into text, and one

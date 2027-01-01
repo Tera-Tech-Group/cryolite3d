@@ -420,7 +420,7 @@ mod tests {
         crate::SURF_027_BASE_COLOR.to_vec()
     }
     fn provenance() -> TextureProvenance {
-        TextureProvenance { author: "SolidCraft contributors".into(), source: "original test asset".into(), license: "MIT OR Apache-2.0".into() }
+        TextureProvenance { author: "Cryolite3D contributors".into(), source: "original test asset".into(), license: "MIT OR Apache-2.0".into() }
     }
     fn resource() -> TextureResource {
         TextureResource::new(image(), provenance()).unwrap()

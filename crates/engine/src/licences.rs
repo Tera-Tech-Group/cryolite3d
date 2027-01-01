@@ -1,5 +1,5 @@
 //! Cryolite3D's licence texts and the third-party licences, built into every program so a single
-//! downloaded executable carries them (Help ▸ About ▸ Licences, `solidcraft-cli licences`).
+//! downloaded executable carries them (Help ▸ About ▸ Licences, `cryolite3d-cli licences`).
 //! THIRD-PARTY-LICENSES.txt is written by `cargo xtask licences` and checked by `cargo xtask ci`.
 
 use crate::packed_text::PackedText;

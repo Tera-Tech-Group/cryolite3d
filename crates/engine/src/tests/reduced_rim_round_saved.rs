@@ -24,7 +24,7 @@ fn rounded(r: f64) -> f64 {
     16000.0 + PI * (c * c * h + 2.0 * c * segment + squares)
 }
 
-/// `reduced-rim-round-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`): a plate
+/// `reduced-rim-round-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`): a plate
 /// with a boss 0.5 high, the boss's top rim rounded 0.8904 with `fit: "reduce"` (Rim). 0.70.0 could
 /// not build a round wider than the boss is high, so it made a smaller one, which takes 2.659 mm³.
 ///

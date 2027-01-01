@@ -6,6 +6,9 @@ the network by itself, and how to turn each one off.
 | What | When | Off switch |
 |---|---|---|
 | [Update check](book/src/guide/updates.md) | At start and once a day | Preferences › General › Updates, `CRYOLITE3D_UPDATE_CHECK=0`, policy `CheckForUpdates` |
+| [Update check for plugins](plugins.md) | At start and once a day | GitHub gets one request for each installed plugin that names a repository, 20 at most. Off with the same switches as the update check above |
+| Check of the Assistant's model | When an agent with a model address is selected, also at start when the model was chosen earlier and without opening the chat | That address gets a request for its version and, when it answers with a version, the model name (an Ollama server does). No key, no design data. Off with Settings › AI (AI features) or policy `AiFeatures` |
+| Model list of the Assistant's agent | At start, only when **Connect the last agent at start** (Settings › AI, off by default) is on and the agent is an online model | That address gets a request for its model list, with the agent's stored key if it has one. Any other online model you have added is asked the same way, with its own key, as long as its model list isn't known yet. No design data. Off with that option, or Settings › AI (AI features) or policy `AiFeatures` |
 | Anonymous usage statistics (below) | At most once a day | Preferences › Privacy, `DO_NOT_TRACK=1`, `CRYOLITE3D_NO_TELEMETRY=1`, policy `UsageStatistics` |
 
 Everything else that reaches the network does so only when you ask: sending a
@@ -80,7 +83,7 @@ of the next report.
 - Only release builds send reports; a build you compile yourself never does.
 - A finished day is sent once, the next time Cryolite3D runs (a minute after it starts), in the
   background: the window never waits on it.
-- Reports go only to `https://norite.studio/v1/report`, over HTTPS, without cookies. They
+- Reports go only to `https://metrics.solidcraft.io/v1/report`, over HTTPS, without cookies. They
   pass through Cloudflare's network on the way to our server. That service is separate from the
   ticket server and keeps its own database.
 - Offline, a report waits and is tried once per start and once a day; a report not sent within
@@ -126,7 +129,7 @@ starts a new ID without asking the server to delete anything.
 
 ## Builds without usage statistics
 
-Usage statistics are the `usage-stats` cargo feature of the `solidcraft` and `solidcraft-web`
+Usage statistics are the `usage-stats` cargo feature of the `cryolite3d` and `solidcraft-web`
 packages, on in their default features. A build without it leaves all of it out: no counting, no
 notice, no network code for it and no endpoint in the binary, and Preferences › Privacy says
 **Usage statistics: not included in this build**. Distribution packagers, universities and

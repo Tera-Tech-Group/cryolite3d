@@ -1,6 +1,6 @@
 {
   "eu": {
-    "ui.mcp_compact_note": "MCP zerbitzariaren bidez (solidcraft-cli mcp) konektatutako agenteentzat: inspect_design tresnak bozetoak laburtzen ditu eta tresnen emaitzak ez dira formateatzen; beraz, token gutxiago erabiltzen dituzte. Aldaketaren ondoren hasitako agente-saioei aplikatzen zaie; --compact edo CRYOLITE3D_MCP_COMPACT=1 aukerek ere aktibatzen dute.",
+    "ui.mcp_compact_note": "MCP zerbitzariaren bidez (cryolite3d-cli mcp) konektatutako agenteentzat: inspect_design tresnak bozetoak laburtzen ditu eta tresnen emaitzak ez dira formateatzen; beraz, token gutxiago erabiltzen dituzte. Aldaketaren ondoren hasitako agente-saioei aplikatzen zaie; --compact edo CRYOLITE3D_MCP_COMPACT=1 aukerek ere aktibatzen dute.",
     "ui.measure": "Neurtu",
     "ui.merge_lines_pick": "Hautatu lerro zuzen berean muturrez mutur elkartzen diren bi lerro edo gehiago, eta gero «Bateratu lerroak»",
     "ui.mesh_convert.method": "Metodoa",

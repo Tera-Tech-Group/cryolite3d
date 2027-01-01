@@ -63,7 +63,7 @@ packs exposure, tone map, RGB gain, contrast, saturation, vignette and the backg
 into sRGB RGBA8 (within 1/255 of the CPU encoder), so 4 bytes per pixel are read back and no PNG or digest is
 made for a provisional picture. Looks, bloom, the photographic stack, X2 supersampling, adaptive
 sampling and paged films keep the PNG route. The completed image, exports and every other job keep their PNG and SHA-256.
-A client that only waits for the end and exports (the headless `solidcraft-cli render`) marks its session the opposite
+A client that only waits for the end and exports (the headless `cryolite3d-cli render`) marks its session the opposite
 way (a runtime-only `JobOptions::no_previews`, likewise never part of a request or a saved setup): the GPU
 executor then publishes no provisional pass, so no film readback, tone map, PNG or digest is made per sample, no
 preview slot is prepaid, and whole samples chain in one submission. Samples, seed and random streams are
@@ -113,7 +113,7 @@ Runtime request-only [glass overrides](render-transmission.md) and an optional
 Neither adds saved document fields. Positive aperture requires perspective.
 
 ```sh
-solidcraft-cli render examples/render-path-studio.json --out enclosure.png --progressive --samples 64 --max-depth 8 --seed 0 --width 800 --height 600
+cryolite3d-cli render examples/render-path-studio.json --out enclosure.png --progressive --samples 64 --max-depth 8 --seed 0 --width 800 --height 600
 ```
 
 The CLI explicitly fails if a progressive request has no suitable device. Ordinary

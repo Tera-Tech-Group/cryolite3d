@@ -7,8 +7,8 @@ robustness runs build random but realistic designs and check every step.
 ## How it runs
 
 ```
-solidcraft-cli fuzz --from 0 --count 1000 --jobs 8 --timeout 90 --out runs/ --report report.md
-solidcraft-cli fuzz-one <seed> --minimise      # one design, cut down to the steps that matter
+cryolite3d-cli fuzz --from 0 --count 1000 --jobs 8 --timeout 90 --out runs/ --report report.md
+cryolite3d-cli fuzz-one <seed> --minimise      # one design, cut down to the steps that matter
 ```
 
 `--count` seeds are run starting at `--from`. A range that exceeds `u64::MAX` is
@@ -73,7 +73,7 @@ original geometric reference independently of those choices.
 
 Booleans run in SMLib, with no retries or fallbacks: a Boolean SMLib cannot do exactly is an
 error that names why, never a nudged or approximate result. The retry reports the old kernel's Booleans
-kept (`boolean_diagnostics` in `timeline.inspect` and `doc.inspect`) are gone with them.
+kept (`boolean_diagnostics` in `timeline.inspect` and `document.inspect`) are gone with them.
 
 ## Results
 

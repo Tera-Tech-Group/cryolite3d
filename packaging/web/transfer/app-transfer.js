@@ -104,7 +104,7 @@
         text = await blob.text();
       }
       if (text === null) return null;
-      const match = /^(?:solidcraft|solvecraft)\/(\d+)$/.exec(JSON.parse(text).format ?? "");
+      const match = /^(?:cryolite3d|solvecraft)\/(\d+)$/.exec(JSON.parse(text).format ?? "");
       return match ? Number(match[1]) : null;
     } catch {
       return null;

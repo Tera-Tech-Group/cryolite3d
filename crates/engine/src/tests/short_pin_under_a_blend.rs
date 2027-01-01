@@ -142,7 +142,7 @@ fn a_blend_beside_a_hole_keeps_a_tube_s_bore_open() {
     assert!((made - covered).abs() < 1e-5, "a pin with a rounded foot: {made} against {covered}");
 }
 
-/// `blends-over-a-short-pin-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`solidcraft-cli run --save`):
+/// `blends-over-a-short-pin-0.70.0.sc`, saved by Cryolite3D 0.70.0 (`cryolite3d-cli run --save`):
 /// "Chamfered" and "Rounded", the steps of the test above with their chamfer of 4 and round of 4,
 /// each saved with a shaft above its pin and no error. Opened, both are shown as saved. The rebuild
 /// says they came out differently and keeps the saved ones. Undo shows the rebuild: no shaft.

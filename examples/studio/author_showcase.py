@@ -1,6 +1,6 @@
 """Original portable studio showcase resources. No downloaded imagery.
 Outputs are generated on demand into ignored paths; do not commit image bytes.
-Copyright 2026 SolidCraft contributors. SPDX-License-Identifier: MIT OR Apache-2.0
+Copyright 2026 Cryolite3D contributors. SPDX-License-Identifier: MIT OR Apache-2.0
 """
 from pathlib import Path
 import copy
@@ -38,7 +38,7 @@ for row in range(height):
 hdr = HERE / "textures" / "original-gradient.hdr"
 hdr.write_bytes(encoded)
 write("textures/environment-manifest.json", {
-    "author":"SolidCraft contributors; original mathematical sky gradient",
+    "author":"Cryolite3D contributors; original mathematical sky gradient",
     "license":"MIT OR Apache-2.0", "no_external_images":True,
     "width":width, "height":height, "color_space":"linear sRGB / D65",
     "sun_baked_in":False, "bytes":len(encoded),

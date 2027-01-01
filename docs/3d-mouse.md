@@ -158,7 +158,7 @@ speed, Keep the horizon level, Turn sketches with the 3D mouse and **Navigate wi
 apply to it, and its standard views are the ones a 3D mouse key shows.
 
 The program is the server; Cryolite3D connects and first sends one line,
-`{"t":"hello","app":"solidcraft","version":"<version>"}`. Then the program sends one JSON object per
+`{"t":"hello","app":"cryolite3d","version":"<version>"}`. Then the program sends one JSON object per
 line (UTF-8, `\n`-terminated, at most 4096 bytes); anything else, and any message Cryolite3D doesn't
 know, is ignored:
 

@@ -249,8 +249,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: >-
           cargo test --profile goldens -p goldens --lib -- --ignored --exact
-          solidcraft::tests::every_case_reaches_a_verdict_without_a_harness_error
-          solidcraft::tests::deferrals_name_a_registered_unit
+          cryolite3d::tests::every_case_reaches_a_verdict_without_a_harness_error
+          cryolite3d::tests::deferrals_name_a_registered_unit
 
   # det's pinned bits (#13866) where the platform's C libm differs from glibc's: macOS (aarch64),
   # Windows (the MSVC CRT) and wasm32-wasip1 under wasmtime (a release pinned by its checksum).

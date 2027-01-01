@@ -1,5 +1,5 @@
 # A GitHub release's Python wheel (solidcraft-*.whl, made by release.yml's python job; it carries no
-# binary and downloads the release's solidcraft-cli on first use) goes to TestPyPI when it is published as a pre-release, and to PyPI
+# binary and downloads the release's cryolite3d-cli on first use) goes to TestPyPI when it is published as a pre-release, and to PyPI
 # when it becomes a full release: `released` fires both when a pre-release is flipped to a release
 # and when a release is published as one, so `published` uploads pre-releases only (a stable
 # publish would otherwise upload twice) and the flip never re-uploads to TestPyPI. A pre-release
@@ -9,7 +9,7 @@
 #
 # Off until the maintainer turns it on (docs/releasing.md, "Python packages"): the repository
 # variable PYTHON_PUBLISH set to "true", the environments `pypi` and `testpypi`, and this workflow
-# registered as the trusted publisher of the `solidcraft` project on pypi.org and test.pypi.org.
+# registered as the trusted publisher of the `cryolite3d` project on pypi.org and test.pypi.org.
 # TestPyPI has a switch of its own, the repository variable TESTPYPI_PUBLISH: until it is "true",
 # publishing a pre-release uploads nothing.
 # Both environments deploy from `v*` tags only (Settings > Environments > Deployment branches and
@@ -93,7 +93,7 @@ jobs:
           fi
           mkdir -p dist
           if [ "$skip" = false ] && [ "$source" = false ]; then
-            # Only the pure-Python wheel: it downloads the release's solidcraft-cli on first use.
+            # Only the pure-Python wheel: it downloads the release's cryolite3d-cli on first use.
             gh release download "$TAG" --pattern 'solidcraft-*-py3-none-any.whl' --dir dist || true
           fi
           {
@@ -109,7 +109,7 @@ jobs:
           ref: ${{ inputs.tag }}
           path: src
       - if: steps.fetch.outputs.source == 'true'
-        uses: dtolnay/rust-toolchain@1.99.1
+        uses: dtolnay/rust-toolchain@1.100.1
       - name: Build the post release's wheel from python/ at the tag
         if: steps.fetch.outputs.source == 'true'
         env:

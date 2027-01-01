@@ -43,8 +43,8 @@ trap 'rm -rf -- "$WORK"' EXIT
 mkdir -p "$WORK/pool/$TAG"
 for deb in "$@"; do
   pkg="$(dpkg-deb -f "$deb" Package)"
-  if [ "$pkg" != solidcraft ]; then
-    echo "error: $deb is package '$pkg', not solidcraft" >&2
+  if [ "$pkg" != cryolite3d ]; then
+    echo "error: $deb is package '$pkg', not cryolite3d" >&2
     exit 1
   fi
   arch="$(dpkg-deb -f "$deb" Architecture)"

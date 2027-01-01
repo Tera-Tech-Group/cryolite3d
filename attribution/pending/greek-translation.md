@@ -1,0 +1,2 @@
+| assets/locales/el.json | Cryolite3D contributors | Original Greek translation of Cryolite3D's English catalog; no commercial CAD text used | MIT OR Apache-2.0 |
+| crates/ui-text/locales/el.json | Cryolite3D contributors | Original Greek translation of Cryolite3D's English catalog; no commercial CAD text used | MIT OR Apache-2.0 |

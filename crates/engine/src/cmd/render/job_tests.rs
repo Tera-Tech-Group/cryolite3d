@@ -571,7 +571,7 @@ fn missing_image_host_reports_availability_and_supported_cli_entry_points() {
         assert_eq!(
             error.to_string(),
             format!(
-                "`{command}` is not available right now: no image host is installed; this command requires an image host, which solidcraft-cli run and exec do not install; use a headless MCP session or solidcraft-cli render"
+                "`{command}` is not available right now: no image host is installed; this command requires an image host, which cryolite3d-cli run and exec do not install; use a headless MCP session or cryolite3d-cli render"
             )
         );
     }
@@ -1979,6 +1979,14 @@ fn cpu_saved_closed_optics_do_not_broaden_geometry_or_guess_stale_targets() {
     s.execute("browser.visibility", &json!({"items":["Curved"],"visible":false})).unwrap();
     let error = s.execute("render.preflight", &json!({"setup":"CPU glass"})).unwrap_err().to_string();
     assert!(error.contains("hidden or absent"), "{error}");
+    assert!(error.contains("render setup `CPU glass`") && error.contains("target `Curved`"), "the refusal names the setup and the body: {error}");
+    assert_eq!(host.admitted_bytes(), 0);
+    // A renamed body is a different identity: the refusal still names the body the binding was saved for.
+    s.execute("browser.visibility", &json!({"items":["Curved"],"visible":true})).unwrap();
+    s.execute("body.rename", &json!({"body":"Curved","name":"Bent"})).unwrap();
+    let error = s.execute("render.preflight", &json!({"setup":"CPU glass"})).unwrap_err().to_string();
+    assert!(error.contains("explicit rebinding required"), "{error}");
+    assert!(error.contains("render setup `CPU glass`") && error.contains("target `Curved`"), "{error}");
     assert_eq!(host.admitted_bytes(), 0);
 }
 

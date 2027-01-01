@@ -1,7 +1,7 @@
 # cargo-nextest settings for CI (`cargo xtask test` does not use nextest).
 # CI builds the tests once and runs them in one job on a 32 vCPU runner (.github/workflows/ci.yml),
-# except the GPU path tests (gpu-path below), which run in four shards of their own.
-# Those shards also cover the progressive UI render when they run; otherwise it stays in the native job.
+# except the GPU path tests (gpu-path below, the progressive UI render among them), which run in four
+# shards of their own, only nightly and by hand (Run workflow).
 
 [profile.ci]
 # Two lists of tests that pull requests skip (the default filter below):
@@ -44,7 +44,7 @@ not (
     | (package(solidcraft-smlib) & test(=core::blend_tests::a_curvature_round_takes_each_wedges_equal_area_in_one_call))
     | (package(solidcraft-feature-shaft-spline) & test(=tests::hostile::hostile_numbers_through_every_public_function_never_panic_or_hang))
 ) & not (
-    (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+    (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
     | (package(solidcraft-engine) & (
         test(=tests::blend_fit::a_sliver_rim_along_a_round_on_an_extended_spline_wall_is_certified)
         | test(=tests::hostile_params_never_panic)
@@ -67,6 +67,7 @@ not (
         | test(=heal::tests::heal_and_offset_face_handle_more_than_max_points_split_edges)
     ))
     | (package(solidcraft-smlib) & binary(ssi_corpus) & test(=solidcore_global_intersect_at_1e_6))
+    | (package(solidcraft-ui-egui) & test(=viewport::grid_tests::the_picture_is_the_same_without_the_grid_pieces_outside_it))
     | (package(solidcraft-feature-forms) & test(=fitting::tests::a_form_fit_budget_error_names_a_tolerance_that_passes))
     | (package(solidcraft-sketch) & (
         test(=construct_tests::fan_polygons_mirror_without_the_seed)
@@ -90,7 +91,7 @@ path = "junit.xml"
 inherits = "ci"
 default-filter = """
 not (
-    (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+    (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
     | (package(solidcraft-engine) & (
         test(=tests::blend_fit::a_sliver_rim_along_a_round_on_an_extended_spline_wall_is_certified)
         | test(=tests::hostile_params_never_panic)
@@ -113,6 +114,7 @@ not (
         | test(=heal::tests::heal_and_offset_face_handle_more_than_max_points_split_edges)
     ))
     | (package(solidcraft-smlib) & binary(ssi_corpus) & test(=solidcore_global_intersect_at_1e_6))
+    | (package(solidcraft-ui-egui) & test(=viewport::grid_tests::the_picture_is_the_same_without_the_grid_pieces_outside_it))
     | (package(solidcraft-feature-forms) & test(=fitting::tests::a_form_fit_budget_error_names_a_tolerance_that_passes))
     | (package(solidcraft-sketch) & (
         test(=construct_tests::fan_polygons_mirror_without_the_seed)
@@ -141,11 +143,13 @@ slow-timeout = { period = "60s", terminate-after = 20 }
 # The action matrix sample runs its designs in parallel workers (ACTION_MATRIX_JOBS, set to match in
 # ci.yml). Its workers reserve that many of nextest's threads, so the cores are not oversubscribed
 # (a pi-case hole that takes 8 s alone went past the matrix's 90 s action limit when they were),
-# and it starts first, beside the other slow tests.
+# and it starts first, beside the other slow tests. Its log says which failing actions have no entry in
+# the baseline (docs/action-matrix.md), so it is shown when the test passes too.
 [[profile.ci.overrides]]
 filter = "binary(action_matrix) & test(=action_matrix_sample)"
 threads-required = 12
 priority = 100
+success-output = "final"
 
 # The UI icon audit runs its parts on up to 12 threads (THREADS in crates/ui-egui/tests/icon_audit.rs).
 [[profile.ci.overrides]]
@@ -206,8 +210,8 @@ filter = """
     | test(=blend_corner::tests::issue1557_connected_rounds_keep_their_radii)
     | test(=blend::tests::an_open_hole_s_rim_rounds_after_step_whatever_its_longer_arc_sweeps)
 ))
-| (package(solidcraft-cli) & binary(naming_corpus) & test(=t4812_builds_side_by_side_place_alike_to_the_bit))
-| (package(solidcraft-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
+| (package(cryolite3d-cli) & binary(naming_corpus) & test(=t4812_builds_side_by_side_place_alike_to_the_bit))
+| (package(cryolite3d-cli) & binary(naming_corpus) & test(=corpus_designs_name_alike_every_build_and_fail_where_a_reference_is_gone))
 | (package(solidcraft-ui-egui) & (
     test(=render_workspace::tests::progressive_image_controls_route_to_the_registered_host)
     | test(=preselect_tests::variable_fillet_round_trip)

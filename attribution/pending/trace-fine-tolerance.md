@@ -1,1 +1,1 @@
-| assets/locales/pending/trace-fine-tolerance.json | SolidCraft contributors | Original fine tolerance wheel hint and translations | MIT OR Apache-2.0 |
+| assets/locales/pending/trace-fine-tolerance.json | Cryolite3D contributors | Original fine tolerance wheel hint and translations | MIT OR Apache-2.0 |

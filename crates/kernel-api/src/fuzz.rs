@@ -1,4 +1,4 @@
-//! Robustness checks on random inputs (`solidcraft-cli fuzz`, docs/robustness.md), as values: what
+//! Robustness checks on random inputs (`cryolite3d-cli fuzz`, docs/robustness.md), as values: what
 //! one check found ([`BoolCase`]). The seeded generator ([`Rng`]) and the primitives the boolean
 //! check places on a coarse grid ([`Shape`], [`boolean_shapes`]) are cad-geom's
 //! (`cad_geom::random_shapes`); building the primitives and running the booleans stay the kernel's.

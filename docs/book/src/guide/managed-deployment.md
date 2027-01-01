@@ -11,8 +11,8 @@ writes nothing, and it sends nothing about the policy anywhere.
 
 ## Install
 
-The Windows installer (`solidcraft-windows-x64.msi`, also arm64 and x86) installs for all users.
-`msiexec /i solidcraft-windows-x64.msi /qn` installs it without questions, so a deployment tool
+The Windows installer (`cryolite3d-windows-x64.msi`, also arm64 and x86) installs for all users.
+`msiexec /i cryolite3d-windows-x64.msi /qn` installs it without questions, so a deployment tool
 can run it. People without administrator rights can install it just for themselves instead
 ([Getting started](getting-started.md#installing-on-windows)); policies under
 `HKLM\Software\Policies\Cryolite3D` apply to that copy too.
@@ -51,7 +51,7 @@ can run it. People without administrator rights can install it just for themselv
 | Mesh export format | `MeshExportFormat` | `REG_SZ` | `stl`, `3mf` or `3mf-tagged` (3MF with face tags): the format File, Save As Mesh and Send to Slicer write; Export STL and Export 3MF open the dialog with it too. Cryolite3D 0.51 or later. |
 | Mesh export quality | `MeshExportQuality` | `REG_SZ` | `standard`, `fine` or `finest`: how closely a saved mesh follows curved faces. Cryolite3D 0.51 or later. |
 | Saved model compression | `SavedModelCompression` | `REG_SZ` | `fastest`, `balanced` or `smallest`: how hard a save from the window compresses the saved model, which people cannot change in Preferences (General, Files). A design that has a level of its own, and a save that names a `cache_level`, keep theirs. Cryolite3D 0.54 or later. |
-| Slicer | `Slicer` | `REG_SZ` | `prusa`, `bambu`, `orca`, `cura`, `superslicer`, `creality`, `elegoo`, `anycubic`, `ideamaker`, `lychee`, `qidi`, `chitubox`, `creatware`, `slic3r` or `easyprint` (EasyPrint, in the browser): the slicer File, Send to Slicer uses, which people cannot change; when it is not installed, Send to Slicer says no slicer was found. Open in EasyPrint uses it too. Cryolite3D 0.51 or later. |
+| Slicer | `Slicer` | `REG_SZ` | `prusa`, `bambu`, `orca`, `cura`, `superslicer`, `creality`, `elegoo`, `anycubic`, `ideamaker`, `lychee`, `qidi`, `snapmaker` (Snapmaker Orca), `chitubox`, `creatware`, `slic3r` or `easyprint` (EasyPrint, in the browser): the slicer File, Send to Slicer uses, which people cannot change; when it is not installed, Send to Slicer says no slicer was found. Open in EasyPrint uses it too. Cryolite3D 0.51 or later. |
 | Theme | `Theme` | `REG_SZ` | `dark`, `light` or the id of a built-in theme, such as `nord`, `high-contrast` or `solarized-light` (the file names in [`crates/look/themes`](https://github.com/Tera-Tech-Group/cryolite3d/tree/main/crates/look/themes)): the interface theme, which people cannot change, import over or follow from a file; it does not switch between day and night. Cryolite3D 0.51 or later. |
 | Theme file | `ThemeFile` | `REG_SZ` | The full path of a Cryolite3D theme file (`.json`) everyone follows, up to 4096 characters on one line. See [A theme for everyone](#a-theme-for-everyone). Cryolite3D 0.51 or later. |
 | Log folder | `LogFolder` | `REG_EXPAND_SZ` (or `REG_SZ`) | The full path of a folder on the computer Cryolite3D writes its log (`solidcraft.log`, and the run before's `solidcraft.previous.log`) in, in place of the `logs` folder of its data folder; up to 4096 characters on one line. Each `%NAME%` is filled in from the environment of the person running Cryolite3D, for example `%LOCALAPPDATA%\ACME\Cryolite3D logs` or `C:\ProgramData\ACME\Cryolite3D logs\%USERNAME%`; a variable that is not set leaves the policy unset. Use a local folder everyone can write to; two people running Cryolite3D at once with the same folder share the one log, so use `%USERNAME%` to give each their own. If the folder can't be written, the log stays in the data folder and says why. Cryolite3D 0.54 or later. |
@@ -147,6 +147,7 @@ organization, and the policy that turns each off:
 | What leaves the computer | Where it goes | Policy |
 |---|---|---|
 | Update checks | GitHub's `api.github.com`, or your own update feed | `CheckForUpdates` = `0`, or `UpdateFeedUrl` to ask your own server |
+| Plugin update checks | GitHub, one request for each installed plugin that names a repository (20 at most) | `CheckForUpdates` = `0` |
 | Anonymous usage statistics | Cryolite3D's metrics server (`metrics.solidcraft.io`, [Privacy](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/privacy.md)) | `UsageStatistics` = `0` |
 | What a person asks an AI agent, and what the agent sees | The AI provider the agent uses | `AiFeatures` = `0`, `AgentControl` = `0`, `ConnectAiApps` = `0` |
 | Problem reports, with what the person ticks | Cryolite3D's ticket server, or GitHub | `AllowProblemReports` = `0` |
@@ -195,7 +196,7 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
   "draft": false,
   "assets": [
     { "name": "SHA256SUMS.txt", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/SHA256SUMS.txt" },
-    { "name": "solidcraft-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/solidcraft-linux-x86_64.AppImage", "size": 41234567 }
+    { "name": "cryolite3d-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/cryolite3d-linux-x86_64.AppImage", "size": 41234567 }
   ]
 }
 ```
@@ -203,8 +204,8 @@ The address must answer a plain `GET` over https with JSON in the shape of GitHu
 - `tag_name` is a version, with or without the `v`. A release marked `prerelease` or `draft` is
   not offered. `name`, `body` (the release notes, Markdown) and `html_url` are used when
   present, and are optional.
-- Each asset has the file name Cryolite3D's releases use (`solidcraft-windows-x64.msi`,
-  `solidcraft-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
+- Each asset has the file name Cryolite3D's releases use (`cryolite3d-windows-x64.msi`,
+  `cryolite3d-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
   packages may be on any https server, the feed's or another. Assets that are not https are
   ignored.
 - The list must include `SHA256SUMS.txt`; a feed without it counts as failed. Builds that carry

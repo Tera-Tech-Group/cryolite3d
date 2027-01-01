@@ -1,4 +1,4 @@
-//! The `solidcraft-cli` each desktop package installs beside the app.
+//! The `cryolite3d-cli` each desktop package installs beside the app.
 //!
 //! A package holds one copy of the engine: this small program starts the app's own executable as
 //! the CLI (`Cryolite3D --cli …`), so the package does not carry a second, nearly identical binary

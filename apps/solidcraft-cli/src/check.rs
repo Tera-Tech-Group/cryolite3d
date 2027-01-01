@@ -1,4 +1,4 @@
-//! `solidcraft-cli check`: Check Drawing (`drawing.check`, #13054) on every drawing of a design, or
+//! `cryolite3d-cli check`: Check Drawing (`drawing.check`, #13054) on every drawing of a design, or
 //! the one `--drawing` names, as one JSON report. The exit is 1 when anything is found, after the
 //! report, as `oracle` fails after its report, so a script or a CI job can stop on it.
 
@@ -13,7 +13,10 @@ fn usage() -> String {
 pub fn run(args: &[String]) -> Result<(), String> {
     crate::known_args("check", args, &["--drawing", "--sheet", "--json-out"], &[], true)?;
     let json_out = crate::json_out(args)?;
-    let path = crate::positional(args).ok_or_else(usage)?;
+    if let Some(file) = json_out {
+        crate::not_a_design("--json-out", file)?;
+    }
+    let path = crate::one_positional("check", "one design", "", args)?.ok_or_else(usage)?;
     let mut s = crate::load(path)?;
     let report = check(&mut s, crate::flag(args, "--drawing"), crate::flag(args, "--sheet"))?;
     crate::print_json(&report, json_out)?;

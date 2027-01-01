@@ -38,6 +38,10 @@ pub enum ConfigParse {
     Invalid,
     Snapshot(Vec<ConfigOption>),
 }
+
+/// The most choices an option other than the model keeps.
+const CONFIG_CHOICES_CAP: usize = 128;
+
 pub fn config_options(v: &Value) -> ConfigParse {
     let Some(raw_list) = v.get("configOptions") else {
         return ConfigParse::Absent;
@@ -65,17 +69,28 @@ pub fn config_options(v: &Value) -> ConfigParse {
         if !ids.insert(id.to_string()) {
             continue;
         }
+        let mut option = ConfigOption {
+            id: id.into(),
+            name: x.get("name").and_then(Value::as_str).unwrap_or(id).chars().take(256).collect(),
+            description: x.get("description").and_then(Value::as_str).unwrap_or("").chars().take(1024).collect(),
+            category: x.get("category").and_then(Value::as_str).unwrap_or("").chars().take(128).collect(),
+            current_value: current_value.into(),
+            options: Vec::new(),
+        };
+        // The model picker has a search box and folds its providers, so it takes as many models as an
+        // API's list. Every other option is a plain menu.
+        let cap = if super::is_model_option(&option) { super::MODEL_LIST_CAP } else { CONFIG_CHOICES_CAP };
         let mut choices = Vec::new();
         let mut values = std::collections::HashSet::new();
-        'items: for item in raw.iter().take(128) {
-            if choices.len() >= 128 {
+        'items: for item in raw.iter().take(cap) {
+            if choices.len() >= cap {
                 break;
             }
             let group =
                 item.get("name").and_then(Value::as_str).or_else(|| item.get("group").and_then(Value::as_str)).map(|s| s.chars().take(256).collect());
             if let Some(cs) = item.get("options").and_then(Value::as_array) {
-                for c in cs.iter().take(128) {
-                    if choices.len() >= 128 {
+                for c in cs.iter().take(cap) {
+                    if choices.len() >= cap {
                         break 'items;
                     }
                     let Some(value) = c.get("value").and_then(Value::as_str).filter(|s| !s.is_empty() && s.len() <= 256) else {
@@ -108,14 +123,8 @@ pub fn config_options(v: &Value) -> ConfigParse {
         if choices.is_empty() {
             return ConfigParse::Invalid;
         }
-        out.push(ConfigOption {
-            id: id.into(),
-            name: x.get("name").and_then(Value::as_str).unwrap_or(id).chars().take(256).collect(),
-            description: x.get("description").and_then(Value::as_str).unwrap_or("").chars().take(1024).collect(),
-            category: x.get("category").and_then(Value::as_str).unwrap_or("").chars().take(128).collect(),
-            current_value: current_value.into(),
-            options: choices,
-        });
+        option.options = choices;
+        out.push(option);
     }
     ConfigParse::Snapshot(out)
 }
@@ -276,12 +285,12 @@ pub fn plan_text(call: &Value) -> Option<String> {
     Some(text)
 }
 
-/// The MCP server the agent starts to reach the design: `solidcraft-cli mcp --connect` bridged to
+/// The MCP server the agent starts to reach the design: `cryolite3d-cli mcp --connect` bridged to
 /// this app's control port. `cli` is usually Cryolite3D's own executable, with `--cli` first in
 /// `cli_args` ([`super::bridge_cli`]). The server finds the port's token in the token file the app wrote
-/// (docs/control-protocol.md), so the token never travels through the agent, and it keeps its
-/// folder limits (docs/mcp.md): only folders the user explicitly allowed in `allow_paths`, never
-/// `--allow-any-path`.
+/// (docs/control-protocol.md), so the token never travels through the agent. It is limited to the
+/// folders in `allow_paths`, or has no limit when there are none: an agent program works under its own
+/// permissions (`server_folders`).
 #[derive(Clone, Debug, PartialEq)]
 pub struct McpBridge {
     pub cli: std::path::PathBuf,
@@ -301,7 +310,18 @@ impl McpBridge {
             .token_path(self.port)
             .and_then(|path| path.parent().map(std::path::Path::to_path_buf))
             .and_then(absolute_path);
-        let mut args = self.mcp_args();
+        json!({
+            "name": BRIDGE_NAME,
+            "command": self.cli.to_string_lossy(),
+            "args": self.mcp_args(),
+            "env": bridge_env(std::env::var_os("XDG_DATA_HOME"), control_dir),
+        })
+    }
+    /// The arguments that start the MCP server, whoever starts it: [`Self::cli_args`], `mcp
+    /// --connect`, then the folders it is limited to. A server started without any has no limit.
+    pub fn mcp_args(&self) -> Vec<String> {
+        let mut args = self.cli_args.clone();
+        args.extend(["mcp".to_string(), "--connect".to_string(), format!("127.0.0.1:{}", self.port)]);
         for dir in &self.allow_paths {
             let text = dir.to_string_lossy();
             let trimmed = text.trim();
@@ -310,17 +330,6 @@ impl McpBridge {
                 args.push(trimmed.to_string());
             }
         }
-        json!({
-            "name": BRIDGE_NAME,
-            "command": self.cli.to_string_lossy(),
-            "args": args,
-            "env": bridge_env(std::env::var_os("XDG_DATA_HOME"), control_dir),
-        })
-    }
-    /// The arguments that start the MCP server: [`Self::cli_args`], then `mcp --connect`.
-    pub fn mcp_args(&self) -> Vec<String> {
-        let mut args = self.cli_args.clone();
-        args.extend(["mcp".to_string(), "--connect".to_string(), format!("127.0.0.1:{}", self.port)]);
         args
     }
     /// The same bridge for an agent inside WSL: the CLI as WSL sees it. It still runs on the
@@ -398,7 +407,7 @@ and explain the limitation instead of drawing an imitation. Keep answers short."
 /// The most of the user's custom instructions (#8220, raised in #28300) a session gets, in
 /// characters: the Preferences field takes no more, and a longer text from an edited settings
 /// file is cut here.
-pub const INSTRUCTIONS_LIMIT: usize = 8_000;
+pub const INSTRUCTIONS_LIMIT: usize = 24_000;
 
 /// Trimmed custom instructions capped at [`INSTRUCTIONS_LIMIT`].
 pub fn normalized_instructions(instructions: &str) -> String {
@@ -649,7 +658,7 @@ pub fn models(session: &Value) -> Option<(String, Vec<ModelInfo>)> {
         .get("availableModels")?
         .as_array()?
         .iter()
-        .take(200)
+        .take(super::MODEL_LIST_CAP)
         .filter_map(|x| {
             let id = x.get("modelId").or_else(|| x.get("id"))?.as_str()?.to_string();
             let name = x.get("name").and_then(Value::as_str).filter(|n| !n.is_empty()).unwrap_or(&id).to_string();
@@ -1273,8 +1282,8 @@ mod tests {
             "",
             "solidcraft",
             "Cryolite3D",
-            "run solidcraft-cli; ls",
-            "solidcraft-cli --version",
+            "run cryolite3d-cli; ls",
+            "cryolite3d-cli --version",
             "Edit ~/.local/share/solidcraft/agent-chat/work/notes.txt",
             // A user's own MCP server (docs/mcp.md), which Cryolite3D's gate doesn't see.
             "mcp__solidcraft__batch",
@@ -1292,7 +1301,7 @@ mod tests {
             "mcp__solidcraft-app__batch && ls",
             "mcp__solidcraft-app__batch\nls",
             "mcp__solidcraft-app__../../tool",
-            "mcp__SOLIDCRAFT-APP__batch",
+            "mcp__CRYOLITE3D-APP__batch",
             "MCP__solidcraft-app__batch",
             "mcp__solidcraft-app__Batch",
         ] {
@@ -1305,7 +1314,7 @@ mod tests {
 
     #[test]
     fn the_session_gets_the_bridged_mcp_server_without_a_token_or_any_path() {
-        let b = McpBridge { cli: "/opt/solidcraft/solidcraft-cli".into(), cli_args: Vec::new(), port: 41234, allow_paths: Vec::new() };
+        let b = McpBridge { cli: "/opt/solidcraft/cryolite3d-cli".into(), cli_args: Vec::new(), port: 41234, allow_paths: Vec::new() };
         let p = session_new_params(std::path::Path::new("/home/u/designs"), Some(&b), &json!({}), SYSTEM_NOTE, true);
         let s = &p["mcpServers"][0];
         assert_eq!(s["name"], BRIDGE_NAME);
@@ -1327,7 +1336,7 @@ mod tests {
     #[test]
     fn the_bridged_mcp_server_forwards_configured_allow_paths() {
         let b = McpBridge {
-            cli: "/opt/solidcraft/solidcraft-cli".into(),
+            cli: "/opt/solidcraft/cryolite3d-cli".into(),
             cli_args: Vec::new(),
             port: 41234,
             allow_paths: vec![" /work/cad ".into(), "".into(), "/work/shared".into()],
@@ -1346,7 +1355,7 @@ mod tests {
     /// recognised (#16458).
     #[test]
     fn claude_code_gets_only_the_chats_server_and_named_tools() {
-        let b = McpBridge { cli: "/opt/solidcraft/solidcraft-cli".into(), cli_args: Vec::new(), port: 41234, allow_paths: Vec::new() };
+        let b = McpBridge { cli: "/opt/solidcraft/cryolite3d-cli".into(), cli_args: Vec::new(), port: 41234, allow_paths: Vec::new() };
         for (bridge, claude) in [(Some(&b), true), (None, true), (None, false)] {
             let p = session_new_params(std::path::Path::new("/tmp"), bridge, &json!({}), SYSTEM_NOTE, claude);
             let options = &p["_meta"]["claudeCode"]["options"];
@@ -1402,8 +1411,8 @@ mod tests {
         let note = system_note("\n  Use M3 screws.\nPrint flat side down.  \n");
         assert!(note.starts_with(SYSTEM_NOTE), "{note}");
         assert!(note.ends_with("preferences:\nUse M3 screws.\nPrint flat side down."), "{note}");
-        let over_old_limit = system_note(&"ż".repeat(6_000));
-        assert_eq!(over_old_limit.chars().filter(|c| *c == 'ż').count(), 6_000);
+        let over_old_limit = system_note(&"ż".repeat(20_000));
+        assert_eq!(over_old_limit.chars().filter(|c| *c == 'ż').count(), 20_000);
         let note = system_note(&"ż".repeat(INSTRUCTIONS_LIMIT + 10));
         assert_eq!(note.chars().filter(|c| *c == 'ż').count(), INSTRUCTIONS_LIMIT);
     }
@@ -1421,7 +1430,7 @@ mod tests {
 
         let wsl = |p: &str| wsl_path(std::path::Path::new(p)).to_string_lossy().into_owned();
         assert_eq!(wsl(r"C:\Users\u\AppData\Local\Cryolite3D\agent-chat\work"), "/mnt/c/Users/u/AppData/Local/Cryolite3D/agent-chat/work");
-        assert_eq!(wsl(r"\\?\D:\Program Files\Cryolite3D\solidcraft-cli.exe"), "/mnt/d/Program Files/Cryolite3D/solidcraft-cli.exe");
+        assert_eq!(wsl(r"\\?\D:\Program Files\Cryolite3D\cryolite3d-cli.exe"), "/mnt/d/Program Files/Cryolite3D/cryolite3d-cli.exe");
         assert_eq!(wsl("E:/designs"), "/mnt/e/designs");
         assert_eq!(wsl("C:"), "/mnt/c/");
         assert_eq!(wsl("/home/u/designs"), "/home/u/designs");
@@ -1622,6 +1631,28 @@ mod tests {
         assert_eq!(config_options(&json!({})), ConfigParse::Absent);
         assert_eq!(config_options(&json!({"configOptions":null})), ConfigParse::Invalid);
         assert_eq!(config_options(&json!({"configOptions":[{"type":"select","id":"broken"}]})), ConfigParse::Invalid);
+    }
+
+    /// #14369: OpenCode reported 192 models, and those after the 128th were missing from the list.
+    #[test]
+    fn every_model_an_agent_reports_is_listed_up_to_the_cap_of_an_apis_list() {
+        let cap = super::super::MODEL_LIST_CAP;
+        let listed = |id: &str, category: &str, count: usize, grouped: bool| {
+            let choices: Vec<_> = (0..count).map(|n| json!({"value": format!("p/{n}"), "name": format!("P/{n}")})).collect();
+            let choices = if grouped { json!([{"group": "P", "options": choices}]) } else { json!(choices) };
+            let option = json!({"id": id, "category": category, "type": "select", "currentValue": "p/0", "options": choices});
+            let ConfigParse::Snapshot(options) = config_options(&json!({"configOptions": [option]})) else { panic!("{id} is not read") };
+            (options[0].options.len(), options[0].options.last().map(|c| c.value.clone()))
+        };
+        for grouped in [false, true] {
+            assert_eq!(listed("model", "model", 192, grouped), (192, Some("p/191".into())));
+            assert_eq!(listed("vendor.llm", "model", 192, grouped), (192, Some("p/191".into())));
+            assert_eq!(listed("model", "", cap + 5, grouped).0, cap);
+            assert_eq!(listed("effort", "thought_level", 192, grouped).0, CONFIG_CHOICES_CAP);
+        }
+        let available: Vec<_> = (0..cap + 5).map(|n| json!({"modelId": format!("p/{n}")})).collect();
+        let (_, models) = models(&json!({"models": {"currentModelId": "p/0", "availableModels": available}})).unwrap();
+        assert_eq!(models.len(), cap);
     }
 
     #[test]

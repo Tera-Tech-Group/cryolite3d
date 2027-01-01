@@ -8,9 +8,10 @@
 macro_rules! assistant_preferences {
     ($next:ident $(, $rest:ident)* ; $($fields:tt)*) => {
         $next! { $($rest),* ; $($fields)*
-            /// Additional folders the built-in Assistant's MCP server may read, write and open
-            /// linked designs from (`--allow-path`, #20326). Empty by default: only the open
-            /// design's folder, the recovery folder and the server's scratch folder are in reach.
+            /// Additional folders a model the Assistant uses through an API may read, write and open
+            /// linked designs from (#20326). Empty by default: only the open design's folder, the
+            /// recovery folder and the chat's working folder are in reach. An agent program (ACP) is
+            /// not limited to them; what it reads in them with its own tools needs no question.
             agent_allowed_paths: Vec<String> = Vec::new(), PAGE_ASSISTANT;
             agent_chat_open_at_start: bool = false, PAGE_ASSISTANT;
             /// Whether the chat is in its own window instead of the side panel, and that window's place
@@ -65,7 +66,7 @@ macro_rules! assistant_preferences {
             /// Add Cryolite3D's MCP server to the AI apps installed on this computer at start-up
             /// ([`crate::ai_connect`]); off takes the entries out again.
             connect_ai_apps: bool = true, PAGE_ASSISTANT;
-            /// Compact output for agents connected through the MCP server (`solidcraft-cli mcp`, docs/mcp.md):
+            /// Compact output for agents connected through the MCP server (`cryolite3d-cli mcp`, docs/mcp.md):
             /// `inspect_design` summarises sketches and tool JSON is not pretty-printed. Off: as always.
             /// The server asks once per agent session (`mcp.options`), so a change applies to the next one.
             mcp_compact: bool = false, PAGE_ASSISTANT;

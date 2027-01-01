@@ -6,7 +6,7 @@
 #   pixi task list          # everything below, with descriptions
 #
 # Rust itself is rustup's, not conda's. The repository pins one compiler in rust-toolchain.toml
-# (1.99.1) and CI installs the same version (dtolnay/rust-toolchain@1.99.1); a conda `rust` here
+# (1.100.1) and CI installs the same version (dtolnay/rust-toolchain@1.100.1); a conda `rust` here
 # would be a second compiler with its own cache, and conda's wasm32 std is only built for
 # linux-64 and win-64. Install rustup from https://rustup.rs, then let `pixi run setup` install
 # what rust-toolchain.toml asks for. Keep this file's tool list in step with that file: if the
@@ -87,7 +87,7 @@ description = "Debug build of the desktop app (profile dev: opt-level 1, line ta
 cmd = "cargo build -p solidcraft"
 
 [tasks.build-cli]
-description = "Debug build of solidcraft-cli"
+description = "Debug build of cryolite3d-cli"
 cmd = "cargo build -p solidcraft-cli"
 
 [tasks.build-ci]
@@ -95,7 +95,7 @@ description = "Build the desktop app with the ci profile, as cargo xtask ci and 
 cmd = "cargo build --profile ci -p solidcraft"
 
 [tasks.build-ci-cli]
-description = "Build solidcraft-cli with the ci profile (the TypeScript check's input)"
+description = "Build cryolite3d-cli with the ci profile (the TypeScript check's input)"
 cmd = "cargo build --profile ci -p solidcraft-cli"
 
 [tasks.build-release]
@@ -103,7 +103,7 @@ description = "Production build of the desktop app (profile release: opt-level 3
 cmd = "cargo build --release -p solidcraft"
 
 [tasks.build-release-cli]
-description = "Production build of solidcraft-cli"
+description = "Production build of cryolite3d-cli"
 cmd = "cargo build --release -p solidcraft-cli"
 
 # --- Run --------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ description = "Run the production build with the sample part"
 cmd = "cargo run --release -p solidcraft -- --sample"
 
 [tasks.run-cli]
-description = "Run solidcraft-cli in debug; e.g. pixi run run-cli commands, or run-cli mcp"
+description = "Run cryolite3d-cli in debug; e.g. pixi run run-cli commands, or run-cli mcp"
 cmd = "cargo run -p solidcraft-cli --"
 
 # --- Test -------------------------------------------------------------------------------
@@ -195,6 +195,10 @@ cmd = "cargo xtask ui-text-ids"
 [tasks.mesh-decisions]
 description = "Model decisions use exact geometry, not meshes"
 cmd = "cargo xtask mesh-decisions"
+
+[tasks.step-records]
+description = "The list of STEP record types matches the reader"
+cmd = "cargo xtask step-records"
 
 [tasks.app-geometry]
 description = "The apps compute no geometry (shrink-only allowlist)"

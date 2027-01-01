@@ -18,26 +18,26 @@ with sc.session() as d:
 
 `sc.session()` uses a running session daemon (`solidcraft-session serve`) when there is one, so
 several scripts work on one design, and otherwise starts its own headless Cryolite3D. It talks to
-`solidcraft-cli mcp --structured`, the same MCP server agents use. Design notes: `docs/python-api.md`.
+`cryolite3d-cli mcp --structured`, the same MCP server agents use. Design notes: `docs/python-api.md`.
 
 ```sh
 pip install solidcraft
 uvx solidcraft mcp     # the MCP server over stdio: command "uvx", args ["solidcraft", "mcp"]
 ```
 
-The `solidcraft` command runs `solidcraft-cli` with the same arguments and exit code
+The `solidcraft` command runs `cryolite3d-cli` with the same arguments and exit code
 (`uvx solidcraft --version`).
 
 The package is pure Python and carries no binary. The first run downloads this version's
-`solidcraft-cli` for your platform (100 to 250 MB, once) from the GitHub release, checks
+`cryolite3d-cli` for your platform (100 to 250 MB, once) from the GitHub release, checks
 it against the release's `SHA256SUMS.txt`, and keeps it in your user cache. An installed
 Cryolite3D of the same minor version or newer is used instead, with no second copy: a
-`solidcraft-cli` on `PATH`, or the one the app installs beside itself (a small launcher that
+`cryolite3d-cli` on `PATH`, or the one the app installs beside itself (a small launcher that
 runs the app as the CLI, `Cryolite3D --cli`). The places it looks: `/Applications` and `~/Applications` on macOS;
 `/usr/bin`, `/usr/local/bin`, `/snap/bin/cryolite3d.cli`, `~/.local/bin` (the AppImage's
 wrapper) and `~/.nix-profile/bin` on Linux and FreeBSD; `Program Files\Cryolite3D` and
 `%LocalAppData%\Programs\Cryolite3D` on Windows. `CRYOLITE3D_CLI` overrides all of them.
-To always run this package's own `solidcraft-cli` version instead of a newer installed one, set
+To always run this package's own `cryolite3d-cli` version instead of a newer installed one, set
 `CRYOLITE3D_CLI=package` (or `CRYOLITE3D_CLI=pinned`), pass `cli="pinned"` to `sc.headless()` or
 `sc.connect()`, or call `sc.find_cli(pinned=True)` to get its file path (`sc.find_cli()` uses the
 default lookup order and returns a bare `CRYOLITE3D_CLI` command name as set).

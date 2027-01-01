@@ -49,7 +49,7 @@ impl Default for Ticks {
 }
 
 /// The operation that failed, as the command API took it: what a triager replays on the
-/// attached design (`solidcraft-cli run replay.json --in design.sc`).
+/// attached design (`cryolite3d-cli run replay.json --in design.sc`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Failing {
     /// The command id (`solid.fillet`), when the failure came from one.

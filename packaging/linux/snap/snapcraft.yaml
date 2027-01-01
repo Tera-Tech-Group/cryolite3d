@@ -60,7 +60,7 @@ apps:
       # on 127.0.0.1 for agents and tests.
       - network
       - network-bind
-  # solidcraft:// links (a Workshop page's Open in Cryolite3D button): the same app, started by
+  # cryolite3d:// links (a Workshop page's Open in Cryolite3D button): the same app, started by
   # the hidden handler entry (`Exec=cryolite3d --open-url %u`, which snapd points at this app),
   # so the visible entry above opens files as it always has.
   workshop-links:

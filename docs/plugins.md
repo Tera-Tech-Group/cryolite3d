@@ -379,16 +379,16 @@ Direct requests use a worker to keep the window responsive.
 
 ## Headless use
 
-`solidcraft-cli` (`run`, `exec`, `eval` and the other local commands) and `solidcraft-cli mcp --headless`
+`cryolite3d-cli` (`run`, `exec`, `eval` and the other local commands) and `cryolite3d-cli mcp --headless`
 use the same installed plugins as the desktop app. By default the approvals given in a run last for
 that run only. With `--keep-plugin-approvals` they use the same approvals as the desktop app: a
 plugin installed and approved in one such run, or in the desktop app, is used by a later one without
 installing it again:
 
 ```sh
-solidcraft-cli exec plugin.install '{"path":"importer.zip","dry_run":true}'      # review: permissions, limits, approval
-solidcraft-cli --keep-plugin-approvals exec plugin.install '{"path":"importer.zip","approval":"…","archive":"…","approve":{"memory_mib":2048,"input_folder":true}}'
-solidcraft-cli --keep-plugin-approvals run import.json                           # a later run: file.import uses those approvals
+cryolite3d-cli exec plugin.install '{"path":"importer.zip","dry_run":true}'      # review: permissions, limits, approval
+cryolite3d-cli --keep-plugin-approvals exec plugin.install '{"path":"importer.zip","approval":"…","archive":"…","approve":{"memory_mib":2048,"input_folder":true}}'
+cryolite3d-cli --keep-plugin-approvals run import.json                           # a later run: file.import uses those approvals
 ```
 
 - **Where they are kept.** Installed plugins are in the per-user plugins folder (`plugins` in
@@ -408,11 +408,11 @@ solidcraft-cli --keep-plugin-approvals run import.json                          
 - **Listing and revoking.** `plugin.grants` lists every record with its `status`: `current`, `changed`
   (install and approve again), `not_installed` or `unreadable`. `plugin.revoke {id}` deletes a plugin's
   record and keeps the plugin installed; `plugin.remove {id}` deletes both. Both are commands, so the
-  same calls work from `solidcraft-cli exec`, a `run` script, MCP and the desktop app's control channel:
+  same calls work from `cryolite3d-cli exec`, a `run` script, MCP and the desktop app's control channel:
 
   ```sh
-  solidcraft-cli --keep-plugin-approvals exec plugin.grants
-  solidcraft-cli --keep-plugin-approvals --plugins-dir ci/plugins exec plugin.revoke '{"id":"dutchman"}'
+  cryolite3d-cli --keep-plugin-approvals exec plugin.grants
+  cryolite3d-cli --keep-plugin-approvals --plugins-dir ci/plugins exec plugin.revoke '{"id":"dutchman"}'
   ```
 - **Several programs at once.** A record is written whole and renamed into place, so a program
   reading the store sees the old record or the new one. A running desktop app or MCP server takes in
@@ -559,7 +559,10 @@ This gives one **Gears** ribbon button with a drop-down listing `spur`, `bevel` 
 that order, and an individual button for `inspect`. Clicking either the button or its arrow opens
 the menu; choosing an entry opens its usual input dialog. Opening the menu runs no plugin code.
 Menu rows use each entry's usual title and icon. Entries that a user pinned individually to the
-ribbon keep their own button as well as their place in the group menu.
+ribbon keep their own button as well as their place in the group menu. The user can take the
+group's button off the ribbon with the pin beside the group in the Plugins menu, or in Customize
+Toolbar; the group stays in the Plugins menu. That choice is kept under the group's `label`, so a
+group with a new label starts on the ribbon again.
 
 The Plugins menu (the one the ribbon's **Plugins** group label opens) follows the same groups:
 in the plugin's submenu, each group is a nested submenu with the group's label and its entries in
@@ -599,7 +602,7 @@ enabled state and grant checks from every placement. Missing command-group grant
 with an explanation. Opening a command dialog executes no plugin code; Run submits the
 existing `plugin.run` transaction. By default, importer menu entries show options before choosing
 a file, and File › Open and drag-and-drop import their paths directly. So does a file named on the
-command line (`solidcraft part.smp`, also with `--read-only`), handed to a running Cryolite3D by a
+command line (`cryolite3d part.smp`, also with `--read-only`), handed to a running Cryolite3D by a
 second launch, or opened by the system: it goes to the importer that claims its extension, or, when
 none does, says that an importer plugin could open it.
 An importer entry may set `"file_first": true` in its manifest to choose the file before its
@@ -756,13 +759,15 @@ respect each panel's allowed zones and place each panel only once. Each workspac
 ribbon tabs and 60 ribbon entries. `builtin_panels` names existing host panels to retain, such as
 `browser`; one the layout the user came from does not have is left out, and entering never fails for it.
 
-While a plugin workspace is shown it holds exactly the panels it places; the plugin's other
-panels open again in the built-in workspaces. Entering a workspace seeds its declared panel
-placements once. User rearrangements are remembered per workspace, and leaving restores the
-previous workspace's layout. On restart, the host workspace opens first while plugins are
-discovered; returning to the plugin restores its saved arrangement. Updating a plugin with
-registered workspace panels requires restarting Cryolite3D before re-entry. No design-format
-default changes. Missing, disabled or unsupported plugins leave Design and Render available.
+Entering a plugin workspace seeds only the panels its `panels` map places once; the plugin's other
+declared panels stay closed on entry, and other plugins' panels wait for built-in workspaces. While
+the plugin workspace is active, calling `show-panel(id, true)` on one of that plugin's own unplaced
+panels opens it in the workspace at its declared default dock zone, and `show-panel(id, false)`
+closes it. User rearrangements are remembered per workspace, and leaving restores the previous
+workspace's layout. On restart, the host workspace opens first while plugins are discovered;
+returning to the plugin restores its saved arrangement. Updating a plugin with registered workspace
+panels requires restarting Cryolite3D before re-entry. No design-format default changes. Missing,
+disabled or unsupported plugins leave Design and Render available.
 
 `on_enter` and `on_exit` name optional `read` command entries. Their parameters contain
 `{"workspace":"cam"}` in this example, so the entry's `input_schema` must accept that object;
@@ -989,11 +994,12 @@ subdirectories for this entry invocation:
 
 The dialog explains this permission beside the field. Browsing or editing/pasting its path gives
 consent when Run, Open file or Choose file… submits the entry. A default, including a conditional
-default, or a stored form value is not consent: the user must select or edit it, or it must already have read approval. The path
-must name an existing absolute local directory. Empty optional fields grant nothing. A hidden field
-is omitted and grants nothing; a disabled field cannot create new consent. Replacing the value
-replaces that field's root. Cancelling the entry or file picker grants nothing. Preview receives no
-folder grants. Closing or reopening a dialog starts fresh.
+default, a stored form value or a value filled in any other way is not consent: the user must select
+or edit it in the window, or it must already have read approval. The path must name an existing
+absolute local directory. Empty optional fields grant nothing. A hidden field is omitted and grants
+nothing; a disabled field cannot create new consent. Replacing the value replaces that field's root.
+Cancelling the entry or file picker grants nothing. Preview receives no folder grants. Closing or
+reopening a dialog starts fresh.
 
 Consent is bound to the reviewed package's content hash, entry and field, carried separately from
 parameters to that request's worker and consumed for that invocation. It is never saved to the design,
@@ -1105,7 +1111,7 @@ A missing or hidden controller matches neither `eq` nor `in`. Controllers must b
 properties with scalar types (`string`, `boolean`, `number`, `integer` or `null`). Conditions
 cannot name nested paths. Missing properties, non-scalar controllers, values outside a
 controller's type, enum, `oneOf` or bounds, malformed conditions and dependency cycles are
-rejected when loading the plugin. `solidcraft-cli plugin check` reports these errors without
+rejected when loading the plugin. `cryolite3d-cli plugin check` reports these errors without
 running Wasm. An invalid schema leaves the dialog's Run button off with the existing CLI/agent
 note. Conditions are bounded in depth and size.
 
@@ -1202,7 +1208,7 @@ Declarative conditions run first, then the validated patch, then the same input 
 programmatic calls. The hook never edits: it runs as a read entry, with no edit command or file
 write grants, in a fresh sandbox. It reads the design with the read commands (`component.list`
 maps bodies to components) and the plugin's own data with `storage.get {}`. Its independent
-budgets are at most 10,000,000 fuel, 16 MiB memory and 250 ms, further capped by the entry's approved runtime limits and host ceilings.
+budgets are at most 16 MiB memory and 250 ms, and the fuel its entry asks for, further capped by the entry's approved runtime limits and host ceilings.
 Compilation and execution happen on the command worker, outside the window thread.
 
 The dialog debounces changes for 120 ms. It remains interactive while waiting and drops replies
@@ -1621,6 +1627,12 @@ it. See [plugin panels](plugin-panels.md).
 
 ## Docked panels
 
+Panel presses wait for a feature that is finishing to commit before the entry takes its design
+snapshot, including while Home or a clean view hides the feature dialog. The entry runs once
+against that finished design. Finishing the feature or the panel action preserves Home or the
+clean view if it is shown. A later change while the entry runs
+still refuses its result rather than applying it against a stale snapshot.
+
 Add `"ui@0.1"` alongside `"commands@0.2"`, declare `runtime.ui`, and target `panel-plugin` in
 `crates/craft-plugin/wit/plugin.wit`. The `panel-plugin` world includes `command-plugin`, bringing
 `storage`, `forms` and `design-state` to panel plugins. Plugins that also provide a dialog field hook
@@ -1656,6 +1668,22 @@ Panel clicks put the event in the host command envelope's `ui_event` field and p
 event as the entry's `params`. `ui-provider.on-event` receives the typed event in the same
 transaction. For the table above, the event is
 `{"panel":"jobs","event":"edit","path":"/jobs","row":"op1","value":null}`.
+When an event carries a value (such as a form field's `change` event), `value` is encoded as a
+typed `UiValue`, not a plain JSON scalar:
+
+| `UiValue` variant | JSON shape in `ui_event.value` and `params.value` |
+| --- | --- |
+| absent (`None` option) | `null` |
+| `none` | `"none"` |
+| `flag` | `{"flag": true}` |
+| `integer` | `{"integer": 42}` |
+| `number` | `{"number": 6.0}` |
+| `text` | `{"text": "6"}` |
+| `geometry-ref` | `{"geometry-ref": "Face1"}` |
+
+For example, changing a numeric form field `diameter` in a form bound to `/filter` on panel
+`tools` sends
+`{"panel":"tools","event":"change","path":"/filter/diameter","row":null,"value":{"number":6.0}}`.
 An MCP caller uses `execute` with the same `<plugin>.<entry>` command and an envelope containing
 `approval`, `params` and `ui_event`. Ordinary entry parameters, including fields named `panel`
 and `event`, remain entry data and do not invoke `ui-provider.on-event`. Programmatic calls open
@@ -1701,14 +1729,19 @@ workspaces' placements and does not cancel a command already running.
 A panel with nothing to show until one of the plugin's commands runs can declare
 `"initially_visible": false`. It then stays out of the dock until the plugin calls
 `show-panel(id, true)`. A plugin workspace that places such a panel remembers its place but
-keeps it closed until then. Without the key a panel is docked as soon as the plugin loads.
+keeps it closed until then. A panel that belongs to the active workspace's plugin, even if the
+workspace does not list it in `panels`, also stays closed on entry and opens at its declared
+default dock zone when the plugin calls `show-panel(id, true)`. Without the key a panel is docked
+as soon as the plugin loads in built-in workspaces.
 
 A panel with little content, such as a button row over a short table, can declare the height it
 opens at: `"default_height": 160`, in points. The host uses it when it first docks the panel, at
 the bottom or in a side column. A height below one control row opens at one control row, and a
 height above 1200 opens at 1200. The value must be a positive number, or the manifest is refused.
-Once the user resizes the panel, their height wins. Without the key a panel opens 320 points tall.
-Changing the height keeps the panel's remembered placement.
+Once the user resizes the panel, their height wins. If a saved height came from an earlier
+plugin default rather than a user resize, a changed manifest default replaces it. Existing
+saved layouts without this distinction keep their saved height until reset. Without the key
+a panel opens 320 points tall. Changing the height keeps the panel's remembered placement.
 
 The phase 2 host draws groups, tabs, splits, forms, buttons, toolbars, lists, tables, text,
 progress and empty states. Trees, charts and newer widget versions show a placeholder.
@@ -1913,6 +1946,8 @@ beside the built-in tools, so an agent can find and use what a plugin offers wit
   fields unless they allow others with `additionalProperties` or use unsupported schema keywords.
   Composition options do not implicitly close objects. Nothing runs when the arguments don't fit.
   Existing `<plugin>.<entry>` engine calls keep passing inputs through to the plugin unchanged.
+  The call itself takes `approval`, `params`, `ui_event` and `expected_design`, and refuses any
+  other key.
 - **Headless, under existing grants.** A tool call opens none of the plugin's dialogs and runs
   with the grants it was given at install, as one undo step, like any command.
 - **A `read` entry stays read-only.** Whoever runs it, a person or a tool call, the host refuses it
@@ -1925,14 +1960,20 @@ beside the built-in tools, so an agent can find and use what a plugin offers wit
   its `approve` object. Over MCP the result also carries it as data,
   `structuredContent.plugin_error`: `{plugin, grant, approve}`, or `{plugin, entry, refused_import}`
   and `{plugin, entry, refused_command}` for a read entry.
+- **An approved folder the agent can't reach is refused as that.** A run started by an agent or over
+  MCP uses the plugin's approved folders only where the caller may go too (its `--allow-path` folders,
+  or **Preferences > Assistant > Allowed folders** for a model used through an API). Outside them a plugin tool's error says that the
+  approval is there and how to allow the folder; approving the plugin again changes nothing. A direct
+  `plugin.run` call (without `named`) is refused as well, but gives the plugin runtime's own error text.
 - **Marked as plugin tools.** Each definition has a `plugin` field
   (`{id, name, version, entry, kind, effect}`), and its description starts "Plugin tool" and puts
   the plugin's own description between `<plugin-text>` and `</plugin-text>`, as text to read, not
   instructions to follow.
-- **The assistant asks first.** In the assistant chat a plugin tool call goes through the same
-  approval as every other tool call, and it always asks, whatever the permission mode or an earlier
-  **Always allow**: running a plugin's code needs your go each time. An importer tool, and any
-`file.import` or `doc.open` that would run an importer plugin, asks the same way.
+- **The assistant asks first for a model used through an API.** In the assistant chat its plugin tool
+  calls always ask, whatever the permission mode or an earlier **Always allow**: running a plugin's
+  code needs your go each time. An importer tool, and any `file.import` or `doc.open` that would run
+  an importer plugin, asks the same way. An agent installed on your computer is asked only with
+  **Ask first**.
 
 - **Described like commands.** `engine.describe` (MCP `describe_command`) of `<plugin>.<entry>`
   returns the entry with the same schema as `tools/list` (`tool.input`): a command entry as the
@@ -1950,7 +1991,7 @@ refusal names it. The files a plugin reads or writes stay within its grants and 
 [Writing a plugin](book/src/dev/plugins.md) walks from an empty folder to a working command
 plugin and importer.
 
-- `plugin.check` (`solidcraft-cli plugin check <folder|plugin.zip>`) checks a package without
+- `plugin.check` (`cryolite3d-cli plugin check <folder|plugin.zip>`) checks a package without
   running it, through the code Install and a call use: the installer's reader and limits, the
   manifest, the permissions (`net` is refused), the limits against the app's ceilings, and the
   component against its world (`command-plugin`, `importer-plugin`,
@@ -1958,14 +1999,16 @@ plugin and importer.
   with no WASI or network import. Each problem has a severity, the field, what is wrong and how to
   fix it. In a folder, `tests/` and hidden files are left out. It runs no plugin code, installs
   nothing and never opens a dialog.
-- `solidcraft-cli plugin test <folder|plugin.zip> [--json] [--out DIR] [--require-cases]` checks
+- `cryolite3d-cli plugin test <folder|plugin.zip> [--json] [--out DIR] [--require-cases]` checks
   the package, installs it into a scratch plugins folder with the app's installer, and runs its
   test cases, `tests/*.json`, through `plugin.run`, `file.import` and `file.export` with the
   app's limits. An exporter writes into the scratch folder. A
   case uses its own temporary user-settings folder, removed after the run. Cases never read or
   write the native settings folder or the folder named by `CRYOLITE3D_SETTINGS_DIR`. A
   folder's cases are in its `tests/` folder; a `.zip`'s are the `tests/` folder it holds, so a
-  `.zip` made without one has none. A case names the entry, its parameters or file, the grants
+  `.zip` made without one has none. A case names the entry, its parameters or file, an optional
+  panel `ui_event` (when `params` is omitted, `plugin test` passes `ui_event` as both `ui_event`
+  and `params`, matching how the desktop app delivers panel actions and `UiValue` values), the grants
   (default: everything the manifest asks for, stored in the scratch folder's grant store as an
   install stores them, see [Headless use](#headless-use)), and what to expect: an error kind,
   values in the reply, values `inspect.measure` gives, files written. An entry with no case runs
@@ -2179,10 +2222,10 @@ message catalog (`plugin_error.*`) in the window's language; the command line an
 |---|---|
 | `unsupported` from the plugin | Sample does not support sketch.smp: the model has no solids |
 | `invalid-input` from the plugin | Sample could not open broken.smp: (its reason) |
-| More memory than plugins may use | Sample could not open big.smp: it asks for 2048 MiB of memory, and plugins may use 128 MiB. Install the plugin again and allow its memory request, or raise Max plugin memory (MiB) in Preferences › Plugins (in solidcraft-cli, max_memory_mib in the --plugin-limits file). |
-| More fuel than plugins may use | ... it asks for N fuel, and plugins may use M. Install the plugin again and allow its fuel request, or raise Max plugin fuel in Preferences › Plugins (in solidcraft-cli, max_fuel in the --plugin-limits file). |
-| More command host calls than plugins may use | ... it asks for N host calls, and plugins may use M. Raise Max plugin host calls in Preferences › Plugins (in solidcraft-cli, max_host_calls in the --plugin-limits file). |
-| More guest compute time than plugins may use | ... it asks for N ms of guest time, and plugins may use M ms. Raise Max plugin guest time (ms) in Preferences › Plugins (in solidcraft-cli, max_deadline_ms in the --plugin-limits file). |
+| More memory than plugins may use | Sample could not open big.smp: it asks for 2048 MiB of memory, and plugins may use 128 MiB. Install the plugin again and allow its memory request, or raise Max plugin memory (MiB) in Preferences › Plugins (in cryolite3d-cli, max_memory_mib in the --plugin-limits file). |
+| More fuel than plugins may use | ... it asks for N fuel, and plugins may use M. Install the plugin again and allow its fuel request, or raise Max plugin fuel in Preferences › Plugins (in cryolite3d-cli, max_fuel in the --plugin-limits file). |
+| More command host calls than plugins may use | ... it asks for N host calls, and plugins may use M. Raise Max plugin host calls in Preferences › Plugins (in cryolite3d-cli, max_host_calls in the --plugin-limits file). |
+| More guest compute time than plugins may use | ... it asks for N ms of guest time, and plugins may use M ms. Raise Max plugin guest time (ms) in Preferences › Plugins (in cryolite3d-cli, max_deadline_ms in the --plugin-limits file). |
 | It ran out of fuel, memory, host calls, stack or guest compute time | ... it used all N fuel it asks for and was stopped. Ask its author to raise its fuel limit. (memory in MiB, host calls as a count, stack in KiB, time in seconds) |
 | Its design is over 256 MiB | ... the design it made is larger than 256 MiB, the most a plugin can hand over. |
 | A trap | ... it stopped on an error inside the plugin (details). Report this to its author. |
@@ -2345,7 +2388,7 @@ reads and writes its files' bytes through the `storage` interface (`plugin.wit`)
 
 ## Precompile for repeated CLI imports
 
-Run `solidcraft-cli plugin precompile <plugin>` with an installed plugin's name or id
+Run `cryolite3d-cli plugin precompile <plugin>` with an installed plugin's name or id
 before repeated CLI or headless calls. We compile its component with Cranelift into
 the per-user plugin cache and wait until the cache is written, without running plugin
 code. Later calls load that code. The command reports whether it wrote code or found

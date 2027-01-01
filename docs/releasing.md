@@ -10,21 +10,21 @@ version bump and no patch release for every merge.
 
 Every release asset, binary, installer product name and package uses the Cryolite3D name
 (`solidcraft-<version>-linux-<arch>.AppImage`, `solidcraft-<version>-windows-x64.msi`,
-`solidcraft-cli` archives, …). The old name survives only in the shims listed in
+`cryolite3d-cli` archives, …). The old name survives only in the shims listed in
 [compatibility.md](compatibility.md) (the end-of-life Flatpak refs of the old Linux app ID, the legacy `.zsync` and `.flatpakrepo`
 copies, the deprecated old-name CLI alias); keep them until that document says they can go. Do not
 rewrite published assets, checksums, tags or historical release notes of earlier versions.
 
 The raw `Cryolite3D-<version>-windows-x64.exe` (about 400 MB uncompressed) is no longer published,
 from 0.58.0 on. From 0.54 the updater updates a standalone `.exe` from the same `cryolite3d.exe` in
-`solidcraft-windows-x64-portable.zip`, and reads the raw `.exe` only from older releases that have
+`cryolite3d-windows-x64-portable.zip`, and reads the raw `.exe` only from older releases that have
 no zip; keep that fallback. Cryolite3D 0.53 and older look only for the raw `.exe`, so their
 Download button opens the release page: those installs download a newer version once by hand
 (the `.msi`, or the portable zip's `cryolite3d.exe`). The 0.58.0 release notes say so.
 
 The main installers (`.msi`, portable `.zip`, `.dmg`, `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `.snap`) are
-also attached without the version in their names, for example `solidcraft-windows-x64.msi` and
-`solidcraft-linux-x86_64.AppImage`, and listed in `SHA256SUMS.txt`. The README's Download section
+also attached without the version in their names, for example `cryolite3d-windows-x64.msi` and
+`cryolite3d-linux-x86_64.AppImage`, and listed in `SHA256SUMS.txt`. The README's Download section
 links to `https://github.com/Tera-Tech-Group/cryolite3d/releases/latest/download/<name>`, which follows
 the release marked latest; nightlies never are. Keep these names stable: renaming one breaks the
 README links and the in-app update check, which picks them by name (`crates/ui-egui/src/update.rs`;
@@ -375,7 +375,7 @@ To enable it once (owner):
 
 1. Create a **classic** personal access token at <https://github.com/settings/tokens/new>
    (Settings > Developer settings > Personal access tokens > Tokens (classic)): note
-   "solidcraft winget", an expiry such as one year, and only the **`public_repo`** scope.
+   "cryolite3d winget", an expiry such as one year, and only the **`public_repo`** scope.
    Fine-grained tokens can't open pull requests on microsoft/winget-pkgs.
 2. Store it as the repository secret (paste the token when asked):
 
@@ -411,10 +411,10 @@ published while the secret was missing or expired, submit it afterwards with
 `release.yml`'s `python` job builds the Python client's one wheel (`python/`,
 [python-api.md](python-api.md)), `py3-none-any` with no binary, and the CLI archives the client
 downloads on first use, with `packaging/python/wheels.sh`. Every desktop package carries the
-launcher as `solidcraft-cli` (one engine binary per package), so the package jobs write the real CLI
+launcher as `cryolite3d-cli` (one engine binary per package), so the package jobs write the real CLI
 alone. On Windows the launcher starts `cryolite3d.exe --cli`, which delay-loads `opengl32.dll`, so it
 runs on Server Core too; the real CLI is signed with the other binaries as `solidcraft-cli-full.exe`
-and zipped alone as `solidcraft-cli.exe`.
+and zipped alone as `cryolite3d-cli.exe`.
 
 | Package job | CLI archive |
 |---|---|
@@ -449,8 +449,8 @@ partial upload sends only the missing ones.
 
 The workflow does nothing until the owner turns it on, once:
 
-1. Create the `solidcraft` project's trusted publisher on <https://pypi.org/manage/account/publishing/>
-   (a "pending publisher" before the first upload): owner `tangency-labs`, repository `solidcraft`,
+1. Create the `cryolite3d` project's trusted publisher on <https://pypi.org/manage/account/publishing/>
+   (a "pending publisher" before the first upload): owner `tangency-labs`, repository `cryolite3d`,
    workflow `pypi.yml`, environment `pypi`. Do the same on <https://test.pypi.org> with environment
    `testpypi`.
 2. Create the repository environments `pypi` and `testpypi` (Settings > Environments), and under
@@ -463,7 +463,7 @@ The workflow does nothing until the owner turns it on, once:
 3. Set the repository variable: `gh variable set PYTHON_PUBLISH -R tangency-labs/solidcraft --body true`.
 4. For TestPyPI, once its trusted publisher exists: `gh variable set TESTPYPI_PUBLISH -R tangency-labs/solidcraft --body true`.
 
-A platform wheel holds the whole `solidcraft-cli`. PyPI's default limit is 100 MB per file, and the
+A platform wheel holds the whole `cryolite3d-cli`. PyPI's default limit is 100 MB per file, and the
 macOS binary may come close to it: the `python` job's log lists every wheel's size. If one
 is over the limit, ask PyPI for a larger limit for the project
 (<https://github.com/pypi/support>), and upload the wheels again with `pypi.yml` once it is granted.

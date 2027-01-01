@@ -1,4 +1,4 @@
-//! `solidcraft-cli mcp --step-log FILE`: one JSON line per step that got a `delta`
+//! `cryolite3d-cli mcp --step-log FILE`: one JSON line per step that got a `delta`
 //! (`crate::step_delta`), appended to a local file. Each line is what the step was and what it
 //! did: `{tool, command, params, delta}`, or `{tool, command, params, error}` for a step the
 //! design refused, with `index` (its place in a `batch`) and, when the call had one, `expect`

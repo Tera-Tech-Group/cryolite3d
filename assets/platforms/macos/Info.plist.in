@@ -24,7 +24,7 @@
   <string>@SHORT_VERSION@</string>
   <key>CFBundleVersion</key>
   <string>@SHORT_VERSION@</string>
-  <key>SolidCraftVersion</key>
+  <key>Cryolite3DVersion</key>
   <string>@VERSION@</string>
   <key>CFBundleIconFile</key>
   <string>Cryolite3D</string>
@@ -39,7 +39,7 @@
   <true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key>
   <true/>
-  <!-- solidcraft:// links (a Workshop page's Open in Cryolite3D button, docs/workshop-links.md):
+  <!-- cryolite3d:// links (a Workshop page's Open in Cryolite3D button, docs/workshop-links.md):
        AppKit hands them to application:openURLs: (apps/solidcraft/src/open_documents.rs). -->
   <key>CFBundleURLTypes</key>
   <array>
@@ -48,7 +48,7 @@
       <string>studio.norite.cryolite3d.workshop</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>solidcraft</string>
+        <string>cryolite3d</string>
       </array>
       <key>CFBundleTypeRole</key>
       <string>Viewer</string>
@@ -60,8 +60,8 @@
       <key>CFBundleTypeName</key>
       <string>Cryolite3D design</string>
       <key>CFBundleTypeExtensions</key>
-      <!-- solidcraft: designs saved before .sc (compatibility shim, docs/compatibility.md). -->
-      <array><string>sc</string><string>solidcraft</string></array>
+      <!-- cryolite3d: designs saved before .sc (compatibility shim, docs/compatibility.md). -->
+      <array><string>sc</string><string>cryolite3d</string></array>
       <key>LSItemContentTypes</key>
       <array><string>studio.norite.cryolite3d.design</string></array>
       <key>CFBundleTypeRole</key>
@@ -153,7 +153,7 @@
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
-        <array><string>sc</string><string>solidcraft</string></array>
+        <array><string>sc</string><string>cryolite3d</string></array>
         <key>public.mime-type</key>
         <array><string>application/x-solidcraft</string></array>
       </dict>

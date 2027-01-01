@@ -155,7 +155,7 @@ Known costs, to watch:
 
 ### 3.3 Start-up probe child process
 
-Before the window and its device exist, the app runs itself as `solidcraft --gpu-probe <api>`.
+Before the window and its device exist, the app runs itself as `cryolite3d --gpu-probe <api>`.
 The child makes exactly the device the window would get (the same `wgpu_options`), draws a small
 picture off screen and reads it back. If it crashes, hangs past a timeout, or reads back the
 wrong colour, this launch opens on the software renderer and says why over the view, with
@@ -272,7 +272,7 @@ session, which the watchdog had to restart. Revisit if, over two releases in a r
 is cheaper and good enough.
 
 **Sketch.**
-- A `solidcraft --gpu-process` child owns the wgpu instance, adapter and device. The app process
+- A `cryolite3d --gpu-process` child owns the wgpu instance, adapter and device. The app process
   keeps the model, the UI state and the event loop.
 - The window surface: the child renders into a shared texture (DXGI shared handle on Windows,
   IOSurface on macOS, dma-buf on Linux) that the app presents, or the child presents to the app's

@@ -62,7 +62,7 @@ renderer executable source and bytes used for this image; packaging does not
 rerender it or imply validation of later code changes.
 
 Credits: 0xlillith (original rover), SychPL / Mateusz Sych (showcase assembly),
-SolidCraft contributors (native enhancements, rendering and studio authoring),
+Cryolite3D contributors (native enhancements, rendering and studio authoring),
 and Canonical Ltd. (modeled lettering). New contributions use MIT OR Apache-2.0;
 underlying source and Ubuntu Font Licence provenance remains in
 assets/render/selene/SOURCE.md. No font files are included in this package.

@@ -48,7 +48,10 @@ pub fn start(args: &[String]) -> Result<Option<Profiling>, String> {
     }
     let trace = match args.iter().position(|a| a == "--profile-out") {
         Some(i) => match args.get(i + 1) {
-            Some(f) if !f.starts_with("--") => Some(f.clone()),
+            Some(f) if !f.starts_with("--") => {
+                crate::not_a_design("--profile-out", f)?;
+                Some(f.clone())
+            }
             _ => return Err("--profile-out needs a FILE".into()),
         },
         None => None,
@@ -58,7 +61,7 @@ pub fn start(args: &[String]) -> Result<Option<Profiling>, String> {
         return Ok(None);
     }
     if !profile::COMPILED {
-        return Err("this solidcraft-cli was built without the profiler (its `profile` feature)".into());
+        return Err("this cryolite3d-cli was built without the profiler (its `profile` feature)".into());
     }
     profile::reset();
     profile::set_enabled(true);

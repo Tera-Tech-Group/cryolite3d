@@ -1,7 +1,7 @@
 # Exchange snapshot
 
 Schema 1 (2026-10). Crate `solidcraft-exchange` (`crates/exchange`), CLI
-`solidcraft-cli export-snapshot`.
+`cryolite3d-cli export-snapshot`.
 
 Analysis tools (electromagnetics, structural, CFD) need a design's shape at given parameter
 values: its faces, edges and corners by name and kind, how it was built, and its materials. They
@@ -45,8 +45,12 @@ timeline built and lists the failed features in `failures` (`feature`, `name`, `
 typed: `UnknownParameter`, `ParameterValue`, `Overrides`, `NoFeature`, `NoBody`, `NoFace`,
 `Invalid`, `Limit`, `Read`, `NotSupported`.
 
+A design a newer Cryolite3D saved still opens. Its snapshot lists in `warnings` that it is one, then
+each part this build didn't read, which the snapshot may be missing; `export-snapshot` prints the
+same lines on stderr. Any other design's snapshot has no `warnings` field.
+
 ```text
-solidcraft-cli export-snapshot part.sc --out part.json --param width=30 --param r="1.5 mm" \
+cryolite3d-cli export-snapshot part.sc --out part.json --param width=30 --param r="1.5 mm" \
     [--tolerance 0.01 | --relative-tolerance 2e-4] [--body Body1]... [--suppress F4]... [--edits edits.json]
 ```
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# The Python client's checks against a built ci-profile solidcraft-cli (ci.yml, Select checks'
+# The Python client's checks against a built ci-profile cryolite3d-cli (ci.yml, Select checks'
 # `python`): regenerate the bindings from it (a command or tool name the generator refuses fails
 # here), then run the client's tests in a clean environment. pytest comes from
 # python/tests/requirements.txt, exact versions with their hashes.
-# Usage: scripts/ci/python-client.sh <path to solidcraft-cli>
+# Usage: scripts/ci/python-client.sh <path to cryolite3d-cli>
 set -euo pipefail
 cli=$(realpath "$1")
 cargo xtask python --cli "$cli"

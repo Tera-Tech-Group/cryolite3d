@@ -27,7 +27,7 @@ pub struct Gate {
 
 /// Path-selected checks. This mirrors CI's path filters: keep it in step with them.
 /// - `i18n --check`: ci.yml's `repo-checks` job runs the catalog check, and its `tests` job the
-///   command-label check when solidcraft-cli, solidcraft-ui-egui or xtask changes.
+///   command-label check when cryolite3d-cli, solidcraft-ui-egui or xtask changes.
 /// - `kernel-cases --coverage`: kernel-rig.yml's build job, when `COVERAGE` in
 ///   scripts/ci/kernel_rig_plan.py matches (the command registry or the cases).
 /// - `plugin-examples`: ci.yml's `wasm` job, for the plugin guide and its examples.
@@ -75,7 +75,7 @@ pub const PATH_GATES: &[Gate] = &[
 
 /// The checks every run makes, in order, for the report.
 const ALWAYS: &str = "fmt --check, assets, icons, licences --check, lists, skills, layers, shared, ui-containers, ui-modules, \
-mesh-decisions, app-geometry, maths-copies, ui-text-ids, clippy -D warnings, tests with the wasm check, web-offline-test (when Chrome is installed)";
+mesh-decisions, app-geometry, maths-copies, raw-files, step-records, ui-text-ids, clippy -D warnings, tests with the wasm check, web-offline-test (when Chrome is installed)";
 
 #[derive(Debug, Default, PartialEq)]
 struct Options {
@@ -142,10 +142,10 @@ fn plan(paths: Option<&[String]>, all: bool) -> Vec<(&'static Gate, bool, String
         .collect()
 }
 
-/// A built solidcraft-cli in the target directory: `profile`'s, when there is one.
+/// A built cryolite3d-cli in the target directory: `profile`'s, when there is one.
 fn built_cli(profile: &str) -> Option<PathBuf> {
     let target = std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(|| crate::root().join("target"));
-    let p = target.join(profile).join(format!("solidcraft-cli{}", std::env::consts::EXE_SUFFIX));
+    let p = target.join(profile).join(format!("cryolite3d-cli{}", std::env::consts::EXE_SUFFIX));
     p.is_file().then_some(p)
 }
 
@@ -200,7 +200,7 @@ fn runner(check: &str) -> Option<Runner> {
 }
 
 /// The steps [`run`] always makes, whatever changed: one for each `p.step(` call there.
-const ALWAYS_STEPS: usize = 18;
+const ALWAYS_STEPS: usize = 20;
 
 /// How many steps a run makes: the ones every run makes and the path gates that are on.
 fn total_steps(plan: &[(&'static Gate, bool, String)]) -> usize {
@@ -309,6 +309,8 @@ pub fn run(root: &Path, args: &[&str]) -> Result<(), String> {
     let base: Vec<&str> = o.base.as_deref().map(|b| vec!["--base", b]).unwrap_or_default();
     p.step("app-geometry", || crate::app_geometry::run(root, &base))?;
     p.step("maths-copies", || crate::maths_copies::run(root, &[]))?;
+    p.step("raw-files", || crate::raw_files::run(root, &[]))?;
+    p.step("step-records", || crate::step_records::run(root, &base))?;
     p.step("ui-text-ids", || crate::ui_text_ids::run(root, &base))?;
     let (c, what) = crate::clippy_workspace();
     p.step("clippy -D warnings", || crate::run(c, what))?;

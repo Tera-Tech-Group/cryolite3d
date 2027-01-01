@@ -21,7 +21,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 use windows_sys::core::{PCWSTR, w};
 
-const CLASS: PCWSTR = w!("SolidCraftCliClose");
+const CLASS: PCWSTR = w!("Cryolite3DCliClose");
 
 /// Start answering Windows' requests to close. The thread lives as long as the process.
 pub fn answer_close_requests() {
