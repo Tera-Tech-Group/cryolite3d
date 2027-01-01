@@ -1,4 +1,4 @@
-//! Thicken with a thickness that changes across the sheet (tangency-labs/solidcraft#34045): the
+//! Thicken with a thickness that changes across the sheet (Tera-Tech-Group/cryolite3d#34045): the
 //! thickness `from_thickness` at `from` changes at a constant rate to `to_thickness` at `to`
 //! ([`cad_geom::thickness_ramp::ThicknessRamp`]), measured along the sheet's normal.
 //!

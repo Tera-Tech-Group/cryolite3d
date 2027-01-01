@@ -94,7 +94,7 @@ fn convert(session: &mut Session, exporter: &FormatSlot, path: &str, options: &V
     }
     #[cfg(all(feature = "plugins", any(target_arch = "x86_64", target_arch = "aarch64")))]
     {
-        let host = SolidCraftHost {
+        let host = Cryolite3DHost {
             session: session.scratch(),
             input_folders: Vec::new(),
             transaction: None,

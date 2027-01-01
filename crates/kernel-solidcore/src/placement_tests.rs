@@ -952,7 +952,7 @@ fn cone_with_its_apex_at_the_origin(s: f64) -> Body {
     transform_matrix(&cone, [[x.x, x.y, x.z, 0.0], [y.x, y.y, y.z, 0.0], [axis.x, axis.y, axis.z, 0.0], [base.x, base.y, base.z, 1.0]]).unwrap()
 }
 
-/// tangency-labs/solidcraft#41119: a placed cone of 2.5 to 10 m in radius is valid and its tip cuts
+/// Tera-Tech-Group/cryolite3d#41119: a placed cone of 2.5 to 10 m in radius is valid and its tip cuts
 /// off flat, `2 s` below an apex at the origin. The placement moves the record's control points, and
 /// those of the apex came out a few 1e-12 apart, more than the body check allows at the origin, so
 /// some sizes gave no cone (5750: "Face Loop has bad orientation"). The tip's volume is

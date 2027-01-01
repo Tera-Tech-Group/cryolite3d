@@ -112,7 +112,7 @@ pub const CLIENTS: &[&str] =
 const FLATPAK: &str = "flatpak";
 
 /// What [`FLATPAK`] needs before the CLI's own arguments.
-const FLATPAK_RUN: [&str; 3] = ["run", "--command=solidcraft-cli", solidcraft_io::APP_ID];
+const FLATPAK_RUN: [&str; 3] = ["run", "--command=cryolite3d-cli", solidcraft_io::APP_ID];
 
 /// What the command `exe` needs before the CLI's own arguments.
 fn lead(exe: &str) -> &'static [&'static str] {
@@ -1004,14 +1004,14 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// #6953: `/app/bin/solidcraft-cli` exists only inside the Flatpak's sandbox, so an assistant on
+    /// #6953: `/app/bin/cryolite3d-cli` exists only inside the Flatpak's sandbox, so an assistant on
     /// the computer could not start it. Every file form gets the command docs/mcp.md gives, an
     /// entry with the sandbox's path is corrected, and turning it off takes the entry out.
     #[test]
     fn a_flatpak_is_registered_with_the_command_that_starts_it_from_outside() {
-        const INSIDE: &str = "/app/bin/solidcraft-cli";
+        const INSIDE: &str = "/app/bin/cryolite3d-cli";
         assert!(in_flatpak(INSIDE, true));
-        assert!(!in_flatpak(INSIDE, false) && !in_flatpak(EXE, true) && !in_flatpak("/apple/solidcraft-cli", true));
+        assert!(!in_flatpak(INSIDE, false) && !in_flatpak(EXE, true) && !in_flatpak("/apple/cryolite3d-cli", true));
         let run = ["run", "--command=cryolite3d-cli", "studio.norite.cryolite3d", "mcp"];
 
         let mut t = format!(r#"{{"mcpServers": {{"solidcraft": {{"command": "{INSIDE}", "args": ["mcp"], "env": {{"A": "1"}}}}}}}}"#);

@@ -21,11 +21,11 @@ PROTOCOL = "2025-06-18"
 _PINNED_CLI_VALUES = frozenset({"pinned", "package"})
 
 
-class SolidCraftError(RuntimeError):
+class Cryolite3DError(RuntimeError):
     """A tool or command that Cryolite3D refused or that failed; the message is Cryolite3D's."""
 
 
-class ServerExited(SolidCraftError):
+class ServerExited(Cryolite3DError):
     """The MCP server closed its output before replying."""
 
 
@@ -112,22 +112,22 @@ def locate_cli(pinned: bool = False) -> tuple[str, str]:
                 skipped = f"{skipped}; {why}" if skipped else why
     if not version:
         if pinned:
-            raise SolidCraftError(
+            raise Cryolite3DError(
                 f"cannot locate this package's solidcraft-cli: this checkout has no generated bindings; {_download.HINT}"
             )
-        raise SolidCraftError(f"cryolite3d-cli not found; {skipped + '; ' if skipped else ''}{_download.HINT}")
+        raise Cryolite3DError(f"solidcraft-cli not found; {skipped + '; ' if skipped else ''}{_download.HINT}")
     if _download.disabled():
         if pinned:
-            raise SolidCraftError(
+            raise Cryolite3DError(
                 f"solidcraft-cli {version} is not cached and CRYOLITE3D_NO_DOWNLOAD is set; {_download.HINT}"
             )
-        raise SolidCraftError(
+        raise Cryolite3DError(
             f"solidcraft-cli not found and CRYOLITE3D_NO_DOWNLOAD is set; {skipped + '; ' if skipped else ''}{_download.HINT}"
         )
     try:
         return _download.download(version), "downloaded for this version"
     except _download.DownloadError as e:
-        raise SolidCraftError(f"{e}; {skipped + '; ' if skipped else ''}{_download.HINT}") from e
+        raise Cryolite3DError(f"{e}; {skipped + '; ' if skipped else ''}{_download.HINT}") from e
 
 
 def find_cli(pinned: bool = False) -> str:
@@ -178,7 +178,7 @@ class Client:
 
     def _send(self, msg: dict) -> None:
         if self._p.stdin is None:
-            raise SolidCraftError("the Cryolite3D MCP server has no input")
+            raise Cryolite3DError("the Cryolite3D MCP server has no input")
         self._p.stdin.write(json.dumps(msg) + "\n")
         self._p.stdin.flush()
 
@@ -196,14 +196,14 @@ class Client:
                     continue
                 if "error" in msg:
                     err = msg["error"]
-                    raise SolidCraftError(err.get("message", str(err)) if isinstance(err, dict) else str(err))
+                    raise Cryolite3DError(err.get("message", str(err)) if isinstance(err, dict) else str(err))
                 return msg.get("result", {})
 
     def call_tool(self, name: str, arguments: dict) -> tuple[Any, list[str], list[dict]]:
-        """``(result, notes, images)`` of a tool; raises :class:`SolidCraftError` on an error result."""
+        """``(result, notes, images)`` of a tool; raises :class:`Cryolite3DError` on an error result."""
         r = self._rpc("tools/call", {"name": name, "arguments": arguments})
         if "structuredContent" not in r and not r.get("isError"):
-            raise SolidCraftError(
+            raise Cryolite3DError(
                 f"solidcraft-cli {self.server_version} sends no structured results (`mcp --structured` needs a newer Cryolite3D); "
                 "set CRYOLITE3D_CLI to a newer solidcraft-cli"
             )
@@ -213,7 +213,7 @@ class Client:
         images = [c for c in r.get("content", []) if c.get("type") == "image"]
         if r.get("isError"):
             msg = result if isinstance(result, str) else json.dumps(result)
-            raise SolidCraftError(f"{name}: {msg}")
+            raise Cryolite3DError(f"{name}: {msg}")
         return result, notes, images
 
     def list_tools(self) -> list[dict]:

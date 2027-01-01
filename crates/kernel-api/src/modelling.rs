@@ -320,7 +320,7 @@ impl DraftCorner {
 }
 
 /// How Surface Offset moves picked faces that turn sharply across an edge they share
-/// (tangency-labs/solidcraft#32027).
+/// (Tera-Tech-Group/cryolite3d#32027).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OffsetCorners {
@@ -333,7 +333,7 @@ pub enum OffsetCorners {
 }
 
 /// A wall Shell left thicker than asked: a feature of the body whose faces cannot be offset by
-/// the wall stays solid, and is wider than two walls (tangency-labs/solidcraft#36479). Said with
+/// the wall stays solid, and is wider than two walls (Tera-Tech-Group/cryolite3d#36479). Said with
 /// the result, never silently.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ThickWall {
@@ -375,7 +375,7 @@ impl std::fmt::Display for ThickWall {
     }
 }
 
-/// Two faces Surface Offset moved through each other (tangency-labs/solidcraft#40106): they share no
+/// Two faces Surface Offset moved through each other (Tera-Tech-Group/cryolite3d#40106): they share no
 /// edge, so nothing trims their offsets where they cross, and the new sheet passes through itself.
 /// Said with the result, which is built as asked.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -388,7 +388,7 @@ pub struct OffsetsCross {
 }
 
 /// Picked faces Surface Offset moved apart though [`OffsetCorners::Extended`] asked them
-/// joined (tangency-labs/solidcraft#32027): the joined offset could not be made of them (it
+/// joined (Tera-Tech-Group/cryolite3d#32027): the joined offset could not be made of them (it
 /// could not be closed, would leave a face out, or the faces cannot be joined as they are: they
 /// face different ways, or three share an edge), so these faces are offset each on its own, as
 /// [`OffsetCorners::Apart`] moves them. Said with the result, never silently, and never a

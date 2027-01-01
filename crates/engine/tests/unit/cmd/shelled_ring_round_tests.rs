@@ -56,7 +56,7 @@ fn a_start_wall_round_saved_by_0_72_0_rebuilds_as_saved() {
 }
 
 /// `shelled-ring-start-wall-round-refused-0.72.0.sc` is that design turned 90 degrees instead, by
-/// the same CLI, which then refused the round (tangency-labs/solidcraft#36044) and saved the ring
+/// the same CLI, which then refused the round (Tera-Tech-Group/cryolite3d#36044) and saved the ring
 /// without it. The round builds now (#41032): opening shows the ring rounded, at the volume of its
 /// mirror image, naming the round that builds now; Undo shows it as it was saved, and Redo rounded.
 ///

@@ -27,7 +27,7 @@
 //! neighbour exactly (solidcore's `blend_setback`, tangency-labs/smlib#104). The patch fitted
 //! here is that corner's fallback only: a least-squares fit, it meets curvature only as closely
 //! as its rows' weights against its fairness let it, and between curvature rounds no grid it
-//! searched did (tangency-labs/solidcraft#34121: 1.61e-3 against 1e-3 at 64 spans, where the
+//! searched did (Tera-Tech-Group/cryolite3d#34121: 1.61e-3 against 1e-3 at 64 spans, where the
 //! station cap stops a nine-sided hole).
 
 use solidcraft_geom::fill_matched::MatchedFill;

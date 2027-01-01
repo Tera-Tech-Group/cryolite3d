@@ -233,7 +233,7 @@ jobs:
       # has left an index in target/, which the Actions cache restores when it has one.
       - name: Mark what changed since the build directory's tree
         run: python3 -I scripts/ci/warm_target.py prepare --target target ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--writer' || '' }}
-      # Registry and git checkouts. target/ stays out of this cache (it exceeds the Actions cache limit).
+      # The registry and git checkouts only: target/ is on the disk above.
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: ". -> target/not-cached"

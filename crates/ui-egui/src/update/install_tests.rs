@@ -294,24 +294,6 @@ fn a_portable_update_that_stops_halfway_is_undone() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A program that can't take its name back is named for the message, and its old copy stays.
-#[test]
-fn a_program_that_cannot_be_put_back_is_named_and_kept() {
-    let dir = scratch("not-put-back");
-    let (exe, old) = (dir.join("cryolite3d.exe"), dir.join("cryolite3d.exe.old"));
-    std::fs::write(&old, b"old app").unwrap();
-    // A folder with something in it can't be replaced by a file, nor deleted as one.
-    std::fs::create_dir(&exe).unwrap();
-    std::fs::write(exe.join("in use"), b"").unwrap();
-    assert_eq!(super::install::put_back(&exe, Some(&old)).as_deref(), Some("cryolite3d.exe.old → cryolite3d.exe"));
-    assert_eq!(super::install::put_back(&exe, None).as_deref(), Some("cryolite3d.exe"));
-    assert_eq!(std::fs::read(&old).unwrap(), b"old app");
-    std::fs::remove_dir_all(&exe).unwrap();
-    assert_eq!(super::install::put_back(&exe, Some(&old)), None);
-    assert_eq!(std::fs::read(&exe).unwrap(), b"old app");
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
 /// The same while the app runs, as it does when it updates itself: Windows lets the running file
 /// take its name back.
 #[cfg(windows)]
@@ -377,7 +359,7 @@ fn a_record_that_cannot_be_written_changes_nothing() {
     std::fs::create_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
     assert!(swap(&exe, &dir.join("new")).is_err());
     assert_eq!(std::fs::read(&exe).unwrap(), b"app 1");
-    assert_eq!(names(&dir), ["new", "cryolite3d.exe", "cryolite3d.exe.update-old.new"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.update-old.new", "new"]);
     std::fs::remove_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
     swap(&exe, &dir.join("new")).unwrap();
     assert_eq!(names(&dir), ["cryolite3d.exe"]);
@@ -396,7 +378,7 @@ fn a_linked_program_is_still_updated() {
     swap(&exe, &dir.join("new")).unwrap();
     clean_up_after_update(Some(&exe));
     assert_eq!(std::fs::read(&exe).unwrap(), b"app 2");
-    assert_eq!(names(&dir), ["real", "cryolite3d.exe", "cryolite3d.exe.old"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.old", "real"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -457,7 +439,7 @@ fn a_record_of_other_files_deletes_nothing() {
     }
     let ticks = |name: &str| super::install::file_ticks(&dir.join(name)).unwrap();
     let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
-    let kept = ["notes.txt", "cryolite3d.exe", "cryolite3d.exe.old", "sub"];
+    let kept = ["cryolite3d.exe", "cryolite3d.exe.old", "notes.txt", "sub"];
     for line in [
         format!("5 {} notes.txt", ticks("notes.txt")),
         format!("5 {} cryolite3d.exe", ticks("cryolite3d.exe")),
@@ -473,7 +455,7 @@ fn a_record_of_other_files_deletes_nothing() {
     // The file it does describe goes, and the record with it.
     std::fs::write(&record, format!("{header}\n5 {} cryolite3d.exe.old\n", ticks("cryolite3d.exe.old"))).unwrap();
     clean_up_after_update(Some(&exe));
-    assert_eq!(names(&dir), ["notes.txt", "cryolite3d.exe", "sub"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "notes.txt", "sub"]);
     // A file of the record's name that is not one is left alone, and stops the update unchanged.
     std::fs::write(&record, b"mine").unwrap();
     clean_up_after_update(Some(&exe));

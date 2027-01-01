@@ -1225,7 +1225,7 @@ fn releases_under_either_owner_are_accepted() {
         assert!(r.assets.is_empty(), "{owner}");
     }
     assert!(!is_release_url("http://github.com/Tera-Tech-Group/cryolite3d/releases/x"));
-    assert!(!is_release_url("https://github.com.evil.example/tangency-labs/solidcraft/releases/x"));
+    assert!(!is_release_url("https://github.com.evil.example/Tera-Tech-Group/cryolite3d/releases/x"));
     assert!(!is_release_url("https://github.com/Tera-Tech-Group/cryolite3d/issues/1"));
 }
 
@@ -2417,7 +2417,7 @@ fn on_unix_a_window_is_never_signalled_and_the_update_waits_for_the_user_to_clos
 }
 
 /// Real programs that look like Cryolite3D's: copies of a sleeper named `cryolite3d-cli` (a CLI,
-/// as an MCP client starts it) and `solidcraft` (a window), in a folder that stands for the
+/// as an MCP client starts it) and `cryolite3d` (a window), in a folder that stands for the
 /// installation. The update finds both; the CLI, which says nothing of its work, is at work: left
 /// alone unasked, and asked to end with SIGTERM once the user says so. The window is left running.
 #[cfg(unix)]
@@ -2433,7 +2433,7 @@ fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_
     let sleep = build.0.join("sleeper");
     let out = std::process::Command::new("rustc").arg("-o").arg(&sleep).arg(&source).output().unwrap();
     assert!(out.status.success(), "rustc: {}", String::from_utf8_lossy(&out.stderr));
-    for name in ["solidcraft-cli", "solidcraft"] {
+    for name in ["cryolite3d-cli", "cryolite3d"] {
         std::fs::copy(&sleep, install.0.join(name)).unwrap();
     }
     struct Kill(std::process::Child);
@@ -2444,7 +2444,7 @@ fn a_command_line_run_holding_the_installation_is_ended_only_once_the_user_says_
         }
     }
     let mut server = Kill(std::process::Command::new(install.0.join("cryolite3d-cli")).arg("600").spawn().unwrap());
-    let window = Kill(std::process::Command::new(install.0.join("solidcraft")).arg("601").spawn().unwrap());
+    let window = Kill(std::process::Command::new(install.0.join("cryolite3d")).arg("601").spawn().unwrap());
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
     let found = loop {
         // The server says nothing (no report): it is at work.

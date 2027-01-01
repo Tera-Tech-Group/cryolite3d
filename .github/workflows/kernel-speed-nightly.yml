@@ -33,7 +33,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # The rig's build directory key. GitHub-hosted runners do not mount a sticky disk.
+  # The rig's build directory on a Blacksmith sticky disk, which main's rig pushes write
+  # (kernel-rig.yml); mounted read-only here.
   WARM_TARGET: target-v2
   SCCACHE_IDLE_TIMEOUT: "0"
   # The runner the cases run on, the same type as the rig's shards. Both builds run on it, side by

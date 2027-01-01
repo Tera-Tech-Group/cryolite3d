@@ -1,4 +1,4 @@
-//! `solidcraft-cli compare` says what changed in the shape between two saved designs.
+//! `cryolite3d-cli compare` says what changed in the shape between two saved designs.
 
 use std::path::PathBuf;
 use std::process::{Command, Output};
@@ -29,7 +29,7 @@ impl Drop for Scratch {
 }
 
 fn compare(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).arg("compare").args(args).output().unwrap()
+    Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).arg("compare").args(args).output().unwrap()
 }
 
 fn says(output: &Output) -> String {
@@ -99,7 +99,7 @@ fn compare_reads_the_linked_bodies_a_save_left_out() {
     std::fs::create_dir(dir.0.join("elsewhere")).unwrap();
     let run = |a: &str, b: &str| {
         let output =
-            Command::new(env!("CARGO_BIN_EXE_solidcraft-cli")).current_dir(dir.0.join("elsewhere")).args(["compare", a, b]).output().unwrap();
+            Command::new(env!("CARGO_BIN_EXE_cryolite3d-cli")).current_dir(dir.0.join("elsewhere")).args(["compare", a, b]).output().unwrap();
         assert!(output.status.success(), "{}", says(&output));
         (String::from_utf8_lossy(&output.stdout).into_owned(), String::from_utf8_lossy(&output.stderr).into_owned())
     };

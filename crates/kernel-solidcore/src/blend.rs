@@ -2360,7 +2360,7 @@ const PROVED_BELOW: [f64; 4] = [0.95, 0.9, 0.8, 0.5];
 
 /// [`chamfer_sides_max_why`]'s search by an angle: the sizes tried, then the first of
 /// [`PROVED_BELOW`] that is proved and whose body `serves` ([`measures`]): one that is proved may
-/// not be measured where it runs beside a ball's pole (tangency-labs/solidcraft#38667), and the
+/// not be measured where it runs beside a ball's pole (Tera-Tech-Group/cryolite3d#38667), and the
 /// next size below is then asked. Where no proved one serves, the largest that is proved is the
 /// answer. Where none is proved, or the size found is so small that its first step down is less
 /// than one of the search's, it names no size: the refusal stands as it was.
@@ -2423,7 +2423,7 @@ pub type FitSearch = solidcraft_kernel_api::op_values::FitSearch<Body, KernelErr
 ///
 /// The size found is one whose body can be measured ([`crate::measure_mass`]): the largest that
 /// builds may not be, where a round's contact line runs beside a ball's pole
-/// (tangency-labs/solidcraft#38667), and the search then goes on under it
+/// (Tera-Tech-Group/cryolite3d#38667), and the search then goes on under it
 /// ([`solidcore_ops::largest_that_serves`]). It costs one measurement, of the body about to be
 /// returned, which that body keeps for whoever measures it next; more only where that one fails.
 /// Where no smaller size measures either, or `body` itself can't be measured, so that no blend of
@@ -4911,7 +4911,7 @@ mod tests {
         assert!((added - expected).abs() < 1e-4, "{added} against {expected}");
     }
 
-    /// tangency-labs/solidcraft#39741: the foot of a wall that leans over the floor by 20 degrees,
+    /// Tera-Tech-Group/cryolite3d#39741: the foot of a wall that leans over the floor by 20 degrees,
     /// rounded by 2.22 over a tube that runs into the wall, its bore right through the floor or
     /// ending in it. The round goes on over the tube's top, where its outside no longer cuts it, and
     /// was refused.
@@ -5442,7 +5442,7 @@ mod tests {
 
     /// A round of the edge a ledge makes with a wall it stands out of, 0.004 wider than the ledge,
     /// rolls onto the ledge's far edge, and its faces say where they came from
-    /// (tangency-labs/solidcraft#41435: it was built on the ledge carried on and cut off there, up
+    /// (Tera-Tech-Group/cryolite3d#41435: it was built on the ledge carried on and cut off there, up
     /// to a step 3e-6 high, 1.6e-4 mm³ too much). By hand: its centre is `h` over the ledge, with
     /// `h^2 + 0.004^2 = r^2`, and its section is the 2.496 x `h` under the centre less the part of the
     /// ball's disc in it, over the ledge's 20.
@@ -5546,7 +5546,7 @@ mod tests {
         }
     }
 
-    /// tangency-labs/solidcraft#42206: a block 12 high whose upright edge at `e` lies in an inside
+    /// Tera-Tech-Group/cryolite3d#42206: a block 12 high whose upright edge at `e` lies in an inside
     /// corner of 138.53° between a wall 20.224 long, from `w`, and a side 1.5 long, to `c`, where
     /// the next side, to the origin, turns from it by 5° towards the material. A chamfer wider
     /// than the side is the flat through its points along the wall and along the side carried on
@@ -5616,7 +5616,7 @@ mod tests {
         }
     }
 
-    /// tangency-labs/solidcraft#20515: a 40 x 30 x 6 block with a pocket 20 x 10 x 2 in its top
+    /// Tera-Tech-Group/cryolite3d#20515: a 40 x 30 x 6 block with a pocket 20 x 10 x 2 in its top
     /// (x 10 to 30, y 10 to 20) and a slot through the pocket's floor from y = 11 to 11 + w, so
     /// that the floor left along the wall y = 10 is a strip 1 wide. A chamfer of that wall's foot
     /// wider than 1 runs on past the strip and is cut off at the slot's wall. Picked with another
@@ -6264,7 +6264,7 @@ mod tests {
     /// fills up to the top's end continued (the same body carrying the top on builds).
     /// A round whose contacts would be `c` from the edge (radius `c tan(wedge / 2)`), past the
     /// top's end, rolls onto that end from the first hair past it, with the section
-    /// [`wall_round_on_the_tops_end`] works out (tangency-labs/solidcraft#41435: up to half a
+    /// [`wall_round_on_the_tops_end`] works out (Tera-Tech-Group/cryolite3d#41435: up to half a
     /// degree past it, at 10.01 and 10.02, the round was built on the top carried on and cut off
     /// at x 30, 0.001 mm³ too much at 90 degrees and 10.01). Each blend is in one shell and one
     /// face, and none stands past x 30.

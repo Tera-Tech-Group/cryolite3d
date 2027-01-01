@@ -1,5 +1,5 @@
 //! A size that varies, as every surface tool takes it: `{"sizes": [{"at": [x, y, z], "size":
-//! length}, …]}`, the size changing evenly between the places (tangency-labs/solidcraft#36297,
+//! length}, …]}`, the size changing evenly between the places (Tera-Tech-Group/cryolite3d#36297,
 //! recommendation 1; #34041, #34045). A tool takes it wherever it takes a length, as an entry of
 //! a list with one length per pick too. Fillet's and Chamfer's own forms stay as they are.
 //!

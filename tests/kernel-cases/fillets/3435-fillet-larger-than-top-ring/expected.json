@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#3435",
-  "tangency-labs/solidcraft#3441",
+  "Tera-Tech-Group/cryolite3d#3435",
+  "Tera-Tech-Group/cryolite3d#3441",
   "tangency-labs/solidcore#3466"
  ],
  "what": "a fillet of radius 6.9 on a cylinder rim whose flat top ring (round the joined boss) is only 4.3 mm wide: the round's rail on the top runs into the boss. It keeps its radius and the boss's wall, carried on down into the cylinder, cuts it off (tangency-labs/solidcore#3466); it was refused, and before that (#3435) a wrong body grew the part. A round only removes material: the body is the cylinder and boss less the round outside the boss's column.",

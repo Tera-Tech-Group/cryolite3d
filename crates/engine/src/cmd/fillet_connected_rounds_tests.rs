@@ -3143,7 +3143,7 @@ fn an_offset_face_beside_a_round_saved_by_0_69_0_opens_unchanged() {
     assert!((total_volume(&mut opened) - expected).abs() < 1e-6, "{}", total_volume(&mut opened));
 }
 
-/// The issue's drafted box (tangency-labs/solidcraft#36776): 50 x 30 x 14, its walls leaning 25
+/// The issue's drafted box (Tera-Tech-Group/cryolite3d#36776): 50 x 30 x 14, its walls leaning 25
 /// degrees about z = 18, R 8 on its top edges, moved by 0 or mirrored in the plane y = -60 as
 /// `copy` says, then its corner edges and the mitres above them rounded `r`. The volume the last
 /// round takes off, and the faces it leaves.
@@ -3189,7 +3189,7 @@ fn leaning_box(s: &mut Session, x: f64, y: f64) {
     }
 }
 
-/// tangency-labs/solidcraft#36776: rounded r 1 or 3 after the top's R 8, the corner edges of the
+/// Tera-Tech-Group/cryolite3d#36776: rounded r 1 or 3 after the top's R 8, the corner edges of the
 /// drafted box itself lost 101.0 and 166.5 mm³, those of a moved copy, which remembers no
 /// earlier round, 7.9 and 71.8. A ball rolling in the rounded box leaves 7.9264244 and
 /// 71.7698262 mm³ unreached there (integrated without the kernel in solidcore-ops'
@@ -3207,7 +3207,7 @@ fn corner_rounds_after_a_drafted_boxs_top_rounds_take_off_the_same_moved_or_not(
     }
 }
 
-/// tangency-labs/solidcraft#36776: the top edges at R and the corner edges at a smaller r in one
+/// Tera-Tech-Group/cryolite3d#36776: the top edges at R and the corner edges at a smaller r in one
 /// fillet with a radius per edge make the solid that two fillets make. Also where the walls lean
 /// by different angles, so that the top's rounds reach down a corner edge by different lengths
 /// and the smaller round first runs along where one of them cuts the other's wall. In one
@@ -3252,7 +3252,7 @@ fn corner_rounds_in_one_fillet_with_a_drafted_boxs_top_rounds_equal_two_fillets(
 }
 
 /// `leaning-corner-rounds-0.69.0.sc` was saved by Cryolite3D 0.69.0: the drafted box of
-/// tangency-labs/solidcraft#36776 with its R 8 top rounds and its corner edges rounded 3, which
+/// Tera-Tech-Group/cryolite3d#36776 with its R 8 top rounds and its corner edges rounded 3, which
 /// took off 166.47 mm³ and left 38 faces. Opened now, the corners are the rolling ball's
 /// (71.7698262 mm³ off, 18 faces): the rebuild says the body came out differently, keeps it as
 /// saved, and Undo shows the rebuilt one.

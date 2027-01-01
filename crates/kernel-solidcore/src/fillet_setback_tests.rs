@@ -105,7 +105,7 @@ pub(super) fn named_fill_setback_on_search_grid(why: &str, prefix: &str) -> f64 
     named.parse().unwrap_or_else(|e| panic!("named setback is not a number: {why}: {e}"))
 }
 
-/// tangency-labs/solidcraft#13913: the 40 x 30 x 20 box's corner (40, 30, 20), its three edges
+/// Tera-Tech-Group/cryolite3d#13913: the 40 x 30 x 20 box's corner (40, 30, 20), its three edges
 /// rounded r3, set back 3.5. The refusal names the setback at which solidcore's fill builds;
 /// that named setback builds a valid body. Keep the existing non-Windows 3.5595 regression pin.
 /// Windows checks the search's discrete grid and the message's build promise instead (#14813).

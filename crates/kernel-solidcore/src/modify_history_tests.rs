@@ -479,7 +479,7 @@ fn transform_face_tracks_the_retrimmed_cap_and_the_stationary_floor() {
     }
 }
 
-/// DM-1.1 (tangency-labs/solidcraft#16449): the top of the 40 x 30 x 20 block moved down 25 is
+/// DM-1.1 (Tera-Tech-Group/cryolite3d#16449): the top of the 40 x 30 x 20 block moved down 25 is
 /// refused, and the words say where: the 20 long side edges close at 20 / 25 = 80 % of the
 /// move, 20 mm of the 25 mm, at a corner of the block halfway up (z = 10).
 #[test]
@@ -1570,7 +1570,7 @@ fn thicken_offsets_the_surface() {
     assert!((volume(&against) - 200.0).abs() < 1e-6);
 }
 
-/// tangency-labs/solidcraft#37149: a floor and a wall whose seam is not square to their side
+/// Tera-Tech-Group/cryolite3d#37149: a floor and a wall whose seam is not square to their side
 /// edges, thickened into the corner. Its two sides and its walls are named from the sheet as a
 /// square corner's are: the faces on the sheet are its own, the faces 3 off it their offsets, and
 /// a side wall stands on its edge.
@@ -1597,7 +1597,7 @@ fn thicken_a_skewed_corner_keeps_the_sides_of_the_sheet() {
     assert_eq!(origins(Vec3::new(50.149_256, 43.507_444, 50.0)), [edge(edge_at(&s, Vec3::new(50.0, 45.0, 50.0)))], "{h:?}");
 }
 
-/// tangency-labs/solidcraft#13618: a hull's bottom and topside, meeting along a sharp chine and
+/// Tera-Tech-Group/cryolite3d#13618: a hull's bottom and topside, meeting along a sharp chine and
 /// narrowing along it, thickened half each way: two half walls joined across the skin. Each face's
 /// two skins are named as one wall's are: the one in front its offset, the one behind the face
 /// itself, moved. Nothing of the skin is left inside, and every other face stands on an edge of

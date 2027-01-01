@@ -42,7 +42,7 @@ Where Cryolite3D can replace itself safely, the window also has **Update now**:
 |---|---|
 | AppImage | Downloads the new AppImage next to the old one, verifies it, renames it over the old file and offers **Restart now**; a file named like a release (`solidcraft-<version>-linux-<arch>.AppImage`) takes the new release's name, so tools such as Gearlever keep finding its update data, and any other name is kept |
 | Windows installer (`.msi`) | **Install (closes Cryolite3D)**: downloads and verifies the `.msi`, closes Cryolite3D (asking about unsaved designs first) and starts the installer |
-| Windows portable `.zip` or `.exe` | Downloads and verifies the package, swaps in the new `cryolite3d.exe` (and `solidcraft-cli.exe`) and offers **Restart now**; the old file is removed at the next start |
+| Windows portable `.zip` or `.exe` | Downloads and verifies the package, swaps in the new `cryolite3d.exe` (and `cryolite3d-cli.exe`) and offers **Restart now**; the old file is removed at the next start |
 | macOS | **Download and open**: downloads and verifies the `.dmg` and opens it; quit Cryolite3D, then drag the new Cryolite3D to Applications to replace the old copy (macOS won't replace an app that is running) |
 | Flatpak, Snap, `.deb`, `.rpm`, `.tar.gz` | Nothing: your package manager updates these (the window shows the command), or you unpack the new archive |
 
@@ -64,15 +64,15 @@ fails with a message, and **Download** is the way to update it.
 Some Cryolite3D programs don't belong to the window: the MCP server an AI app keeps running
 (`solidcraft-cli mcp`), a command-line run (`solidcraft-cli run`, `exec`, ...) and, on macOS, the
 Quick Look extensions Finder uses for design icons and previews. While one of them runs from the
-installation, an updater can't replace it: Cryolite3D's own, the ArtCraft Launcher, or a new app
-dragged from the disk image.
+installation, an updater can't replace it: Cryolite3D's own, or a new app dragged from the disk
+image.
 
 So when you quit the last Cryolite3D window:
 
 - the Quick Look extensions are ended. They hold nothing, and macOS starts them again the next
   time Finder needs one;
-- when an update is waiting (Cryolite3D has found a newer version, including for a copy the
-  ArtCraft Launcher manages, or one is ready to install), the MCP servers waiting for their next
+- when an update is waiting (Cryolite3D has found a newer version, or one is ready to install),
+  the MCP servers waiting for their next
   call are asked to stop, and each one stops only if it still has nothing to lose. AI apps start
   them again when they next need them. A program at work is never stopped without asking: an MCP
   server answering a call, or holding a design it hasn't saved or a render still running; a
@@ -90,14 +90,14 @@ at work is listed in the Update window, and **Close them and update** ends it.
 
 Error 1603 is Windows Installer's general failure code, so it has several possible causes. One of
 them is an AI app that uses Cryolite3D over [MCP](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/mcp.md):
-it keeps `solidcraft-cli.exe mcp` running, one for each open session. Windows Installer can't
+it keeps `cryolite3d-cli.exe mcp` running, one for each open session. Windows Installer can't
 overwrite a program that is running, so the update fails and the old version stays installed
 ([#30745](https://github.com/Tera-Tech-Group/cryolite3d/issues/30745)).
 
 1. Save your designs, including any an AI app is working on without a Cryolite3D window: ask it
    to save them. A headless MCP session loses its design when its process ends.
 2. Quit every AI app that has Cryolite3D's MCP server open.
-3. Open Task Manager's **Details** tab and end any `solidcraft-cli.exe` that is still there. To
+3. Open Task Manager's **Details** tab and end any `cryolite3d-cli.exe` that is still there. To
    find the `cryolite3d.exe` processes it started, right-click a column heading, choose
    **Select columns**, turn on **Command line**, and end those whose command line has `--cli`.
 4. Install the update: run **Update now** again from Cryolite3D, or run the downloaded `.msi`.
@@ -110,7 +110,7 @@ report.
 ## Updating from 0.11 to 0.14
 
 Cryolite3D 0.11.0 to 0.14.0 only accept packages from the project's old GitHub address. Since
-the repository moved to `github.com/tangency-labs/solidcraft`, every release names the new address,
+the repository moved to `github.com/Tera-Tech-Group/cryolite3d`, every release names the new address,
 so these versions see that a newer release is out but find no package in it: **Update now** can't
 install it, and **Download** opens the release page.
 
@@ -125,7 +125,7 @@ affected.
 One HTTPS request each time Cryolite3D starts, and once a day while it stays open:
 
 ```text
-GET https://api.github.com/repos/tangency-labs/solidcraft/releases/latest
+GET https://api.github.com/repos/Tera-Tech-Group/cryolite3d/releases/latest
 User-Agent: Cryolite3D-update-check
 Accept: application/vnd.github+json
 X-GitHub-Api-Version: 2022-11-28
@@ -133,7 +133,7 @@ X-GitHub-Api-Version: 2022-11-28
 
 When Cryolite3D shows a language other than English and the release has notes in that language,
 the check also downloads that one notes file from the release's own
-`github.com/tangency-labs/solidcraft/releases/download/…` link, with the same User-Agent. The
+`github.com/Tera-Tech-Group/cryolite3d/releases/download/…` link, with the same User-Agent. The
 name of that file shows GitHub which language the notes are in. **Update now** then downloads
 `SHA256SUMS.txt` (and its signature) and the one package from the same kind of link, with the
 same User-Agent. That's all: no version number, no machine or user identifier, no usage data, no cookies. GitHub
@@ -165,35 +165,21 @@ Cryolite3D compares the answer with its own version on your computer.
   verified against the `SHA256SUMS.txt` of the same answer. When the feed fails, that check fails
   (the log says so) and tries again at the next check; GitHub is never asked.
 
-Plugins that name a GitHub repository are checked on their own timer, at start and once a day: one
-request for each such plugin, 20 at most, asking GitHub for that repository's latest release
-(see [Plugins](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/plugins.md)). The policy
-`UpdateCheckInterval` does not change it: with 168 the app's checks are weekly and the plugin
-checks stay daily. The switches above turn these checks off too. The browser app and the Mac App
-Store build skip them; builds you compile yourself and the Flatpak can still run them.
-
-For Cryolite3D itself, builds you compile yourself, the Flatpak and the browser app never check,
-and Preferences shows no check controls for them. The browser app updates itself: reload the page to get the latest
+Builds you compile yourself, the Flatpak and the browser app never check, and Preferences shows
+no check controls for them. The browser app updates itself: reload the page to get the latest
 version. When the network is unavailable, or the update can't finish downloading in time, the
 saved version opens instead, and the download continues for the next reload.
 
 ## Managed by a launcher
 
-When a launcher such as the ArtCraft Launcher installed Cryolite3D, it also updates it. Cryolite3D
-notices this in two ways:
-
-- the environment variable `CRYOLITE3D_MANAGED_BY` is set; its value is the launcher's name, for
-  example `ArtCraft Launcher`, and
-- the ArtCraft Launcher's `installed.json` (in its per-user data folder, read-only) lists this
-  Cryolite3D: its recorded path is this executable, this AppImage or `.app`, or the folder this
-  executable was unpacked into.
+When a launcher installed Cryolite3D and set `CRYOLITE3D_MANAGED_BY` to its name, that launcher
+also updates it. Cryolite3D does not read ArtCraft Launcher install records.
 
 Cryolite3D then still checks for a newer release, and the pill and **Check now** work as before, but
-the window says **Update available: update Cryolite3D in ArtCraft Launcher** and offers only
+the window says to update Cryolite3D in that launcher and offers only
 **Skip this version** and **Remind me later**. There is no **Update now**, **Download** or
-AppImage replacement, so the launcher's record of what is installed stays right. Without the
-variable or a record, nothing changes. Setting `CRYOLITE3D_UPDATE_CHECK=0` still turns the checks
-off.
+AppImage replacement. Without the variable, nothing changes. Setting `CRYOLITE3D_UPDATE_CHECK=0`
+still turns the checks off.
 
 ## Which file Download gets
 
@@ -204,14 +190,14 @@ and Cryolite3D picks the one matching how it was installed:
 |---|---|---|---|
 | AppImage | `APPIMAGE` is set | `solidcraft-linux-<arch>.AppImage` | Replace the old AppImage with the new one |
 | Flatpak | `FLATPAK_ID` is set | doesn't check (see below) | `flatpak update studio.norite.cryolite3d` |
-| Snap from the Snap Store | `SNAP` is set | release page | `sudo snap refresh cryolite3d` (snapd also refreshes by itself) |
+| Snap from the Snap Store | `SNAP` is set | release page | `sudo snap refresh solidcraft` (snapd also refreshes by itself) |
 | Snap from a downloaded file | `SNAP_REVISION` starts with `x` | `solidcraft-linux-<arch>.snap` | `sudo snap install --dangerous ./solidcraft-linux-<arch>.snap` |
-| `.deb` from the [apt repository](getting-started.md#linux-apt-repository) | under `/usr`, dpkg knows `cryolite3d`, and `/etc/apt/sources.list.d/solidcraft.list` (or `solidcraft.sources`) exists | release page | `sudo apt update && sudo apt upgrade` |
-| `.deb` | under `/usr`, dpkg knows `cryolite3d` | `cryolite3d-linux-<arch>.deb` | `sudo apt install ./cryolite3d-linux-<arch>.deb` |
+| `.deb` from the [apt repository](getting-started.md#linux-apt-repository) | under `/usr`, dpkg knows `solidcraft`, and `/etc/apt/sources.list.d/solidcraft.list` (or `solidcraft.sources`) exists | release page | `sudo apt update && sudo apt upgrade` |
+| `.deb` | under `/usr`, dpkg knows `solidcraft` | `solidcraft-linux-<arch>.deb` | `sudo apt install ./solidcraft-linux-<arch>.deb` |
 | `.rpm` | under `/usr`, an rpm database exists | `solidcraft-linux-<arch>.rpm` | `sudo dnf install ./solidcraft-linux-<arch>.rpm` |
 | `.tar.gz` | anywhere else on Linux | `solidcraft-<version>-linux-<arch>.tar.gz` | Unpack over the old copy |
 | Windows installer | under Program Files, or in the folder the installer recorded (an install just for you is updated just for you, with no administrator) | `solidcraft-windows-<arch>.msi` | Run the installer |
-| Windows portable | `solidcraft-cli.exe` beside it | `solidcraft-windows-<arch>-portable.zip` | Unzip over the old copy |
+| Windows portable | `cryolite3d-cli.exe` beside it | `solidcraft-windows-<arch>-portable.zip` | Unzip over the old copy |
 | Windows `.exe` | anywhere else on Windows | `solidcraft-windows-<arch>-portable.zip` (its `cryolite3d.exe`; `Cryolite3D-<version>-windows-x64.exe` for releases without the zip) | Replace the old `.exe` with the zip's `cryolite3d.exe` |
 | macOS | inside `Cryolite3D.app` | `solidcraft-macos-<arch>.dmg` | Quit Cryolite3D, then drag the new app to Applications |
 

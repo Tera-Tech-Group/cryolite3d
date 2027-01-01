@@ -6935,7 +6935,7 @@ fn joining_thin_plates_with_a_slightly_shifted_corner_builds() {
 /// 30 and its floor edges chamfered 0.3 mm (the full depth, so the chamfers meet the rim),
 /// cut from a revolved band (radii 29 to 30, z 11 to 19) whose outer face lies on the
 /// cylinder's, keeping the cylinder. The cut leaves the band where the pocket is. With one
-/// half-round end drawn as two quarter arcs the cut failed (tangency-labs/solidcraft#29265):
+/// half-round end drawn as two quarter arcs the cut failed (Tera-Tech-Group/cryolite3d#29265):
 /// "boolean::merge::p2::make_faceuse: the radial sector search at a common edge found no
 /// face use of the other operand".
 #[test]

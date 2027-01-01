@@ -489,7 +489,7 @@ pub(crate) fn sweep_placed(profile: &[Profile], path: &[Profile], frame: SweepFr
     }
     // Round a closed loop of lines and arcs that turns with the path, solidcore-ops' sweep piece
     // by piece builds each wall exactly, a plane along a line and a cylinder, cone or torus round
-    // an arc, where the curve sweep fits B-spline walls (tangency-labs/solidcraft#11224); it also
+    // an arc, where the curve sweep fits B-spline walls (Tera-Tech-Group/cryolite3d#11224); it also
     // closes a wall that shrinks to an edge, a profile reaching a corner arc's centre, which the
     // curve sweep cannot. `None` for any other path. Where it refuses, the curve sweep is tried,
     // and the exact sweep's refusal stands only where that refuses too.

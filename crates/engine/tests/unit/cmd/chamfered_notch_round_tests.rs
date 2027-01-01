@@ -21,7 +21,7 @@ fn volume(s: &mut Session) -> f64 {
 
 /// Both top edges between the notches are rounded, as in 0.72.0. The intersections of the round
 /// with the chamfers start on the side of a surface; a trace that ran on along that side
-/// (tangency-labs/solidcraft#38076) had the round refused.
+/// (Tera-Tech-Group/cryolite3d#38076) had the round refused.
 ///
 /// What the round takes off, worked out apart from the kernel: at a height `z` below the top it
 /// reaches `w(z) = r - sqrt(r^2 - (r - z)^2)` into the part. The curve at the depth `d` inside the

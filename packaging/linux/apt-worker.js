@@ -8,7 +8,7 @@
 //
 // apt checks every package against the size and hash in the signed index, so neither the
 // redirect nor this proxy needs to be trusted.
-const REPO = "tangency-labs/solidcraft";
+const REPO = "Tera-Tech-Group/cryolite3d";
 const BRANCH = "apt-repository";
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
 const DOCS = "https://norite.studio/docs/cryolite3d/guide/getting-started.html#linux-apt-repository";

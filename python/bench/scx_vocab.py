@@ -38,7 +38,7 @@ class _Bridge(scx.Bridge):
     def text(self, name, args):
         try:
             r = d.tool_call(name, args, {})
-        except sc.SolidCraftError as e:
+        except sc.Cryolite3DError as e:
             raise scx.SCError(str(e).split(": ", 1)[-1]) from None
         return r if isinstance(r, str) else json.dumps(r)
 

@@ -2023,7 +2023,7 @@ impl Sketch {
     /// The offset of a chain with the pieces too short to offset joined to their neighbours
     /// ([`join_short_pieces`]); `None` where it has none. Kept, such a piece gives the offset nodes
     /// that nearly coincide and a kink there, and a body made from it an edge as short that no
-    /// Fillet can follow (tangency-labs/solidcraft#44426).
+    /// Fillet can follow (Tera-Tech-Group/cryolite3d#44426).
     fn offset_joined(&mut self, order: &[(usize, bool)], distance: f64) -> Option<Vec<usize>> {
         let raw = Raw::joined(self, order, distance)?;
         self.add_trimmed_offset(&raw, &samples(&raw), false, None).ok()
@@ -3088,7 +3088,7 @@ mod tests {
         }
     }
 
-    /// tangency-labs/solidcraft#44426: the offset of that outline has no piece as short as the
+    /// Tera-Tech-Group/cryolite3d#44426: the offset of that outline has no piece as short as the
     /// outline's, at 0.8 mm either, where one that keeps them can be made. That stays so when a solve
     /// changes nothing and at another distance. An offset saved with its short pieces keeps them, so
     /// a design that uses its points and edges stays as it is.

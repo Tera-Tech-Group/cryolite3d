@@ -324,7 +324,7 @@ pub(crate) fn offset_sheet(body: &Body, distance: f64) -> Result<Body> {
 }
 
 /// The faces of a sheet moved by `distance` along their normals as one sheet
-/// (tangency-labs/solidcraft#32027): across a sharp edge the faces are extended until their
+/// (Tera-Tech-Group/cryolite3d#32027): across a sharp edge the faces are extended until their
 /// offsets meet, or trimmed where they cross ([`solidcore_ops::offset::offset_sheet_joined`]).
 /// Faces that close (a block's six) give the offset solid. Each face carries its source face's
 /// attributes, so a tagged input's history names each face's source.

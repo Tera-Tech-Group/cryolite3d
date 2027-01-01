@@ -922,6 +922,34 @@ pub fn file_url_path(url: &str) -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    /// `SOLIDCRAFT_CONFIG_DIR` and `SOLIDCRAFT_SETTINGS_DIR` are SolidCraft's variables.
+    /// Cryolite3D does not read them, and selecting a settings folder does not create or
+    /// rewrite a SolidCraft directory.
+    #[test]
+    fn solidcraft_config_dir_and_folders_are_ignored() {
+        let sentinel = std::env::temp_dir().join(format!("solidcraft-sentinel-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&sentinel);
+        std::fs::create_dir_all(sentinel.join("data")).unwrap();
+        std::fs::write(sentinel.join("data").join("graphics.json"), b"SENTINEL").unwrap();
+        let own = std::env::temp_dir().join(format!("cryolite3d-own-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&own);
+        // No override: the app's own default is used. Cryolite3D's variables are not arguments.
+        let chosen = super::settings_directory(None, Some(own.clone())).unwrap();
+        assert_eq!(chosen.as_deref(), Some(own.as_path()));
+        assert!(!own.exists(), "the selector must not create a folder");
+        assert_eq!(std::fs::read(sentinel.join("data").join("graphics.json")).unwrap(), b"SENTINEL");
+        let app = include_str!("lib.rs");
+        assert!(app.contains("CRYOLITE3D_SETTINGS_DIR"));
+        assert!(!app.contains("SOLIDCRAFT_SETTINGS_DIR"));
+        assert!(!app.contains("SOLIDCRAFT_CONFIG_DIR"));
+        let storage = include_str!("../../../crates/engine/src/plugin/user_storage.rs");
+        assert!(storage.contains("CRYOLITE3D_SETTINGS_DIR"));
+        assert!(storage.contains("cryolite3d"));
+        assert!(!storage.contains("SOLIDCRAFT_"));
+        assert!(!storage.contains("SolidCraft"));
+        let _ = std::fs::remove_dir_all(&sentinel);
+    }
+
     #[test]
     fn file_urls_name_local_paths() {
         use super::file_url_path;
@@ -1199,34 +1227,6 @@ mod tests {
         assert!(update_safe_graphics(&path, |r| r.begin(true, true, false)).is_err(), "unreadable settings are left alone");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), "not json");
         let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    /// `SOLIDCRAFT_CONFIG_DIR` and `SOLIDCRAFT_SETTINGS_DIR` are SolidCraft's variables.
-    /// Cryolite3D does not read them, and selecting a settings folder does not create or
-    /// rewrite a SolidCraft directory.
-    #[test]
-    fn solidcraft_config_dir_and_folders_are_ignored() {
-        let sentinel = std::env::temp_dir().join(format!("solidcraft-sentinel-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&sentinel);
-        std::fs::create_dir_all(sentinel.join("data")).unwrap();
-        std::fs::write(sentinel.join("data").join("graphics.json"), b"SENTINEL").unwrap();
-        let own = std::env::temp_dir().join(format!("cryolite3d-own-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&own);
-        // No override: the app's own default is used. SolidCraft's variables are not arguments.
-        let chosen = super::settings_directory(None, Some(own.clone())).unwrap();
-        assert_eq!(chosen.as_deref(), Some(own.as_path()));
-        assert!(!own.exists(), "the selector must not create a folder");
-        assert_eq!(std::fs::read(sentinel.join("data").join("graphics.json")).unwrap(), b"SENTINEL");
-        let app = include_str!("lib.rs");
-        assert!(app.contains("CRYOLITE3D_SETTINGS_DIR"));
-        assert!(!app.contains("SOLIDCRAFT_SETTINGS_DIR"));
-        assert!(!app.contains("SOLIDCRAFT_CONFIG_DIR"));
-        let storage = include_str!("../../../crates/engine/src/plugin/user_storage.rs");
-        assert!(storage.contains("CRYOLITE3D_SETTINGS_DIR"));
-        assert!(storage.contains("cryolite3d"));
-        assert!(!storage.contains("SOLIDCRAFT_"));
-        assert!(!storage.contains("SolidCraft"));
-        let _ = std::fs::remove_dir_all(&sentinel);
     }
 
     fn scratch(name: &str) -> PathBuf {

@@ -31,7 +31,7 @@ fn product_header(h: &StepHeader) -> product::Header {
         author: h.author.clone(),
         organization: h.organization.clone(),
         description: if h.description.is_empty() { "Cryolite3D model".into() } else { h.description.clone() },
-        preprocessor_version: product::PREPROCESSOR.into(),
+        preprocessor_version: "Cryolite3D".into(),
         originating_system: "Cryolite3D".into(),
         edition: h.edition,
     }

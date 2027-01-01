@@ -1,4 +1,4 @@
-//! Split Body on a body with a closed cavity the cut passes by (tangency-labs/solidcraft#40732).
+//! Split Body on a body with a closed cavity the cut passes by (Tera-Tech-Group/cryolite3d#40732).
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 

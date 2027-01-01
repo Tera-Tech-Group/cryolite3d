@@ -1036,7 +1036,7 @@ fn a_failed_spline_fit_keeps_its_cause() {
     assert!(errors.iter().all(|e| e.starts_with("boundary surface: the fit of") && !e.contains("status")), "{errors:?}");
 }
 
-/// tangency-labs/solidcraft#36482: the issue's triangle (0,0), (20,0), (10,15) crowned by 0.3
+/// Tera-Tech-Group/cryolite3d#36482: the issue's triangle (0,0), (20,0), (10,15) crowned by 0.3
 /// is a height over its flat plane, so Thicken must not refuse it as folding.
 ///
 /// The offset's other checks are not decided by hand: the control points are 0.57 mm apart and

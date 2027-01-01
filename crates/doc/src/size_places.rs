@@ -1,5 +1,5 @@
 //! A size that varies between places, as a feature saves it: Surface Extend's distance along an
-//! edge (tangency-labs/solidcraft#34041) and Thicken's thickness across a sheet (#34045). A command
+//! edge (Tera-Tech-Group/cryolite3d#34041) and Thicken's thickness across a sheet (#34045). A command
 //! takes it as `{"sizes": [{"at": [x, y, z], "size": length}, …]}` (the engine's `schema::sizes`).
 //!
 //! The first place's size is the feature's own (its `distance`, its `thickness`), so that each

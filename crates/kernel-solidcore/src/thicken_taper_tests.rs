@@ -1,4 +1,4 @@
-//! [`super::thicken_tapered`] (tangency-labs/solidcraft#34045): every value is the integral of the
+//! [`super::thicken_tapered`] (Tera-Tech-Group/cryolite3d#34045): every value is the integral of the
 //! thickness over the sheet, `∫ t dA`, worked out in each test's doc comment.
 
 use solidcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};

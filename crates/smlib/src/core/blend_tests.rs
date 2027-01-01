@@ -417,7 +417,7 @@ fn each_room_reason_reaches_the_refusal_as_ops_gives_it() {
     #[allow(clippy::type_complexity)]
     let cases: Vec<(&str, Body, Blend, Vec<[f64; 3]>, f64, R, K, [f64; 2])> = vec![
         // the floor beside the wall is 18 wide and the wall 8 high over it. Past 8 the round rolls
-        // onto the wall's top edge (tangency-labs/solidcraft#41435: from the first hair past it),
+        // onto the wall's top edge (Tera-Tech-Group/cryolite3d#41435: from the first hair past it),
         // and its rail on the floor runs `sqrt(r^2 - (r - 8)^2) = sqrt(16 r - 64)` from the wall:
         // to the floor's far edge at r 24.25. At 30 it leaves the floor: refused, naming 24.25 less the margin
         (
@@ -868,7 +868,7 @@ fn pocket_chamfer_on_a_boolean_body() {
 }
 
 /// A Ø20 x 20 cylinder with a Ø2 x 4 blind hole in its top face, and a Ø20 x 5 cap joined on top:
-/// the cap seals the hole into a void inside one solid (tangency-labs/solidcraft#18287). A 2 mm
+/// the cap seals the hole into a void inside one solid (Tera-Tech-Group/cryolite3d#18287). A 2 mm
 /// chamfer or round on the top or the bottom rim keeps the void: two shells, the void's three
 /// faces untouched (4 planes, 2 cylinders, and the chamfer's cone or the round's torus as a
 /// rational spline), and the record validates (the solid's region lists its outer shell first).

@@ -8,7 +8,7 @@
 | Discussion | [#22563](https://github.com/Tera-Tech-Group/cryolite3d/issues/22563), where this was first written |
 | Related | #13790 (descriptive errors), #21871 and #21890 (typed-error follow-ups), #21883, #21874 and #21566 (open, the kernel and goldens steps), #21825 (merged) |
 
-Read against `tangency-labs/solidcraft` `origin/main` at `6f9ac7444f` (2026-11-26), the gist
+Read against `Tera-Tech-Group/cryolite3d` `origin/main` at `6f9ac7444f` (2026-11-26), the gist
 "solidcore typed errors: where the work stands" (2026-11-25, cited below as "Brett §n"), pull requests
 #21883 (head `d3d9f2b1`), #21874 (`e316f288`), #21566 (`f58d19ae`), #21825 (merged), and issues
 #13790, #21871, #21890, #21908, #21987.

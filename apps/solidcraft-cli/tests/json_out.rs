@@ -184,7 +184,7 @@ fn a_json_out_that_cannot_be_written_in_full_leaves_the_old_file_whole() {
     let output = Command::new("sh")
         .arg("-c")
         .arg("trap '' XFSZ; ulimit -f 0; exec \"$0\" eval \"$1\" --json-out \"$2\"")
-        .arg(env!("CARGO_BIN_EXE_solidcraft-cli"))
+        .arg(env!("CARGO_BIN_EXE_cryolite3d-cli"))
         .arg(&script)
         .arg(&out)
         .output()

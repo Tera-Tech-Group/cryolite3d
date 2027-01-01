@@ -770,7 +770,7 @@ fn cavities_sharing_an_edge_are_cut_saved_and_cut_again() {
     assert_eq!((record.regions.len(), record.shells.len(), record.faces.len()), (5, 4, 24));
 }
 
-/// tangency-labs/solidcraft#40674: a cylinder of radius 5 and height 20 in two halves through
+/// Tera-Tech-Group/cryolite3d#40674: a cylinder of radius 5 and height 20 in two halves through
 /// its axis, the half without the seam slid `d` along the cut and the half with the seam joined
 /// into it, each handed over through its record as the app hands SMLib a body. The wall that
 /// takes the seam in was itself made by a merge, so its seam edge lay between two faces until

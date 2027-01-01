@@ -1,9 +1,9 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#723",
-  "tangency-labs/solidcraft#809",
-  "tangency-labs/solidcraft#1797",
-  "tangency-labs/solidcraft#1799"
+  "Tera-Tech-Group/cryolite3d#723",
+  "Tera-Tech-Group/cryolite3d#809",
+  "Tera-Tech-Group/cryolite3d#1797",
+  "Tera-Tech-Group/cryolite3d#1799"
  ],
  "what": "a 120 x 90 tray with four 20 mm 90 degree flanges and corner relief shape tear, unfolded",
  "source": "analytic",

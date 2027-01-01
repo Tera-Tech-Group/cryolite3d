@@ -3,11 +3,11 @@
 ## What is signed
 
 Cryolite3D is built from the public source in
-[tangency-labs/solidcraft](https://github.com/Tera-Tech-Group/cryolite3d) by the release workflow,
+[Tera-Tech-Group/cryolite3d](https://github.com/Tera-Tech-Group/cryolite3d) by the release workflow,
 and published by Tangency Labs.
 
 - **macOS:** the app is signed with Tangency Labs' Apple Developer ID and notarized by Apple.
-- **Windows:** the app (`cryolite3d.exe`), the command-line tool (`solidcraft-cli.exe`) and the
+- **Windows:** the app (`cryolite3d.exe`), the command-line tool (`cryolite3d-cli.exe`) and the
   MSI installer are unsigned for now. They will be signed by Tangency Labs through Azure Artifact
   Signing once its validation is complete; this page will say so when it happens.
 - **Linux and the other packages:** unsigned. Each release lists the SHA-256 of every file in

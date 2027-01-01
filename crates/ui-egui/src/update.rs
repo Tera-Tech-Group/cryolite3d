@@ -4,9 +4,9 @@
 //! appears in the application bar beside Report a bug; it opens a small window with the version,
 //! the release notes and Download, Skip this version and Remind me later.
 //!
-//! A launcher (ArtCraft Launcher) can manage this copy: `CRYOLITE3D_MANAGED_BY=<its name>`, or its
-//! `installed.json` records this installation. The checks run as before, but the window only says
-//! to update Cryolite3D in that launcher: no Update now, no AppImage replacement, no Download.
+//! A launcher can manage this copy when `CRYOLITE3D_MANAGED_BY=<its name>` is set. The checks run
+//! as before, but the window only says to update Cryolite3D in that launcher: no Update now, no
+//! AppImage replacement, no Download. Cryolite3D does not read ArtCraft Launcher install records.
 //!
 //! The request is the only thing sent: no identifiers, no usage data. A short timeout keeps it
 //! from hanging, a failed check (offline, rate limited) stays silent and is retried later, and
@@ -335,7 +335,6 @@ const MAX_RECORD_FILE: u64 = 1 << 20;
 
 /// `a` is `b` or inside it. Slashes, a trailing separator and Windows' `\\?\` prefix don't count;
 /// case counts only where the file system ignores it.
-#[allow(dead_code)]
 fn same_or_inside(a: &Path, b: &Path, ignore_case: bool) -> bool {
     let norm = |p: &Path| {
         let mut t = p.to_string_lossy().replace('\\', "/");
@@ -378,8 +377,8 @@ fn launcher_record_path(os: &str, env: &dyn Fn(&str) -> Option<String>) -> Optio
     Some(base.join(dir).join("installed.json"))
 }
 
-/// What manages this copy, if anything: the variable's value, else "ArtCraft Launcher" when its
-/// install record names this installation. Read-only: nothing is written or created.
+/// What manages this copy, if anything: the `CRYOLITE3D_MANAGED_BY` value. Cryolite3D does not
+/// read launcher install records. `read` is unused.
 /// `read` returns a file's bytes.
 pub fn managed_by(
     os: &str,
