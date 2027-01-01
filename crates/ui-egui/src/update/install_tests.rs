@@ -4,11 +4,11 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-/// A key pair made with `minisign -G -W` for these tests, and its signature of [`SIGNED_SUMS`]
-/// with the trusted comment "Cryolite3D v9.9.9".
+/// A key pair made with `minisign -G -W` for these tests, and its signature of [`SIGNED_SUMS`].
+/// The trusted comment is covered by the signature, so it stays as signed.
 const TEST_KEY: &str = "RWSnDqhIJ/zGKMSbsGUl4/prZLXqi3PwpEeY/D8gvdsEUeZRO9yWCoSM";
 const SIGNED_SUMS: &str = "aaaa  solidcraft-linux-x86_64.AppImage\n";
-const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: Cryolite3D v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
+const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: SolidCraft v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
 
 fn scratch(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("solidcraft-update-test-{}-{name}", std::process::id()));
@@ -359,7 +359,7 @@ fn a_record_that_cannot_be_written_changes_nothing() {
     std::fs::create_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
     assert!(swap(&exe, &dir.join("new")).is_err());
     assert_eq!(std::fs::read(&exe).unwrap(), b"app 1");
-    assert_eq!(names(&dir), ["new", "cryolite3d.exe", "cryolite3d.exe.update-old.new"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.update-old.new", "new"]);
     std::fs::remove_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
     swap(&exe, &dir.join("new")).unwrap();
     assert_eq!(names(&dir), ["cryolite3d.exe"]);
@@ -378,7 +378,7 @@ fn a_linked_program_is_still_updated() {
     swap(&exe, &dir.join("new")).unwrap();
     clean_up_after_update(Some(&exe));
     assert_eq!(std::fs::read(&exe).unwrap(), b"app 2");
-    assert_eq!(names(&dir), ["real", "cryolite3d.exe", "cryolite3d.exe.old"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.old", "real"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -439,7 +439,7 @@ fn a_record_of_other_files_deletes_nothing() {
     }
     let ticks = |name: &str| super::install::file_ticks(&dir.join(name)).unwrap();
     let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
-    let kept = ["notes.txt", "cryolite3d.exe", "cryolite3d.exe.old", "sub"];
+    let kept = ["cryolite3d.exe", "cryolite3d.exe.old", "notes.txt", "sub"];
     for line in [
         format!("5 {} notes.txt", ticks("notes.txt")),
         format!("5 {} cryolite3d.exe", ticks("cryolite3d.exe")),
@@ -455,7 +455,7 @@ fn a_record_of_other_files_deletes_nothing() {
     // The file it does describe goes, and the record with it.
     std::fs::write(&record, format!("{header}\n5 {} cryolite3d.exe.old\n", ticks("cryolite3d.exe.old"))).unwrap();
     clean_up_after_update(Some(&exe));
-    assert_eq!(names(&dir), ["notes.txt", "cryolite3d.exe", "sub"]);
+    assert_eq!(names(&dir), ["cryolite3d.exe", "notes.txt", "sub"]);
     // A file of the record's name that is not one is left alone, and stops the update unchanged.
     std::fs::write(&record, b"mine").unwrap();
     clean_up_after_update(Some(&exe));
@@ -647,7 +647,7 @@ fn windows_passive_update_always_suppresses_system_reboot() {
     assert_eq!(&args[0..3], ["/i", pkg.to_str().unwrap(), "/passive"]);
     assert!(args.iter().any(|arg| arg == "REBOOT=ReallySuppress"));
     assert_eq!(args.iter().filter(|arg| arg.starts_with("REBOOT=")).count(), 1);
-    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\Cryolite3D\solidcraft.exe"), Path::new("r.txt"), 1);
+    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\Cryolite3D\cryolite3d.exe"), Path::new("r.txt"), 1);
     assert!(command.last().unwrap().contains("'REBOOT=ReallySuppress'"), "suppression survives the PowerShell relaunch");
 }
 
@@ -657,7 +657,7 @@ fn windows_passive_update_always_suppresses_system_reboot() {
 #[test]
 fn the_windows_relaunch_keeps_the_installers_exit_code_for_the_next_start() {
     let args = vec!["/i".to_string(), "x.msi".to_string()];
-    let (_, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\S\solidcraft.exe"), Path::new(r"C:\T\result.txt"), 1);
+    let (_, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\S\cryolite3d.exe"), Path::new(r"C:\T\result.txt"), 1);
     let script = out.last().unwrap();
     let wait = script.find("-Wait -PassThru").expect("the installer's process is kept to read its exit code");
     let keep = script
@@ -689,7 +689,7 @@ fn each_installation_reads_its_own_update_result() {
     let user = install_result_file(Path::new(r"C:\Users\a\AppData\Local\Programs\Cryolite3D\cryolite3d.exe"));
     let all = install_result_file(Path::new(r"C:\Program Files\Cryolite3D\cryolite3d.exe"));
     assert_ne!(user, all);
-    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\Cryolite3D\SOLIDCRAFT.EXE")));
+    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\Cryolite3D\CRYOLITE3D.EXE")));
     assert_eq!(all.parent(), Some(std::env::temp_dir().as_path()));
 }
 
