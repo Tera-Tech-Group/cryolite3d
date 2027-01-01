@@ -77,19 +77,12 @@
 # Cross-compilation is opt-in through Run workflow; release builds remain in release.yml.
 # The release gate (release-gate.yml) calls this workflow (workflow_call) as a Run workflow with
 # cross-compilation on.
-# Every Linux job runs on Blacksmith's Ubuntu 24.04 runners (blacksmith-<N>vcpu-ubuntu-2404), sized
-# per job: 32 vCPU for the tests (16 on a pull request), 16 for the GPU path tests, the archive build (nightly) and the merge queue's, 8 for Clippy (about 2 cores busy, but 20 GB of memory), compiles, the kernel's loopback tests, doc and reference tests, 4 for the light checks, 2 for Select checks and ci.
-# The Windows shader job runs on Blacksmith's Windows Server 2025 runners (windows-latest);
-# the Windows app is built there too, and only its startup smoke runs on windows-latest, which has a desktop session that presents frames.
-# Pull requests, forks included, the merge queue, pushes to main and the nightly run all use them:
-# the runners are ephemeral, fork runs get no secrets, and main saves the build caches that every
-# other run restores read-only. Nightly and by hand, Build tests also makes an archive the matrix
-# jobs run; Blacksmith's image matches ubuntu-24.04, so the archive and the recorded goldens behave the
-# same.
-# A fork runs the full suite on GitHub's standard runners: set the repository variables
-# CI_RUNNER=ubuntu-24.04 and CI_RUNNER_WINDOWS=windows-latest on the fork, then Run workflow on the
-# branch (Actions, CI). Every Blacksmith label below reads `vars.CI_RUNNER || '<label>'`, and the
-# Blacksmith sticky-disk caches are skipped when CI_RUNNER is set. Unset, nothing changes here.
+# Linux jobs default to GitHub-hosted ubuntu-24.04. vars.CI_RUNNER and vars.CI_RUNNER_WINDOWS
+# still override the runner when set. Timeouts assume a GitHub-hosted runner. Sticky disks run
+# only when CI_RUNNER is set to a blacksmith label; otherwise the Actions cache is used.
+# Job sizes in the comments below are the upstream Blacksmith sizes; this fork keeps the same
+# jobs on GitHub's runners. Nightly and by hand, Build tests also makes an archive the matrix
+# jobs run.
 name: CI
 
 on:
@@ -166,7 +159,7 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.deps == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 60 || 20 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 60 || 20 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -931,7 +924,7 @@ jobs:
     # Not for a release's version PR (Select checks' `release_pr`): nothing runs for it but the marker.
     if: github.event_name == 'pull_request' && !github.event.pull_request.draft && (github.event.action != 'labeled' || contains(fromJSON('["approved-for-ci", "checks:refresh", "full-ci"]'), github.event.label.name)) && needs.changes.outputs.release_pr == ''
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 75 || 25 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 75 || 25 }}
     steps: &repo-checks-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # Two commits: `cargo xtask app-geometry` (and its workspace test) judges what HEAD adds to
@@ -1063,7 +1056,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' && needs.changes.outputs.queue_tested != 'true' && needs.changes.outputs.release_batch == ''
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 75 || 25 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 75 || 25 }}
     steps: *repo-checks-steps
 
   # Fast feedback for a pull request that has not been approved for the full CI yet.
@@ -1073,7 +1066,7 @@ jobs:
     # `warm` too: main keeps its target/ disk current for the pull requests that run it.
     if: needs.changes.outputs.quick == 'true' || needs.changes.outputs.warm == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -1083,7 +1076,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-quick-compile
@@ -1110,7 +1103,7 @@ jobs:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.native == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 40 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 40 }}
     steps: &clippy-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.100.1
@@ -1119,7 +1112,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-clippy
@@ -1199,7 +1192,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' && (needs.changes.outputs.native == 'true' || needs.changes.outputs.warm == 'true')
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 40 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 40 }}
     steps: *clippy-steps
 
   shared-crates:
@@ -1211,7 +1204,7 @@ jobs:
     # a static check, and it belongs in the heavy lane.
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.shared == 'true' || needs.changes.outputs.warm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -1219,7 +1212,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-shared
@@ -1248,7 +1241,7 @@ jobs:
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.native == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     # Fork builds start from main's cache, read-only; give them room to finish and upload.
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 60 || 45) }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 60 || 45) }}
     env:
       CARGO_INCREMENTAL: "0"
       RUSTC_WRAPPER: sccache
@@ -1264,7 +1257,7 @@ jobs:
       # forks mount a clone and never write back, so nothing they build can reach main's cache.
       - name: Mount the compiler cache
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-sccache-archive
@@ -1324,7 +1317,7 @@ jobs:
     # `warm`: as Native Linux tests, a push to main builds without running, to write the disk.
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.loopback == 'true' || needs.changes.outputs.warm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 120 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 120 || 45 }}
     env:
       # As in Native Linux tests.
       RUST_MIN_STACK: "8388608"
@@ -1338,7 +1331,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-loopback
@@ -1394,7 +1387,7 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER || (needs.changes.outputs.test_nothing == 'true' && 'ubuntu-24.04') || (github.event_name == 'pull_request' && 'ubuntu-24.04' || 'ubuntu-24.04') }}
     # A merge-queue batch runs the full suite here: about 45 minutes, p95 about 54 (Dec 2026). The
     # limit is p95 x 1.5 rounded up, so a slow but healthy run is never cut off at the end and rerun.
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 90 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 90 }}
     env:
       # Pictures (snapshots, screenshots, ui.render, the viewport's offscreen tests) are drawn on
       # the GPU. The runner has none: Mesa's lavapipe (software Vulkan) draws them, and a test that
@@ -1442,7 +1435,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-tests
@@ -1674,7 +1667,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.gpu == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 135 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 135 || 45 }}
     strategy:
       fail-fast: false
       matrix:
@@ -1711,7 +1704,7 @@ jobs:
       # The shards build the same thing, so only the first one commits it (and saves the cache).
       - name: Mount the compiler cache
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-sccache-gpu
@@ -1723,18 +1716,18 @@ jobs:
       # shaders change. Same sticky disk rules as the compiler cache.
       - name: Mount lavapipe's shader cache
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-mesa-gpu
           path: /home/runner/.cache/mesa-gpu
           commit: ${{ github.ref == 'refs/heads/main' && matrix.shard == 1 && 'on-change' || 'false' }}
-      # On GitHub's runners (a fork with CI_RUNNER set) there is no sticky disk: keep Mesa's cache in
+      # On GitHub's runners there is no sticky disk: keep Mesa's cache in
       # GitHub's cache instead, keyed by the shaders, so only a fork's first run after a shader
       # change compiles the pipeline cold.
       - name: Restore lavapipe's shader cache (GitHub's runners)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: vars.CI_RUNNER != ''
+        if: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') }}
         continue-on-error: true
         with:
           path: /home/runner/.cache/mesa-gpu
@@ -1791,7 +1784,7 @@ jobs:
     needs: build-tests
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 165 || 55 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 165 || 55 }}
     strategy:
       fail-fast: false
       matrix:
@@ -1806,7 +1799,7 @@ jobs:
           name: nextest-archive
       - name: Run one shard of the matrix
         # A step limit below the job's, so the outcomes so far are still uploaded.
-        timeout-minutes: ${{ vars.CI_RUNNER && 135 || 45 }}
+        timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 135 || 45 }}
         env:
           SHARDS: 16
           SHARD: ${{ matrix.shard }}
@@ -1833,7 +1826,7 @@ jobs:
     needs: build-tests
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 135 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 135 || 45 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8 # v2.87.28
@@ -1855,7 +1848,7 @@ jobs:
     needs: build-tests
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8 # v2.87.28
@@ -1879,7 +1872,7 @@ jobs:
     needs: [changes, checks, clippy, solidcore-lint]
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.doctests == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 135 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 135 || 45 }}
     env:
       CARGO_INCREMENTAL: "0"
       RUSTC_WRAPPER: sccache
@@ -1896,7 +1889,7 @@ jobs:
       # forks mount a clone and never write back, so nothing they build can reach main's cache.
       - name: Mount the compiler cache
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-sccache-doc
@@ -1953,7 +1946,7 @@ jobs:
     # caches. With the native checks, Native Linux tests runs them against its own build instead.
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.oracle == 'true' || ((needs.changes.outputs.python == 'true' || needs.changes.outputs.typescript == 'true') && needs.changes.outputs.native != 'true')) }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     env:
       CARGO_INCREMENTAL: "0"
       RUSTC_WRAPPER: sccache
@@ -1970,7 +1963,7 @@ jobs:
       # forks mount a clone and never write back, so nothing they build can reach main's cache.
       - name: Mount the compiler cache
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-sccache-oracle
@@ -2031,7 +2024,7 @@ jobs:
     # 16 vCPU: nearly all of this job is a compile from cold, which keeps 8 busy. On 8 it would be the last
     # job of a merge batch to finish.
     runs-on: ${{ vars.CI_RUNNER_WINDOWS || 'windows-latest' }}
-    timeout-minutes: ${{ vars.CI_RUNNER_WINDOWS && 135 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER_WINDOWS, 'blacksmith') && 135 || 45 }}
     env:
       WGPU_BACKEND: dx12
       WGPU_DX12_COMPILER: fxc
@@ -2082,7 +2075,7 @@ jobs:
     # but a slow runner once took 35 minutes for the test step alone and the job hit 45 in a merge
     # batch, which then failed for nothing. Merge batches (batch/* pushes) get 90 minutes; pull
     # requests keep 45.
-    timeout-minutes: ${{ vars.CI_RUNNER_WINDOWS && 135 || (startsWith(github.ref, 'refs/heads/batch/') && 90 || 45) }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER_WINDOWS, 'blacksmith') && 135 || (startsWith(github.ref, 'refs/heads/batch/') && 90 || 45) }}
     outputs:
       # On a pull request, the main commit this build merged onto and the merged tree, so that
       # windows-startup runs its smoke scripts from the tree the exe was built from (as the
@@ -2209,7 +2202,7 @@ jobs:
     needs: [changes, checks, clippy, solidcore-lint]
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.no_usage_stats == 'true' || needs.changes.outputs.warm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 40 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 40 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -2219,7 +2212,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-no-usage-stats
@@ -2513,7 +2506,7 @@ jobs:
     if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.cross_compile) || needs.changes.outputs.wasm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     # Full code generation needs more time than the former check-only job, especially cold.
-    timeout-minutes: ${{ vars.CI_RUNNER && 135 || 45 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 135 || 45 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -2559,7 +2552,7 @@ jobs:
     # Not on a pull request: its batch runs this before it lands.
     if: ${{ !cancelled() && needs.changes.result == 'success' && github.event_name != 'pull_request' && (needs.changes.outputs.solidcore == 'true' || needs.changes.outputs.solidcore_caches == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
     env:
       CARGO_INCREMENTAL: 0
     steps:
@@ -2590,7 +2583,7 @@ jobs:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.solidcore_lint == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     strategy:
       matrix:
         check: ["fmt and clippy"]
@@ -2732,7 +2725,7 @@ jobs:
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.solidcore_checks != '') }}
     # 4 vCPU, but 16 for the kernel rig, which runs one case per vCPU.
     runs-on: ${{ vars.CI_RUNNER || (matrix.check == 'kernel rig' && 'ubuntu-24.04' || 'ubuntu-24.04') }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -2760,7 +2753,7 @@ jobs:
     needs: [changes, checks, clippy, solidcore-lint]
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.solidcore == 'true' || needs.changes.outputs.solidcore_warm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     defaults:
       run:
         working-directory: solidcore
@@ -2790,7 +2783,7 @@ jobs:
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
-        if: vars.CI_RUNNER == ''
+        if: startsWith(vars.CI_RUNNER, 'blacksmith')
         continue-on-error: true
         with:
           key: ${{ github.repository }}-${{ env.WARM_TARGET }}-solidcore-tests
@@ -2845,7 +2838,7 @@ jobs:
     # A pull request tests only the crates it changes. Unless solidcore-ops or solidcore is one, the first
     # machine runs all of their tests, and the others, whose results the merge tooling reads, run none.
     runs-on: ${{ vars.CI_RUNNER || (needs.changes.outputs.solidcore_split != 'true' && matrix.shard != 1 && 'ubuntu-24.04') || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -2924,7 +2917,7 @@ jobs:
     if: ${{ !cancelled() && needs.changes.result == 'success' && github.event_name != 'pull_request' && (needs.changes.outputs.solidcore == 'true' || needs.changes.outputs.solidcore_caches == 'true') }}
     # 8 vCPU: mostly one crate at a time compiles here; 16 were only 33 seconds faster.
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 180 || 60 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 180 || 60 }}
     defaults:
       run:
         working-directory: solidcore
@@ -3016,7 +3009,7 @@ jobs:
     name: Compile RISC-V (manual)
     if: github.event_name == 'workflow_dispatch' && inputs.cross_compile
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out craft-fonts
@@ -3069,7 +3062,7 @@ jobs:
     needs: [dependency-advisories, changes, checks-queue, ci, build-tests, gpu-path-tests, windows-fxc, action-matrix, action-matrix-determinism, property-tests]
     if: always() && github.event_name == 'schedule'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ vars.CI_RUNNER && 15 || 5 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 15 || 5 }}
     permissions:
       issues: write
       # To name the pull requests merged since the last nightly that finished.

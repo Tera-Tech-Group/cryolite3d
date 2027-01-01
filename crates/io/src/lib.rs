@@ -282,6 +282,7 @@ pub use gerber_set::read_drill_file;
 pub use gerber_set::read_gerber_set;
 pub use gerber_set::zip_entries;
 pub use legacy_dir::APP_ID;
+pub use legacy_dir::APP_ID_NIGHTLY;
 pub use legacy_dir::PREVIOUS_APP_IDS;
 pub use legacy_dir::adopt_legacy_dir;
 pub use legacy_dir::legacy_flatpak_paths;
