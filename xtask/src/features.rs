@@ -122,7 +122,8 @@ pub fn page(cmds: &[Value]) -> String {
         for c in in_area {
             let place = toolbar_place(c);
             let key = c["shortcut"].as_str().map(|k| format!(" ({k})")).unwrap_or_default();
-            let note = planned(c).map(|i| format!(" *(planned: [#{i}](https://github.com/Tera-Tech-Group/cryolite3d/issues/{i}))*")).unwrap_or_default();
+            let note =
+                planned(c).map(|i| format!(" *(planned: [#{i}](https://github.com/Tera-Tech-Group/cryolite3d/issues/{i}))*")).unwrap_or_default();
             md += &format!("| {}{key}{note} | `{}` | {place} |\n", s(c, "label").replace('|', "/"), s(c, "id"));
         }
     }

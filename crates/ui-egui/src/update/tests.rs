@@ -1195,7 +1195,10 @@ fn release_note_links_keep_their_web_targets() {
     let spans = inline("[guide](https://norite.studio/docs/cryolite3d/guide) and [file](file:///etc/passwd) and [rel](../x)");
     let links: Vec<(String, Option<String>)> =
         spans.into_iter().filter_map(|s| if let Span::Link { text, url } = s { Some((text, url)) } else { None }).collect();
-    assert_eq!(links, vec![("guide".into(), Some("https://norite.studio/docs/cryolite3d/guide".into())), ("file".into(), None), ("rel".into(), None)]);
+    assert_eq!(
+        links,
+        vec![("guide".into(), Some("https://norite.studio/docs/cryolite3d/guide".into())), ("file".into(), None), ("rel".into(), None)]
+    );
 }
 
 #[test]

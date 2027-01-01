@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 pub const APP_ID: &str = "studio.norite.cryolite3d";
 /// Nightly builds use a distinct id so they do not replace the stable install.
 pub const APP_ID_NIGHTLY: &str = "studio.norite.cryolite3d.nightly";
-/// Cryolite3D does not adopt Cryolite3D, SolveCraft, or earlier Tangency / storyteller ids.
+/// Cryolite3D does not adopt SolidCraft, SolveCraft, or earlier Tangency / storyteller ids.
 /// First launch must not copy or replace those profiles.
 pub const PREVIOUS_APP_IDS: [&str; 0] = [];
 

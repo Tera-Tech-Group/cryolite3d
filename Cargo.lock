@@ -7069,7 +7069,7 @@ dependencies = [
  "smed-client",
  "solidcraft-3dx-client",
  "solidcraft-bookmarks",
- "cryolite3d-cli",
+ "solidcraft-cli",
  "solidcraft-control",
  "solidcraft-engine",
  "solidcraft-engine-app",
@@ -7125,7 +7125,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cryolite3d-cli"
+name = "solidcraft-cli"
 version = "0.79.0"
 dependencies = [
  "cad-geom",

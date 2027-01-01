@@ -1201,7 +1201,6 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-
     /// `SOLIDCRAFT_CONFIG_DIR` and `SOLIDCRAFT_SETTINGS_DIR` are SolidCraft's variables.
     /// Cryolite3D does not read them, and selecting a settings folder does not create or
     /// rewrite a SolidCraft directory.

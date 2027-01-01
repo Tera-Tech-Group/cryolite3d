@@ -222,6 +222,39 @@ Editable drawing code, native projects and shipped exports are collected under `
 | crates/look/themes/okibi.json | Cryolite3D contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Okibi palette (dark) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
 | crates/look/themes/akari.json | Cryolite3D contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Akari palette (light) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
 | assets/styles/web/loading.css | Cryolite3D contributors | Original Cryolite3D resource data or drawing code, collected without redesign | MIT OR Apache-2.0 |
+| assets/icons/app/windows/exports/cryolite3d-executable.ico | SolidCraft contributors | Generated from crates/viewport/src/app_icon.rs with the original CLI/ICO encoders | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| assets/icons/app/windows/exports/cryolite3d.ico | SolidCraft contributors | Generated from crates/viewport/src/app_icon.rs with the original CLI/ICO encoders | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| assets/platforms/windows/cryolite3d.en-us.wxl | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for Cryolite3D | Apache-2.0 |
+| assets/platforms/windows/cryolite3d.wxs | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for Cryolite3D | Apache-2.0 |
+| crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, three-glyph subset U+21A7, U+2334 and U+2335, renamed for drawing text | SIL OFL 1.1 |
+| assets/platforms/windows/cryolite3d-registry.wxi | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for Cryolite3D (split out of solidcraft.wxs) | Apache-2.0 |
+| docs/brand/LICENSE-brand.txt | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite-512.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite-1024.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/shared/source/cryolite-256.rgba | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/16x16/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/24x24/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/32x32/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/48x48/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/64x64/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/128x128/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/256x256/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/512x512/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
 | crates/io/src/native_cad/fixtures/block.FCStd | Cryolite3D contributors | original 10 × 20 × 30 mm test box saved by FreeCAD 1.1.4 run as an external program (`make_block_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/swept.FCStd | Cryolite3D contributors | original revolved and extruded test solids, each with a moved copy, saved by FreeCAD 26.3 run as an external program (`make_swept_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/block.3dm | Cryolite3D contributors | original 10 × 20 × 30 mm test box written with McNeel's MIT-licensed rhino3dm Python package (`make_block_3dm.py` beside it); no third-party geometry | MIT OR Apache-2.0 |

@@ -43,7 +43,8 @@ pub const RELEASES_PAGE: &str = "https://github.com/Tera-Tech-Group/cryolite3d/r
 /// Release pages and assets must be on GitHub, under this repository. The repository moved to the
 /// `tangency-labs` organisation, so releases may still name either owner (older releases and the
 /// links GitHub redirects keep the old one).
-const RELEASE_PREFIXES: [&str; 2] = ["https://github.com/Tera-Tech-Group/cryolite3d/releases/", "https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
+const RELEASE_PREFIXES: [&str; 2] =
+    ["https://github.com/Tera-Tech-Group/cryolite3d/releases/", "https://github.com/Tera-Tech-Group/cryolite3d/releases/"];
 
 /// A release page or asset URL: github.com, one of the two owners, exactly `solidcraft`, then
 /// `/releases/` (the trailing slash rules out look-alike names such as `solidcraft-evil`).
