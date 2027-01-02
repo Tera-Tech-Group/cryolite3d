@@ -72,7 +72,7 @@ A `.deb` you installed by hand is the same package: after these steps apt update
 `stable` carries the releases. For the pre-releases as well, before they become a release, use
 `beta` in place of `stable` in `/etc/apt/sources.list.d/solidcraft.list`; `beta` also gets every
 release, so it never falls behind. Earlier versions stay in the repository:
-`apt list -a cryolite3d` lists them and `sudo apt install cryolite3d=<version>` installs one.
+`apt list -a solidcraft` lists them and `sudo apt install solidcraft=<version>` installs one.
 
 The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 FCB8 C01A`
 (`gpg --show-keys /usr/share/keyrings/solidcraft.gpg` shows it). To remove the repository:
@@ -82,7 +82,7 @@ The repository is signed with the key `351D F6E7 4FC0 7720 4207 6E3C FD26 3F95 F
 
 A Cryolite3D remote added before the project moved to `norite.studio/docs/cryolite3d` (from
 `bherbruck.github.io`) no longer finds updates. Point it at the new address, then update:
-`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ cryolite3d` and
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft` and
 `flatpak update --user`.
 
 Earlier releases used the application ID `ai.storyteller.solidcraft`. If you installed that from the Cryolite3D remote,
@@ -109,7 +109,7 @@ After installation:
 
 ```sh
 cryolite3d                # or open Cryolite3D from the app menu
-solidcraft.cli --version  # the CLI, for scripts and `solidcraft.cli mcp`
+cryolite3d.cli --version  # the CLI, for scripts and `cryolite3d.cli mcp`
 ```
 
 The snap can open designs in your home folder (not hidden folders) and, through the file
@@ -202,13 +202,13 @@ storage: the page moves the design in and out with the `document.export` and
 
 ### Self-hosting with Docker
 
-The web app is also a container image, `ghcr.io/tangency-labs/solidcraft-web`, for Linux on x86_64
-and ARM64: `latest` is the latest release, `0.14.0` or `0.14` a release, `edge` the newest `main`.
-It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
-visitor's browser.
+The web app can also run from a container image built from this repository, for Linux on x86_64
+and ARM64. It serves the app with nginx on port 8080 and keeps nothing on the server: designs stay in each
+visitor's browser. This repository does not publish that image to a public registry.
 
 ```sh
-docker run -d --name cryolite3d -p 8080:8080 --restart unless-stopped ghcr.io/tangency-labs/solidcraft-web:latest
+docker build -f packaging/docker/Dockerfile -t cryolite3d-web .
+docker run -d --name cryolite3d -p 8080:8080 --restart unless-stopped cryolite3d-web
 ```
 
 Or with Docker Compose, using
@@ -216,9 +216,8 @@ Or with Docker Compose, using
 (`CRYOLITE3D_PORT` picks another port):
 
 ```sh
-docker compose -f packaging/docker/compose.yaml up -d      # start
-docker compose -f packaging/docker/compose.yaml pull && docker compose -f packaging/docker/compose.yaml up -d   # update
-docker compose -f packaging/docker/compose.yaml up -d --build   # build the image from your checkout instead
+docker compose -f packaging/docker/compose.yaml up -d --build   # start from this checkout
+docker compose -f packaging/docker/compose.yaml up -d --build   # rebuild after a change
 ```
 
 Then open `http://localhost:8080/`. On another machine the browser only saves designs over HTTPS,
@@ -305,8 +304,8 @@ The desktop executable is `cryolite3d`, the CLI is `cryolite3d-cli`, and designs
 working (see the [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md)).
 
 Cryolite3D was renamed from an earlier working name, and that name is gone: the `cryolite3d`
-and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables, settings
-folders and the `cryolite3d` MCP server all use the current name. Designs saved by earlier
+and `cryolite3d-cli` programs, `.sc` designs, `CRYOLITE3D_*` environment variables and settings
+folders use the current name. The MCP server is still named `solidcraft`. Designs saved by earlier
 builds still open, whatever their file extension. Every compatibility shim is listed in the
 [compatibility notes](https://github.com/Tera-Tech-Group/cryolite3d/blob/main/docs/compatibility.md).
 

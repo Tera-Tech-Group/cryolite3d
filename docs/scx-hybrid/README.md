@@ -115,13 +115,13 @@ solidcraft --control 7879
 ```
 
 ```json
-{ "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--port", "7879"] } } }
+{ "mcpServers": { "solidcraft": { "command": "python", "args": ["-I", "/path/to/scx.py", "--port", "7879"] } } }
 ```
 
 Headless, for scripts and benchmarks (scx starts its own Cryolite3D through `solidcraft-cli`):
 
 ```json
-{ "mcpServers": { "cryolite3d": { "command": "python", "args": ["-I", "/path/to/scx.py", "--headless"] } } }
+{ "mcpServers": { "solidcraft": { "command": "python", "args": ["-I", "/path/to/scx.py", "--headless"] } } }
 ```
 
 Add `--text-only` for clients that cannot show images. Some clients turn image blocks into text, and one

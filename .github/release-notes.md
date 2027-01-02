@@ -47,13 +47,13 @@ installing Cryolite3D; keep both remotes in the same user installation:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists cryolite3d https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
-flatpak install --user cryolite3d studio.norite.cryolite3d
+flatpak remote-add --user --if-not-exists solidcraft https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
+flatpak install --user solidcraft studio.norite.cryolite3d
 flatpak run studio.norite.cryolite3d
 ```
 
 A remote added from the old `bherbruck.github.io` address no longer finds updates: run
-`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ cryolite3d`, then
+`flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft`, then
 `flatpak update --user`.
 
 Flatpak installs under the old ID `ai.storyteller.solidcraft`: `flatpak update --user` offers to replace it with `studio.norite.cryolite3d`, and settings move along.

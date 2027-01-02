@@ -858,14 +858,20 @@ pub fn native_button_focus(ui: &Ui, response: &Response, rect: egui::Rect) -> eg
 }
 
 /// The outline of a button that paints its own frame while it has the keyboard focus. On a button
-/// filled with the accent (`filled`) it lies inside the edge, in the colour of the label.
-/// Tokens: form_primary, on_accent, control_radius, space_2.
+/// filled with the accent (`filled`) it lies inside the edge. The outline uses the label ink when
+/// that ink reads on the fill, and the dark tab ink when the fill is the light dark-theme accent.
+/// Tokens: form_primary, form_primary_fill, on_accent, tab_on_fill_dark, control_radius, space_2.
 fn painted_button_focus(ui: &Ui, response: &Response, rect: egui::Rect, filled: bool) {
     if !(response.enabled() && response.has_focus()) {
         return;
     }
     let t = Tokens::get();
-    let (rect, ink) = if filled { (rect.shrink(t.space_2), t.on_accent) } else { (rect, t.form_primary) };
+    let ink = if filled {
+        if solidcraft_theme::contrast_ratio(t.on_accent, t.form_primary_fill) >= 3.0 { t.on_accent } else { t.tab_on_fill_dark }
+    } else {
+        t.form_primary
+    };
+    let rect = if filled { rect.shrink(t.space_2) } else { rect };
     ui.painter().rect_stroke(rect, t.control_radius, egui::Stroke::new(1.5, ink), egui::StrokeKind::Inside);
 }
 

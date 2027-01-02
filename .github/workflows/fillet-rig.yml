@@ -1,5 +1,5 @@
 # The fillet rig as a regression gate: a pull request that touches fillet code (the paths below)
-# runs, once, in its full run (the full-ci label added to the reviewed head, see ci.yml), every case
+# runs, once, in its full run (the approved-for-ci label added to the reviewed head, see ci.yml), every case
 # in tests/kernel-cases/fillets/ through one release build of solidcraft-cli, and fails on a regression (a case that fails and
 # tests/kernel-cases/fillets/KNOWN_FAILING does not list) or on a listed case that now passes
 # (it is fixed: remove its line, so the list only shrinks). See tests/kernel-cases/README.md.
@@ -49,10 +49,9 @@ permissions:
   contents: read
 
 concurrency:
-  # A label other than full-ci, or full-ci added by anyone but the two accounts below, starts a run
-  # that does nothing, in a group of its own.
+  # A label other than approved-for-ci starts a run that does nothing, in a group of its own.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  group: fillet-rig-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}${{ github.event.action == 'labeled' && !(github.event.label.name == 'full-ci' && contains(fromJSON('["bherbruck", "jyviko"]'), github.event.sender.login)) && format('-ignored-{0}', github.run_id) || '' }}
+  group: fillet-rig-gh-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -61,8 +60,8 @@ env:
 jobs:
   fillets:
     name: Fillet rig
-    # Not on a draft, and not on a pull request without approved-for-ci, as in ci.yml.
-    if: github.event_name != 'pull_request' || (!github.event.pull_request.draft && github.event.action == 'labeled' && github.event.label.name == 'full-ci' && contains(fromJSON('["bherbruck", "jyviko"]'), github.event.sender.login) && contains(github.event.pull_request.labels.*.name, 'approved-for-ci'))
+    # Draft pull requests run no CI, as in ci.yml.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

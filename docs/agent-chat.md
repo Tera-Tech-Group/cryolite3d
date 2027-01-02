@@ -544,7 +544,7 @@ The agent reaches the open design only through Cryolite3D's own tools (the
 server from its own program: the app is also the command-line tool (`cryolite3d --cli mcp
 --connect …`, bridged to the open window), so the chat needs no other file. `CRYOLITE3D_CLI`, when
 it names a `solidcraft-cli`, is started instead. That server is named
-`solidcraft-app`, so an MCP server you set up yourself under the name `cryolite3d` (as in
+`solidcraft-app`, so an MCP server you set up yourself under the name `solidcraft` (as in
 [client configuration](mcp.md#client-configuration)) doesn't take its place. Claude Code gets no
 other MCP server in the chat: not the connectors of your claude.ai account (Google Drive and
 the like), nor the servers in your own Claude Code configuration. Other coding agents may still

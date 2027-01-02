@@ -73,7 +73,7 @@ sudo apt install -y curl gpg
 curl -fsSL https://apt.solidcraft.io/solidcraft.gpg | sudo gpg --dearmor --yes -o /usr/share/keyrings/solidcraft.gpg
 echo "deb [signed-by=/usr/share/keyrings/solidcraft.gpg] https://apt.solidcraft.io stable main" | sudo tee /etc/apt/sources.list.d/solidcraft.list
 sudo apt update
-sudo apt install cryolite3d
+sudo apt install solidcraft
 ```
 
 ### Linux Flatpak
@@ -84,8 +84,8 @@ to the same user installation:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists cryolite3d https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
-flatpak install --user cryolite3d studio.norite.cryolite3d
+flatpak remote-add --user --if-not-exists solidcraft https://norite.studio/docs/cryolite3d/flatpak/solidcraft.flatpakrepo
+flatpak install --user solidcraft studio.norite.cryolite3d
 flatpak run studio.norite.cryolite3d
 ```
 

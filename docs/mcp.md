@@ -33,15 +33,15 @@ drive Cryolite3D:
 ## Start it
 
 With [uv](https://docs.astral.sh/uv/) there is nothing to install first: `uvx solidcraft mcp` runs
-the MCP server over stdio from the `cryolite3d` package on PyPI, whose wheel carries
+the MCP server over stdio from the `solidcraft` package on PyPI, whose wheel carries
 `solidcraft-cli` on Linux (x86_64, aarch64), macOS and Windows (elsewhere the package finds an
 installed `solidcraft-cli` on `PATH` or through `CRYOLITE3D_CLI`) (`pip install solidcraft` installs the same `solidcraft`
-command). Any MCP client takes it as command `uvx`, args `["cryolite3d", "mcp"]`:
+command). Any MCP client takes it as command `uvx`, args `["solidcraft", "mcp"]`:
 
 ```json
 {
   "mcpServers": {
-    "cryolite3d": { "command": "uvx", "args": ["cryolite3d", "mcp"] }
+    "solidcraft": { "command": "uvx", "args": ["solidcraft", "mcp"] }
   }
 }
 ```
@@ -712,7 +712,7 @@ Who starts what:
   and downloads the CLI only without one (see [Python API](python-api.md)).
 
 The quickest way: **Help > Connect AI assistants…** in the app. It looks for the assistants
-below each time it opens, shows whether each one has the `cryolite3d` server, and has a Connect
+below each time it opens, shows whether each one has the `solidcraft` server, and has a Connect
 button for each one that does not. For an assistant not in the list it shows the server entry to
 copy into that assistant's MCP settings. From a terminal:
 
@@ -722,7 +722,7 @@ solidcraft-cli mcp setup --dry-run  # show what it would write, change nothing
 solidcraft-cli mcp setup --client opencode --live
 ```
 
-(`mcp install` is the same.) It adds a `cryolite3d` server, using the full path of the
+(`mcp install` is the same.) It adds a `solidcraft` server, using the full path of the
 `solidcraft-cli` that runs it, so nothing has to be on `PATH`. In the Flatpak it writes the
 `flatpak run` command above instead, so the client must find `flatpak` on its `PATH`. A client counts
 as installed when its configuration folder exists, and no client program is started. Supported:
@@ -742,7 +742,7 @@ as installed when its configuration folder exists, and no client program is star
 | `muse` | `$XDG_CONFIG_HOME/muse/settings.json` or `~/.config/muse/settings.json` (Muse Code; a new file gets `"schema_version": 1`) |
 | `atomcode` | `$ATOMCODE_HOME` or `~/.atomcode`, `mcp.json` ([AtomCode](https://github.com/atomgit-atomcode/atomcode)) |
 
-Only the `cryolite3d` entries change; everything else in the file (other servers, comments, order)
+Only the `solidcraft` entries change; everything else in the file (other servers, comments, order)
 stays as it was. Updates replace the file atomically and keep the previous version as `<name>.bak`.
 A failed write leaves the configuration intact. A file that does not parse is left alone.
 Setup also checks for changes since it read the file and refuses a stale edit. This check narrows
@@ -751,7 +751,7 @@ After an update moves the program, running setup again only refreshes the path o
 An entry you changed (extra arguments, another program) is left as you have it. `--live` also adds `solidcraft-live`, which bridges to the open app (port
 7878, see below). Restart the client afterwards.
 
-Cryolite3D also does this by itself: when the app starts it adds the `cryolite3d` entry to each
+Cryolite3D also does this by itself: when the app starts it adds the `solidcraft` entry to each
 installed client (and refreshes its path after an update), and says once which clients it
 connected. It leaves alone an entry whose program or arguments you changed. Unticking
 **Preferences > Assistant > Add Cryolite3D to AI apps** turns it off, which removes the entries
@@ -796,7 +796,7 @@ Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
 
 On Windows the installer puts `cryolite3d-cli.exe` next to `cryolite3d.exe` in
 `C:\Program Files\Cryolite3D` (the portable zip has both too). Give the full path, with each
-backslash doubled in JSON. This configuration declares two servers: `cryolite3d` models
+backslash doubled in JSON. This configuration declares two servers: `solidcraft` models
 headless (no window; steadier for timings), `solidcraft-live` drives the app you have open, so
 you can watch the agent model. `--allow-path` names a folder where the agent may save and
 export; it must already exist.
@@ -804,7 +804,7 @@ export; it must already exist.
 ```json
 {
   "mcpServers": {
-    "cryolite3d": {
+    "solidcraft": {
       "command": "C:\\Program Files\\Cryolite3D\\cryolite3d-cli.exe",
       "args": ["mcp", "--allow-path", "C:\\Users\\NAME\\Cryolite3D-Agent"]
     },
@@ -1442,12 +1442,12 @@ or `config.table` without `reply: "short"` when the full records are needed.
 ## Troubleshooting
 
 - **`solidcraft-cli` is running although Cryolite3D is closed.** Usually an AI app started it: each one
-  with a `cryolite3d` MCP server runs `cryolite3d-cli mcp` itself, so the process can appear as
+  with a `solidcraft` MCP server runs `cryolite3d-cli mcp` itself, so the process can appear as
   soon as that app starts, and closing Cryolite3D doesn't end it. Cryolite3D adds that entry to
   the AI apps it finds ([client configuration](#client-configuration)). To end the process now,
   for example before an update, quit those AI apps completely. To stop it coming back, untick
   **Preferences > Assistant > Add Cryolite3D to AI apps**, then restart the AI apps. This removes
-  each `cryolite3d` entry that runs `cryolite3d-cli mcp`, including any other settings in it, such as
+  each `solidcraft` entry that runs `cryolite3d-cli mcp`, including any other settings in it, such as
   `env`. An entry with another program or other arguments stays. If the process still starts (the
   configuration file could not be written, for instance), delete the entry in that app's
   configuration. A server you started yourself with [`mcp --http`](#streamable-http---http) doesn't

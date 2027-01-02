@@ -182,7 +182,7 @@ def main():
     ap.add_argument("--head-ref", required=True)
     ap.add_argument("--run-id", default="")
     ap.add_argument("--attempt", type=int, default=1)
-    ap.add_argument("--full-ci", action="store_true")
+    ap.add_argument("--full-ci", "--approved-for-ci", action="store_true", dest="full_ci")
     a = ap.parse_args()
     carried = ""
     try:
