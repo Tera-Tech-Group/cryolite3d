@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/import-scaled-ball-without-corner-0.76.0.sc` | Cryolite3D | made for the test, not from anyone's model: a ball of radius 19.387 without one corner, scaled 1.05 times along Y, imported from a STEP file that Cryolite3D 0.76.0 wrote, saved by Cryolite3D 0.76.0 | MIT OR Apache-2.0 |

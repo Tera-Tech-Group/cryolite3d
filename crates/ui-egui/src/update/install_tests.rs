@@ -5,8 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 /// A key pair made with `minisign -G -W` for these tests, and its signature of [`SIGNED_SUMS`]
-/// with the trusted comment that was signed with this fixture. The comment is covered by the
-/// signature, so it stays the text that was signed.
+/// with the trusted comment "Cryolite3D v9.9.9".
 const TEST_KEY: &str = "RWSnDqhIJ/zGKMSbsGUl4/prZLXqi3PwpEeY/D8gvdsEUeZRO9yWCoSM";
 const SIGNED_SUMS: &str = "aaaa  solidcraft-linux-x86_64.AppImage\n";
 const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: Cryolite3D v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
@@ -214,7 +213,8 @@ fn the_portable_zip_swaps_both_executables() {
     assert_eq!(out, Outcome::Restart(exe.clone()));
     assert_eq!(std::fs::read(&exe).unwrap(), b"new app");
     assert_eq!(std::fs::read(dir.join("cryolite3d-cli.exe")).unwrap(), b"new cli");
-    assert!(!dir.join("staging").join(name).exists(), "the zip is removed");
+    assert_eq!(names(&dir.join("staging")), [""; 0], "the zip and its folder are removed");
+    assert_eq!(names(&dir), ["cryolite3d-cli.exe", "cryolite3d.exe", "staging"], "nothing is left beside the program");
     // A zip without the app is refused and changes nothing.
     std::fs::write(dir.join("empty.zip"), {
         let mut b = Vec::new();
@@ -224,10 +224,289 @@ fn the_portable_zip_swaps_both_executables() {
     .unwrap();
     assert!(apply(&Method::PortableZip(exe.clone()), &dir.join("empty.zip")).is_err());
     assert_eq!(std::fs::read(&exe).unwrap(), b"new app");
-    // The moved-aside executable of an update goes at the next start.
-    std::fs::write(dir.join("cryolite3d.exe.old"), b"x").unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The names in `dir`, sorted.
+fn names(dir: &Path) -> Vec<String> {
+    let mut names: Vec<String> = std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    names
+}
+
+/// A `.old` file beside the program that no update made (a copy the user kept) stays, at a start
+/// and through an update.
+#[test]
+fn an_old_file_of_the_users_is_kept() {
+    let dir = scratch("own-old");
+    let exe = dir.join("cryolite3d.exe");
+    std::fs::write(&exe, b"app 1").unwrap();
+    for name in ["cryolite3d.exe.old", "cryolite3d-cli.exe.old"] {
+        std::fs::write(dir.join(name), b"my copy").unwrap();
+    }
     clean_up_after_update(Some(&exe));
-    assert!(!dir.join("cryolite3d.exe.old").exists());
+    std::fs::write(dir.join("new"), b"app 2").unwrap();
+    swap(&exe, &dir.join("new")).unwrap();
+    clean_up_after_update(Some(&exe));
+    assert_eq!(std::fs::read(&exe).unwrap(), b"app 2");
+    assert_eq!(names(&dir), ["cryolite3d-cli.exe.old", "cryolite3d.exe", "cryolite3d.exe.old"]);
+    assert_eq!(std::fs::read(dir.join("cryolite3d.exe.old")).unwrap(), b"my copy");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A portable zip with these files in it, as releases have them.
+fn portable_zip(path: &Path, files: &[(&str, &[u8])]) {
+    let mut z = zip::ZipWriter::new(std::fs::File::create(path).unwrap());
+    for (name, bytes) in files {
+        z.start_file(format!("solidcraft-9.9.9-windows-x64-portable/{name}"), zip::write::SimpleFileOptions::default()).unwrap();
+        z.write_all(bytes).unwrap();
+    }
+    z.finish().unwrap();
+}
+
+/// When the second program of a portable update can't be replaced, the first is put back: never a
+/// new app beside an old CLI, and no part of the update is left.
+#[test]
+fn a_portable_update_that_stops_halfway_is_undone() {
+    let dir = scratch("halfway");
+    let exe = dir.join("cryolite3d.exe");
+    std::fs::write(&exe, b"old app").unwrap();
+    std::fs::write(dir.join("cryolite3d-cli.exe"), b"old cli").unwrap();
+    // A file that is no record stops the CLI's replacement.
+    let block = dir.join("cryolite3d-cli.exe.update-old");
+    std::fs::write(&block, b"mine").unwrap();
+    let zip = dir.join("package.zip");
+    let update = || {
+        portable_zip(&zip, &[("cryolite3d.exe", b"new app"), ("cryolite3d-cli.exe", b"new cli")]);
+        apply(&Method::PortableZip(exe.clone()), &zip)
+    };
+    let error = update().unwrap_err();
+    assert!(error.contains("cryolite3d-cli.exe"), "{error}");
+    assert_eq!(names(&dir), ["cryolite3d-cli.exe", "cryolite3d-cli.exe.update-old", "cryolite3d.exe"]);
+    assert_eq!(std::fs::read(&exe).unwrap(), b"old app");
+    assert_eq!(std::fs::read(dir.join("cryolite3d-cli.exe")).unwrap(), b"old cli");
+    // Without what stopped it, the same update goes through.
+    std::fs::remove_file(&block).unwrap();
+    assert_eq!(update().unwrap(), Outcome::Restart(exe.clone()));
+    assert_eq!(names(&dir), ["cryolite3d-cli.exe", "cryolite3d.exe"]);
+    assert_eq!(std::fs::read(&exe).unwrap(), b"new app");
+    assert_eq!(std::fs::read(dir.join("cryolite3d-cli.exe")).unwrap(), b"new cli");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The same while the app runs, as it does when it updates itself: Windows lets the running file
+/// take its name back.
+#[cfg(windows)]
+#[test]
+fn a_halfway_portable_update_is_undone_while_the_app_runs() {
+    let dir = scratch("halfway-running");
+    let exe = dir.join("cryolite3d.exe");
+    let cmd = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32").join("cmd.exe");
+    std::fs::copy(&cmd, &exe).unwrap();
+    std::fs::write(dir.join("cryolite3d-cli.exe"), b"old cli").unwrap();
+    std::fs::write(dir.join("cryolite3d-cli.exe.update-old"), b"mine").unwrap();
+    let mut running = std::process::Command::new(&exe).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::null()).spawn().unwrap();
+    let zip = dir.join("package.zip");
+    portable_zip(&zip, &[("cryolite3d.exe", b"new app"), ("cryolite3d-cli.exe", b"new cli")]);
+    let result = apply(&Method::PortableZip(exe.clone()), &zip);
+    let (left, app) = (names(&dir), std::fs::read(&exe).unwrap());
+    running.kill().unwrap();
+    running.wait().unwrap();
+    assert!(result.is_err());
+    assert_eq!(left, ["cryolite3d-cli.exe", "cryolite3d-cli.exe.update-old", "cryolite3d.exe"]);
+    assert_eq!(app, std::fs::read(&cmd).unwrap());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A program moved aside with nothing in its place is the last copy: it stays until an update has
+/// put a program there.
+#[test]
+fn the_last_copy_of_a_program_is_kept() {
+    let dir = scratch("last-copy");
+    let cli = dir.join("cryolite3d-cli.exe");
+    let old = dir.join("cryolite3d-cli.exe.old");
+    std::fs::write(&old, b"cli 1").unwrap();
+    let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
+    let record = format!("{header}\n5 {} cryolite3d-cli.exe.old\n", super::install::file_ticks(&old).unwrap());
+    std::fs::write(dir.join("cryolite3d-cli.exe.update-old"), record).unwrap();
+    let kept = ["cryolite3d-cli.exe.old", "cryolite3d-cli.exe.update-old"];
+    clean_up_after_update(Some(&dir.join("cryolite3d.exe")));
+    assert_eq!(names(&dir), kept, "at a start");
+    // An update that can't put the new program in place either.
+    assert!(swap(&cli, &dir.join("missing")).is_err());
+    assert_eq!(names(&dir), kept, "after a failed update");
+    assert_eq!(std::fs::read(&old).unwrap(), b"cli 1");
+    // A folder of the program's name is not a program.
+    std::fs::create_dir(&cli).unwrap();
+    clean_up_after_update(Some(&dir.join("cryolite3d.exe")));
+    assert!(old.exists());
+    std::fs::remove_dir(&cli).unwrap();
+    std::fs::write(dir.join("new"), b"cli 2").unwrap();
+    swap(&cli, &dir.join("new")).unwrap();
+    assert_eq!(names(&dir), ["cryolite3d-cli.exe"]);
+    assert_eq!(std::fs::read(&cli).unwrap(), b"cli 2");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A record that can't be written stops the update before anything is moved, and leaves no part.
+#[test]
+fn a_record_that_cannot_be_written_changes_nothing() {
+    let dir = scratch("record-fails");
+    let exe = dir.join("cryolite3d.exe");
+    std::fs::write(&exe, b"app 1").unwrap();
+    std::fs::write(dir.join("new"), b"app 2").unwrap();
+    // A folder where the record is prepared makes the write fail.
+    std::fs::create_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
+    assert!(swap(&exe, &dir.join("new")).is_err());
+    assert_eq!(std::fs::read(&exe).unwrap(), b"app 1");
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.update-old.new", "new"]);
+    std::fs::remove_dir(dir.join("cryolite3d.exe.update-old.new")).unwrap();
+    swap(&exe, &dir.join("new")).unwrap();
+    assert_eq!(names(&dir), ["cryolite3d.exe"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A program that is a link is still updated; the link stays under the old name.
+#[cfg(unix)]
+#[test]
+fn a_linked_program_is_still_updated() {
+    let dir = scratch("linked");
+    let exe = dir.join("cryolite3d.exe");
+    std::fs::write(dir.join("real"), b"app 1").unwrap();
+    std::os::unix::fs::symlink(dir.join("real"), &exe).unwrap();
+    std::fs::write(dir.join("new"), b"app 2").unwrap();
+    swap(&exe, &dir.join("new")).unwrap();
+    clean_up_after_update(Some(&exe));
+    assert_eq!(std::fs::read(&exe).unwrap(), b"app 2");
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.old", "real"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Windows keeps a running program's file: it is deleted at a later start, once it has ended, and
+/// only while it is still the file the update moved aside.
+#[cfg(windows)]
+#[test]
+fn a_program_that_still_runs_is_deleted_at_a_later_start() {
+    let dir = scratch("running-old");
+    let exe = dir.join("cryolite3d.exe");
+    let system = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32");
+    let swap_while_running = || {
+        std::fs::copy(system.join("cmd.exe"), &exe).unwrap();
+        // Waits for a line on its input, which never comes.
+        let mut running = std::process::Command::new(&exe).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::null()).spawn().unwrap();
+        std::fs::write(dir.join("new"), b"new app").unwrap();
+        swap(&exe, &dir.join("new")).unwrap();
+        clean_up_after_update(Some(&exe));
+        assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.old", "cryolite3d.exe.update-old"], "still running");
+        running.kill().unwrap();
+        running.wait().unwrap();
+    };
+    swap_while_running();
+    // Windows can hold the file a moment longer than the process.
+    for _ in 0..100 {
+        clean_up_after_update(Some(&exe));
+        if !dir.join("cryolite3d.exe.old").exists() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    assert_eq!(names(&dir), ["cryolite3d.exe"]);
+    std::fs::remove_file(&exe).unwrap();
+    swap_while_running();
+    // The user put another file there since.
+    let old = dir.join("cryolite3d.exe.old");
+    for _ in 0..100 {
+        if std::fs::write(&old, b"my copy").is_ok() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    clean_up_after_update(Some(&exe));
+    assert_eq!(std::fs::read(&old).unwrap(), b"my copy");
+    assert_eq!(names(&dir), ["cryolite3d.exe", "cryolite3d.exe.old"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The record names files; only one the update could have made, unchanged, is deleted.
+#[test]
+fn a_record_of_other_files_deletes_nothing() {
+    let dir = scratch("record");
+    let exe = dir.join("cryolite3d.exe");
+    let record = dir.join("cryolite3d.exe.update-old");
+    std::fs::create_dir(dir.join("sub")).unwrap();
+    for name in ["cryolite3d.exe", "notes.txt", "cryolite3d.exe.old"] {
+        std::fs::write(dir.join(name), b"12345").unwrap();
+    }
+    let ticks = |name: &str| super::install::file_ticks(&dir.join(name)).unwrap();
+    let header = "Files the Cryolite3D update moved aside, deleted at the next start (size, time, name):";
+    let kept = ["cryolite3d.exe", "cryolite3d.exe.old", "notes.txt", "sub"];
+    for line in [
+        format!("5 {} notes.txt", ticks("notes.txt")),
+        format!("5 {} cryolite3d.exe", ticks("cryolite3d.exe")),
+        format!("5 {} cryolite3d.exe.old/../notes.txt", ticks("notes.txt")),
+        format!("6 {} cryolite3d.exe.old", ticks("cryolite3d.exe.old")),
+        "5 1 cryolite3d.exe.old".into(),
+        "junk".into(),
+    ] {
+        std::fs::write(&record, format!("{header}\n{line}\n")).unwrap();
+        clean_up_after_update(Some(&exe));
+        assert_eq!(names(&dir), kept, "{line}");
+    }
+    // The file it does describe goes, and the record with it.
+    std::fs::write(&record, format!("{header}\n5 {} cryolite3d.exe.old\n", ticks("cryolite3d.exe.old"))).unwrap();
+    clean_up_after_update(Some(&exe));
+    assert_eq!(names(&dir), ["cryolite3d.exe", "notes.txt", "sub"]);
+    // A file of the record's name that is not one is left alone, and stops the update unchanged.
+    std::fs::write(&record, b"mine").unwrap();
+    clean_up_after_update(Some(&exe));
+    std::fs::write(dir.join("new"), b"new app").unwrap();
+    assert!(swap(&exe, &dir.join("new")).is_err());
+    assert_eq!(std::fs::read(&exe).unwrap(), b"12345");
+    assert_eq!(std::fs::read(&record).unwrap(), b"mine");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Every installer download gets a new folder; a refused one leaves nothing, and what earlier
+/// updates left goes after a day.
+#[test]
+fn each_installer_is_downloaded_into_a_folder_of_its_own() {
+    let dir = scratch("own-folder");
+    let staging = dir.join("staging");
+    let name = "cryolite3d-windows-x64.msi";
+    let r = release_with(&[(name, 3), (SUMS, 100)]);
+    let m = Method::Msi { per_user: false };
+    let install = |sums: String| {
+        let n = net(vec![(name.into(), b"msi".to_vec()), (SUMS.into(), sums.into_bytes())]);
+        run(&r, &InstallKind::WindowsMsi, &m, "x86_64", &n, &staging, &Progress::default())
+    };
+    assert!(install(format!("{}  {name}\n", hex(b"other"))).unwrap_err().contains("doesn't match"));
+    assert_eq!(names(&staging), [""; 0]);
+    let package = || match install(format!("{}  {name}\n", hex(b"msi"))).unwrap() {
+        Outcome::Installer(_, args) => PathBuf::from(&args[1]),
+        other => panic!("{other:?}"),
+    };
+    let (first, second) = (package(), package());
+    assert_ne!(first.parent(), second.parent());
+    for p in [&first, &second] {
+        assert_eq!(p.parent().unwrap().parent(), Some(staging.as_path()));
+        assert_eq!(std::fs::read(p).unwrap(), b"msi", "the installer still has to read it");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(std::fs::metadata(p.parent().unwrap()).unwrap().permissions().mode() & 0o777, 0o700);
+        }
+    }
+    // A day later the next update clears them, and nothing else that is there.
+    #[cfg(unix)]
+    {
+        let long_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(25 * 60 * 60);
+        std::fs::create_dir(staging.join("mine")).unwrap();
+        for d in [first.parent().unwrap(), &staging.join("mine")] {
+            std::fs::File::open(d).unwrap().set_modified(long_ago).unwrap();
+        }
+        let third = package();
+        assert!(!first.exists() && second.exists() && third.exists() && staging.join("mine").exists());
+    }
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -343,14 +622,15 @@ fn macos_disk_image_is_quarantined_before_finder_opens_it() {
 fn windows_installer_is_followed_by_the_new_version() {
     let args =
         vec!["/i".to_string(), r"C:\Users\a b\Temp\solidcraft-update\x.msi".to_string(), "/passive".to_string(), "REBOOT=ReallySuppress".to_string()];
-    let result = Path::new(r"C:\Users\a b\Temp\cryolite3d-update-result.txt");
-    let (program, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\Program Files\Cryolite3D\it's.exe"), result);
+    let result = Path::new(r"C:\Users\a b\Temp\solidcraft-update-result.txt");
+    let (program, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\Program Files\Cryolite3D\it's.exe"), result, 4321);
     assert_eq!(program, PathBuf::from("powershell"));
     assert_eq!(
         out.last().unwrap(),
         &concat!(
+            "Wait-Process -Id 4321 -ErrorAction SilentlyContinue; ",
             r#"$p = Start-Process -FilePath 'msiexec' -ArgumentList '/i','"C:\Users\a b\Temp\solidcraft-update\x.msi"','/passive','REBOOT=ReallySuppress' -Wait -PassThru; "#,
-            r"Set-Content -LiteralPath 'C:\Users\a b\Temp\cryolite3d-update-result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\Program Files\Cryolite3D\it''s.exe').LastWriteTimeUtc.Ticks); ",
+            r"Set-Content -LiteralPath 'C:\Users\a b\Temp\solidcraft-update-result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\Program Files\Cryolite3D\it''s.exe').LastWriteTimeUtc.Ticks); ",
             r"Start-Process -FilePath 'C:\Program Files\Cryolite3D\it''s.exe'"
         )
     );
@@ -367,7 +647,7 @@ fn windows_passive_update_always_suppresses_system_reboot() {
     assert_eq!(&args[0..3], ["/i", pkg.to_str().unwrap(), "/passive"]);
     assert!(args.iter().any(|arg| arg == "REBOOT=ReallySuppress"));
     assert_eq!(args.iter().filter(|arg| arg.starts_with("REBOOT=")).count(), 1);
-    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\Cryolite3D\solidcraft.exe"), Path::new("r.txt"));
+    let (_, command) = relaunch_after(&program, &args, Path::new(r"C:\Program Files\Cryolite3D\cryolite3d.exe"), Path::new("r.txt"), 1);
     assert!(command.last().unwrap().contains("'REBOOT=ReallySuppress'"), "suppression survives the PowerShell relaunch");
 }
 
@@ -377,13 +657,13 @@ fn windows_passive_update_always_suppresses_system_reboot() {
 #[test]
 fn the_windows_relaunch_keeps_the_installers_exit_code_for_the_next_start() {
     let args = vec!["/i".to_string(), "x.msi".to_string()];
-    let (_, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\S\solidcraft.exe"), Path::new(r"C:\T\result.txt"));
+    let (_, out) = relaunch_after(Path::new("msiexec"), &args, Path::new(r"C:\S\cryolite3d.exe"), Path::new(r"C:\T\result.txt"), 1);
     let script = out.last().unwrap();
     let wait = script.find("-Wait -PassThru").expect("the installer's process is kept to read its exit code");
     let keep = script
-        .find(r"Set-Content -LiteralPath 'C:\T\result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\S\solidcraft.exe').LastWriteTimeUtc.Ticks)")
+        .find(r"Set-Content -LiteralPath 'C:\T\result.txt' -Value ('{0} {1}' -f $p.ExitCode, (Get-Item -LiteralPath 'C:\S\cryolite3d.exe').LastWriteTimeUtc.Ticks)")
         .expect("the exit code is written with the program's time of last change");
-    let start = script.find(r"Start-Process -FilePath 'C:\S\solidcraft.exe'").expect("the program still starts");
+    let start = script.find(r"Start-Process -FilePath 'C:\S\cryolite3d.exe'").expect("the program still starts");
     assert!(wait < keep && keep < start, "wait for the installer, keep its code, then start the program: {script}");
     assert!(!script.contains("exit") && !script.contains("if ("), "the program starts whatever the code is: {script}");
 }
@@ -406,10 +686,10 @@ fn windows_installer_exit_codes_tell_whether_the_update_installed() {
 /// file is the same whatever the case of its path (Windows paths ignore case).
 #[test]
 fn each_installation_reads_its_own_update_result() {
-    let user = install_result_file(Path::new(r"C:\Users\a\AppData\Local\Programs\Cryolite3D\solidcraft.exe"));
-    let all = install_result_file(Path::new(r"C:\Program Files\Cryolite3D\solidcraft.exe"));
+    let user = install_result_file(Path::new(r"C:\Users\a\AppData\Local\Programs\Cryolite3D\cryolite3d.exe"));
+    let all = install_result_file(Path::new(r"C:\Program Files\Cryolite3D\cryolite3d.exe"));
     assert_ne!(user, all);
-    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\Cryolite3D\SOLIDCRAFT.EXE")));
+    assert_eq!(all, install_result_file(Path::new(r"C:\PROGRAM FILES\Cryolite3D\CRYOLITE3D.EXE")));
     assert_eq!(all.parent(), Some(std::env::temp_dir().as_path()));
 }
 
@@ -417,10 +697,10 @@ fn each_installation_reads_its_own_update_result() {
 /// no number gives nothing rather than a wrong message.
 #[test]
 fn an_update_result_is_read_once() {
-    let dir = std::env::temp_dir().join(format!("cryolite3d-update-result-test-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("solidcraft-update-result-test-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("result.txt");
-    let exe = dir.join("solidcraft.exe");
+    let exe = dir.join("cryolite3d.exe");
     std::fs::write(&exe, "program").unwrap();
     std::fs::write(&file, format!("1603 {}\r\n", file_ticks(&exe).unwrap())).unwrap();
     assert_eq!(take_install_result(&file, &exe), Some(1603));
@@ -437,10 +717,10 @@ fn an_update_result_is_read_once() {
 /// the file is still removed. A result without the program's time is dropped the same way.
 #[test]
 fn an_update_result_is_dropped_once_another_version_is_installed() {
-    let dir = std::env::temp_dir().join(format!("cryolite3d-update-result-replaced-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("solidcraft-update-result-replaced-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("result.txt");
-    let exe = dir.join("solidcraft.exe");
+    let exe = dir.join("cryolite3d.exe");
     std::fs::write(&exe, "old version").unwrap();
     let stamp = file_ticks(&exe).unwrap();
     std::fs::write(&file, format!("1603 {}", stamp + 1)).unwrap();
@@ -460,7 +740,7 @@ fn an_update_result_is_dropped_once_another_version_is_installed() {
 fn file_ticks_read_what_powershell_writes() {
     let dir = std::env::temp_dir().join(format!("solidcraft-update-ticks-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let exe = dir.join("solidcraft.exe");
+    let exe = dir.join("cryolite3d.exe");
     std::fs::write(&exe, "program").unwrap();
     let script = format!("(Get-Item -LiteralPath '{}').LastWriteTimeUtc.Ticks", exe.display());
     let out = std::process::Command::new("powershell").args(["-NoProfile", "-NonInteractive", "-Command", &script]).output().unwrap();
@@ -584,7 +864,7 @@ mod feed {
     }
 
     /// Runs an update with `feed` answering at [`FEED`]; returns the result, the URLs asked and the URLs downloaded.
-    fn update(feed: Result<Vec<u8>, FetchError>, sums: String, tag: &str) -> (Result<Outcome, String>, Vec<String>, Vec<String>, PathBuf) {
+    fn update(feed: Result<Vec<u8>, FetchError>, sums: String, tag: &str) -> (Result<Outcome, Stopped>, Vec<String>, Vec<String>, PathBuf) {
         let dir = scratch(tag);
         let target = dir.join("Cryolite3D.AppImage");
         std::fs::write(&target, b"old").unwrap();
@@ -653,7 +933,7 @@ mod feed {
         shown: &Release,
         get: impl Fn(&str) -> Result<Vec<u8>, FetchError> + Send + Sync + 'static,
         tag: &str,
-    ) -> (Result<Outcome, String>, Progress) {
+    ) -> (Result<Outcome, Stopped>, Progress) {
         let dir = scratch(tag);
         let target = dir.join("Cryolite3D.AppImage");
         std::fs::write(&target, b"old").unwrap();
@@ -731,7 +1011,7 @@ fn update_max_version_blocks_install_before_package_download() {
     let error =
         run(&release, &InstallKind::AppImage(target.clone()), &Method::AppImage(target.clone()), "x86_64", &network, &dir, &progress).unwrap_err();
     // Translation lookup can return the message key before a catalogue is installed.
-    assert_eq!(error, tr!("update.exceeds_approval").to_string());
+    assert_eq!(error.why, tr!("update.exceeds_approval").to_string());
     assert!(progress.selection().is_none(), "an unapproved release must never be selected");
     assert_eq!(std::fs::read(target).unwrap(), b"old version");
     std::fs::remove_dir_all(dir).unwrap();

@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('synthetic test geometry generated from formulas'),'2;1');
-FILE_NAME('cr_shaft_0000.step','2000-01-01T00:00:00',('synthetic'),('SolidCraft test corpus'),'synthetic-step generator','synthetic-step generator','');
+FILE_NAME('cr_shaft_0000.step','2000-01-01T00:00:00',('synthetic'),('Cryolite3D test corpus'),'synthetic-step generator','synthetic-step generator','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

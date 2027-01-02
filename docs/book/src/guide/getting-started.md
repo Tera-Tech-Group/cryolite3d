@@ -115,15 +115,15 @@ has the details.
 
 To build Cryolite3D from source, install
 [rustup](https://rustup.rs/), which installs the Rust version the repository pins
-(`rust-toolchain.toml`, 1.99.1) the first time you run `cargo` in it:
+(`rust-toolchain.toml`, 1.100.1) the first time you run `cargo` in it:
 
 ```sh
-git clone https://github.com/Tera-Tech-Group/cryolite3d && cd solidcraft
+git clone https://github.com/Tera-Tech-Group/cryolite3d && cd cryolite3d
 cargo run --release -p solidcraft -- --sample   # opens with a sample part
 ```
 
-`solidcraft part.step` opens a STEP, IGES, 3MF, STL or OBJ file as a new design, and
-`solidcraft design.sc` opens a saved design. Windows builds cross-compile from Linux with
+`cryolite3d part.step` opens a STEP, IGES, 3MF, STL or OBJ file as a new design, and
+`cryolite3d design.sc` opens a saved design. Windows builds cross-compile from Linux with
 `cargo xwin build --release --target x86_64-pc-windows-msvc -p solidcraft`.
 
 ## Web

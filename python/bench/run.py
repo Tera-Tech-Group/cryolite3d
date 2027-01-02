@@ -34,7 +34,6 @@ SCX = REPO / "docs" / "scx-hybrid"
 SETS = {"simple": SCX / "tasks/simple.json", "big": SCX / "tasks/big.json", "relations": SCX / "tasks/relations.json", "edit": SCX / "tasks/edit.json", "numeric": HERE / "tasks/numeric.json"}
 STACK = ("numpy", "scipy", "pandas")
 sys.path.insert(0, str(HERE))
-import assembly  # noqa: E402
 import realworld  # noqa: E402
 _print_lock = threading.Lock()
 
@@ -50,6 +49,8 @@ def load_tasks(sets: list[str], only: set[str] | None) -> list[tuple[str, str, d
         if s == "realworld":
             items = {n: {"spec": t["spec"], "realworld": True} for n, t in realworld.TASKS.items()}
         elif s == "assembly":
+            import assembly
+
             items = {n: {"spec": t["prompt"], "assembly": True} for n, t in assembly.TASKS.items()}
         else:
             items = json.loads(SETS[s].read_text())
@@ -191,7 +192,7 @@ def run_one(arm: str, set_name: str, task: str, t: dict, rep: int, args, root: P
     work.mkdir(parents=True)
     final_path = work / "final.json"
     design = build_setup(task, t["setup"], args.cli, root) if t.get("setup") else None
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("SOLIDCRAFT", "CLAUDE_CODE_SSE", "PYTHON"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CRYOLITE3D", "CLAUDE_CODE_SSE", "PYTHON"))}
     env.update({"CRYOLITE3D_CLI": args.cli, "PATH": f"{PY.parent}:{env.get('PATH', '')}", "DISABLE_AUTOUPDATER": "1"})
     if args.no_tool_search:
         env["ENABLE_TOOL_SEARCH"] = "false"
@@ -254,6 +255,8 @@ def run_one(arm: str, set_name: str, task: str, t: dict, rep: int, args, root: P
         final = {"error": "no final measurement"}
     extra: dict = {}
     if t.get("assembly"):
+        import assembly
+
         summary = ""
         for line in stream.read_text(encoding="utf-8", errors="replace").splitlines():
             try:

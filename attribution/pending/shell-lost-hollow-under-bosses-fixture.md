@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/shell-lost-hollow-under-bosses-0.73.0.sc` | Cryolite3D | made for the test, not from anyone's model: a generated block with three bosses, shelled (#40635), saved with Cryolite3D 0.73.0 | MIT OR Apache-2.0 |

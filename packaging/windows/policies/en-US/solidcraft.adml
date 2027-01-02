@@ -6,11 +6,11 @@
     <stringTable>
       <string id="Recommended">Recommended defaults (users can change)</string>
       <string id="Cryolite3D">Cryolite3D</string>
-      <string id="SUPPORTED_SolidCraft_0_44">Cryolite3D 0.44 or later</string>
-      <string id="SUPPORTED_SolidCraft_0_46">Cryolite3D 0.46 or later</string>
-      <string id="SUPPORTED_SolidCraft_0_51">Cryolite3D 0.51 or later</string>
-      <string id="SUPPORTED_SolidCraft_0_54">Cryolite3D 0.54 or later</string>
-      <string id="SUPPORTED_SolidCraft_0_70">Cryolite3D 0.70 or later</string>
+      <string id="SUPPORTED_Cryolite3D_0_44">Cryolite3D 0.44 or later</string>
+      <string id="SUPPORTED_Cryolite3D_0_46">Cryolite3D 0.46 or later</string>
+      <string id="SUPPORTED_Cryolite3D_0_51">Cryolite3D 0.51 or later</string>
+      <string id="SUPPORTED_Cryolite3D_0_54">Cryolite3D 0.54 or later</string>
+      <string id="SUPPORTED_Cryolite3D_0_70">Cryolite3D 0.70 or later</string>
       <string id="CheckForUpdates">Check for updates</string>
       <string id="CheckForUpdates_Explain">Controls whether Cryolite3D asks GitHub for the latest release at start and once a day.
 
@@ -424,6 +424,7 @@ The change applies the next time Cryolite3D starts.</string>
       <string id="Slicer_ideamaker">ideaMaker</string>
       <string id="Slicer_lychee">Lychee Slicer</string>
       <string id="Slicer_qidi">QIDI Studio</string>
+      <string id="Slicer_snapmaker">Snapmaker Orca</string>
       <string id="Slicer_chitubox">CHITUBOX</string>
       <string id="Slicer_creatware">CreatWare</string>
       <string id="Slicer_slic3r">Slic3r</string>
@@ -480,6 +481,8 @@ The change applies the next time Cryolite3D starts.</string>
       <string id="Theme_akari">Akari</string>
       <string id="Theme_amber-phosphor">Amber Phosphor</string>
       <string id="Theme_blueprint">Blueprint</string>
+      <string id="Theme_cadmium-dark">Cadmium Dark</string>
+      <string id="Theme_cadmium-light">Cadmium Light</string>
       <string id="Theme_catppuccin-mocha">Catppuccin Mocha</string>
       <string id="Theme_cga">CGA</string>
       <string id="Theme_clay-dark">Clay Dark</string>

@@ -109,7 +109,7 @@ Resources are listed as `solidcraft://design` and `solidcraft://commands`.
 
 Releases before the move to Tangency Labs used `ai.storyteller.solidcraft`; releases since use `studio.norite.cryolite3d` everywhere (Flatpak,
 deb, rpm, AppImage, Snap, FreeBSD, Nix, and the macOS bundle). The settings and autosave folders
-(`solidcraft` / `Cryolite3D`) are named after the product, not the app ID, so outside the Flatpak
+(`cryolite3d` / `Cryolite3D`) are named after the product, not the app ID, so outside the Flatpak
 sandbox they don't move. The shims cover the earlier ID:
 
 | Shim | Where | What it does |
@@ -140,7 +140,7 @@ Tests: `flatpak_twins_map_our_sandbox_data_to_the_old_app_ids`,
 ## Flatpak remotes added from the former website address
 
 The feed has moved twice: from the old address, then from `bherbruck.github.io/solidcraft`
-when the project moved to `docs.solidcraft.io` (#1920). A remote added from either address no
+when the project moved to `norite.studio/docs/cryolite3d` (#1920). A remote added from either address no
 longer finds updates. Point it at the current one:
 `flatpak remote-modify --user --url=https://norite.studio/docs/cryolite3d/flatpak/repo/ solidcraft`
 (use your remote's name), then `flatpak update --user`.
@@ -240,6 +240,16 @@ a face or edge (a sketch on a cap, a projection, a later feature on the round's 
 the number. Test:
 `a_round_saved_on_a_start_offset_caps_edge_stays_on_the_edge_it_was_picked_on` and
 `a_round_saved_with_the_other_caps_number_finds_its_edge_at_its_pick`
+(`crates/engine/tests/unit/naming_history_tests.rs`).
+
+Which way tie numbers count (#38805): builds up to 0.75 chose the axis at every rebuild, the one the
+faces spread furthest along, so a changed dimension could swap `#2` and `#3`. The feature that
+numbered the faces now keeps the direction (`piece_axes` in the file) for each such name in a
+feature's picked faces and edges, planes, construction references, sketch links and Align frames. A
+design saved before has none: it is read from the numbers the faces have as the design opens, so
+nothing moves then, and later changes keep the numbers. A design an earlier build had already
+swapped opens as it was saved. Test:
+`numbered_pieces_keep_their_numbers_when_a_dimension_changes`
 (`crates/engine/tests/unit/naming_history_tests.rs`).
 
 Round edge numbers (#14479): where a fillet or chamfer rounded one of several edges between the

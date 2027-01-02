@@ -33,8 +33,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # The rig's build directory key. GitHub-hosted runners do not mount a sticky disk.
+  # The rig's build directory on a Blacksmith sticky disk, which main's rig pushes write
+  # (kernel-rig.yml); mounted read-only here.
   WARM_TARGET: target-v2
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
   SCCACHE_IDLE_TIMEOUT: "0"
   # The runner the cases run on, the same type as the rig's shards. Both builds run on it, side by
   # side; last night's CLI is compared only when it was recorded for the same type.
@@ -135,7 +137,7 @@ jobs:
       - name: Size parallel compiles to the job's memory
         if: steps.base.outputs.run == 'true'
         run: scripts/ci/build-jobs.sh
-      - uses: dtolnay/rust-toolchain@1.99.1
+      - uses: dtolnay/rust-toolchain@1.100.1
         if: steps.base.outputs.run == 'true'
       # The rig's caches, read-only: only main's rig pushes write them.
       - name: Mark what changed since the build directory's tree

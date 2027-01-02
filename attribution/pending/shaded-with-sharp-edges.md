@@ -1,0 +1,4 @@
+| assets/locales/pending/shaded-with-sharp-edges.json | Cryolite3D contributors | Original labels and translations for sharp and faint tangent edges | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/style_faint_tangents.svg | Cryolite3D contributors | Original shaded-style mark with a faint tangent ring, drawn on the 64 grid | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/flat/style_sharp_edges.svg | Cryolite3D contributors | Original shaded-style mark with a sharp triangular edge, drawn on the 64 grid | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/flat/style_visible_tangents.svg | Cryolite3D contributors | Original shaded-style mark with visible tangent bars, drawn on the 64 grid | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |

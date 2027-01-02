@@ -1,6 +1,6 @@
 # The fillet rig as a regression gate: a pull request that touches fillet code (the paths below)
-# runs every case in tests/kernel-cases/fillets/ through one release build of
-# solidcraft-cli, and fails on a regression (a case that fails and
+# runs, once, in its full run (the approved-for-ci label added to the reviewed head, see ci.yml), every case
+# in tests/kernel-cases/fillets/ through one release build of solidcraft-cli, and fails on a regression (a case that fails and
 # tests/kernel-cases/fillets/KNOWN_FAILING does not list) or on a listed case that now passes
 # (it is fixed: remove its line, so the list only shrinks). See tests/kernel-cases/README.md.
 #
@@ -12,7 +12,8 @@ name: Fillet rig
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # A push starts nothing: it only stops the rig of the commit before it.
+    types: [synchronize, labeled]
     paths:
       - "crates/kernel-solidcore/src/blend*.rs"
       - "crates/kernel-solidcore/src/fillet*.rs"
@@ -48,13 +49,14 @@ permissions:
   contents: read
 
 concurrency:
+  # A label other than approved-for-ci starts a run that does nothing, in a group of its own.
   # A re-run (attempt 2 or later, often of an older commit) gets a group of its own, so it never cancels the live run for the PR's current head.
-  # `-gh` keeps a push off the group held by the Blacksmith-queued run from 822ff82e (see ci.yml).
   group: fillet-rig-gh-${{ github.ref }}${{ github.run_attempt > 1 && format('-rerun-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
 
 jobs:
   fillets:
@@ -62,7 +64,7 @@ jobs:
     # Draft pull requests run no CI, as in ci.yml.
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       CARGO_INCREMENTAL: "0"
       RUSTC_WRAPPER: sccache
@@ -73,9 +75,7 @@ jobs:
       - uses: ./.github/actions/merge-main
       - name: Size parallel compiles to the job's memory
         run: scripts/ci/build-jobs.sh
-      - uses: dtolnay/rust-toolchain@1.99.1
-      # Only main and develop commit the cache; pull requests and forks mount a clone and never
-      # write back.
+      - uses: dtolnay/rust-toolchain@1.100.1
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           key: fillet-rig

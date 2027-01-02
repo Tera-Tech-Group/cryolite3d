@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/shell-cross-hole-at-rim-0.73.0.sc` | Cryolite3D | made for the test, not from anyone's model: a generated round bar with a hole across it, shelled, saved with Cryolite3D 0.73.0 | MIT OR Apache-2.0 |

@@ -1,7 +1,7 @@
 {
  "sources": [
-  "tangency-labs/solidcraft#2708",
-  "tangency-labs/solidcraft#2739"
+  "Tera-Tech-Group/cryolite3d#2708",
+  "Tera-Tech-Group/cryolite3d#2739"
  ],
  "what": "a curvature-continuous (G2) fillet of size 5 on a straight edge that ends on two slanted planar faces",
  "source": "analytic",

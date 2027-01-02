@@ -64,8 +64,8 @@ Editable drawing code, native projects and shipped exports are collected under `
 | assets/samples/exports/scripts.json | SolidCraft contributors | SHA-256 fingerprints of the original sample scripts, generated with the shipped thumbnails | MIT OR Apache-2.0 |
 | docs/screenshots/demo.gif | SolidCraft contributors | original screen recording of the actual Cryolite3D 0.22.1 English desktop UI (default dark theme, software renderer) modelling an original Raspberry Pi 4 case (no logos or branding; the engraved text is set in the system's DejaVu Sans Bold), generated with examples/demo/record_ui.sh and its original animated pointer overlay (6× playback, idle pauses cut) | MIT OR Apache-2.0 |
 | docs/screenshots/demo.mp4 | SolidCraft contributors | original screen recording of the actual Cryolite3D 0.22.1 English desktop UI (default dark theme, software renderer) modelling an original Raspberry Pi 4 case (no logos or branding; the engraved text is set in the system's DejaVu Sans Bold), generated with examples/demo/record_ui.sh and its original animated pointer overlay (6× playback, idle pauses cut) | MIT OR Apache-2.0 |
-| docs/screenshots/rover-build.gif | 0xlillith (model); SolidCraft contributors (recording) | screen recording of the actual Cryolite3D 0.22.1 desktop UI (default dark theme, software renderer) replaying the timeline of the SELENE rover (`Rover-recorded.solidcraft` from https://github.com/0xlillith/solidcraft-rover, an original model by 0xlillith built through Cryolite3D MCP); the model's lettering follows Ubuntu Light outlines (Canonical Ltd., Ubuntu Font Licence 1.0, as noted in that repository); the emblem is the Cryolite3D project icon (15× playback, idle pauses cut, constant-rate camera orbit) | MIT OR Apache-2.0 |
-| docs/screenshots/rover-build.mp4 | 0xlillith (model); SolidCraft contributors (recording) | screen recording of the actual Cryolite3D 0.22.1 desktop UI (default dark theme, software renderer) replaying the timeline of the SELENE rover (`Rover-recorded.solidcraft` from https://github.com/0xlillith/solidcraft-rover, an original model by 0xlillith built through Cryolite3D MCP); the model's lettering follows Ubuntu Light outlines (Canonical Ltd., Ubuntu Font Licence 1.0, as noted in that repository); the emblem is the Cryolite3D project icon | MIT OR Apache-2.0 |
+| docs/screenshots/rover-build.gif | 0xlillith (model); Cryolite3D contributors (recording) | screen recording of the actual Cryolite3D 0.22.1 desktop UI (default dark theme, software renderer) replaying the timeline of the SELENE rover (`Rover-recorded.solidcraft` from https://github.com/0xlillith/solidcraft-rover, an original model by 0xlillith built through Cryolite3D MCP); the model's lettering follows Ubuntu Light outlines (Canonical Ltd., Ubuntu Font Licence 1.0, as noted in that repository); the emblem is the Cryolite3D project icon (15× playback, idle pauses cut, constant-rate camera orbit) | MIT OR Apache-2.0 |
+| docs/screenshots/rover-build.mp4 | 0xlillith (model); Cryolite3D contributors (recording) | screen recording of the actual Cryolite3D 0.22.1 desktop UI (default dark theme, software renderer) replaying the timeline of the SELENE rover (`Rover-recorded.solidcraft` from https://github.com/0xlillith/solidcraft-rover, an original model by 0xlillith built through Cryolite3D MCP); the model's lettering follows Ubuntu Light outlines (Canonical Ltd., Ubuntu Font Licence 1.0, as noted in that repository); the emblem is the Cryolite3D project icon | MIT OR Apache-2.0 |
 | docs/design/ux-redesign/model-floating.png | SolidCraft contributors | original UX mockup (Model tab, floating layout) rendered from an HTML mockup that uses the original Technical Accent icon set; no third-party artwork, and not a screenshot of any other CAD product | MIT OR Apache-2.0 |
 | docs/design/ux-redesign/model-compact.png | SolidCraft contributors | original UX mockup (Model tab, compact docked layout) rendered from an HTML mockup that uses the original Technical Accent icon set; no third-party artwork, and not a screenshot of any other CAD product | MIT OR Apache-2.0 |
 | docs/design/ux-redesign/sketch.png | SolidCraft contributors | original UX mockup (Sketch tab) rendered from an HTML mockup that uses the original Technical Accent icon set; no third-party artwork, and not a screenshot of any other CAD product | MIT OR Apache-2.0 |
@@ -102,20 +102,20 @@ Editable drawing code, native projects and shipped exports are collected under `
 | tests/step-conformance/tiny_pin.step | step-conformance contributors | generated from formulas by https://github.com/dan335/step-conformance (corpus/generated, 96f30bb); import regression fixture | CC0-1.0 |
 | tests/step-conformance/torus_ring_nurbs.step | step-conformance contributors | generated from formulas by https://github.com/dan335/step-conformance (corpus/generated, 96f30bb); import regression fixture | CC0-1.0 |
 | tests/step-conformance/washer.step | step-conformance contributors | generated from formulas by https://github.com/dan335/step-conformance (corpus/generated, 96f30bb); import regression fixture | CC0-1.0 |
-| tests/kernel-cases/import/1721-closed-bspline-tube-face/input.step | step-conformance contributors | copy of tests/step-conformance/cylinder_nurbs.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#1721 | CC0-1.0 |
-| tests/kernel-cases/import/2043-outer-bound-opposing-surface-sense/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#2043 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/258-cone-point-vertex/input.step | step-conformance contributors | copy of tests/step-conformance/cone_point_vertex.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#258 | CC0-1.0 |
-| tests/kernel-cases/import/258-cone-to-point/input.step | step-conformance contributors | copy of tests/step-conformance/cone_point.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#258 | CC0-1.0 |
-| tests/kernel-cases/import/258-tiny-pin/input.step | step-conformance contributors | copy of tests/step-conformance/tiny_pin.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#258 | CC0-1.0 |
-| tests/kernel-cases/import/3098-bspline-edges-over-tiny-knot-span/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#3098 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/3208-extruded-ellipse-face-over-parameter-seam/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#3208 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/3352-vertex-off-its-edge-curve/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#3352 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/3730-void-oriented-shell-false/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#3730 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/3880-cylinder-seam-edge/input.step | step-conformance contributors | copy of tests/step-conformance/cylinder_seam.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#3880 | CC0-1.0 |
-| tests/kernel-cases/import/3880-nurbs-hemisphere-dome/input.step | step-conformance contributors | copy of tests/step-conformance/dome_nurbs.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for tangency-labs/solidcraft#3880 | CC0-1.0 |
-| tests/kernel-cases/import/3963-closed-spline-edge-vertex-past-start/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#3963 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/4005-cylinder-written-as-near-zero-cone/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#4005 | MIT OR Apache-2.0 |
-| tests/kernel-cases/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of tangency-labs/solidcraft#4006 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/1721-closed-bspline-tube-face/input.step | step-conformance contributors | copy of tests/step-conformance/cylinder_nurbs.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#1721 | CC0-1.0 |
+| tests/kernel-cases/import/2043-outer-bound-opposing-surface-sense/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#2043 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/258-cone-point-vertex/input.step | step-conformance contributors | copy of tests/step-conformance/cone_point_vertex.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#258 | CC0-1.0 |
+| tests/kernel-cases/import/258-cone-to-point/input.step | step-conformance contributors | copy of tests/step-conformance/cone_point.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#258 | CC0-1.0 |
+| tests/kernel-cases/import/258-tiny-pin/input.step | step-conformance contributors | copy of tests/step-conformance/tiny_pin.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#258 | CC0-1.0 |
+| tests/kernel-cases/import/3098-bspline-edges-over-tiny-knot-span/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#3098 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/3208-extruded-ellipse-face-over-parameter-seam/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#3208 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/3352-vertex-off-its-edge-curve/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#3352 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/3730-void-oriented-shell-false/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#3730 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/3880-cylinder-seam-edge/input.step | step-conformance contributors | copy of tests/step-conformance/cylinder_seam.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#3880 | CC0-1.0 |
+| tests/kernel-cases/import/3880-nurbs-hemisphere-dome/input.step | step-conformance contributors | copy of tests/step-conformance/dome_nurbs.step (generated from formulas by https://github.com/dan335/step-conformance, corpus/generated, 96f30bb); kernel regression case for Tera-Tech-Group/cryolite3d#3880 | CC0-1.0 |
+| tests/kernel-cases/import/3963-closed-spline-edge-vertex-past-start/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#3963 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/4005-cylinder-written-as-near-zero-cone/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#4005 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step | SolidCraft contributors | synthetic STEP file written by hand from ISO 10303-21 for the kernel regression case of Tera-Tech-Group/cryolite3d#4006 | MIT OR Apache-2.0 |
 | tests/ssi-corpus/cases/*.json.gz, tests/ssi-corpus/LICENSE-MIT, tests/ssi-corpus/LICENSE-APACHE | ssi-corpus contributors (jyviko) | 119 surface/surface intersection cases with exact ground truth from https://github.com/jyviko/ssi-corpus (cases/data, b04c8a6), gzip-compressed, unchanged; SSI scorer fixtures (tests/ssi-corpus/README.md) | MIT OR Apache-2.0 |
 | tests/ssi-corpus/cases/y23_*.json.gz | Yang, Jia and Yan (paper authors: published surfaces, figures and topology); ssi-corpus contributors (reconstructions and truth) | 25 cases built from Yang, Jia & Yan 2023, "Topology Guaranteed B-Spline Surface/Surface Intersection", ACM Transactions on Graphics 42(6), Article 211; each cites the paper in its `source` field | CC-BY 4.0 (paper); MIT OR Apache-2.0 (case files) |
 | tests/step-regressions/rod_doubled_edge.step | SolidCraft contributors | written by Cryolite3D from the commands of #4598 (a bored rod moved 100 mm and exported); import regression fixture | MIT OR Apache-2.0 |
@@ -219,9 +219,37 @@ Editable drawing code, native projects and shipped exports are collected under `
 | crates/look/themes/graphite.json | SolidCraft contributors | original Cryolite3D theme file | MIT OR Apache-2.0 |
 | crates/look/themes/nosferatu.json | SolidCraft contributors | original Cryolite3D theme file adapting the colours of a published palette (Dracula by Zeno Rocha and the Dracula Theme contributors, https://github.com/dracula/dracula-theme, MIT) | MIT OR Apache-2.0 |
 | crates/look/themes/catppuccin-mocha.json | SolidCraft contributors | original Cryolite3D theme file adapting the colours of a published palette (Catppuccin by the Catppuccin organisation, https://github.com/catppuccin/catppuccin, MIT) | MIT OR Apache-2.0 |
-| crates/look/themes/okibi.json | SolidCraft contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Okibi palette (dark) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
-| crates/look/themes/akari.json | SolidCraft contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Akari palette (light) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
+| crates/look/themes/okibi.json | Cryolite3D contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Okibi palette (dark) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
+| crates/look/themes/akari.json | Cryolite3D contributors (Kai Evans) | original Cryolite3D theme file mapping Cryolite3D's UI colours to the Akari palette (light) of the Okibi design system by Kai Evans (https://kaievns.github.io/okibi-akiri-design-system-spec/) | MIT OR Apache-2.0 |
 | assets/styles/web/loading.css | SolidCraft contributors | Original Cryolite3D resource data or drawing code, collected without redesign | MIT OR Apache-2.0 |
+| assets/platforms/windows/cryolite3d-registry.wxi | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for Cryolite3D (split out of solidcraft.wxs) | Apache-2.0 |
+| docs/brand/LICENSE-brand.txt | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| docs/brand/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite-512.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/cryolite-1024.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/branding/logo/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/shared/source/cryolite-256.rgba | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/16x16/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/24x24/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/32x32/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/48x48/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/64x64/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/128x128/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/256x256/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
+| assets/icons/app/linux/exports/hicolor/512x512/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
 | crates/io/src/native_cad/fixtures/block.FCStd | SolidCraft contributors | original 10 × 20 × 30 mm test box saved by FreeCAD 1.1.4 run as an external program (`make_block_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/swept.FCStd | SolidCraft contributors | original revolved and extruded test solids, each with a moved copy, saved by FreeCAD 26.3 run as an external program (`make_swept_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/block.3dm | SolidCraft contributors | original 10 × 20 × 30 mm test box written with McNeel's MIT-licensed rhino3dm Python package (`make_block_3dm.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
@@ -536,6 +564,13 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/unstitch.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/model/untrim.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/model/update.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_back.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_bottom.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_front.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_iso.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_left.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_right.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| crates/look/icons/design/svg/model/view_top.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/model/zebra.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/small/as_built.svg | SolidCraft contributors | small-slot icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/small/component.svg | SolidCraft contributors | small-slot icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
@@ -612,6 +647,7 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/tools/author/lib.py | SolidCraft contributors | icon authoring script (standard-library Python), original Cryolite3D code | MIT OR Apache-2.0 |
 
 | docs/book/src/og.png | SolidCraft contributors | copy of assets/branding/web/source/og.png staged by cargo xtask book (gitignored) | MIT OR Apache-2.0 |
+| docs/sponsors/blacksmith-ci-powered.png | Blacksmith (blacksmith.sh) | "CI powered by Blacksmith" sponsor banner supplied by Blacksmith for the sponsorship credit; used only to credit the sponsor, not part of the application | © Blacksmith, used with permission |
 | crates/look/icons/design/svg/model/path_flange.svg | SolidCraft contributors | original icon master (64 grid) | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | docs/book/src/generated/hem.png | SolidCraft contributors | rendered by `cargo xtask book` (`solidcraft-cli snapshot docs/book/scripts/hem.json`; gitignored), original sheet metal demonstration | MIT OR Apache-2.0 |
 | docs/book/scripts/hem.json | SolidCraft contributors | original parametric recipe for an 80 × 50 mm sheet with an 8 mm returned edge, authored for the command guide | MIT OR Apache-2.0 |
@@ -783,10 +819,12 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | docs/design/preferences/figures/view-shadow.light.svg | SolidCraft contributors | original Cryolite3D artwork drawn for the Preferences redesign (tracker #9863), extracted from the design board as a standalone SVG | MIT OR Apache-2.0 |
 | `assets/locales/pending/sketch-offset-instances.json` | SolidCraft contributors | Original offset instance-count label and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/settings_profile.svg | SolidCraft contributors | single-colour application/navigation icon master (64 grid), original analytic head and shoulder geometry for settings profiles | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
-| tests/kernel-cases/import/4561-convert-box-mesh-with-a-zero-area-triangle/box-degenerate.stl | SolidCraft contributors | synthetic ASCII STL written by hand: a box with one zero-area triangle, for the kernel regression case of tangency-labs/solidcraft#4561 | MIT OR Apache-2.0 |
+| tests/kernel-cases/import/4561-convert-box-mesh-with-a-zero-area-triangle/box-degenerate.stl | SolidCraft contributors | synthetic ASCII STL written by hand: a box with one zero-area triangle, for the kernel regression case of Tera-Tech-Group/cryolite3d#4561 | MIT OR Apache-2.0 |
 | assets/locales/pending/theme-blur-ui.json | SolidCraft contributors | Original blur controls, notices and translations | MIT OR Apache-2.0 |
 | crates/ui-egui/tests/fixtures/theme-blur.json | SolidCraft contributors | Original theme for blur option scenarios and manager review | MIT OR Apache-2.0 |
 | assets/locales/ka.json | Davit Matchakhelidze (devius) | Original Georgian translation of Cryolite3D's English catalog, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
+| assets/branding/logo/solidcraft-wordmark.svg | SolidCraft contributors | the name Cryolite3D set like the loading logo's wordmark (bold, +0.02 em tracking, #15499e) in IBM Plex Sans Bold from crates/look/fonts/ibm-plex-sans (SIL OFL 1.1, IBM Corp.), outlined to paths; no font file is embedded | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
+| assets/branding/logo/solidcraft-lockup-horizontal.svg | SolidCraft contributors | assets/branding/logo/solidcraft-mark.svg beside assets/branding/logo/solidcraft-wordmark.svg, in the proportions of assets/branding/web/source/og.png; original artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/themes/onyx.json | SolidCraft contributors | original Onyx stone-grey palette, option overlays and semantic icon-role mapping; existing Cryolite3D artwork is unchanged | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/window.png | SolidCraft contributors | screenshot of Cryolite3D 0.29.0 itself (`solidcraft --sample`, default dark theme, software renderer, 1280x800) with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/navigate.mp4 | SolidCraft contributors | original screen recording of the actual Cryolite3D 0.29.0 English desktop UI (`--sample`, default dark theme, software renderer) orbiting, panning and zooming, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
@@ -857,7 +895,7 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | `assets/locales/pending/snap-points.json` | SolidCraft contributors | Original snap point labels and messages | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/constrain.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | assets/locales/pending/dxf-zero-point.json | SolidCraft contributors | Original DXF export zero-point dialog strings and translations | MIT OR Apache-2.0 |
-| crates/doc/src/frame_sizes.rs | SolidCraft contributors | Standard steel section dimensions and areas (facts from published standards: BS 4-1:1993 taper flange channels, BS 4-1:2005 parallel flange channels, BS EN 10056-1 equal angles, BS EN 10210-2 hot-finished SHS, RHS and CHS), typed from the openly published tables at https://www.roymech.org/Useful_Tables/Sections/chan_dim.html and https://www.roymech.org/Useful_Tables/Sections/chanA_dimprop.html (taper flange channels) and https://www.steelforlifebluebook.co.uk (the other families); no CAD product's library used | MIT OR Apache-2.0 |
+| crates/doc/src/frame_sizes.rs | SolidCraft contributors | Standard steel section dimensions and areas (facts from published standards: BS 4-1:1993 taper flange channels, BS 4-1:2005 parallel flange channels, BS EN 10056-1 equal and unequal angles, BS EN 10210-2 hot-finished SHS, RHS and CHS, EN 10365 IPE, HE A, HE B, HE M, UPE and UPN sections), typed from the openly published tables at https://www.roymech.org/Useful_Tables/Sections/chan_dim.html and https://www.roymech.org/Useful_Tables/Sections/chanA_dimprop.html (taper flange channels), https://www.steelforlifebluebook.co.uk (the other British families and the unequal angles), https://www.stad.fr/en/technical-data (IPE, HE and UPE) and https://orangebook.arcelormittal.com (UPN); no CAD product's library used | MIT OR Apache-2.0 |
 | assets/locales/pending/frame-standard-sizes.json | SolidCraft contributors | Original frame standard-size labels and translations | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/bracket.FCStd | SolidCraft contributors | original test part (a padded sketch, a pocketed hole and filleted edges) saved by FreeCAD 26.3 from conda-forge run as an external program (`make_bracket_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/knob.FCStd | SolidCraft contributors | original test part (a revolved sketch, a groove and a chamfer in a placed body) saved by FreeCAD 26.3 from conda-forge run as an external program (`make_knob_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
@@ -869,7 +907,7 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/flat/panel_float.svg | SolidCraft contributors | original flat panel menu icon master (64 grid) | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | crates/look/icons/design/svg/flat/panel_popout.svg | SolidCraft contributors | original flat panel menu icon master (64 grid) | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
 | `crates/craft-plugin-wasm/src/fixture.wat` | SolidCraft contributors | Original command-component test fixture adapted for an app-independent test host | MIT OR Apache-2.0 |
-| `crates/craft-plugin/wit/plugin.wit` | SolidCraft contributors; command-world proposal by SychPL | [PR #4980, revision 1054995](https://github.com/Tera-Tech-Group/cryolite3d/pull/4980) (adapted command world; generic host additions by SolidCraft contributors) | MIT OR Apache-2.0 |
+| `crates/craft-plugin/wit/plugin.wit` | Cryolite3D contributors; command-world proposal by SychPL | [PR #4980, revision 1054995](https://github.com/Tera-Tech-Group/cryolite3d/pull/4980) (adapted command world; generic host additions by Cryolite3D contributors) | MIT OR Apache-2.0 |
 | `crates/engine/src/plugin/fixture.wat` | SolidCraft contributors | Original command-component test fixture; encoded with wasm-tools | MIT OR Apache-2.0 |
 | `crates/ui-egui/src/plugin_fixture.wat` | SolidCraft contributors | Original no-op command-component test fixture; encoded with wasm-tools | MIT OR Apache-2.0 |
 | `assets/locales/pending/plugin-resource-limits.json` | SolidCraft contributors | Original plugin UI messages and translations | MIT OR Apache-2.0 |
@@ -878,8 +916,8 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | tests/step-regressions/cylinder_spline_rims.step | SolidCraft contributors | written entity by entity from formulas (a cylinder whose rims are splines of two half circles); import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/tiny_rounds_coarse_tolerance.step | SolidCraft contributors | written entity by entity from formulas (a 0.05 mm quarter round, corner ball and quarter torus in a file of 0.1 mm uncertainty); import regression fixture | MIT OR Apache-2.0 |
 | solidcore/crates/solidcore-step/tests/fixtures/closed-spline-cylinder.step | SolidCraft contributors | Original synthetic cylinder from issue #16118; exact rational quadratic circles, no third-party geometry | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/discord.svg | Cryolite3D contributors | original 64-grid stroke mark for the community link; not a Discord trademark | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/kofi.svg | Cryolite3D contributors | original 64-grid stroke mark for the support link; not a Ko-fi trademark | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/discord.svg | Discord Inc. | the Discord Symbol (white) from the official Discord brand assets, https://discord.com/branding (https://cdn.discordapp.com/assets/content/a736b95923ddbc155e828651c92471292e40727655d770a06cec89c48ba0b41f.zip, Discord_Symbol_White/Discord-Symbol-White.svg); the path is unaltered apart from re-expression in absolute coordinates on the 64 grid, and it is drawn in white on a Discord-blurple pill; used only to link to Cryolite3D's Discord server, as Discord's branding page allows | Discord trademark and brand asset, used under Discord's brand guidelines (https://discord.com/branding); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
+| crates/look/icons/design/svg/flat/kofi.svg | Ko-fi Labs Limited | the Ko-fi symbol (the cup) from the official Ko-fi brand asset kit, https://more.ko-fi.com/brand-assets (https://storage.ko-fi.com/cdn/brandasset/v2/kofi_brandasset.zip, kofi_brandasset/kofi_symbol.svg); the paths and their layering are unaltered apart from re-expression in absolute coordinates on the 64 grid, and the white, dark and orange layers are drawn as one white mark on a coral pill, with the dark and orange layers cut out; used only to link to the Cryolite3D Ko-fi page, as Ko-fi's brand assets page invites | Ko-fi trademark and brand asset, used under Ko-fi's brand asset terms (https://more.ko-fi.com/brand-assets); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
 | tests/step-regressions/cylinder_rim_off_its_wall.step | SolidCraft contributors | written entity by entity from formulas (a cylinder whose upper rim lies 0.2 um outside its wall); import regression fixture | MIT OR Apache-2.0 |
 | assets/locales/pending/history-suppress-selected.json | SolidCraft contributors | Original History menu entries for suppressing several selected features | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/airfoil.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Norite original artwork (Cryolite3D mark and icons; Cryolite3D Brand Licence does not apply) |
@@ -1131,9 +1169,9 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/assistant-model-changes.json | SolidCraft contributors | Original Assistant model-change labels and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/component-export-filename.json | SolidCraft contributors | Original component filename template help and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/czech-translation-completion-5.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original Cryolite3D artwork | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
 | assets/locales/pending/dogbone.json | SolidCraft contributors | Original Dogbone command strings and translations | MIT OR Apache-2.0 |
-| crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, three-glyph subset U+21A7, U+2334 and U+2335, renamed for drawing text | SIL OFL 1.1 |
+| crates/sketch/assets/fonts/drawing-symbols/Cryolite3DDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, Cryolite3D subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, subset U+21A7, U+2334 and U+2335 renamed for drawing text, with an original Cryolite3D diameter sign U+2300 | SIL OFL 1.1 |
 | crates/sketch/assets/fonts/drawing-symbols/OFL.txt | The Adwaita Fonts authors | Unmodified accompanying licence from https://github.com/GNOME/adwaita-fonts/blob/51.0/LICENSE | SIL OFL 1.1 |
 | assets/locales/pending/forms-support-repair.json | SolidCraft contributors | Original retained Forms support repair labels, help and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/forms-boundary-collapse.json | SolidCraft contributors | Original Forms boundary Collapse messages and translations | MIT OR Apache-2.0 |
@@ -1164,12 +1202,11 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/forms-transform-feedback.json | SolidCraft contributors | Original Forms transform feedback labels and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/forms-translation-snap.json | SolidCraft contributors | Original Forms translation snapping labels and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/importer-progress-stage.json | SolidCraft contributors | Original importer progress messages and translations | MIT OR Apache-2.0 |
-| assets/platforms/windows/cryolite3d-registry.wxi | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for Cryolite3D (split out of solidcraft.wxs) | Apache-2.0 |
 | assets/locales/pending/plugin-optional-capability-review.json | SolidCraft contributors | Original optional capability review labels and translations | MIT OR Apache-2.0 |
 | assets/locales/pending/plugin-permission-comparison.json | SolidCraft contributors | Original permission comparison labels and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/sketch-selected-constraint-glyphs.json` | SolidCraft contributors | Original Sketch Palette display label and translations | MIT OR Apache-2.0 |
 | tests/step-regressions/bent_strip_micrometre_cuts.step | SolidCraft contributors | written by Cryolite3D from the commands of #22579 (a bent strip with two micrometre cuts, exported); import regression fixture | MIT OR Apache-2.0 |
-| tests/step-regressions/elliptic_segment.step | SolidCraft contributors | written entity by entity from formulas (the segment of the kernel case of tangency-labs/solidcraft#3208 with its ellipse 10 x 6 instead of 10 x 10); offset curve regression fixture | MIT OR Apache-2.0 |
+| tests/step-regressions/elliptic_segment.step | SolidCraft contributors | written entity by entity from formulas (the segment of the kernel case of Tera-Tech-Group/cryolite3d#3208 with its ellipse 10 x 6 instead of 10 x 10); offset curve regression fixture | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/swap.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/corner_join.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/sheet_corner_butt.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
@@ -1182,74 +1219,74 @@ Original Cryolite3D drawings, Open for owner review; no runtime assignments.
 | assets/locales/pending/svg-insert-simplify-auto.json | SolidCraft contributors | Original Insert SVG/DXF Simplify Auto tip strings and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/tab_slot.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | assets/locales/pending/view-frame-set-as.json | SolidCraft contributors | View orientation (Set as Front / Top) strings and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_both_sides.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_corner_mitre.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_corner_wrap.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_end_rounded.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_end_square.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_end_tapered.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_extent_chain.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_extent_staggered.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_face_blended.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_face_concave.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_face_convex.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_face_flat.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_flag_all_around.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_flag_field.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_flag_tack.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_flip_side.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_show_passes.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_show_penetration.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_show_section.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_tangent_chain.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/flat/weld_tint_concave.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_backing_run.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_convert.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_define.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_folder.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_folder_tack.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_bevel.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_hy.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_j.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_k.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_square.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_u.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_v.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_x.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_groove_y.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_new_bead.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_state_clash.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_state_lost_reference.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_state_no_mass.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_state_tight.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_symbol.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_bead_line.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_cold_pressure.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_diffusion.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_edge.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_explosion.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_fillet.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_flanged_butt.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_flanged_corner.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_friction.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_friction_stir.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_fusion_seam.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_fusion_spot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_groove.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_groove_fillet.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_magnetic_pulse.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_overlay.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_plug_slot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_projection.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_resistance_seam.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_root_gap.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_seam_only.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_sheet_rip.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_spot.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_stake.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
-| crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/flat/weld_both_sides.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_corner_mitre.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_corner_wrap.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_end_rounded.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_end_square.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_end_tapered.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_extent_chain.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_extent_staggered.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_face_blended.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_face_concave.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_face_convex.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_face_flat.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_flag_all_around.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_flag_field.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_flag_tack.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_flip_side.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_show_passes.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_show_penetration.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_show_section.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_tangent_chain.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/weld_tint_concave.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_backing_run.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_convert.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_define.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_folder.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_folder_tack.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_bevel.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_hy.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_j.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_k.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_square.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_u.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_v.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_x.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_groove_y.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_new_bead.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_state_clash.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_state_lost_reference.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_state_no_mass.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_state_tight.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_symbol.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_bead_line.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_cold_pressure.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_diffusion.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_edge.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_explosion.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_fillet.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_flanged_butt.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_flanged_corner.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_friction.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_friction_stir.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_fusion_seam.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_fusion_spot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_groove.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_groove_fillet.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_magnetic_pulse.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_overlay.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_plug_slot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_projection.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_resistance_seam.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_root_gap.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_seam_only.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_sheet_rip.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_spot.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_stake.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | Cryolite3D Brand and Interface Licence (LICENSE-BRAND) |
 | assets/platforms/linux/studio.norite.cryolite3d.workshop-links.desktop | SolidCraft contributors | Written for Cryolite3D | Apache-2.0 |
 
 ## Code adapted from sibling projects
@@ -1391,23 +1428,23 @@ All listed files use the repository MIT OR Apache-2.0 licence.
 
 | File | Source / author | Use | License |
 | --- | --- | --- | --- |
-| examples/studio/author_showcase.py | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/author_tumblers.py | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/textures/ATTRIBUTION.md | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/textures/author_textures.py | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/textures/environment-manifest.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/textures/manifest.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-hdr-textures-blocked-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-hdr-textures-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-materials.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-sun-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-sun-textures-blocked-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-sun-textures-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-sun.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-textures-blocked-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers-textures-render.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
-| examples/studio/tumblers.json | Original SolidCraft contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/author_showcase.py | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/author_tumblers.py | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/textures/ATTRIBUTION.md | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/textures/author_textures.py | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/textures/environment-manifest.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/textures/manifest.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-hdr-textures-blocked-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-hdr-textures-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-materials.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-sun-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-sun-textures-blocked-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-sun-textures-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-sun.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-textures-blocked-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers-textures-render.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
+| examples/studio/tumblers.json | Original Cryolite3D contributors | Editable scene / runtime resource / reproducible authoring metadata | MIT OR Apache-2.0 |
 
 The original studio generators produce local ignored PNG maps and an RGBE gradient.
 Generated image bytes are not source assets; their authorship, licences and expected
@@ -1706,7 +1743,7 @@ on the results branch. No photographs, scans or external image assets are includ
 | assets/render/selene/licenses/UFL.txt | Canonical Ltd. | exact Ubuntu Font Licence 1.0 notice retained from https://github.com/0xlillith/solidcraft-rover/blob/b32437915372d32b71419dc8f5143fe22ff1e869/UFL.txt for the modelled Ubuntu Light lettering | Ubuntu Font Licence 1.0 |
 | assets/render/selene/materials/appearance-pack.json | SolidCraft contributors | original clean-room English appearance authoring data: 48 illustrative opaque PBR projections with separate advanced target specifications; no measured dataset or external assets | MIT OR Apache-2.0 |
 | assets/render/selene/materials/appearance-swatches.json | SolidCraft contributors | original analytic command script for 48 opaque box swatches and a support base, derived only from the adjacent original appearance pack; no external artwork or engineering properties | MIT OR Apache-2.0 |
-| assets/render/selene/models/SELENE-functional.solidcraft | SolidCraft contributors (native enhancements); 0xlillith (original rover); SychPL / Mateusz Sych (supplied showcase assembly); Canonical Ltd. (lettering outlines) | native-command derivative of the unchanged author-supplied source, with original bearing, suspension, gripper, electronics and presentation work; source and final hashes in assets/render/selene/SOURCE.md and VALIDATION.md | Model and showcase contributions: MIT OR Apache-2.0 (explicit SychPL grant https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360); lettering: Ubuntu Font Licence 1.0, notice retained in assets/render/selene/licenses/UFL.txt |
+| assets/render/selene/models/SELENE-functional.solidcraft | Cryolite3D contributors (native enhancements); 0xlillith (original rover); SychPL / Mateusz Sych (supplied showcase assembly); Canonical Ltd. (lettering outlines) | native-command derivative of the unchanged author-supplied source, with original bearing, suspension, gripper, electronics and presentation work; source and final hashes in assets/render/selene/SOURCE.md and VALIDATION.md | Model and showcase contributions: MIT OR Apache-2.0 (explicit SychPL grant https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360); lettering: Ubuntu Font Licence 1.0, notice retained in assets/render/selene/licenses/UFL.txt |
 | assets/render/selene/motion/interference-pairs.json | SolidCraft contributors | original authored exact-body pair selection for bounded native clearance checks on the functional SELENE derivative; not a generated collision result | MIT OR Apache-2.0 |
 | assets/render/selene/motion/mechanism-acceptance.json | SolidCraft contributors | original kinematic acceptance criteria, inspected source-container bindings and analytic planning checks from cited public Cryolite3D documentation and the admitted native source; derivative runtime acceptance is recorded separately | MIT OR Apache-2.0 |
 | assets/render/selene/motion/preflight-commands.json | SolidCraft contributors | original read-only inventory script using existing project commands; no source-model selectors or state mutations | MIT OR Apache-2.0 |
@@ -1715,7 +1752,7 @@ on the results branch. No photographs, scans or external image assets are includ
 | assets/render/selene/scenes/shots.json | SolidCraft contributors | original shot, framing and staged-sequence authoring specification for the prepared SELENE demo; no render or simulation result claimed | MIT OR Apache-2.0 |
 | assets/render/selene/scenes/stages.json | SolidCraft contributors | original stage composition and light-ownership authoring specification derived from the project render catalog; scientific context linked in scenes/README.md | MIT OR Apache-2.0 |
 | assets/render/selene/source-lock.json | SolidCraft contributors | original source-admission metadata and public-reference inventory pinning the supplied improved SELENE native file; original-model and font notices preserved in SOURCE.md | MIT OR Apache-2.0 |
-| assets/render/selene/source/SELENE-showcase.solidcraft | 0xlillith (original rover); SychPL / Mateusz Sych (showcase assembly and helpers); SolidCraft contributors (emblem); Canonical Ltd. (lettering outlines) | unchanged author-published native file from https://github.com/SychPL/solidcraft/blob/32ec1720447e3fcc6bb6cc53a63fb5b39cfa21b9/SELENE-showcase.solidcraft; source hash and license evidence in assets/render/selene/SOURCE.md | Model and showcase contributions: MIT OR Apache-2.0 (explicit SychPL grant https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360); lettering: Ubuntu Font Licence 1.0, notice retained in assets/render/selene/licenses/UFL.txt |
+| assets/render/selene/source/SELENE-showcase.solidcraft | 0xlillith (original rover); SychPL / Mateusz Sych (showcase assembly and helpers); Cryolite3D contributors (emblem); Canonical Ltd. (lettering outlines) | unchanged author-published native file from https://github.com/SychPL/solidcraft/blob/32ec1720447e3fcc6bb6cc53a63fb5b39cfa21b9/SELENE-showcase.solidcraft; source hash and license evidence in assets/render/selene/SOURCE.md | Model and showcase contributions: MIT OR Apache-2.0 (explicit SychPL grant https://github.com/Tera-Tech-Group/cryolite3d/pull/5494#issuecomment-6375788360); lettering: Ubuntu Font Licence 1.0, notice retained in assets/render/selene/licenses/UFL.txt |
 | assets/render/selene/tools/bearings.py | SolidCraft contributors | original native-command authoring of grooved bearings, rolling-element kinematics, clamp hubs and arm/head clearances; analytic geometry, no copied CAD source | MIT OR Apache-2.0 |
 | assets/render/selene/tools/build.py | SolidCraft contributors | original Python development tool for pinned-source native command replay, staged checkpoints, command-trace and geometry health checks; no application runtime dependency | MIT OR Apache-2.0 |
 | assets/render/selene/tools/electronics.py | SolidCraft contributors | original native-command Raspberry Pi 5 visual reconstruction using public manufacturer mechanical dimensions; original package envelopes and connector internals, no manufacturer CAD or artwork copied | MIT OR Apache-2.0 |
@@ -1789,32 +1826,5 @@ The original adapters in `crates/engine/src/cmd/render/library.rs`, the generate
 | tools/render-showcase/compose.py | SolidCraft contributors | original native-scene authoring, checksum-verified editorial assembly or bounded delivery tool; no third-party source or font binary copied | MIT OR Apache-2.0 |
 | tools/render-showcase/package.py | SolidCraft contributors | original native-scene authoring, checksum-verified editorial assembly or bounded delivery tool; no third-party source or font binary copied | MIT OR Apache-2.0 |
 
-| distribution/Cryolite3D-Render-Showcase.zip | SolidCraft contributors and the explicitly credited original model/UI/resource authors | byte-verified selected collaborator package of reviewed native media, editable sample, recipes and public provenance; contained attribution and existing SELENE lettering notices retained; no fonts or executable binaries | MIT OR Apache-2.0 for new contributions; referenced original notices retained |
+| distribution/Cryolite3D-Render-Showcase.zip | Cryolite3D contributors and the explicitly credited original model/UI/resource authors | byte-verified selected collaborator package of reviewed native media, editable sample, recipes and public provenance; contained attribution and existing SELENE lettering notices retained; no fonts or executable binaries | MIT OR Apache-2.0 for new contributions; referenced original notices retained |
 | distribution/Cryolite3D-Render-Showcase.json | SolidCraft contributors | original verified delivery archive manifest with exact SHA-256, member count and bounded scope | MIT OR Apache-2.0 |
-| docs/brand/LICENSE-brand.txt | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| docs/brand/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/cryolite.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/cryolite-512.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/cryolite-1024.png | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-lockup-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-lockup-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-mark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-mark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-mark-ink-transparent.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-wordmark-light.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/branding/logo/norite-wordmark-dark.svg | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/shared/source/cryolite-256.rgba | Norite | Norite brand kit v3 | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/16x16/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/24x24/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/32x32/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/48x48/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/64x64/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/128x128/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/256x256/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |
-| assets/icons/app/linux/exports/hicolor/512x512/apps/studio.norite.cryolite3d.nightly.png | Norite | Cryolite3D app icon with a bone nightly dot | Norite trademark; not SolidCraft Brand Licence |

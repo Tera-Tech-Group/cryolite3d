@@ -9,7 +9,7 @@
 #
 # Off until the maintainer turns it on (docs/releasing.md, "Python packages"): the repository
 # variable PYTHON_PUBLISH set to "true", the environments `pypi` and `testpypi`, and this workflow
-# registered as the trusted publisher of the `solidcraft` project on pypi.org and test.pypi.org.
+# registered as the trusted publisher of the `cryolite3d` project on pypi.org and test.pypi.org.
 # TestPyPI has a switch of its own, the repository variable TESTPYPI_PUBLISH: until it is "true",
 # publishing a pre-release uploads nothing.
 # Both environments deploy from `v*` tags only (Settings > Environments > Deployment branches and
@@ -109,7 +109,7 @@ jobs:
           ref: ${{ inputs.tag }}
           path: src
       - if: steps.fetch.outputs.source == 'true'
-        uses: dtolnay/rust-toolchain@1.99.1
+        uses: dtolnay/rust-toolchain@1.100.1
       - name: Build the post release's wheel from python/ at the tag
         if: steps.fetch.outputs.source == 'true'
         env:

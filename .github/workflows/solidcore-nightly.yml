@@ -233,7 +233,7 @@ jobs:
           cargo test -p solidcore --release --test geometry --
           --ignored max_solve_branches_tiny_torus::
 
-      # tangency-labs/solidcraft#25105: the two rounds along the 6.4 m shoulder
+      # Tera-Tech-Group/cryolite3d#25105: the two rounds along the 6.4 m shoulder
       # (fillet_sheets_long_run) take 5 minutes or more each even optimised, so they run here
       # instead of on every pull request.
       - name: Fillets along a long shoulder

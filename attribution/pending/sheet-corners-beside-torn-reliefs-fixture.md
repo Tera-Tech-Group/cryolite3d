@@ -1,0 +1,1 @@
+| crates/engine/src/tests/fixtures/sheet-corners-beside-torn-reliefs-0.75.0.sc | Cryolite3D contributors | a sheet with two flanges and two corners cut off, built from the script in issue 43023 and saved by the Cryolite3D 0.75.0 release; no user part, no third-party geometry; saved-design test fixture | MIT OR Apache-2.0 |

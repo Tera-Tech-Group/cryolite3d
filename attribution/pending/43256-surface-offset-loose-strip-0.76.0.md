@@ -1,0 +1,1 @@
+| crates/engine/src/tests/fixtures/surface-offset-loose-strip-0.76.0.sc | Cryolite3D contributors | Original synthetic sheet of a floor and two leaning walls with a Surface Offset, saved by the Cryolite3D 0.76.0 release CLI for issue #43256; no user part, no third-party geometry; saved-design test fixture | MIT OR Apache-2.0 |

@@ -1,0 +1,1 @@
+| `crates/engine/src/tests/fixtures/stitched-floors-beside-box-0.76.0.sc` | Cryolite3D | made for the test, not from any other product: two 50 mm floors and two walls stitched with a separate 20 mm solid box, then the floors offset by 1 mm, saved by the released Cryolite3D 0.76.0 | MIT OR Apache-2.0 |

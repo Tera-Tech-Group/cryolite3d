@@ -45,7 +45,7 @@ pub struct Provenance {
     pub kind: &'static str,
 }
 pub const ORIGINAL: Provenance = Provenance {
-    author: "SolidCraft contributors",
+    author: "Cryolite3D contributors",
     license: "MIT OR Apache-2.0",
     source: "crates/doc/embedded/assets/appearances/starter_pack.rs",
     kind: "original illustrative optical authoring; not measured material data",
@@ -168,7 +168,7 @@ impl VisualPreset {
             ));
         };
         let pbr = PbrParameters::new(recipe.metallic, recipe.roughness, recipe.dielectric_ior).map_err(|e| DocError::Invalid(e.to_string()))?;
-        Ok(Look { name: self.name.into(), color: recipe.color, opacity: 1.0, pbr: Some(pbr), origin: None })
+        Ok(Look { name: self.name.into(), color: recipe.color, opacity: 1.0, pbr: Some(pbr), emissive: None, origin: None })
     }
 }
 
