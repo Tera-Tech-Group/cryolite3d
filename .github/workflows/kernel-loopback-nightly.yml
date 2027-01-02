@@ -31,6 +31,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
 
 jobs:
   corpus:

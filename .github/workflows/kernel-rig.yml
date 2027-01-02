@@ -84,6 +84,7 @@ env:
   # The build job keeps target/ on a Blacksmith sticky disk that main's pushes write, as ci.yml's
   # build jobs do (WARM_TARGET there); change it to start the disk afresh.
   WARM_TARGET: target-v2
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
 
 jobs:
   plan:

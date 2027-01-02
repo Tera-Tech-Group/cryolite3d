@@ -24,6 +24,7 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
 
 jobs:
   clippy:

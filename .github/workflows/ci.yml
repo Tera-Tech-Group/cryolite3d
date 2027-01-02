@@ -147,6 +147,9 @@ env:
   # sccache's server stops after 10 idle minutes by default, so the statistics printed after
   # the tests (often longer than that) came from a new, empty server.
   SCCACHE_IDLE_TIMEOUT: "0"
+  # Empty on this fork: Linux jobs then use GitHub-hosted runners. build-jobs.sh reads this
+  # so a Blacksmith label keeps the larger runner's compile settings.
+  CI_RUNNER: ${{ vars.CI_RUNNER }}
 
 jobs:
   dependency-advisories:
@@ -1066,7 +1069,7 @@ jobs:
     # `warm` too: main keeps its target/ disk current for the pull requests that run it.
     if: needs.changes.outputs.quick == 'true' || needs.changes.outputs.warm == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 120 || 30 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
@@ -1103,9 +1106,11 @@ jobs:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.native == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 40 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 120 || 40 }}
     steps: &clippy-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Size parallel compiles to the job's memory
+        run: scripts/ci/build-jobs.sh
       - uses: dtolnay/rust-toolchain@1.100.1
         with:
           components: clippy
@@ -1192,7 +1197,7 @@ jobs:
     needs: changes
     if: github.event_name != 'pull_request' && (needs.changes.outputs.native == 'true' || needs.changes.outputs.warm == 'true')
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 40 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 120 || 40 }}
     steps: *clippy-steps
 
   shared-crates:
@@ -1204,10 +1209,12 @@ jobs:
     # a static check, and it belongs in the heavy lane.
     if: ${{ !cancelled() && needs.changes.result == 'success' && (github.event_name != 'pull_request' || (needs.checks.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.clippy.result) && contains(fromJSON('["success", "skipped"]'), needs.solidcore-lint.result))) && (needs.changes.outputs.shared == 'true' || needs.changes.outputs.warm == 'true') }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 90 || 30 }}
+    timeout-minutes: ${{ !startsWith(vars.CI_RUNNER, 'blacksmith') && 120 || 30 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
+      - name: Size parallel compiles to the job's memory
+        run: scripts/ci/build-jobs.sh
       - uses: dtolnay/rust-toolchain@1.100.1
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
@@ -2206,6 +2213,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
+      - name: Size parallel compiles to the job's memory
+        run: scripts/ci/build-jobs.sh
       - uses: dtolnay/rust-toolchain@1.100.1
         with:
           targets: wasm32-unknown-unknown
@@ -2510,6 +2519,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
+      - name: Size parallel compiles to the job's memory
+        run: scripts/ci/build-jobs.sh
       - uses: dtolnay/rust-toolchain@1.100.1
         with:
           targets: wasm32-unknown-unknown
@@ -2596,6 +2607,9 @@ jobs:
     steps: &solidcore-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/merge-main
+      - name: Size parallel compiles to the job's memory
+        working-directory: .
+        run: scripts/ci/build-jobs.sh
       - name: Toolchain (solidcore/rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       # Main saves the cache; every other run restores it, read-only.
@@ -2779,6 +2793,9 @@ jobs:
           echo "tree=$(git rev-parse 'HEAD^{tree}')" | tee -a "$GITHUB_OUTPUT"
       - name: Toolchain (solidcore/rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
+      - name: Size parallel compiles to the job's memory
+        working-directory: .
+        run: scripts/ci/build-jobs.sh
       # Main saves the cache; every other run restores it, read-only.
       # target/ from main's last build (see WARM_TARGET); only main commits it.
       - name: Mount the build directory
